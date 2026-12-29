@@ -1,0 +1,33 @@
+# Projektspezifische Ergänzungen zur globalen Konfiguration (~/.sbxenv.yaml).
+# Als sbxenv.yaml in den Projektstamm kopieren und nur bei Bedarf anpassen.
+schemaVersion: "1"
+
+# env:
+#   NODE_ENV: development
+
+# ports:
+#   - sandbox: 5173
+#     host: 5173
+agent: pi
+workspace:
+  path: ${{ env.projectDir }}
+#  clone: true
+
+kits:
+  - docker.io/sbx/pi:latest
+  - sbx/pi-sessions:latest
+  - source: ${{ env.fileDir }}/sandbox/pi-packages
+    args:
+      packages: |
+        npm:@juicesharp/rpiv-ask-user-question
+  - ${{ env.fileDir }}/sandbox/pi-prompts
+  - ${{ env.fileDir }}/sandbox/python
+  - ${{ env.fileDir }}/sandbox/openrouter
+  - ${{ env.fileDir }}/sandbox/pi-web-access
+#  - ${{ env.fileDir }}/sandbox/jekyll
+#  - ${{ env.fileDir }}/sandbox/headless-browser
+#  - ./sandbox/projekt-spezifisches-kit
+
+# sandboxOptions:
+#   memory: 4g
+#   cpus: 4

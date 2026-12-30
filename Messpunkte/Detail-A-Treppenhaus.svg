@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" role="img" aria-labelledby="title">
+  <title id="title">Detail A: Vom Waschraum zur Tür UG</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a54800"/></marker>
+    <marker id="go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087b49"/></marker>
+  </defs>
+  <style>
+    text { font: 16px system-ui,sans-serif; fill: #172435; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .number { font-weight: 750; fill: #8b3d00; paint-order: stroke; stroke: white; stroke-width: 6; stroke-linejoin: round; }
+    .walls { fill: none; stroke: #263547; stroke-width: 4; }
+    .measure { fill: none; stroke: #a54800; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip); }
+    .guide { fill: none; stroke: #a54800; stroke-width: 1.4; stroke-dasharray: 3 3; }
+  </style>
+  <rect width="760" height="620" fill="white"/>
+  <text x="24" y="35" class="title">A · Kurve im Flur Treppenhaus</text>
+  <text x="24" y="62">Draufsicht. Orange Pfeile zeigen Anfang und Ende der Messung.</text>
+  <path d="M214 108H608V342H214Z" fill="#f1f5f8"/>
+  <path class="walls" d="M214 152V108H608V342H501 M410 342H214V262"/>
+  <path d="M214 152V262 M410 342H501" fill="none" stroke="#14779c" stroke-width="4" stroke-dasharray="6 4"/>
+  <path d="M153 204H442Q456 204 456 219V379" fill="none" stroke="#087b49" stroke-width="4" marker-end="url(#go)"/>
+  <text x="24" y="190" class="label">D1 Waschküche</text>
+  <text x="397" y="407" class="label">D2 Tür UG</text>
+  <text x="247" y="147">Flur Treppenhaus</text>
+  <path class="measure" d="M215 232H607"/>
+  <text x="331" y="226" class="number">A1</text>
+  <path class="measure" d="M481 341V109"/>
+  <text x="492" y="287" class="number">A2</text>
+  <path class="guide" d="M214 108H170 M214 152H170 M608 342V374 M501 342V374"/>
+  <path class="measure" d="M180 109V151"/>
+  <text x="148" y="136" class="number">A3</text>
+  <path class="measure" d="M502 365H607"/>
+  <text x="543" y="386" class="number">A4</text>
+
+  <path d="M24 428H736" stroke="#cbd5df"/>
+  <text x="24" y="458" class="label">Bodenübergang an D1 · Seitenansicht</text>
+  <text x="24" y="482">Einzelne Stufenkante. A6: keine waagerechte Schwellenfläche.</text>
+  <path d="M99 575H351V520H638" fill="none" stroke="#263547" stroke-width="4"/>
+  <text x="102" y="558">Waschküche (tiefer)</text>
+  <text x="446" y="510">Flur Treppenhaus (höher)</text>
+  <path class="guide" d="M351 575H426"/>
+  <path class="measure" d="M420 574V521"/>
+  <text x="432" y="552" class="number">A5</text>
+</svg>

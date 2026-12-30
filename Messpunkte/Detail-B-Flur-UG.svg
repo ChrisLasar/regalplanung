@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title">
+  <title id="title">Detail B: Von der Tür UG zum Wohnzimmer</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a54800"/></marker>
+    <marker id="go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087b49"/></marker>
+  </defs>
+  <style>
+    text { font: 16px system-ui,sans-serif; fill: #172435; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .number { font-weight: 750; fill: #8b3d00; paint-order: stroke; stroke: white; stroke-width: 6; stroke-linejoin: round; }
+    .walls { fill: none; stroke: #263547; stroke-width: 4; }
+    .measure { fill: none; stroke: #a54800; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip); }
+    .guide { fill: none; stroke: #a54800; stroke-width: 1.4; stroke-dasharray: 3 3; }
+  </style>
+  <rect width="760" height="440" fill="white"/>
+  <text x="24" y="35" class="title">B · Kurve im braun gefliesten Flur UG</text>
+  <text x="24" y="62">Draufsicht. Miss ab der Flurseite des Rahmens.</text>
+  <rect x="100" y="144" width="455" height="225" fill="#f8efe8"/>
+  <path class="walls" d="M180 144H100V369H555V302 M555 219V144H284"/>
+  <path d="M180 144H284 M555 219V302" fill="none" stroke="#14779c" stroke-width="4" stroke-dasharray="6 4"/>
+  <text x="188" y="104" class="label">D2 Tür UG</text>
+  <text x="579" y="247" class="label">D3 Wohnzimmer UG</text>
+  <path d="M210 116V238Q210 261 233 261H651" fill="none" stroke="#087b49" stroke-width="4" marker-end="url(#go)"/>
+  <path class="measure" d="M254 145V368 M470 145V368"/>
+  <text x="267" y="326" class="number">B1</text>
+  <text x="483" y="326" class="number">B2</text>
+  <path class="guide" d="M100 144V113 M180 144V113 M555 144H585 M555 219H585"/>
+  <path class="measure" d="M101 124H179 M577 145V218"/>
+  <text x="127" y="114" class="number">B3</text>
+  <text x="587" y="185" class="number">B4</text>
+  <text x="24" y="408">Messwerte zu B1 bis B4 stehen in Messpunkte.md.</text>
+</svg>

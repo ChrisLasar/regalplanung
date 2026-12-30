@@ -8,8 +8,8 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 |---|---|
 | Bestandregal | Durch mobile Module ersetzen. Der Inhalt wird vor dem Aufmaß ausgeräumt. Das Regal bleibt bis zur Fertigstellung stehen. |
 | Bisheriger sichtbarer Inhalt | Nicht in die neue Beladung einplanen. Beim finalen Umräumen vorübergehend im Zielraum zwischenlagern. |
-| Bauort und Transport | Aufbau im bisherigen Zielraum, sofern T06 und S04 genug Platz bestätigen. Denselben Weg in beiden Richtungen prüfen. |
-| Austausch | Neue Module zunächst neben dem Bestandsregal positionieren, sofern R06 genug Platz bestätigt. |
+| Bauort und Transport | Aufbau im Wohnzimmer UG. Die Flächen für Aufbau und Zwischenlagerung gelten als ausreichend. Denselben Transportweg in beiden Richtungen prüfen. |
+| Austausch | Neue Module zunächst neben dem Bestandsregal positionieren, sofern dort vor dem Abbau genug Platz bleibt. R06 beschreibt den endgültigen Stellplatz. |
 | Wartungszugang | Er wird durch das vollständige Verfahren der Module in den anderen Raum hergestellt. |
 | Notfallzugang | Auch Notfall-Absperrungen, elektrische Trennstellen und Leckagemelder sind nach ausdrücklicher Bestätigung erst nach dem Verfahren zugänglich. |
 | Gurte und Turnringe | Auf ausdrückliche Nutzervorgabe nicht weiter berücksichtigen. |
@@ -17,6 +17,8 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Absatz in B13 | Der Weg führt rechts durch die nächste Tür und nicht über die Stufe. |
 | Lastreserve | Vorläufig maximal 80 kg brutto je Modul einschließlich Regal und Beladung. |
 | Fachausführung | Offene Fächer mit festen Fachhöhen, ohne Schlösser und ohne Auffangwannen. |
+| Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. |
+| Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
 | Prüfung und Termin | Rechnerische Transportprüfung ohne praktische Testfahrt und ohne externe Gegenprüfung. Kein Fertigstellungstermin. |
 | Planformat | PDF plus DXF in einer alten kompatiblen Version. LibreCAD als kostenloser macOS-Viewer. |
 | Bauweise und Budget | Holz mit Standardwerkzeugen und zwei ausgepreiste Varianten. |
@@ -39,8 +41,8 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 | Angabe | Aktueller Status |
 |---|---|
-| Drei Türen mit 82 cm Breite und 197 cm Höhe | Nutzerangabe im Fragedialog. Es ist zu bestätigen, ob dies die lichten Maße zwischen den fertigen Bekleidungen sind. |
-| Erste Schwelle mit 6 cm Höhe | Nutzerangabe im Fragedialog. Eine herausnehmbare Rampe ist vorgesehen. |
+| Türbreiten und Türhöhen | Die Maße aller drei Türen sind bekannt. Die konkreten Einträge T01, T02, T08 und T18 bleiben erhalten. Kein erneutes Aufmaß. |
+| Stufenkante an der Waschküche | Der Höhenunterschied steht unter A5. Eine herausnehmbare Rampe ist vorgesehen. |
 | Erster Flur mit maximal 89 cm Breite | Aus 82 cm Türbreite und 7 cm Zusatzbreite nach Nutzerangabe abgeleitet. Die tatsächlich engste Stelle ist noch zu messen. |
 
 ## Transportweg
@@ -54,7 +56,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | T01 | Lichte Türbreite zwischen den fertigen Bekleidungen bei geöffneter Tür. Miss bei 200, 1000 und 1800 mm Höhe einschließlich Türblatt und Griff. | Überall 820 mm. |
 | T02 | Lichte Höhe vom fertigen Boden bis zur niedrigsten festen Kante der Türöffnung. | 1965 mm. |
 | T05 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. Ordne jeden Übergang einer Tür oder Flurposition zu. | Die unterschiedlichen Bodenbelege gehen nahtlos ineinander über. |
-| T06 | Verfügbare Abstellfläche im Zielraum mit Breite, Tiefe, Höhe und Abstand zur Türschwenkung. | 3 mal 4 Meter bei 2,20 m Höhe außerhalb des Bereichs der Türschwenkung. |
+| T06 | Bereits erfasste Fläche im Zielraum. | 3 mal 4 Meter bei 2,20 m Höhe außerhalb des Bereichs der Türschwenkung. Kein weiteres Aufmaß. |
 | T07 | Vorsprung von Sprechanlage, Schalter und Orientierungslicht in den Verkehrsweg. Miss die verbleibende lichte Breite. | Die verbleibende Lichtebreite ist 1050 mm. |
 
 ### B11: Richtungswechsel und angrenzende Türen
@@ -91,11 +93,11 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
 | R01 | Außenmaße des vorhandenen Metallregals mit Breite, Tiefe, Höhe und Fachhöhen. Miss seine Abstände zu Wänden, Gitter und Speicher. | Lass ruhig. Tiefe 500 mm. Breite 900 mm. Höhe 1900 mm; Der Abstand zu den Wänden beträgt jeweils 100 mm. Der Abstand zum Speicher beträgt 1.370 mm. |
-| R02 | Maße und Gewicht des größten und schwersten neuen einzulagernden Behälters. Liste Waschmittel, Wäschekörbe und Vorräte mit Anzahl und Gewicht. Der bisherige sichtbare Bestand ist ausgenommen. | Die größten Behälter haben eine Tiefe von 950 mm, eine Breite von 400 mm und eine Höhe von 430 Millimetern. Ich möchte die Regalebenen nachher aber noch separat planen. Ein Regalboden soll bis zu 30 Kilogramm tragen können. |
+| R02 | Maße und Gewicht des größten und schwersten neuen einzulagernden Behälters. Liste Waschmittel, Wäschekörbe und Vorräte mit Anzahl und Gewicht. Der bisherige sichtbare Bestand ist ausgenommen. | Der große Behälter (950 × 400 × 430 mm) muss wieder ins Regal passen. Bei Querlagerung braucht er mindestens 950 mm lichte Fachbreite, 400 mm lichte Fachtiefe und 430 mm lichte Fachhöhe, jeweils zuzüglich Platz zum Einsetzen und Herausnehmen. Die Fachaufteilung wird separat geplant. Ein Regalboden soll bis zu 30 kg tragen können. |
 | R03 | Tatsächliche Außenmaße des Speichers einschließlich Isolierung und Anschlüsse. Miss Abstände zu Wänden, Gitter und Bestandregal. | Der Speicher ist rund mit einem Durchmesser von ca. 750 mm. Sein Abstand zur Wand beträgt 350 mm. |
 | R04 | Außendurchmesser, Achsabstände und vorderster Vorsprung der schwarzen und roten Rohre. Miss die freien Zwischenräume. | Das vordere Rohr hat einen Durchmesser von 90 mm und ragt bis zu 660 mm in den Raum rein. Das hintere Rohr hat einen Durchmesser von 130 mm und ragt 420 mm in den Raum rein. Der Abstand zwischen den Rohren beträgt 170 mm. |
-| R05 | Länge, Breite und Lage der Gitterfläche. Miss den Höhenunterschied zum angrenzenden festen Boden und die Lage der Rohrdurchdringungen. | Die Gitterfläche hat eine Breite von 1500 mm und eine Tiefe von 1000 mm. Die links zu sehende Rohrdurchdringung ist mittig. Es existiert kein Höhenunterschied zum angrenzenden Boden. |
-| R06 | Freie Breite und Tiefe zwischen Bestandregal, Rohren, Leiter und Speicher. Miss am Boden und auf den geplanten Fachhöhen. | Die Leiter kann entfernt werden und muss nicht berücksichtigt werden. Ansonsten sind die Frage nach den Maßen für mich hierzu unspezifisch. |
+| R05 | Länge, Breite und Lage der Gitterfläche. Miss den Höhenunterschied zum angrenzenden festen Boden und die Lage der Rohrdurchdringungen. | Die Gitterfläche liegt vollständig links vom Wasserspeicher und reicht nicht unter ihn. Sie ist 1500 mm breit und 1000 mm tief. Die links zu sehende Rohrdurchdringung ist mittig. Zum angrenzenden Boden gibt es keinen Höhenunterschied. |
+| R06 | Nutzbare Breite und Tiefe des endgültigen Stellplatzes ohne Altregal und Leiter (Detail C). Eine vorübergehende Stellfläche neben dem alten Regal ist davon getrennt. | Die Leiter kann entfernt werden. Die Maße der vorderen und hinteren Stellfläche sowie der offene Bereich rechts vom Wasserspeicher stehen unter [Detail C](#c-endgültiger-stellplatz-nach-dem-austausch-r06). |
 | R07 | Niedrigste Rohr-, Armaturen- oder Gestellkante über dem Boden und ihr seitlicher Vorsprung in den Stellbereich. | Alle befahrbaren Bereiche haben in diesem Bild mindestens eine Höhe von 2000 mm. |
 
 ### B09: Gegenansicht und Speicherkopf
@@ -104,7 +106,7 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| R06 | Gegenprobe der freien Abstände aus B06 zwischen Regal, Leiter, Rohren, Speicher und Gitterkante. | Frage zu unspezifisch |
+| R06 | Endgültiger Stellplatz aus der Gegenansicht. | Die Maße für den Stellplatz ohne Altregal und Leiter stehen unter [Detail C](#c-endgültiger-stellplatz-nach-dem-austausch-r06). |
 | R08 | Niedrigste oberhalb des Stellplatzes verlaufende Kante und ihr seitlicher Vorsprung. Miss die verfügbare Höhe am Boden und an den Fachkanten. | Alle befahrbaren Bereiche haben in diesem Bild mindestens eine Höhe von 2000 mm. |
 | R09 | Tatsächliche Speicherhöhe und Abstand des Speicherkopfes zur Decke oder zum nächsten Hindernis. Vermerke die installierte Anodenbauform. | Der Speicher hat eine Höhe von 1300 mm nach oben ist der abstand zum nächsten hindernis 670 mm. |
 
@@ -141,10 +143,61 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 
 | ID | Benötigte Grundlage | Wert |
 |---|---|---|
-| S01 | Maßstäbliche Skizze von Stellbereich und Transportweg mit zwei festen Wandbezugspunkten, allen Türen und beiden Richtungswechseln. | Ich habe eine handschriftliche Skizze erstellt, sie ist nicht maßstäblich. Wir müssen sie nun gemeinsam verfeinern. Vielleicht überführst du sie in ein ordentliches Format und annotierst, welche Maße du benötigst. Siehe raw-Bilder/Skizze.jpeg |
+| S01 | Skizze von Stellbereich und Transportweg mit den beiden Kurven. | [Handskizze](../raw-Bilder/Skizze.jpeg), [digitale Übersicht](Aufmassskizze.svg) und Details A bis C unten. Alle Skizzen sind unmaßstäblich. |
 | S02 | Fotos jeder Tür von beiden Seiten und für beide Fahrtrichtungen. Türblattstellung, Rahmen und Bodenübergang müssen deutlich sichtbar sein. | Siehe raw-Bilder/Tür\*.jpeg |
 | S03 | Seitenaufnahme des Gitterrahmens und Foto von Speicherkopf, Decke und installierter Anode. | offen |
-| S04 | Skizze des Zielraums mit Aufbaufläche, Abstellfläche, temporärem Lager für den alten Inhalt, Türschwenkung und Gehweg für beide Fahrtrichtungen. | Siehe Skizze oben |
+| S04 | Skizze zu Aufbau und Zwischenlagerung im Zielraum. | Entfällt. Die Flächen gelten als ausreichend. |
+
+### Maße für die digitale Skizze
+
+Die Türen dienen hier nur als Bezugspunkte: **D1 Waschküche → D2 UG → D3 Wohnzimmer UG**. Die orangefarbenen Pfeile zeigen die Endpunkte am Boden oder am Türrahmen. Trage die Werte in Millimetern mit der Pfeilnummer ein, zum Beispiel `A1 = … mm`. Wenn ein vorhandener Wert zu beiden Pfeilenden passt, ordne ihn zu, statt erneut zu messen. Die Lage der Wände ist vereinfacht. Tür T09 und Treppenstufe liegen außerhalb des Fahrwegs.
+
+#### A: Kurve im Flur Treppenhaus und Übergang an D1
+
+![Messpfeile A1 bis A6 im Treppenhaus und am Übergang der Waschküche](Detail-A-Treppenhaus.svg)
+
+| Pfeil | Von wo bis wo? | Wert |
+|---|---|---|
+| A1 | Auf der Treppenhausseite von der Ebene des Rahmens D1 geradeaus bis zur gegenüberliegenden Wand. | 930 mm |
+| A2 | Auf der Treppenhausseite von der Ebene des Rahmens D2 geradeaus zurück bis zur gegenüberliegenden Wand. | 1085 mm |
+| A3 | Entlang der Wand mit D1: vom Rand der Öffnung zur benachbarten Ecke auf der von D2 abgewandten Seite. | 160 mm |
+| A4 | Entlang der Wand mit D2: vom Rand der Öffnung zur benachbarten Ecke auf der von D1 abgewandten Seite. | 30 mm |
+| A5 | Höhenunterschied direkt an D1. | 60 mm. Die Waschküche liegt tiefer als der Flur. |
+| A6 | Waagerechte Tiefe einer Schwelle an D1 in Fahrtrichtung. | 0 mm. Einzelne Stufenkante. |
+
+#### B: Kurve im braun gefliesten Flur UG
+
+![Messpfeile B1 bis B4 zwischen Tür UG und Wohnzimmer](Detail-B-Flur-UG.svg)
+
+| Pfeil | Von wo bis wo? | Wert |
+|---|---|---|
+| B1 | Auf der braun gefliesten Seite von der Ebene des Rahmens D2 geradeaus bis zur gegenüberliegenden Wand. | 1000 mm |
+| B2 | Vor D3 quer zur Fahrtrichtung von einer Flurwand zur anderen. | 1000 mm |
+| B3 | Entlang der Wand mit D2: vom Rand der Öffnung zur benachbarten Ecke auf der von D3 abgewandten Seite. | 1100 mm |
+| B4 | Entlang der Wand mit D3: vom Rand der Öffnung zur Ecke auf der Seite von D2. | 150 mm |
+
+Die 940 mm aus T10 sind keinem der vier Messpfeile zugeordnet.
+
+#### C: Endgültiger Stellplatz nach dem Austausch (R06)
+
+![Vordere Stellfläche C1/C2, Zusatzfläche C3 links der Rohre und möglicher Stellplatz C4 rechts vom Speicher](Detail-C-Stellplatz.svg)
+
+Die vordere Stellfläche umfasst den Platz unter dem alten Regal. Dahinter kommt links neben den Rohren bis zur linken Waschküchenwand die Zusatzfläche C3 hinzu. Die beiden Flächen bilden keinen durchgehend gleich tiefen Stellplatz.
+
+| ID | Bereich | Maß |
+|---|---|---|
+| C1 | Breite der vorderen Stellfläche von der festen Begrenzung links bis zum ersten festen Hindernis rechts. | 1950 mm |
+| C2 | Tiefe der vorderen Stellfläche ab der markierten Vorderkante am Gang. | 350 mm |
+| C3 | Zusätzliche Fläche hinter C1/C2, von den Rohren bis zur linken Waschküchenwand. | 1300 × 500 mm |
+| C4 | Möglicher Stellplatz rechts vom Wasserspeicher, vom Gang aus gesehen. | 850 mm freie Breite × 750 mm freie Tiefe |
+
+Ragt über C4 ein Rohr oder das Wärmepumpengerät hinein, miss vom Boden bis zu seiner Unterkante. Breite und Tiefe sind bereits erfasst.
+
+Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die Überlappung auf einem Foto oder einer Skizze. Die schon erfassten H05-Maße brauchst du dafür nicht erneut zu messen. Im Entwurf muss der Wartungszugang nach dem Verfahren der Module frei sein.
+
+Falls ein Rohr erst weiter oben in diese Fläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
+
+**Zum Gitter (G03):** Eine Standplatte wäre eine mögliche Auflage für eine Rolle. Gemeint ist hier die Breite des festen Bodens neben dem Gitter: Miss waagerecht ab der Gitterkante bis zum nächsten Hindernis, aber nur dort, wo eine Platte liegen könnte. Die bekannte Fuge von 2 bis 3 mm ist ein anderes Maß. Die Tragfähigkeit des Gitters ist durch das Aufmaß nicht bestätigt.
 
 ## Referenz zum Wasserspeicher
 

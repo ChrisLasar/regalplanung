@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+  <title id="title">Aufmaßskizze: Waschküche bis Wohnzimmer UG</title>
+  <desc id="desc">Schematischer Grundriss mit den drei Türen auf dem Fahrweg und Markierungen A bis C für das Nachmessen. Nicht maßstäblich.</desc>
+  <defs>
+    <marker id="route-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087b49"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #172435; font-size: 17px; }
+    .title { font-size: 28px; font-weight: 700; }
+    .room-name { font-size: 20px; font-weight: 650; }
+    .small { font-size: 15px; }
+    .object { fill: #e6edf4; }
+    .door-label { fill: #12607e; font-weight: 700; }
+    .badge { fill: #a54800; }
+    .badge-text { fill: white; font-weight: 700; text-anchor: middle; }
+  </style>
+  <rect width="1120" height="640" fill="#fff"/>
+  <text x="36" y="46" class="title">Aufmaßskizze: Waschküche bis Wohnzimmer UG</text>
+  <text x="36" y="74">Nicht maßstäblich. Wände und Einbauten sind nur schematisch eingezeichnet.</text>
+
+  <path fill="#f5f8fb" d="M45 120H594V275H726V409H1050V548H585V411H45Z"/>
+  <path fill="#eef7f3" d="M814 409H1050V548H814Z"/>
+  <path fill="none" stroke="#263547" stroke-width="4" stroke-linecap="round" d="M594 309V120H45V411H594 M594 275H726V409H814 M594 411V548H1050V409H814V438 M814 500V548 M726 409H706 M594 376V411H632"/>
+  <g stroke="#14779c" stroke-width="4" stroke-dasharray="6 5">
+    <line x1="594" y1="309" x2="594" y2="376"/>
+    <line x1="632" y1="410" x2="706" y2="410"/>
+    <line x1="814" y1="438" x2="814" y2="500"/>
+  </g>
+  <text x="64" y="153" class="room-name">Waschküche</text>
+  <text x="660" y="297" class="small" text-anchor="middle">Flur</text>
+  <text x="660" y="315" class="small" text-anchor="middle">Treppenhaus</text>
+  <text x="608" y="532" class="room-name">Flur UG</text>
+  <text x="839" y="438" class="room-name">Wohnzimmer UG</text>
+  <text x="556" y="331" class="door-label">D1</text>
+  <text x="678" y="401" class="door-label">D2</text>
+  <text x="784" y="459" class="door-label">D3</text>
+
+  <rect x="110" y="192" width="170" height="99" rx="2" class="object"/>
+  <circle cx="205" cy="206" r="6" fill="#667a91"/>
+  <circle cx="230" cy="216" r="6" fill="#667a91"/>
+  <text x="195" y="244" text-anchor="middle">Bodengitter</text>
+  <text x="195" y="267" text-anchor="middle" class="small">mit Rohröffnungen</text>
+  <circle cx="363" cy="244" r="50" class="object"/>
+  <text x="363" y="239" text-anchor="middle">Wasser-</text>
+  <text x="363" y="260" text-anchor="middle">speicher</text>
+  <rect x="440" y="122" width="152" height="34" class="object"/>
+  <text x="516" y="144" text-anchor="middle" class="small">Rohre an der Wand</text>
+  <rect x="480" y="176" width="112" height="81" rx="2" class="object"/>
+  <text x="536" y="209" text-anchor="middle" class="small">Wärmepumpe</text>
+  <text x="536" y="230" text-anchor="middle" class="small">Innengerät</text>
+
+  <path fill="none" stroke="#087b49" stroke-width="5" d="M256 349 H641 Q656 349 656 364 V456 Q656 473 673 473 H944" marker-start="url(#route-arrow)" marker-end="url(#route-arrow)"/>
+  <path fill="none" stroke="#a54800" stroke-width="2" d="M621 387 L651 355"/>
+  <circle class="badge" cx="613" cy="397" r="13"/>
+  <text class="badge-text" x="613" y="403">A</text>
+  <path fill="none" stroke="#a54800" stroke-width="2" d="M735 440 L714 468"/>
+  <circle class="badge" cx="743" cy="429" r="13"/>
+  <text class="badge-text" x="743" y="435">B</text>
+  <path fill="none" stroke="#a54800" stroke-width="2" d="M102 307 L120 280"/>
+  <circle class="badge" cx="94" cy="318" r="13"/>
+  <text class="badge-text" x="94" y="324">C</text>
+
+  <path fill="none" stroke="#087b49" stroke-width="5" d="M48 582H83" marker-end="url(#route-arrow)"/>
+  <text x="96" y="588" class="small">Fahrweg in beiden Richtungen</text>
+  <text x="355" y="588" class="small">D1 Tür Waschküche · D2 Tür UG · D3 Tür Wohnzimmer UG</text>
+  <text x="47" y="615" class="small">A bis C: Detailzeichnungen und Messlinien unter S01 in Messpunkte.md.</text>
+</svg>

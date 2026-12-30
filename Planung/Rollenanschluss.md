@@ -25,7 +25,7 @@ Bei einer Beispielbohrung von 9 mm hat ein 16-mm-Senkkopf eine projizierte Ringf
 | **A: Bündiger Senkkopf direkt im Multiplex** | Wenn die gewählte Platte und das Lochbild die Kopfauflage, Zug-/Schubbeanspruchung und Randabstände zulassen. | Eine normale Bohrung und eine passende Senkung pro Schraube. |
 | **B: Bündig versenkte Senkscheibe pro Schraube** | Wenn A keine ausreichende Kopfauflage bietet und die Platte unter der flachen Ausnehmung ausreichend tragfähig bleibt. Die Senkung der Scheibe muss zum Schraubenkopf passen. | Zusätzlich eine flache Ausnehmung je Schraube. Keine durchgehende Gegenplatte. |
 
-Die unterseitige Sicherung darf nicht in den Raum ragen, den Rad, Gabel oder Feststeller beim Schwenken überstreichen. Zu prüfen ist die komplette Einheit aus Schraubenende, Mutter, Rollenplatte und Bremspedal. Sie muss auch die angesetzte Bodenfreiheit einhalten. Kurze Schrauben oder Gewindeeinsätze nur von unten sind für den Prüfaufbau nicht vorgesehen.
+Die unterseitige Sicherung darf nicht in den Raum ragen, den Rad, Gabel oder Feststeller beim Schwenken überstreichen. Zu prüfen ist die komplette Einheit aus Schraubenende, Mutter, Rollenplatte und Bremspedal. Tief liegende Teile des Anschlusses sind auch für die [Bodenfreiheit auf der Rampe](Fahrwerk.md#bodenfreiheit-an-der-kurzen-rampe) zu prüfen. Kurze Schrauben oder Gewindeeinsätze nur von unten sind für den Prüfaufbau nicht vorgesehen.
 
 ## M1: Langlöcher begrenzen den Platz für Mutter und Werkzeug
 
@@ -41,9 +41,25 @@ Für die [Inter-Rollen 510.231](Rollenmarkt.md#breite-rollen-für-das-offene-git
 
 Der Freiraumtest dreht die Hülle vollständig um die Lenkachse. Er gilt für das Liefer-CAD, ohne Teile- und Montagetoleranzen oder Werkzeugzugang. Die Prüfhöhe beginnt in der Unterseitenebene der Langlochplatte. Beispiel: `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --anschluss 47.648241 50 8.5 13.4`.
 
-Mit der [Multiplexdicke von 28,1 bis 29,9 mm](Bodenplatte-und-Rollen.md#plattenkandidat-und-zuschnitte) und der 4-mm-Rollenplatte steht eine bündige [ISO-10642-Schraube M8 × 45](https://eshop.boellhoff.de/out/media/pdf/ISO_10642_Stahl_8.8___en.pdf) rechnerisch **10,6 bis 13,4 mm** unter der Rollenplatte vor. Dabei sind ±0,5 mm Schraubenlängentoleranz angesetzt. Bei einer [flachen DIN-985-Mutter](https://eshop.boellhoff.de/out/media/pdf/DIN_985_Stahl_08_gv___de.pdf) mit höchstens 8 mm Höhe verbleiben ohne untere Scheibe rechnerisch mindestens 2,6 mm Überstand. Am äußeren Schlitzende schöpft die längste Maßkombination jedoch die geprüfte Höhe der Ø-17-mm-Hülle aus. Am inneren Schlitzende ist diese Hülle blockiert. Die Rechnung gibt daher **weder M8 × 45 noch eine bestimmte Schlitzposition frei**. Zu prüfen bleiben der tatsächliche Kopf- und Muttersitz, die Gewindesicherung, ausreichende Auflage am Schlitz und der Schlüsselzugang. Die Ø-20-mm-Hülle ist auch als dünne untere Scheibe keine frei schwenkende Standardlösung.
+Mit der [Multiplexdicke von 28,1 bis 29,9 mm](Bodenplatte-und-Rollen.md#plattenkandidat-und-zuschnitte) und der 4-mm-Rollenplatte steht eine bündige [ISO-10642-Schraube M8 × 45](https://eshop.boellhoff.de/out/media/pdf/ISO_10642_Stahl_8.8___en.pdf) rechnerisch **10,6 bis 13,4 mm** unter der Rollenplatte vor. Dabei sind ±0,5 mm Schraubenlängentoleranz angesetzt. Bei einer [flachen DIN-985-Mutter](https://eshop.boellhoff.de/out/media/pdf/DIN_985_Stahl_08_gv___de.pdf) mit höchstens 8 mm Höhe verbleiben ohne untere Scheibe rechnerisch mindestens 2,6 mm Überstand. Die durchgehende Ø-17-mm-Hülle aus der Tabelle schöpft am äußeren Schlitzende die geprüfte Höhe aus und kollidiert am inneren Ende. Die [gestufte Prüfung](#m1-muttersitz-und-werkzeugzugang) bildet Mutter und Schraubenende getrennt ab. Die Ø-20-mm-Hülle ist auch als dünne untere Scheibe keine frei schwenkende Standardlösung.
 
 Für die obere Auflage ist die [Senkscheibe N0082, Art.-Nr. 7089294](https://eshop.schrauben-jaeger.de/N0082-Senkscheibe-90-Edelstahl-fuer-M8-7089294.html) ein Maßkandidat für Variante B. Eine bündige 4,5-mm-Tasche lässt mindestens **23,6 mm** Plattendicke darunter. Die projizierte Auflagefläche beträgt für Ø 22/9 mm rund **317 mm²**, gegenüber **137 mm²** für den direkt versenkten Ø-16-mm-Kopf mit 9-mm-Bohrung. Ein 90°-Winkel auf beiden Teilen belegt noch keinen bündigen und vollflächigen Sitz.
+
+## M1: Muttersitz und Werkzeugzugang
+
+**Die gestufte M8-Hülle schwenkt im Liefer-STEP frei. Die geringe Mutternauflage bleibt der offene Punkt für den Anschluss ohne untere Scheibe.** Das Modell setzt für die SW13-Mutter eine zylindrische Hülle von Ø 15,1 × 8 mm an. Darunter folgt das Ø-8-mm-Schraubenende bis 13,4 mm Gesamttiefe. Über die gesamte Schlitzlänge plus 0,5 mm nominellem radialen Positionsspiel findet das Modell keinen Volumenschnitt. Werden beide Hüllen am Radius und an ihrer unteren Grenze um weitere 0,5 mm erweitert, schneiden sie Drehkranz und Gabel. Die Zugabe ist eine Empfindlichkeitsprobe und keine ermittelte Fertigungstoleranz. Die andere Pedalstellung ist nicht geprüft.
+
+| Muttersitz im 9-mm-Langloch | Geometrische Auflagefläche |
+|---|---:|
+| Bolzen mittig an einem Schlitzende | 29,3 mm² |
+| Bolzen mittig im Schlitz | 28,6 mm² |
+| Bolzen längs mittig, quer um 0,5 mm versetzt | 27,5 mm² |
+
+Die Stichproben verwenden den Mindestsitzdurchmesser 11,6 mm und den maximalen Freistichdurchmesser 8,75 mm aus dem verlinkten DIN-985-Datenblatt. Das Modell zieht den Schlitz von dieser Ringfläche ab. Der Ring liegt beidseits des offenen Schlitzes nur auf schmalen Flächen auf. Die Rechnung liefert weder die tatsächliche Druckverteilung bei Vorspannung noch einen Nachweis gegen Eindrücken oder Verformen der Rollenplatte. Die Auflage ohne Scheibe ist deshalb nicht freigegeben.
+
+Für den Werkzeugzugang prüft das Modell einen geraden Ansetzweg von unten mit einer **Ø-18-mm-Prüfhülle**. In der Lieferstellung sind an den äußeren Enden zwei Muttern zugänglich, nach 180° Schwenken die beiden anderen. Die gleichen Zugänge bleiben mit Ø 19 mm im Modell frei. Das ist eine geometrische Vorauswahl für eine schlanke SW13-Nuss. Ein konkretes Werkzeug, der Handraum samt Ratsche und die Zugänglichkeit bei montiertem Korpus sind damit nicht nachgewiesen. Auch bündiger Kopfsitz, Sicherung und Durchziehwiderstand der Holzplatte bleiben offen. M8 × 45 ist weiterhin ein Prüfkandidat, keine Stücklistenspezifikation.
+
+Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step`. Das Skript ermittelt die Bezugshöhe aus den beiden ebenen Unterseiten an den Langlöchern (STEP-Flächen 189 und 190 in Gmsh 4.13.1). Der tiefste Punkt des gesamten Plattenkörpers liegt im zentralen Bereich und ist dafür keine Bezugsebene.
 
 ## M3: Kleineres Lochbild und eigener Befestigungssatz
 

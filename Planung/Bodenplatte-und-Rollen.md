@@ -56,4 +56,4 @@ Montiere das Fahrwerk bei noch freier Oberseite der Grundplatte. Setze danach Se
 
 ## Prüfung vor dem Zuschnitt
 
-Beim Kauf muss die angebotene Platte zur Leistungserklärung des Plattenkandidaten passen. Vor der Fertigung sind die Bolzenverbindungen und ihre Lage zum Korpus sowie die Bodenfreiheit zu prüfen. Für M1 fehlen weiterhin die vollständige Schwenkhülle und die Geometrie des Rollenanschlusses. Die neue Bodenplatte erhöht die zulässige Last beim Verfahren nicht automatisch.
+Beim Kauf muss die angebotene Platte zur Leistungserklärung des Plattenkandidaten passen. Vor der Fertigung sind die Bolzenverbindungen und ihre Lage zum Korpus sowie die Bodenfreiheit zu prüfen. Für M1 ist der [Rollenanschluss im Liefer-STEP](Rollenanschluss.md#m1-muttersitz-und-werkzeugzugang) geprüft. Muttersitz, Toleranzen und die Freiräume in der anderen Pedalstellung bleiben offen. Die neue Bodenplatte erhöht die zulässige Last beim Verfahren nicht automatisch.

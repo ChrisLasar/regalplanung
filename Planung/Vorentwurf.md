@@ -2,7 +2,7 @@
 
 Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Stellfläche **C3** auf. Das schmale Modul **M2** steht seitlich auf der vorderen Fläche. Der Bereich direkt vor M1 bleibt frei, damit der Behälter vom Gang aus erreichbar ist. **M3** nutzt den Platz rechts vom Wasserspeicher. Der Vorentwurf legt Außenmaße für die weitere Prüfung fest. Er ist keine Baufreigabe.
 
-[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Aufmaß](../Messpunkte/Messpunkte.md)
+[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
 
 ## Aufteilung und Außenmaße
 
@@ -60,7 +60,7 @@ Die beiden Varianten nutzen dieselben Außenmaße. Alle Holzteile bleiben unbeha
 | Zwölf Rollen einschließlich Feststellern | 90–150 € | 120–180 € |
 | **Summe der Ansätze** | **240–415 €** | **340–555 €** |
 
-Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. Die Vorderpfosten müssen neben der lichten Fachöffnung liegen. Bei B halten durchgehende Seitenwände die Fachböden. Die Aussteifung sitzt jeweils an der Rückseite, damit die Fachöffnung frei bleibt. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
+Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält an der Behälteröffnung schmale Plattenwangen, damit dort keine breiten Vorderpfosten den Einschub versperren. Bei B halten durchgehende Seitenwände die Fachböden. Die Aussteifung sitzt jeweils an der Rückseite, damit die Fachöffnung frei bleibt. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
 
 ## Was vor dem Bau zu prüfen bleibt
 

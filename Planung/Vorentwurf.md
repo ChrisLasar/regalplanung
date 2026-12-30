@@ -49,7 +49,7 @@ Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kur
 
 ## Zwei Holzvarianten und Kostenrahmen
 
-Die beiden Varianten betreffen den Regalaufbau oberhalb der Multiplex-Bodenplatten. Die Außenmaße bleiben gleich, das Holz bleibt unbehandelt. Die [Preistabelle für acht Rollen](Rollenmarkt.md#kosten-für-acht-rollen) gilt für beide Varianten. Eine Gesamtkalkulation für beide Regale hängt noch von den Korpuszuschnitten, der Bodenplatte und den Verbindungsmitteln ab.
+Die beiden Varianten betreffen den Regalaufbau oberhalb der Multiplex-Bodenplatten. Die Außenmaße bleiben gleich, das Holz bleibt unbehandelt. Der [Material- und Kostenvergleich](Kostenvergleich.md) rechnet beide Regale je Holzvariante zusammen. Er vergleicht nach Nettofläche abgerechnete Zuschnitte mit dem Einkauf ganzer Platten und kennzeichnet nicht bestätigte Preise als Budgetannahmen.
 
 Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält an der Behälteröffnung schmale Plattenwangen, damit dort keine breiten Vorderpfosten den Einschub versperren. Bei B tragen Plattenwangen die Fachböden. M3 erhält im unteren Bereich eine Unterbrechung für den tiefen Griff. Die Aussteifung sitzt jeweils an der Rückseite, damit die Fachöffnung frei bleibt. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
 

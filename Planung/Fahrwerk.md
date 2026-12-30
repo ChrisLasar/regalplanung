@@ -124,7 +124,7 @@ Für den Raumvergleich steht das Regal gerade und waagerecht, mit der talseitige
 
 Jeder weitere Millimeter Fahrweg in Richtung Flurwand verkleinert den geradeaus gemessenen Wandabstand um einen Millimeter. Seitlich ist der Streifen in der Öffnung nur Bewegungsspielraum für das Regal; er belegt keinen Durchgang oder Platz zum Wechseln der Bedienseite. Am talseitigen Ende von M3 befindet sich die Stirn in dieser Stellung noch über der 250-mm-Rampe. Auch dort lässt sich aus der Lage des Griffs keine ebene Standfläche ableiten.
 
-Ein Bedienkonzept, das eine Person zwischen Regal und Flurwand oder einen Seitenwechsel in D1 voraussetzt, ist damit nicht belegt. Vor einer Freigabe muss sich das Modul über den ganzen Übergang kontrollieren lassen, einschließlich Anhalten und Wiederanfahren, ohne dass eine Person einen möglichen Quetschbereich oder die Rollrichtung betreten muss. Die Rechnung allein liefert weder diese Bedienposition noch eine zulässige Transportmasse.
+Der Raumvergleich liefert weder eine nachgewiesene Bedienposition noch eine zulässige Transportmasse. Die [Bedienung vom Türrahmen](D1-und-Gitter-Pruefblatt.md#d1-bedienung-als-planungsannahme) ist auf Nutzervorgabe eine Planungsannahme, keine Folgerung aus den Abständen.
 
 Nachrechnen: `python3 Planung/rampenlast.py --kraftseite beide --griffhoehe 500 700 900 1400 --bedienraum-d1`.
 

@@ -79,13 +79,51 @@ def radradius_im_querschnitt(datei, rad, halbbreite):
         gmsh.finalize()
 
 
+def anschlusskollision(datei, platte, z_unterseite, lochabstand, radius, hoehe):
+    """Prüft den 360°-Schwenkraum gegen die zylindrische Hülle einer Mutter."""
+    gmsh.initialize()
+    try:
+        gmsh.option.setNumber('General.Terminal', 0)
+        gmsh.model.add('anschluss')
+        occ = gmsh.model.occ
+        occ.importShapes(datei)
+        occ.synchronize()
+        koerper = gmsh.model.getEntities(3)
+        x, y, _ = occ.getCenterOfMass(3, platte)
+        # Im mitdrehenden System überstreicht die Schraubenhülle einen Ringspalt.
+        z = z_unterseite - hoehe
+        aussen = occ.addCylinder(x, y, z, 0, 0, hoehe, lochabstand + radius)
+        innen = occ.addCylinder(x, y, z - 1, 0, 0, hoehe + 2, lochabstand - radius)
+        ring, _ = occ.cut([(3, aussen)], [(3, innen)])
+        treffer = []
+        for dim, tag in koerper:
+            if tag == platte:
+                continue
+            schnitt, _ = occ.intersect(ring, [(dim, tag)], removeObject=False, removeTool=False)
+            volumen = sum(occ.getMass(d, t) for d, t in schnitt if d == 3)
+            if volumen > 1e-6:
+                treffer.append(tag)
+            if schnitt:
+                occ.remove(schnitt, recursive=True)
+        return treffer
+    finally:
+        gmsh.finalize()
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('step_datei')
     parser.add_argument('--platte', type=int, required=True, help='Tag der festen, symmetrischen Montageplatte')
     parser.add_argument('--rad', type=int, help='Tag des rotationssymmetrischen Rads für die Profilprüfung')
     parser.add_argument('--halbbreite', type=float, default=24, help='Abstand zur Radmitte in mm für die Profilprüfung')
+    parser.add_argument('--anschluss', type=float, nargs=4,
+                        metavar=('Z_UNTERSEITE', 'LOCHABSTAND', 'RADIUS', 'HOEHE'),
+                        help='Freiraumprüfung in mm: Abstand des Lochs zur Lenkachse und Maße der Schraubenhülle')
     args = parser.parse_args()
+    if args.anschluss:
+        _, lochabstand, radius, hoehe = args.anschluss
+        if not (lochabstand > radius > 0 and hoehe > 0):
+            parser.error('Abstand zur Lenkachse muss größer als der positive Hüllradius sein; Höhe muss positiv sein.')
     if args.halbbreite <= 0:
         parser.error('Die halbe Prüfbreite muss positiv sein.')
     achse, unten, oben = huelle(args.step_datei, args.platte)
@@ -97,3 +135,7 @@ if __name__ == '__main__':
         print(f'CAD-Radius mittig: {werte[0]:.2f} mm. Bei ±{args.halbbreite:g} mm: '
               f'{werte[-args.halbbreite]:.2f} / {werte[args.halbbreite]:.2f} mm.')
         print(f'Maximale Absenkung im idealisierten Querschnitt: {werte[0] - min(werte.values()):.2f} mm.')
+    if args.anschluss:
+        treffer = anschlusskollision(args.step_datei, args.platte, *args.anschluss)
+        print(f'Schnitt mit der 360°-Anschlusshülle: Körper {treffer}' if treffer else
+              'Kein Volumenschnitt mit der 360°-Anschlusshülle im CAD.')

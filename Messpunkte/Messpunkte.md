@@ -15,11 +15,11 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Gurte und Turnringe | Auf ausdrückliche Nutzervorgabe nicht weiter berücksichtigen. |
 | Klimmzugstange | Nach Nutzerangabe oberhalb der Tür und ohne Reduzierung der Durchfahrtshöhe. |
 | Absatz in B13 | Der Weg führt rechts durch die nächste Tür und nicht über die Stufe. |
-| Lastreserve | Brutto bedeutet Regal einschließlich Beladung. Für M1 werden 80 kg als bisheriger Ansatz und 120 kg als neuer Auslegungsfall verglichen. Für M2 und M3 bleiben 80 kg der vorläufige Ansatz. Die zulässige Last beim Verfahren ist gesondert zu prüfen. |
+| Lastreserve | Brutto bedeutet Regal einschließlich Beladung. Für M1 werden 80 kg als bisheriger Ansatz und 120 kg als neuer Auslegungsfall verglichen. Für M3 bleiben 80 kg der vorläufige Ansatz. Die zulässige Last beim Verfahren ist gesondert zu prüfen. |
 | Fachausführung | Offene Fächer mit festen Fachhöhen, ohne Schlösser und ohne Auffangwannen. |
-| Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. Für M2 sind 340 mm Außentiefe vorgesehen. |
-| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell an allen Regalen. M1 bestimmt die Lastanforderung; die Rollen müssen auch bei M2 innerhalb des verfügbaren Schwenkraums bleiben. Die Oberseite der Multiplex-Bodenplatte bleibt plan, ohne aufstehende Schraubenköpfe oder Gegenplatten. Zielpreis rund 15 € je Rolle, einschließlich Mehrwertsteuer und vor Versand. Ein moderater Aufpreis für eine passende Rolle ist möglich. |
-| Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. Für M2 ist am ebenen Stellplatz keine zusätzliche Parksicherung vorgesehen. Das gilt nicht für die Rampenfahrt. |
+| Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. |
+| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell an allen Regalen. M1 hat Gitterkontakt, M3 bleibt auf festem Boden. Bei unterschiedlichen Anforderungen sind unterschiedliche Rollen möglich. Die Oberseite der Multiplex-Bodenplatte bleibt plan, ohne aufstehende Schraubenköpfe oder Gegenplatten. Zielpreis rund 15 € je Rolle, einschließlich Mehrwertsteuer und vor Versand. Ein moderater Aufpreis für eine passende Rolle ist möglich. |
+| Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
 | Prüfung und Termin | Rechnerische Transportprüfung ohne praktische Testfahrt und ohne externe Gegenprüfung. Kein Fertigstellungstermin. |
 | Planformat | PDF plus DXF in einer alten kompatiblen Version. LibreCAD als kostenloser macOS-Viewer. |
 | Bauweise und Budget | Einfacher und schneller Aufbau mit Standardwerkzeugen. Möglichst rechteckige Standardzuschnitte und identische Beschläge verwenden. Die zwei ausgepreisten Varianten sollen dasselbe Fahrwerk nutzen. |
@@ -137,7 +137,7 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 | G01 | Lichte Maschenöffnung in beiden Richtungen sowie Stegbreite und Stegdicke. Lege ein Lineal für eine zusätzliche Nahaufnahme daneben. | Die lichte Maschenöffnung beträgt 33 mm, die Stegbreite und Dicke beträgt 1 mm. |
 | G02 | Länge und Breite des Gitters sowie Höhe und Breite des Rahmens. Miss die Abstände zwischen sichtbaren Auflagern. | Länge und Breite wurden bereits oben genannt. Es gibt zusätzlich keine Auflager. |
 | G03 | Höhenunterschied und Fugenbreite zwischen Gitter und festem Boden. | Kein Höhenunterschied. Die Fuge ist etwa 2 bis 3 mm breit. |
-| G04 | Rohröffnungen und Regalpositionen relativ zu P0 an der rechten Gitterecke am Gang. x zeigt nach links, y vom Gang weg. | [Bemaßte Draufsicht](Gitter-Aufmass.svg). P1: x = 390 mm an der hinteren Gitterkante, Öffnung 150 mm breit und 200 mm tief. P2: x = 270 mm, y = 800 mm, Öffnung 100 mm breit und 130 mm tief, vollständig im Gitter. P3: x = −20 mm, y = 360 mm (M2). P4: x = 780 mm, y = 750 mm (M1). P1 und P2 bezeichnen die hinteren rechten Ecken der Öffnungen, P3 und P4 die vorderen rechten Ecken der Regale. Am Stellplatz von M1 sind laut Kontrolle vor Ort genügend Platz und ebener Boden an den Radstellen vorhanden. |
+| G04 | Rohröffnungen und Regalpositionen relativ zu P0 an der rechten Gitterecke am Gang. x zeigt nach links, y vom Gang weg. | [Bemaßte Draufsicht](Gitter-Aufmass.svg). P1: x = 390 mm an der hinteren Gitterkante, Öffnung 150 mm breit und 200 mm tief. P2: x = 270 mm, y = 800 mm, Öffnung 100 mm breit und 130 mm tief, vollständig im Gitter. P4: x = 780 mm, y = 750 mm (vordere rechte Ecke von M1). P1 und P2 bezeichnen die hinteren rechten Ecken der Öffnungen. Am Stellplatz von M1 sind laut Kontrolle vor Ort genügend Platz und ebener Boden an den Radstellen vorhanden. |
 | G05 | Ebenheit, lose Teile und Verschmutzung im Roll- und Stellbereich. | Der Boden gilt vorläufig als eben, frei von losen Teilen und sauber. |
 | G06 | Auflager für eine zusätzliche Gitterbrücke. | Entfällt. Eine Gitterbrücke ist nicht geplant. |
 
@@ -199,7 +199,7 @@ Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die 
 
 Falls über C3 ein Rohr in die Stellfläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
 
-**Zum Gitter:** Nach Nutzerangabe haben M1 und M2 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 und M2 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
+**Zum Gitter:** Nach Nutzerangabe hat nur M1 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
 
 ## Referenz zum Wasserspeicher
 

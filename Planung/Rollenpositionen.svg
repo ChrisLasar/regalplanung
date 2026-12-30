@@ -38,13 +38,6 @@
   <text x="80" y="551">Alle Module: 60 mm von jeder Seitenkante</text>
   <text x="80" y="578">bis zum modellierten Aufstandspunkt.</text>
 
-  <text x="735" y="106" class="modul">M2 · schmales Regal</text>
-  <rect x="735" y="115" width="275" height="170" class="box"/>
-  <rect x="765" y="145" width="215" height="110" class="spur"/>
-  <g class="wheel"><circle cx="765" cy="145" r="8"/><circle cx="980" cy="145" r="8"/><circle cx="765" cy="255" r="8"/><circle cx="980" cy="255" r="8"/></g>
-  <text x="873" y="190" text-anchor="middle">430 × 220</text>
-  <text x="873" y="222" text-anchor="middle">Vorn / hinten: je 60</text>
-
   <text x="735" y="315" class="modul">M3 · rechts vom Speicher</text>
   <rect x="735" y="325" width="325" height="275" class="box"/>
   <rect x="765" y="355" width="265" height="215" class="spur"/>

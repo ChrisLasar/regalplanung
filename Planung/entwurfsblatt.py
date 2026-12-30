@@ -61,14 +61,10 @@ def layout():
     rechteck(130, 320, 1020, 460, 'MODUL')
     text(175, 519, 'M1 · Behälter', 42, 'MODUL')
     text(175, 571, '1020 × 460', 38, 'MODUL')
-    rechteck(1430, 805, 550, 340, 'MODUL')
-    text(1450, 970, 'M2 · schmal', 37, 'MODUL')
-    text(1450, 1015, '550 × 340', 34, 'MODUL')
     rechteck(2275, 558, 650, 550, 'MODUL')
     text(2300, 813, 'M3 · rechts', 41, 'MODUL')
     text(2300, 864, '650 × 550', 37, 'MODUL')
     pfeil(640, 1135, 805)
-    pfeil(1705, 1270, 1165)
     pfeil(2600, 1270, 1165)
     text(100, 1199, 'Zugang zu M1 freihalten', 38, 'HINWEIS')
     text(100, 1252, 'Grüne Pfeile: Bedienseiten vom Gang.', 34)
@@ -76,7 +72,7 @@ def layout():
     # Fronten bewusst auf separatem, verkleinertem Maßstab (1:2 zum Grundriss).
     text(70, 1390, 'Frontansichten · Maßstab 1:2 gegenüber der Draufsicht', 43)
     boden = 2320
-    for name, x in [('M1', 80), ('M2', 1230), ('M3', 2040)]:
+    for name, x in [('M1', 80), ('M3', 1740)]:
         b, _, h, _ = MODULE[name]
         oben = boden - h / 2
         rechteck(x, oben, b / 2, h / 2 - 45, 'MODUL')

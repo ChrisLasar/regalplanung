@@ -24,12 +24,6 @@
 <path d="M130 780L130 320" stroke="#087b49" stroke-width="5"/>
 <text x="175" y="519" font-size="42" fill="#087b49">M1 · Behälter</text>
 <text x="175" y="571" font-size="38" fill="#087b49">1020 × 460</text>
-<path d="M1430 805L1980 805" stroke="#087b49" stroke-width="5"/>
-<path d="M1980 805L1980 1145" stroke="#087b49" stroke-width="5"/>
-<path d="M1980 1145L1430 1145" stroke="#087b49" stroke-width="5"/>
-<path d="M1430 1145L1430 805" stroke="#087b49" stroke-width="5"/>
-<text x="1450" y="970" font-size="37" fill="#087b49">M2 · schmal</text>
-<text x="1450" y="1015" font-size="34" fill="#087b49">550 × 340</text>
 <path d="M2275 558L2925 558" stroke="#087b49" stroke-width="5"/>
 <path d="M2925 558L2925 1108" stroke="#087b49" stroke-width="5"/>
 <path d="M2925 1108L2275 1108" stroke="#087b49" stroke-width="5"/>
@@ -39,9 +33,6 @@
 <path d="M640 1135L640 805" stroke="#087b49" stroke-width="5"/>
 <path d="M622 829L640 805" stroke="#087b49" stroke-width="5"/>
 <path d="M658 829L640 805" stroke="#087b49" stroke-width="5"/>
-<path d="M1705 1270L1705 1165" stroke="#087b49" stroke-width="5"/>
-<path d="M1687 1189L1705 1165" stroke="#087b49" stroke-width="5"/>
-<path d="M1723 1189L1705 1165" stroke="#087b49" stroke-width="5"/>
 <path d="M2600 1270L2600 1165" stroke="#087b49" stroke-width="5"/>
 <path d="M2582 1189L2600 1165" stroke="#087b49" stroke-width="5"/>
 <path d="M2618 1189L2600 1165" stroke="#087b49" stroke-width="5"/>
@@ -61,32 +52,19 @@
 <path d="M571.0 2315L549.0 2315" stroke="#172435" stroke-width="5"/>
 <path d="M549.0 2315L549.0 2275" stroke="#172435" stroke-width="5"/>
 <text x="635.0" y="1515.0" font-size="37" fill="#172435">M1 · Höhe 1700</text>
-<path d="M1230 1870.0L1505.0 1870.0" stroke="#087b49" stroke-width="5"/>
-<path d="M1505.0 1870.0L1505.0 2275.0" stroke="#087b49" stroke-width="5"/>
-<path d="M1505.0 2275.0L1230 2275.0" stroke="#087b49" stroke-width="5"/>
-<path d="M1230 2275.0L1230 1870.0" stroke="#087b49" stroke-width="5"/>
-<path d="M1249.0 2275L1271.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M1271.0 2275L1271.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M1271.0 2315L1249.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M1249.0 2315L1249.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M1464.0 2275L1486.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M1486.0 2275L1486.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M1486.0 2315L1464.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M1464.0 2315L1464.0 2275" stroke="#172435" stroke-width="5"/>
-<text x="1550.0" y="1915.0" font-size="37" fill="#172435">M2 · Höhe 900</text>
-<path d="M2040 1470.0L2365.0 1470.0" stroke="#087b49" stroke-width="5"/>
-<path d="M2365.0 1470.0L2365.0 2275.0" stroke="#087b49" stroke-width="5"/>
-<path d="M2365.0 2275.0L2040 2275.0" stroke="#087b49" stroke-width="5"/>
-<path d="M2040 2275.0L2040 1470.0" stroke="#087b49" stroke-width="5"/>
-<path d="M2059.0 2275L2081.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M2081.0 2275L2081.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M2081.0 2315L2059.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M2059.0 2315L2059.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M2324.0 2275L2346.0 2275" stroke="#172435" stroke-width="5"/>
-<path d="M2346.0 2275L2346.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M2346.0 2315L2324.0 2315" stroke="#172435" stroke-width="5"/>
-<path d="M2324.0 2315L2324.0 2275" stroke="#172435" stroke-width="5"/>
-<text x="2410.0" y="1515.0" font-size="37" fill="#172435">M3 · Höhe 1700</text>
+<path d="M1740 1470.0L2065.0 1470.0" stroke="#087b49" stroke-width="5"/>
+<path d="M2065.0 1470.0L2065.0 2275.0" stroke="#087b49" stroke-width="5"/>
+<path d="M2065.0 2275.0L1740 2275.0" stroke="#087b49" stroke-width="5"/>
+<path d="M1740 2275.0L1740 1470.0" stroke="#087b49" stroke-width="5"/>
+<path d="M1759.0 2275L1781.0 2275" stroke="#172435" stroke-width="5"/>
+<path d="M1781.0 2275L1781.0 2315" stroke="#172435" stroke-width="5"/>
+<path d="M1781.0 2315L1759.0 2315" stroke="#172435" stroke-width="5"/>
+<path d="M1759.0 2315L1759.0 2275" stroke="#172435" stroke-width="5"/>
+<path d="M2024.0 2275L2046.0 2275" stroke="#172435" stroke-width="5"/>
+<path d="M2046.0 2275L2046.0 2315" stroke="#172435" stroke-width="5"/>
+<path d="M2046.0 2315L2024.0 2315" stroke="#172435" stroke-width="5"/>
+<path d="M2024.0 2315L2024.0 2275" stroke="#172435" stroke-width="5"/>
+<text x="2110.0" y="1515.0" font-size="37" fill="#172435">M3 · Höhe 1700</text>
 <path d="M90 1994L580 1994" stroke="#a54800" stroke-width="5"/>
 <path d="M580 1994L580 2222" stroke="#a54800" stroke-width="5"/>
 <path d="M580 2222L90 2222" stroke="#a54800" stroke-width="5"/>

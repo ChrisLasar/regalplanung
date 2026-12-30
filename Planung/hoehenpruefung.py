@@ -6,8 +6,7 @@ from math import ceil, hypot, sqrt
 from transportmodell import PUFFER, tests, weg
 
 # Breite, Tiefe, Gesamthöhe einschließlich Rollen, angenommene Schwerpunkthöhe.
-MODULE = {'M1': (1020, 460, 1700, 900), 'M2': (550, 340, 900, 550),
-          'M3': (650, 550, 1700, 900)}
+MODULE = {'M1': (1020, 460, 1700, 900), 'M3': (650, 550, 1700, 900)}
 STUFE = 60
 RAMPENLAEUFE = (200, 250)
 HOEHENZUGABE = 30  # gewählte Planungsreserve, kein vorgegebener Mindestwert
@@ -61,7 +60,7 @@ def main():
         werte = [platzbedarf(hypot(b, t), h, STUFE / lauf) for lauf in RAMPENLAEUFE]
         print(f'{name}: {werte[0]} mm (200 mm Lauf) / {werte[1]} mm (250 mm Lauf)')
     print('\nGerade Rampenfahrt: Radstand, Höhenbedarf, statische Kippreserve, Drehweg nach D2.')
-    for name, hinten in [('M1', 60), ('M1', M1_HINTEN), ('M2', 60), ('M3', 60)]:
+    for name, hinten in [('M1', 60), ('M1', M1_HINTEN), ('M3', 60)]:
         radstand, hoehe, reserve = gerade_auf_rampe(name, hinten)
         schritte = obere_drehung(name, hinten)
         ergebnis = f'Weg in {schritte} Schritten' if schritte is not None else 'kein Rasterweg'

@@ -1,6 +1,6 @@
 # Fahrwerk und Rampenübergang
 
-Für alle drei Module sind **65 mm Bodenfreiheit in der Ebene** ein erster Entwurfswert. Gemeint ist der Abstand zum tiefsten starren Teil, einschließlich hervorstehender Schrauben, Querträger und Bedienhebel in Fahrstellung. Der Wert ist keine Angabe zur Einbauhöhe der Rolle. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
+Für beide Module sind **65 mm Bodenfreiheit in der Ebene** ein erster Entwurfswert. Gemeint ist der Abstand zum tiefsten starren Teil, einschließlich hervorstehender Schrauben, Querträger und Bedienhebel in Fahrstellung. Der Wert ist keine Angabe zur Einbauhöhe der Rolle. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
 
 [Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Rollenauswahl mit Schwenkhülle](Rollenauswahl.md) · [Bodengitter und Parkauflagen](Gitterpruefung.md) · [Berechnung als Python-Skript](bodenfreiheit.py)
 
@@ -11,7 +11,6 @@ Das Modell fährt gerade über einen idealen Übergang mit 60 mm Steigungshöhe.
 | Modul | Kleinste modellierte Bodenfreiheit in der Ebene bei 200 mm Rampenlauf | Bei 250 mm Rampenlauf | Kleinster Abstand zur Rampe bei 65 mm Bodenfreiheit und 250 mm Rampenlauf |
 |---|---:|---:|---:|
 | M1 | 43 mm | 39 mm | rund 27 mm |
-| M2 | 31 mm | 26 mm | rund 40 mm |
 | M3 | 37 mm | 31 mm | rund 34 mm |
 
 Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der beiden geprüften Raddurchmesser. Das Ergebnis berücksichtigt weder Kantenlippen noch Verformungen, Rollenlager, Gitterfugen oder Schrägfahrt. Es zeigt vor allem: **Der Übergang auf den höheren Flurboden ist für die Unterseite von M1 der kritische Punkt.** Bei der Rampenauswahl zählt deshalb der tatsächlich bündige Übergang, nicht nur die Nenntiefe.
@@ -21,7 +20,6 @@ Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der 
 | Modul | Vorn eingerückt | Hinten eingerückt | Seitlich eingerückt, je Seite | Längsradstand × Spurweite |
 |---|---:|---:|---:|---:|
 | M1 | 60 mm | 260 mm | 60 mm | 700 × 340 mm |
-| M2 | 60 mm | 60 mm | 60 mm | 430 × 220 mm |
 | M3 | 60 mm | 60 mm | 60 mm | 530 × 430 mm |
 
 Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Vorgesehen ist eine [tragende Multiplex-Bodenplatte mit einheitlichen Rollen](Bodenplatte-und-Rollen.md). Der [Holzunterrahmen für M1](Unterrahmen-M1.md) bleibt eine Rückfalloption. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.

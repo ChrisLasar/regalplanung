@@ -1,6 +1,6 @@
 # Multiplex-Bodenplatte und gemeinsame Rollen
 
-Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und planer Oberseite** ist der vorgesehene Standardaufbau für alle drei Module. Die Platte ersetzt den separaten Unterrahmen und bildet zugleich den Boden des Regals. **30 mm** sind das Prüfmaß, keine freigegebene Materialdicke. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Ein separater Unterrahmen bleibt eine Rückfalloption, falls die Platte oder der Rollenanschluss nicht ausreichen.
+Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und planer Oberseite** ist der vorgesehene Standardaufbau für beide Module. Die Platte ersetzt den separaten Unterrahmen und bildet zugleich den Boden des Regals. **30 mm** sind das Prüfmaß, keine freigegebene Materialdicke. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Ein separater Unterrahmen bleibt eine Rückfalloption, falls die Platte oder der Rollenanschluss nicht ausreichen.
 
 [Rollenauswahl mit Schwenkprüfung und Stückliste](Rollenauswahl.md) · [Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Bisheriger Unterrahmen](Unterrahmen-M1.md) · [Plattenvergleich als Python-Skript](bodenplattenmodell.py)
 
@@ -19,20 +19,19 @@ Der [Vergleich](bodenplattenmodell.py) legt 120 kg als Einzellast auf einen geda
 | **30 mm** | **9,1 kg** | **8,87 N/mm²** | **2,32 mm** |
 | 36 mm | 11,0 kg | 6,16 N/mm² | 1,34 mm |
 
-Bei 30 mm und voller rechnerischer Plattenbreite halbiert sich die Durchbiegung im Modell auf 1,16 mm. Diese Spanne zeigt, warum die tatsächliche Lasteinleitung und nicht nur die Nenndicke geprüft werden muss. Wenn die vorhandene Bodenplatte entfällt, ersetzt die Multiplexplatte bei M1 rund 10,7–13,0 kg Holz für Unterrahmen und Boden. Dann ist die 30-mm-Platte vor Gegenplatten rund 1,5–3,9 kg leichter. Bleibt der bisherige Boden als eigenes Fach bestehen, gibt es gegenüber dem nackten Unterrahmen keine Gewichtsersparnis. Für M2 und M3 wiegen 30-mm-Platten in ihren Außenmaßen rund 3,6 bzw. 7,0 kg.
+Bei 30 mm und voller rechnerischer Plattenbreite halbiert sich die Durchbiegung im Modell auf 1,16 mm. Diese Spanne zeigt, warum die tatsächliche Lasteinleitung und nicht nur die Nenndicke geprüft werden muss. Wenn die vorhandene Bodenplatte entfällt, ersetzt die Multiplexplatte bei M1 rund 10,7–13,0 kg Holz für Unterrahmen und Boden. Dann ist die 30-mm-Platte vor Gegenplatten rund 1,5–3,9 kg leichter. Bleibt der bisherige Boden als eigenes Fach bestehen, gibt es gegenüber dem nackten Unterrahmen keine Gewichtsersparnis.
 
 ## Plattenkandidat und Zuschnitte
 
-**Metsä Wood Birch, nominal 30 mm**, ist der Plattenkandidat für alle drei Module. Das [Produktdatenblatt](https://www.metsagroup.com/contentassets/42b1c1d79c43410c8762dcd1c6cc31e1/metsa-wood-birch-product-datasheet-de.pdf) nennt 21 Furnierlagen, **28,1 bis 29,9 mm** Dicke und 20,4 kg/m² als Richtwert. Die [Leistungserklärung](https://www.metsagroup.com/globalassets/metsa-wood/dop-documents/dop_metsa_wood_birch_plywood_pf_2019-12-2_de.pdf) führt die rohe Platte für tragende Anwendungen als EN 636-2 S. Der dort angegebene mittlere Biege-E-Modul für 30 mm beträgt parallel zur Deckfaserrichtung 9519 N/mm², quer dazu 7981 N/mm². Für die drei Zuschnitte soll die Deckfaser parallel zur jeweiligen Modulbreite verlaufen.
+**Metsä Wood Birch, nominal 30 mm**, ist der Plattenkandidat für beide Module. Das [Produktdatenblatt](https://www.metsagroup.com/contentassets/42b1c1d79c43410c8762dcd1c6cc31e1/metsa-wood-birch-product-datasheet-de.pdf) nennt 21 Furnierlagen, **28,1 bis 29,9 mm** Dicke und 20,4 kg/m² als Richtwert. Die [Leistungserklärung](https://www.metsagroup.com/globalassets/metsa-wood/dop-documents/dop_metsa_wood_birch_plywood_pf_2019-12-2_de.pdf) führt die rohe Platte für tragende Anwendungen als EN 636-2 S. Der dort angegebene mittlere Biege-E-Modul für 30 mm beträgt parallel zur Deckfaserrichtung 9519 N/mm², quer dazu 7981 N/mm². Für beide Zuschnitte soll die Deckfaser parallel zur jeweiligen Modulbreite verlaufen.
 
 | Modul | Entwurfszuschnitt, Breite × Tiefe | Masse nach Flächengewicht |
 |---|---:|---:|
 | M1 | 1020 × 460 mm | 9,57 kg |
-| M2 | 550 × 340 mm | 3,81 kg |
 | M3 | 650 × 550 mm | 7,29 kg |
-| **Summe** | **1,014 m² netto** | **20,68 kg** |
+| **Summe** | **0,827 m² netto** | **16,86 kg** |
 
-Die Gesamtmasse ist vor dem Runden addiert. M1 passt oben und M2 neben M3 in einen zweiten Streifen. So belegen die Zuschnitte bei 3 mm Schnittfuge **1203 × 1013 mm** vor Randbeschnitt. Eine 2500 × 1250 mm große Rohplatte aus dem Datenblatt nimmt diese Anordnung auf; beim Kauf einzelner Zuschnitte fällt keine ganze Rohplatte an. Die Stücke sind reine Rechtecke ohne Bohrungen oder Ausnehmungen. Preis und Verfügbarkeit für genau dieses Produkt sind noch nicht bestätigt.
+Die Gesamtmasse ist vor dem Runden addiert. M1 und M3 lassen sich mit paralleler Deckfaserrichtung nebeneinander anordnen. So belegen die Zuschnitte bei 3 mm Schnittfuge **1673 × 550 mm** vor Randbeschnitt. Eine 2500 × 1250 mm große Rohplatte aus dem Datenblatt nimmt diese Anordnung auf; beim Kauf einzelner Zuschnitte fällt keine ganze Rohplatte an. Die Stücke sind reine Rechtecke ohne Bohrungen oder Ausnehmungen. Preis und Verfügbarkeit für genau dieses Produkt sind noch nicht bestätigt.
 
 Mit 28,1 mm Mindestdicke und der Deckfaser längs ergibt das obige M1-Streifenmodell rund **10,1 N/mm² Biegespannung und 2,08 mm Durchbiegung**. Quer zur Deckfaser ergäbe dasselbe Modell rund 2,48 mm Durchbiegung. Die Leistungserklärung liefert Kennwerte für die Platte; der Streifenvergleich ersetzt weder die lokale Anschlussprüfung noch die Prüfung des tatsächlichen Radlastpfads.
 
@@ -47,7 +46,7 @@ Die Rollenplatten liegen unten flächig an. Sie verteilen die senkrechte Druckla
 
 Der [Anschlussvergleich mit Schnittskizze](Rollenanschluss.md) zeigt, wie sich Lochbild, Kopfdurchmesser und Senkscheiben auswirken. Bei der Anschlussprüfung zählen besonders das Durchziehen der Köpfe, die Lochleibung und mögliches Spalten an den Plattenrändern. Die genaue Schraubengröße und Senkung folgen erst aus dem Lochbild der Rolle und der Plattenqualität. Kurze Holzschrauben oder Gewindeeinsätze nur von unten sind für diesen Lastfall nicht der vorgesehene Ersatz. Die Befestigung liegt außerhalb der lichten Behälteröffnung. Seitenwangen und eine separate Aussteifung stabilisieren den hohen Aufbau.
 
-Gemeinsam bleibt der Plattenaufbau, nicht das Rollenmodell. [M1 und M2 haben Gitterkontakt, M3 bleibt auf festem Boden](Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt). M2 begrenzt den Schwenkraum und hat einen [eigenen Rollenkandidaten](M2-Fahrwerk.md). Die Radlast von M1 hängt von der tatsächlichen Rollengeometrie ab; Stöße und zeitweise abhebende Räder sind im statischen Vergleich nicht enthalten. Parkfeststeller ersetzen keine Kontrolle beim Verfahren.
+Gemeinsam bleibt der Plattenaufbau, nicht das Rollenmodell. [Nur M1 hat Gitterkontakt](Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt). M3 erhält [kompakte Rollen für festen Boden](Rollenmarkt.md#m3-auf-festem-boden). Die Radlast von M1 hängt von der tatsächlichen Rollengeometrie ab; Stöße und zeitweise abhebende Räder sind im statischen Vergleich nicht enthalten. Parkfeststeller ersetzen keine Kontrolle beim Verfahren.
 
 ## Gemeinsamer Aufbau
 

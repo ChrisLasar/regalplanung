@@ -31,10 +31,10 @@ def rollenlage(name, schwenkradius, ausladung, hinterachse_m1=290, m2_tiefe=None
     return inset, hinten, quer, laengs, platzbedarf(b, h, gefaelle)
 
 
-def m1_einzelradlast(masse, schwenkradius, ausladung):
-    """Statische Obergrenze bei unabhängig angesetzten Kontaktkoordinaten."""
-    b, t, _, _ = MODULE['M1']
-    inset, hinten, _, _, _ = rollenlage('M1', schwenkradius, ausladung)
+def einzelradlast(name, masse, schwenkradius, ausladung):
+    """Statische Obergrenze auf ebener Fläche bei unabhängig verschobenen Kontakten."""
+    b, t, _, _ = MODULE[name]
+    inset, hinten, _, _, _ = rollenlage(name, schwenkradius, ausladung)
     x_vorn = b - inset + ausladung
     x_hinten = hinten + ausladung
     y_rechts = t - inset + ausladung
@@ -42,6 +42,10 @@ def m1_einzelradlast(masse, schwenkradius, ausladung):
     hinterachse = (x_vorn - (b / 2 - LASTVERSATZ)) / (x_vorn - x_hinten)
     belastete_seite = (y_rechts - (t / 2 - LASTVERSATZ)) / (y_rechts - y_links)
     return masse * min(hinterachse, belastete_seite)
+
+
+def m1_einzelradlast(masse, schwenkradius, ausladung):
+    return einzelradlast('M1', masse, schwenkradius, ausladung)
 
 
 def kurve_a(name, inset, hinten, ausladung, m2_tiefe=None):

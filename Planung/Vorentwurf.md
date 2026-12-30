@@ -2,7 +2,7 @@
 
 Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Stellfläche **C3** auf. Das schmale Modul **M2** steht seitlich auf der vorderen Fläche. Der Bereich direkt vor M1 bleibt frei, damit der Behälter vom Gang aus erreichbar ist. **M3** nutzt den Platz rechts vom Wasserspeicher. Der Vorentwurf legt Außenmaße für die weitere Prüfung fest. Er ist keine Baufreigabe.
 
-[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
+[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte und gemeinsame Rollen](Bodenplatte-und-Rollen.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
 
 ## Aufteilung und Außenmaße
 
@@ -10,7 +10,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 
 | Modul | Stellfläche | Außenmaß (Entwurf) | Nutzung und Platzbedarf |
 |---|---|---|---|
-| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Leichtbau mit offenen Plattenwangen, Auslegungsfall bis 120 kg brutto im Stand. |
+| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Offene Plattenwangen. Die tragende Multiplex-Bodenplatte ist die bevorzugte Prüfvariante für das Fahrwerk. Auslegungsfall 120 kg brutto im Stand. |
 | M2, schmales Regal | C1/C2, seitlich neben dem Zugang zu M1 | 550 × 320 × 900 | Für schmale Vorräte. Die Aufstellung darf die Entnahme aus M1 nicht behindern. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 

@@ -79,9 +79,27 @@ Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step --scheiben`.
 
 ## M3: Kleineres Lochbild und eigener Befestigungssatz
 
-Die [MESO PC4-D75G](Rollenmarkt.md#m3-auf-festem-boden) hat laut Händler vier Ø-6,3-mm-Löcher im Abstand 43 × 43 mm. Ein M6-Senkkopfbolzen ist ein Prüfkandidat. Die Rollenlochgröße legt den Durchmesser im Holz nicht fest. Plattendicke und der Raum für Mutter und Werkzeug in beiden Pedalstellungen sind noch offen. Deshalb lässt sich die Schraubenlänge für M3 noch nicht eingrenzen.
+Die [MESO PC4-D75G](Rollenmarkt.md#m3-auf-festem-boden) hat laut Händler vier Ø-6,3-mm-Löcher im Abstand 43 × 43 mm. Ein M6-Senkkopfbolzen ist ein Prüfkandidat. Die Rollenlochgröße legt den Durchmesser im Holz nicht fest. Die Produktseite nennt weder die Plattendicke noch den Freiraum unter den Löchern in beiden Pedalstellungen. Die [Längenrechnung](#m3-längenfenster-und-freiraum) grenzt deshalb nur die Bedingungen für die Schraubenwahl ein.
 
 Der Vergleich setzt für M3 im Holz eine Bohrung von Ø 6,6 mm an. Damit ergibt sich für einen Ø-12-mm-Kopf eine projizierte Auflage von **79 mm²**. Eine beispielhafte Ø-18-mm-Senkscheibe erreicht **220 mm²**. Das sind Rechenmaße ohne Produktfestlegung. Aus den [Achslagen](Rollenauswahl.md#geometrie-der-prüfkandidaten) und den zentrierten Lochbildern liegen die nächstgelegenen oberen Schraubenmitten bei M1 mindestens 66 und 76 mm von den Plattenrändern entfernt, bei M3 rund 65,5 mm in beiden Richtungen. Damit überdecken bündig in die Ecken gestellte 44 × 44 mm Pfosten die Köpfe im Entwurf nicht. Nach innen gerückte Pfosten und Querleisten müssen den späteren Schraubenzugang ebenfalls freilassen.
+
+## M3: Längenfenster und Freiraum
+
+**M6 × 35 scheidet beim angesetzten Multiplex-Dickenbereich als durchgehende Standardlänge aus.** Selbst ohne untere Scheibe und mit 0 mm Rollenplattendicke bleibt am oberen Ende des Multiplex-Dickenbereichs zu wenig Gewindeüberstand. M6 × 40 und M6 × 45 stellen unterschiedliche Anforderungen an die Plattendicke und den Freiraum unter der Rolle.
+
+| ISO-10642-Schraube | Vorstehende Länge unter der Rollenplatte, Beispiel bei 3 mm Plattendicke | Mindestens hinter der SW10-Mutter ohne / mit Prüfscheibe | Höchste Rollenplattendicke für das Überstandsziel ohne / mit Prüfscheibe |
+|---|---:|---:|---:|
+| M6 × 35 | 1,6 bis 4,4 mm | Mutter reicht über das Schraubenende | keine positive Dicke |
+| M6 × 40 | 6,6 bis 9,4 mm | 0,6 mm / Mutter reicht über das Schraubenende | 1,6 mm / keine positive Dicke |
+| M6 × 45 | 11,6 bis 14,4 mm | 5,6 / 3,8 mm | 6,6 / 4,8 mm |
+
+Die [Rechnung](rollenanschluss_m3.py) verwendet das Dickenintervall der Multiplexplatte, ±0,5 mm Schraubenlängentoleranz und die maximale Höhe von 6 mm der flachen M6-Mutter aus dem verlinkten DIN-985-Datenblatt. Die untere Prüfscheibe ist 1,4 bis 1,8 mm dick. Das Überstandsziel von 2 mm entspricht zwei M6-Gewindesteigungen und dient nur als Vergleich. Es belegt nicht, dass das Klemmteil greift. **3 mm Rollenplattendicke sind ein Rechenbeispiel**, kein Messwert. Dort braucht M6 × 45 axial bereits bis zu 14,4 mm Raum unter der Platte, zuzüglich einer noch festzulegenden Reserve.
+
+Bei mittigem Lochbild bleiben vom Lochmittelpunkt **8,5 mm zur nächsten äußeren Plattenkante**. In der Draufsicht bleiben für eine Ø-12-mm-Prüfscheibe 2,5 mm und für eine Ø-14-mm-Werkzeughülle 1,5 mm bis zur Kante. Das sagt nichts über den Raum zum Drehkranz, zur Gabel oder zum Pedal aus. Die Mutter hat ohne Scheibe rechnerisch rund 26,4 mm² konzentrische Ringauflage aus den Grenzmaßen des Datenblatts. Für die reale Lastabtragung zählen auch die ebene Gegenfläche, Vorspannung und Plattensteifigkeit.
+
+Für die Schraubenwahl fehlen die **Ist-Dicke an den vier Löchern, die freie Hülle für Mutter und Bolzenspitze über 360° in beiden Pedalstellungen und der Ansetzweg für die Nuss**. Das sind Anschlussmaße am Rollenmodell, keine neuen Aufmaße am Fahrweg. Oben bleiben der vollständige bündige Sitz und der Durchziehwiderstand der Holzplatte nachzuweisen. Die Rechnung legt keine Bestell- oder Bohrmaße fest.
+
+Nachrechnen: `python3 Planung/rollenanschluss_m3.py`. Mit `--platte MIN MAX`, `--holz MIN MAX` und `--bolzen-freiraum MM` lassen sich belegte Bauteilmaße einsetzen. Beim Freiraum ist die vorgesehene Reserve vorher abzuziehen. Das Ergebnis prüft nur die axiale Länge, keine räumliche Kollision.
 
 ## Lastvergleich für die beiden Rollenkandidaten
 

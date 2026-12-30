@@ -22,7 +22,7 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
 | Prüfung und Termin | Rechnerische Transportprüfung ohne praktische Testfahrt und ohne externe Gegenprüfung. Kein Fertigstellungstermin. |
 | Planformat | PDF plus DXF in einer alten kompatiblen Version. LibreCAD als kostenloser macOS-Viewer. |
-| Bauweise und Budget | Holz mit Standardwerkzeugen und zwei ausgepreiste Varianten. |
+| Bauweise und Budget | Einfacher und schneller Aufbau mit Standardwerkzeugen. Möglichst rechteckige Standardzuschnitte und identische Beschläge verwenden. Die zwei ausgepreisten Varianten sollen dasselbe Fahrwerk nutzen. |
 | Werkzeuge | Akkuschrauber, Säge, Zwingen und Wasserwaage. |
 | Altmaterial | Das alte Regal wird nach dem finalen Umräumen demontiert und entsorgt. Der alte Inhalt bleibt außerhalb des Waschraums. |
 | Oberflächen | Die Holzteile bleiben nach Nutzervorgabe unbehandelt. |

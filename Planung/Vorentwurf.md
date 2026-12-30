@@ -10,7 +10,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 
 | Modul | Stellfläche | Außenmaß (Entwurf) | Nutzung und Platzbedarf |
 |---|---|---|---|
-| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Offene Plattenwangen. Die tragende Multiplex-Bodenplatte ist die bevorzugte Prüfvariante für das Fahrwerk. Auslegungsfall 120 kg brutto im Stand. |
+| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Offene Plattenwangen. Tragende Multiplex-Bodenplatte wie bei M2 und M3. Auslegungsfall 120 kg brutto im Stand. |
 | M2, schmales Regal | C1/C2, seitlich neben dem Zugang zu M1 | 550 × 320 × 900 | Für schmale Vorräte. Die Aufstellung darf die Entnahme aus M1 nicht behindern. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 
@@ -51,7 +51,7 @@ Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kur
 
 ## Zwei Holzvarianten und Kostenrahmen
 
-Die beiden Varianten nutzen dieselben Außenmaße. Alle Holzteile bleiben unbehandelt. Die Beträge sind **Planungsansätze in Euro, keine Händlerangebote**. Sie gelten zusammen für M1 bis M3 und schließen Rampe, eventuelle Rollbrücken, Zuschnittservice und Versand nicht ein. Rollen, Unterrahmen und Verbindungen sind für den neuen Lastfall von M1 noch nicht ausgepreist.
+Die beiden Varianten betreffen den Regalaufbau oberhalb des gemeinsamen Fahrwerks. Die Außenmaße bleiben gleich, das Holz bleibt unbehandelt. Die folgenden Beträge sind **grobe Planungsansätze in Euro, keine Händlerangebote**. Sie umfassen M1 bis M3, ohne Rampe, Rollbrücken, Zuschnittservice und Versand. Für die gemeinsame Multiplex-Bodenplatte, die Rollen und die Verbindungsmittel ist die Kalkulation nach Auswahl der Produkte zu aktualisieren.
 
 | Position | A: Holzrahmen mit Plattenböden | B: Sperrholzplatten mit offenen Fronten |
 |---|---:|---:|

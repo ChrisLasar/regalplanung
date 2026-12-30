@@ -1,6 +1,6 @@
 # Multiplex-Bodenplatte und gemeinsame Rollen
 
-Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und lastverteilenden Gegenplatten** ist eine sinnvolle Alternative zum separaten Unterrahmen. Für alle drei Module ist eine **30-mm-Platte als erster Prüfaufbau** vorgesehen. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Der Holzunterrahmen bleibt die Vergleichsvariante, bis Plattenwerkstoff und Rollenbefestigung geprüft sind.
+Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und lastverteilenden Gegenplatten** ist der vorgesehene Standardaufbau für alle drei Module. Die Platte ersetzt den separaten Unterrahmen und bildet zugleich den Boden des Regals. **30 mm** sind das Prüfmaß, keine freigegebene Materialdicke. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Ein separater Unterrahmen bleibt eine Rückfalloption, falls die Platte oder der Rollenanschluss nicht ausreichen.
 
 [Einbausituation und Rollenspur](Rollenpositionen.svg) · [Bisheriger Unterrahmen](Unterrahmen-M1.md) · [Plattenvergleich als Python-Skript](bodenplattenmodell.py)
 
@@ -29,6 +29,12 @@ Die Rollenplatten sollen unten flächig aufliegen und mit Durchgangsschrauben un
 
 M2 bestimmt voraussichtlich den verfügbaren Schwenkraum. Bei einer Lenkachse 60 mm von der Seitenkante sind höchstens 60 mm Schwenkradius innerhalb dieser Kante verfügbar. Bei einem Rad mit 125 mm Durchmesser ist schon der Radradius mit 62,5 mm größer. Ein 100-mm-Rad ist deshalb der erste Kandidat für alle Module. Auch dafür ist die tatsächliche Schwenkhülle einschließlich Ausladung, Radbreite und Bremspedal aus dem Datenblatt einzutragen. Passt sie nicht, sind die Montageposition oder der zulässige Gesamtumriss zu ändern. Die Radaufstandspunkte, die Kipprechnung und der Fahrweg müssen danach zur neuen Anordnung passen.
 
-## Entscheidung vor dem Zuschnitt
+## Gemeinsamer Aufbau
+
+Für jedes Modul ist ein rechteckiger Plattenzuschnitt vorgesehen. Eine gemeinsame Bohrschablone gibt das Lochbild der Rollenplatten vor. Nur ihre Position auf der Grundplatte unterscheidet sich zwischen den Modulen. Rollen, Gegenplatten und Befestigungssätze sollen in allen drei Modulen gleich sein.
+
+Montiere das Fahrwerk bei noch freier Oberseite der Grundplatte. Setze danach Seiten, Fachböden und Aussteifung darauf. Beim Aufbau sind gerade Zuschnitte und wiederholbare Verbindungen zu bevorzugen. Ausfräsungen und zusätzliche Holzbauteile gehören nur dann in den Plan, wenn sie für Passform, Gewicht oder Tragfähigkeit nötig sind.
+
+## Prüfung vor dem Zuschnitt
 
 Für die nächste Prüfung ist **30 mm Multiplex plus gemeinsame Rollen** der bevorzugte Aufbau. Vor dem Zuschnitt braucht es ein Datenblatt für die konkrete Platte mit Kennwerten in beiden Tragrichtungen sowie ein Rollen-Datenblatt mit Schwenkhülle und Plattenlochbild. Erst damit lassen sich lokale Plattenbiegung, Bolzenverbindungen, Rollenpunkte und Bodenfreiheit prüfen. Bei M1 bleibt zusätzlich zu klären, ob Gitter und Rampe die tatsächlichen Radlasten aufnehmen. Die neue Bodenplatte ändert die zulässige Last beim Verfahren nicht automatisch.

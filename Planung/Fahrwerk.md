@@ -24,7 +24,7 @@ Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der 
 | M2 | 60 mm | 60 mm | 60 mm | 430 × 200 mm |
 | M3 | 60 mm | 60 mm | 60 mm | 530 × 430 mm |
 
-Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Der [Holzunterrahmen für M1](Unterrahmen-M1.md) setzt beide Rollenreihen direkt unter durchgehende Längsträger. Als Alternative ist eine [tragende Multiplex-Bodenplatte mit einheitlichen Rollen](Bodenplatte-und-Rollen.md) die bevorzugte Prüfvariante. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.
+Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Vorgesehen ist eine [tragende Multiplex-Bodenplatte mit einheitlichen Rollen](Bodenplatte-und-Rollen.md). Der [Holzunterrahmen für M1](Unterrahmen-M1.md) bleibt eine Rückfalloption. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.
 
 Bei M1 lassen zwei jeweils 44 mm breite Vorderpfosten nur 932 mm von 1020 mm übrig. Das reicht nicht für den großen Behälter. Daher bekommt M1 im Rahmenentwurf seitliche, schmale Plattenwangen am Fach statt dieser beiden Vorderpfosten. Mit 18 mm je Seite stehen rechnerisch 984 mm lichte Breite zur Verfügung. Querträger und Aussteifung bleiben außerhalb der geplanten Fachöffnung.
 
@@ -49,7 +49,7 @@ Für M1 wird ein **offener, ausgesteifter Leichtbau** weiterverfolgt. Die frühe
 | Horizontale Platten | Eine 18-mm-Platte im unteren Bereich und drei 15-mm-Platten. Fachböden werden separat über Querträger bzw. Unterzüge bemessen. Eine Dicke von 15 mm ergibt allein keine Freigabe für 30 kg Fachlast. |
 | Rückseite und Fahrgestell | Aussteifung anstelle einer Vollrückwand, lastabtragender Unterrahmen und Rollen. Für Träger, Aussteifung, Rollen und Verbindungen sind zusammen 9–13 kg angesetzt. |
 
-Mit 450–550 kg/m³ angesetzter Plattendichte und pauschalen Zuschlägen ergab die erste Vergleichsrechnung 28–36 kg Eigengewicht. Für die weitere Planung gilt der konkretere [Mengen- und Gewichtsansatz mit Unterrahmen](Unterrahmen-M1.md#gewicht-mit-konkreterem-unterrahmen). Geometrie und Holzqualität der Stege bleiben zu prüfen. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße.
+Die Gewichte für einen Aufbau mit Holzunterrahmen dienen nur als Vergleich. Für den vorgesehenen Aufbau wird das Eigengewicht neu ermittelt, sobald Platte, Aussteifung und einheitliche Rollen ausgewählt sind. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße.
 
 Das Fach für den Behälter bleibt unten. Die angestrebten 30 kg je Fachboden gelten unabhängig von der Bruttolast. Eine höhere Bruttolast erhöht weder diese Fachlast noch die zulässige Masse beim Verfahren.
 

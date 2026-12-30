@@ -2,7 +2,7 @@
 
 Für alle drei Module sind **65 mm Bodenfreiheit in der Ebene** ein erster Entwurfswert. Gemeint ist der Abstand zum tiefsten starren Teil, einschließlich hervorstehender Schrauben, Querträger und Bedienhebel in Fahrstellung. Der Wert ist keine Angabe zur Einbauhöhe der Rolle. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
 
-[Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Rollenauswahl mit Schwenkhülle](Rollenauswahl.md) · [Berechnung als Python-Skript](bodenfreiheit.py)
+[Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Rollenauswahl mit Schwenkhülle](Rollenauswahl.md) · [Bodengitter und Parkauflagen](Gitterpruefung.md) · [Berechnung als Python-Skript](bodenfreiheit.py)
 
 ## Bodenfreiheit an der kurzen Rampe
 
@@ -70,5 +70,5 @@ Die Einzelradwerte berücksichtigen weder Stöße noch auf der Rampe abhebende R
 
 1. Die bekannte lichte Höhe dem Rahmen D1 zuordnen und den errechneten Höhenbedarf mit der vorgesehenen Rampe abgleichen. Dafür ist kein wiederholtes Aufmaß aller Türen nötig.
 2. Ein Rollenmodell mit Datenblatt auswählen. Mit dessen Einbauhöhe und Schwenkausladung die effektiven Aufstandspunkte, die Bodenfreiheit und den Unterrahmen prüfen.
-3. Die Rollenbahnen mit der Lage des Gitters und seiner Rohröffnungen abgleichen. Erst wenn Räder das Gitter befahren oder darauf stehen, sind Gittertragfähigkeit und die Eignung der Rollfläche für die tatsächlichen Radlasten nachzuweisen.
+3. Die Rollenbahnen und Parkpunkte mit der Lage des Gitters und seiner Rohröffnungen abgleichen. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für die betroffenen Module [Rollen für direkten Gitterkontakt](Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) auswählen. Die bisher geprüften 75-mm-Doppelrollen sind dafür nicht freigegeben.
 4. Das Gewicht des beladenen Behälters und die übrige Beladung prüfen. Mit den Daten von Holz, Rollen und Verbindungen lassen sich Rahmen, Böden und Zuschnitte festlegen.

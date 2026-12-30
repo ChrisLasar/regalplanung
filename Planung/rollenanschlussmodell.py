@@ -27,6 +27,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--lochbild', type=float, nargs=2, default=(60, 50), metavar=('X', 'Y'))
     parser.add_argument('--rollenhoehe', type=float, default=130, help='mm, nur Beispielwert')
+    parser.add_argument('--schwenkradius', type=float, default=75, help='mm, voller Radius inklusive Feststeller')
+    parser.add_argument('--ausladung', type=float, default=20, help='mm, Lenkachse zur Radaufstandsmitte')
     parser.add_argument('--achsversatz', type=float, default=0,
                         help='Abstand der Lenkachse zur Mitte des Lochbilds in mm')
     parser.add_argument('--kopf', type=float, default=16, help='angenommener Kopfdurchmesser in mm')
@@ -37,10 +39,14 @@ def main():
         parser.error('Lochabstände, Höhe und Lochdurchmesser müssen positiv sein.')
     if not args.senkscheibe > args.kopf > args.loch:
         parser.error('Der Scheibendurchmesser muss größer als Kopf und Bohrloch sein.')
+    if not args.schwenkradius > args.ausladung >= 0:
+        parser.error('Der Schwenkradius muss größer als die nichtnegative Ausladung sein.')
 
-    vertikal = m1_einzelradlast(120, 75, 20) * G
-    # 20 mm Kontaktausladung der kompakten Rolle zuzüglich Versatz zum Lochbild.
-    hebel = 20 + args.achsversatz
+    try:
+        vertikal = m1_einzelradlast(120, args.schwenkradius, args.ausladung) * G
+    except ValueError as fehler:
+        parser.error(str(fehler))
+    hebel = args.ausladung + args.achsversatz
     kopf = ringflaeche(args.kopf, args.loch)
     scheibe = ringflaeche(args.senkscheibe, args.loch)
     print(f'M1: {vertikal:.0f} N Modell-Radlast, Lochbild {args.lochbild[0]:g} × {args.lochbild[1]:g} mm')

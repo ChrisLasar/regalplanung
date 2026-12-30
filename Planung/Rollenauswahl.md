@@ -68,8 +68,8 @@ Für M2 gelten **340 mm Außentiefe**. Damit erreicht die Kombination **80 mm Sc
 
 Ein konkretes Datenblatt lässt sich mit `python3 Planung/rollencheck.py --rolle 80 25 --m2-tiefe 340` nachrechnen. Die beiden Werte nach `--rolle` sind durch die tatsächlichen Angaben zu ersetzen. Der Skriptlauf prüft die Rollenlage und Kurve A. Die Befestigung und die reale Durchfahrt bleiben getrennte Prüfungen.
 
-## Angaben für eine Lieferantenanfrage
+## Angaben aus veröffentlichten Produktunterlagen
 
-Für die gemeinsame Ausführung werden **zwölf Lenkrollen mit Totalfeststeller** und möglichst 100 mm Raddurchmesser gesucht. Sie sollen mindestens 100 kg dynamische Tragfähigkeit je Rolle unter den angegebenen Einsatzbedingungen haben. Für die Vorauswahl genügen eine Artikelnummer und eine bemaßte Zeichnung mit vollständiger Schwenkhülle samt Feststeller, Ausladung, Einbauhöhe, Montageplatte und Lochbild. Die Maße müssen für die M2-Tiefe von 340 mm in den Entwurfsfilter passen. Ein Durchmesser unter 100 mm ist zulässig, wenn Rollenlast, Bodenfreiheit und Übergänge geprüft werden können.
+Für die gemeinsame Ausführung werden **zwölf Lenkrollen mit Totalfeststeller** und möglichst 100 mm Raddurchmesser gesucht. Sie sollen mindestens 100 kg dynamische Tragfähigkeit je Rolle unter den angegebenen Einsatzbedingungen haben. Berücksichtigt werden nur Artikel mit einer öffentlich verfügbaren Maßzeichnung oder einem Datenblatt mit vollständiger Schwenkhülle samt Feststeller, Ausladung, Einbauhöhe, Montageplatte und Lochbild. Die Maße müssen für die M2-Tiefe von 340 mm in den Entwurfsfilter passen. Ein Durchmesser unter 100 mm ist zulässig, wenn Rollenlast, Bodenfreiheit und Übergänge geprüft werden können.
 
 Für die Bodenplatte wird ein Datenblatt der **30-mm-Multiplexplatte** benötigt. Wichtig sind Plattentyp, tatsächliche Dicke, Dichte, Tragachsen, mechanische Kennwerte in beiden Richtungen und verfügbare Angaben zur lokalen Druck- und Verbindungsfestigkeit. Die Befestigung soll oben bündig sein. Die Bestellung und das Bohren folgen erst nach Abgleich beider Datenblätter.

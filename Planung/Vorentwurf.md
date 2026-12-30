@@ -51,7 +51,7 @@ Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kur
 
 Die beiden Varianten betreffen den Regalaufbau oberhalb der Multiplex-Bodenplatten. Die Außenmaße bleiben gleich, das Holz bleibt unbehandelt. Der [Material- und Kostenvergleich](Kostenvergleich.md) rechnet beide Regale je Holzvariante zusammen. Er vergleicht nach Nettofläche abgerechnete Zuschnitte mit dem Einkauf ganzer Platten und kennzeichnet nicht bestätigte Preise als Budgetannahmen.
 
-Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält an der Behälteröffnung schmale Plattenwangen, damit dort keine breiten Vorderpfosten den Einschub versperren. Bei B tragen Plattenwangen die Fachböden. M3 erhält im unteren Bereich eine Unterbrechung für den tiefen Griff. Die Aussteifung sitzt jeweils an der Rückseite, damit die Fachöffnung frei bleibt. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
+Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält an der Behälteröffnung schmale Plattenwangen, damit dort keine breiten Vorderpfosten den Einschub versperren. Bei B tragen Plattenwangen die Fachböden. M3 erhält im unteren Bereich eine Unterbrechung für den tiefen Griff. Die [Anschlussprüfung](#fachbodenauflager-und-aussteifung) trennt die Aussteifung über die Rückseite von der Aussteifung in den beiden Seitenebenen. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
 
 ## M1: Korpus und Zuschnitte
 
@@ -82,6 +82,49 @@ Das [Prüfblatt als PDF](M3-Korpus.pdf) und der [DXF R12](M3-Korpus.dxf) zeigen 
 Die [Zuschnittliste](M3-Zuschnitte.csv) enthält rechteckige Holz-Prüfzuschnitte für beide Varianten. A hat seitliche Riegel zwischen den Eckpfosten. Bei B verbinden rechteckige Füllfelder die durchlaufenden Wangenstreifen ober- und unterhalb der Grifföffnung. Beide Varianten sehen Rückwandbänder zur Aussteifung vor. Verbindungen, Zusatzverstärkungen und die Seitenhöhe nach Ist-Dicke der Grundplatte sind noch festzulegen. Die Obergrenzen in der Tabelle sind daher keine zulässigen Zuladungen.
 
 Das [Rechenmodell](korpus_m3.py) legt 30 kg als mittige Einzellast an. Beim stärker beanspruchten Längsträger in B ergeben sich **2,61 N/mm²** Biegespannung und **0,28 mm** Durchbiegung. Der separate Quercheck der 18-mm-Platte ergibt bei 100 mm angenommener Streifenbreite **6,99 N/mm²** und **2,79 mm**. Die Rechnung verwendet dieselben angenommenen Elastizitätsmodule wie für M1. Der Quercheck hängt von der Lastverteilung in der Platte ab. Werkstoffwerte, Auflager und Anschlüsse sind noch zu bestätigen. Die 30 kg je Fach sind keine Freigabe und dürfen nicht mit dem Gesamtbudget im Stand oder der zulässigen Transportmasse gleichgesetzt werden.
+
+## Fachbodenauflager und Aussteifung
+
+**Ein Trägeranschluss muss im Vorvergleich bis zu rund 0,31 kN vertikal weiterleiten.** Steht ein schwerer Gegenstand nahe am Ende eines einzelnen Trägers, kommt fast die gesamte Fachlast auf dieses Auflager. Die Werte aus der [Anschlussrechnung](korpusanschluss.py) gelten je Auflager für 30 kg Einzellast auf einem Träger zuzüglich dessen Eigenlast und der halben Fachbodeneigenlast. Sie enthalten weder Lastbeiwerte noch Fahrstöße.
+
+| Modul und Variante | Last mittig | Last bei 10 % der Spannweite vom Auflager | Grenzfall direkt am Auflager |
+|---|---:|---:|---:|
+| M1 A und B | 164 N | 282 N | 311 N |
+| M3 A | 158 N | 276 N | 305 N |
+| M3 B | 159 N | 277 N | 306 N |
+
+Der Lastweg führt vom Fachboden über die zwei Längsträger in die Seitenstiele (M1 A), die Eckpfosten (M3 A) beziehungsweise die Wangen (B) und von dort in die tragende Bodenplatte. Die Trägerenden liegen in der Draufsicht im Bereich der durchlaufenden Randbauteile. Die Seitenriegel allein ersetzen das Trägerauflager nicht. Bei M1 muss der Anschluss des ersten Trägers die lichte Behälteröffnung freihalten. Eine untergehängte Auflagerleiste oder hervorstehende Befestigung im Einschubbereich passt nicht zum Entwurf. Schrauben ins Trägerhirnholz sind ohne produktspezifischen Nachweis kein festgelegtes Auflagerdetail.
+
+**Die beiden Rückwandbänder ergeben noch keinen nachgewiesenen Lastweg über die ganze Korpusrückseite.** Dazwischen bleibt ein offenes Feld; ohne ausreichend steife Anschlüsse kann sich der Korpus seitlich verformen. Eine durchgehende, am Rand angeschlossene 12-mm-Rückwand ist ein Vergleichskandidat. Sie ersetzt die beiden Bänder in derselben hinteren Ebene und hält die vordere Öffnung frei, sofern die Anschlüsse bündig bleiben.
+
+| Modul und Variante | Holzmehrmasse durch durchgehende Rückwand | Idealisierte Zug- und Druckkraft an den Seitenrändern |
+|---|---:|---:|
+| M1 A und B | 7,88 kg | je 252 N |
+| M3 A | 4,71 kg | je 431 N |
+| M3 B | 5,15 kg | je 395 N |
+
+Die Randkraft ergibt sich aus dem Moment einer angenommenen **160-N-Querkraft am oberen Korpusrand**, geteilt durch die volle Rückwandbreite als rechnerischen Hebelarm. Ein kleinerer wirksamer Abstand erhöht die Kraft. Der Fall zeigt, warum M3 bei gleicher Querkraft höhere Randkräfte als M1 hat; er liefert weder eine zulässige Querkraft noch Schraubenabstände. Die Mehrmasse verringert bei gleicher Bruttomasse das Zuladungsbudget. Zeichnungen, Zuschnittlisten und Kosten bleiben beim Bandentwurf.
+
+Eine Rückwand wirkt in ihrer eigenen Ebene. Sie ersetzt nicht die Aussteifung in Tiefenrichtung oder den Anschluss des M3-Griffs. Bei M3 B brauchen besonders die Fugen zwischen Wangenstreifen und Füllfeldern einen durchgehenden Lastweg; zusätzliche Teile dürfen den Handraum nicht verstellen. Für die Anschlusswahl fehlen die Materialkennwerte, Verbindungsmittel mit passenden Randabständen und Nachweise für die Trägerenden sowie für Kopf- und Bodenanschlüsse.
+
+### Prüfvariante mit Auflagerklötzen
+
+**Zwölf kleine Holzklötze je Modul schaffen eine direkte Auflage für die Träger, kosten aber seitlich Fachhöhe.** Der [Geometrie- und Kräftevergleich](korpusanschluss.py) setzt je Trägerende einen rechteckigen Klotz von **60 mm Höhe × 36 mm Tiefe × 24 mm Vorsprung** an. Der Klotz liegt am durchlaufenden Stiel, Pfosten oder Wangenstreifen. Der 30 mm tiefe Träger liegt mit seinem Ende darauf; seine Oberseite bleibt ohne Beschlag. Am hinteren Eckpfosten von M3 A sitzt der Klotz in der Draufsicht 4 mm weiter hinten: Seine Hinterkante liegt 4 mm hinter der Trägerhinterkante. So bleibt er vollständig am Pfosten und deckt trotzdem die gesamte Trägertiefe ab. Die Klötze bringen im Holzmodell insgesamt rund 0,30 kg Mehrmasse je Modul.
+
+Damit die tiefsten Klötze nicht unter die bisherige Trägerkante ragen, steigen die drei Fachböden um **60, 40 und 20 mm**. Die Staffelung verteilt den Verlust an Höhe auf die oberen Fächer. Nur im Eckbereich mit Klotz gelten die kleineren Durchgangshöhen; ein durchgehend breiter Gegenstand muss auch dort passen.
+
+| Nennmaß der Prüfvariante | M1 | M3 |
+|---|---:|---:|
+| Fachoberkanten | 598 / 910 / 1222 mm über Bodenplatte | 750 / 1045 / 1340 mm über ebenem Boden |
+| Unterkante des tiefsten Klotzes | 460 mm über Bodenplatte | 612 mm über ebenem Boden |
+| Freie Höhe über Fachboden 1 und 2 bis zum nächsten Träger | je 234 mm | je 217 mm |
+| Freie Höhe über Fachboden 1 und 2 örtlich bis zum nächsten Klotz | je 174 mm | je 157 mm |
+
+Bei M1 bleibt die nominale Behälteröffnung unverändert, bei M3 liegen die tiefsten Klötze weiterhin 17 mm über dem Grifffeld. Voraussetzung ist, dass auch die Befestigung nicht nach unten oder über den äußeren Korpusumriss hervorsteht. Für M1 A müssen bei diesem Entwurf auch die Seitenriegel an die neuen Trägerlagen angepasst werden. Die Zeichnungen zeigen weiterhin die ursprünglichen Fachhöhen.
+
+Bei 311 N Auflagerreaktion und voller rechnerischer Auflage von 30 × 24 mm beträgt die mittlere Pressung **0,43 N/mm²**. In einem einfachen Anschlussmodell mit zwei übereinanderliegenden Schrauben im Abstand von 32 mm entfallen bei gleichmäßigem Schubanteil je rund **156 N** auf beide Schrauben. Die obere Befestigung wird durch den Vorsprung zusätzlich auf Zug beansprucht: rechnerisch **117 N** bei mittiger Klotzauflage oder **233 N**, wenn die Kraft an der Außenkante angreift. Das Modell setzt für den Zug und die Gegenpressung einen Hebelarm von 32 mm an. Ein kleinerer tatsächlicher Hebelarm oder ungleiche Schraubensteifigkeiten können die Beanspruchung erhöhen. Der Vergleich ist kein Bohrbild, kein Nachweis für das Holz und keine Angabe einer zulässigen Schraubenlast.
+
+Für die weitere Auswahl sind zwei Anschlussfälle getrennt zu prüfen: Schrauben in den **44-mm-Massivholzpfosten von M3 A** und Verbindungen durch die **18-mm-Sperrholzteile** der übrigen Varianten. Aus dem Massivholzfall darf keine Tragfähigkeit für die dünnen Plattenteile abgeleitet werden. In beiden Fällen müssen die Träger zusätzlich gegen Abheben und Verschieben gesichert sein. Wenn die örtlich geringere Fachhöhe nicht ausreicht, bleibt ein flacher Metallauflageranschluss als eigener Vergleich offen. Für keinen Anschluss sind Bohrung oder Bestellung freigegeben.
 
 ## Tiefer Kraftangriff am Korpus von M3
 

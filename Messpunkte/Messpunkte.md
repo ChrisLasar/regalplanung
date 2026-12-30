@@ -51,11 +51,11 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| T01 | Lichte Türbreite zwischen den fertigen Bekleidungen bei geöffneter Tür. Miss bei 200, 1000 und 1800 mm Höhe einschließlich Türblatt und Griff. | offen |
-| T02 | Lichte Höhe vom fertigen Boden bis zur niedrigsten festen Kante der Türöffnung. | offen |
-| T05 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. Ordne jeden Übergang einer Tür oder Flurposition zu. | offen |
-| T06 | Verfügbare Abstellfläche im Zielraum mit Breite, Tiefe, Höhe und Abstand zur Türschwenkung. | offen |
-| T07 | Vorsprung von Sprechanlage, Schalter und Orientierungslicht in den Verkehrsweg. Miss die verbleibende lichte Breite. | offen |
+| T01 | Lichte Türbreite zwischen den fertigen Bekleidungen bei geöffneter Tür. Miss bei 200, 1000 und 1800 mm Höhe einschließlich Türblatt und Griff. | Überall 820 mm. |
+| T02 | Lichte Höhe vom fertigen Boden bis zur niedrigsten festen Kante der Türöffnung. | 1965 mm. |
+| T05 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. Ordne jeden Übergang einer Tür oder Flurposition zu. | Die unterschiedlichen Bodenbelege gehen nahtlos ineinander über. |
+| T06 | Verfügbare Abstellfläche im Zielraum mit Breite, Tiefe, Höhe und Abstand zur Türschwenkung. | 3 mal 4 Meter bei 2,20 m Höhe außerhalb des Bereichs der Türschwenkung. |
+| T07 | Vorsprung von Sprechanlage, Schalter und Orientierungslicht in den Verkehrsweg. Miss die verbleibende lichte Breite. | Die verbleibende Lichtebreite ist 1050 mm. |
 
 ### B11: Richtungswechsel und angrenzende Türen
 
@@ -63,13 +63,13 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| T08 | Lichte Breite und Höhe der linken geöffneten Tür einschließlich Türblatt und Griff. | offen |
-| T09 | Lichte Breite und Höhe der vorderen Tür bei geöffneter Stellung einschließlich Griff und Türblatt. | offen |
-| T10 | Abstände beider Türrahmen zur inneren Wandecke und zur gegenüberliegenden Wand. Miss beide Flurbreiten am Richtungswechsel. | offen |
-| T11 | Flurlänge zwischen den Türöffnungen und Länge der geraden Stücke vor und nach dem Richtungswechsel. | offen |
-| T12 | Vorsprung des Heizkörpers einschließlich Thermostat. Miss die verbleibende Flurbreite bei 200, 1000 und 1800 mm Höhe. | offen |
-| T13 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. | offen |
-| T14 | Vorsprung von Sprechanlage und Schalter sowie die verbleibende lichte Flurbreite. | offen |
+| T08 | Lichte Breite und Höhe der linken geöffneten Tür einschließlich Türblatt und Griff. | Breite 820 mm, Höhe 1965 mm. |
+| T09 | Lichte Breite und Höhe der vorderen Tür bei geöffneter Stellung einschließlich Griff und Türblatt. | Durch diese Tür müssen wir nicht fahren. Wir fahren davor links. |
+| T10 | Abstände beider Türrahmen zur inneren Wandecke und zur gegenüberliegenden Wand. Miss beide Flurbreiten am Richtungswechsel. | Dieser Messpunkt war mir nicht ganz klar. Der kleinste Abstand einer Türkante zu einer Wand beträgt 940 mm. |
+| T11 | Flurlänge zwischen den Türöffnungen und Länge der geraden Stücke vor und nach dem Richtungswechsel. | Der Flur hat an der schmalsten Stelle eine Breite von 990 mm, die Flurlänge beträgt 2500 mm. |
+| T12 | Vorsprung des Heizkörpers einschließlich Thermostat. Miss die verbleibende Flurbreite bei 200, 1000 und 1800 mm Höhe. | Die schmalste Flurbreite beträgt 900 mm. |
+| T13 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. | Es ist der gleiche Übergang wie oben. Beide Bodenbelege gehen eben ineinander über. |
+| T14 | Vorsprung von Sprechanlage und Schalter sowie die verbleibende lichte Flurbreite. | Gleicher Wert wie T07: Die verbleibende Lichtebreite ist 1050 mm. |
 
 ### B13: Flur, Wandschrank und Heizkörper
 
@@ -77,10 +77,10 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| T15 | Vorsprung, Breitenausdehnung und Unterkante des Wandschranks über dem fertigen Boden. | offen |
+| T15 | Vorsprung, Breitenausdehnung und Unterkante des Wandschranks über dem fertigen Boden. | Es handelt sich um einen Sicherungskasten, er schließt eben mit der Wand ab. Seine Maße müssen daher nicht berücksichtigt werden. |
 | T16 | Vorsprung des Heizkörpers einschließlich Thermostat und verbleibende Flurbreite bei 200, 1000 und 1800 mm Höhe. | offen |
-| T17 | Lichte Breite an der engsten Flurstelle bei 200, 1000 und 1800 mm Höhe einschließlich aller Einbauten. | offen |
-| T18 | Lichte Breite und Höhe der rechten Tür einschließlich Türblatt und Griff. | offen |
+| T17 | Lichte Breite an der engsten Flurstelle bei 200, 1000 und 1800 mm Höhe einschließlich aller Einbauten. | Gleicher Heizkörper wie T12: Gleicher Heizkörper wie T zwölf. |
+| T18 | Lichte Breite und Höhe der rechten Tür einschließlich Türblatt und Griff. | 820 mm |
 
 ## Stellbereich und Wartungsfront
 
@@ -90,13 +90,13 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| R01 | Außenmaße des vorhandenen Metallregals mit Breite, Tiefe, Höhe und Fachhöhen. Miss seine Abstände zu Wänden, Gitter und Speicher. | offen |
-| R02 | Maße und Gewicht des größten und schwersten neuen einzulagernden Behälters. Liste Waschmittel, Wäschekörbe und Vorräte mit Anzahl und Gewicht. Der bisherige sichtbare Bestand ist ausgenommen. | offen |
-| R03 | Tatsächliche Außenmaße des Speichers einschließlich Isolierung und Anschlüsse. Miss Abstände zu Wänden, Gitter und Bestandregal. | offen |
-| R04 | Außendurchmesser, Achsabstände und vorderster Vorsprung der schwarzen und roten Rohre. Miss die freien Zwischenräume. | offen |
-| R05 | Länge, Breite und Lage der Gitterfläche. Miss den Höhenunterschied zum angrenzenden festen Boden und die Lage der Rohrdurchdringungen. | offen |
-| R06 | Freie Breite und Tiefe zwischen Bestandregal, Rohren, Leiter und Speicher. Miss am Boden und auf den geplanten Fachhöhen. | offen |
-| R07 | Niedrigste Rohr-, Armaturen- oder Gestellkante über dem Boden und ihr seitlicher Vorsprung in den Stellbereich. | offen |
+| R01 | Außenmaße des vorhandenen Metallregals mit Breite, Tiefe, Höhe und Fachhöhen. Miss seine Abstände zu Wänden, Gitter und Speicher. | Lass ruhig. Tiefe 500 mm. Breite 900 mm. Höhe 1900 mm; Der Abstand zu den Wänden beträgt jeweils 100 mm. Der Abstand zum Speicher beträgt 1.370 mm. |
+| R02 | Maße und Gewicht des größten und schwersten neuen einzulagernden Behälters. Liste Waschmittel, Wäschekörbe und Vorräte mit Anzahl und Gewicht. Der bisherige sichtbare Bestand ist ausgenommen. | Die größten Behälter haben eine Tiefe von 950 mm, eine Breite von 400 mm und eine Höhe von 430 Millimetern. Ich möchte die Regalebenen nachher aber noch separat planen. Ein Regalboden soll bis zu 30 Kilogramm tragen können. |
+| R03 | Tatsächliche Außenmaße des Speichers einschließlich Isolierung und Anschlüsse. Miss Abstände zu Wänden, Gitter und Bestandregal. | Der Speicher ist rund mit einem Durchmesser von ca. 750 mm. Sein Abstand zur Wand beträgt 350 mm. |
+| R04 | Außendurchmesser, Achsabstände und vorderster Vorsprung der schwarzen und roten Rohre. Miss die freien Zwischenräume. | Das vordere Rohr hat einen Durchmesser von 90 mm und ragt bis zu 660 mm in den Raum rein. Das hintere Rohr hat einen Durchmesser von 130 mm und ragt 420 mm in den Raum rein. Der Abstand zwischen den Rohren beträgt 170 mm. |
+| R05 | Länge, Breite und Lage der Gitterfläche. Miss den Höhenunterschied zum angrenzenden festen Boden und die Lage der Rohrdurchdringungen. | Die Gitterfläche hat eine Breite von 1500 mm und eine Tiefe von 1000 mm. Die links zu sehende Rohrdurchdringung ist mittig. Es existiert kein Höhenunterschied zum angrenzenden Boden. |
+| R06 | Freie Breite und Tiefe zwischen Bestandregal, Rohren, Leiter und Speicher. Miss am Boden und auf den geplanten Fachhöhen. | Die Leiter kann entfernt werden und muss nicht berücksichtigt werden. Ansonsten sind die Frage nach den Maßen für mich hierzu unspezifisch. |
+| R07 | Niedrigste Rohr-, Armaturen- oder Gestellkante über dem Boden und ihr seitlicher Vorsprung in den Stellbereich. | Alle befahrbaren Bereiche haben in diesem Bild mindestens eine Höhe von 2000 mm. |
 
 ### B09: Gegenansicht und Speicherkopf
 
@@ -104,9 +104,9 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| R06 | Gegenprobe der freien Abstände aus B06 zwischen Regal, Leiter, Rohren, Speicher und Gitterkante. | offen |
-| R08 | Niedrigste oberhalb des Stellplatzes verlaufende Kante und ihr seitlicher Vorsprung. Miss die verfügbare Höhe am Boden und an den Fachkanten. | offen |
-| R09 | Tatsächliche Speicherhöhe und Abstand des Speicherkopfes zur Decke oder zum nächsten Hindernis. Vermerke die installierte Anodenbauform. | offen |
+| R06 | Gegenprobe der freien Abstände aus B06 zwischen Regal, Leiter, Rohren, Speicher und Gitterkante. | Frage zu unspezifisch |
+| R08 | Niedrigste oberhalb des Stellplatzes verlaufende Kante und ihr seitlicher Vorsprung. Miss die verfügbare Höhe am Boden und an den Fachkanten. | Alle befahrbaren Bereiche haben in diesem Bild mindestens eine Höhe von 2000 mm. |
+| R09 | Tatsächliche Speicherhöhe und Abstand des Speicherkopfes zur Decke oder zum nächsten Hindernis. Vermerke die installierte Anodenbauform. | Der Speicher hat eine Höhe von 1300 mm nach oben ist der abstand zum nächsten hindernis 670 mm. |
 
 ### B05: Wartungsfront, Rohrzüge und Armaturen
 
@@ -115,13 +115,13 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| H01 | Breite und Höhe beider Wandklappen, ihre Öffnungsrichtung und der erforderliche freie Raum davor. | offen |
-| H02 | Niedrigste Höhe und vorderster Vorsprung der horizontalen Rohrzüge. | offen |
-| H03 | Vorsprung der roten Absperrgriffe und erforderlicher Bedienraum einschließlich Handbewegung. | offen |
-| H04 | Breite, Höhe und Vorsprung des schwarzen Kastens. Vermerke seine Funktion und den erforderlichen Wartungszugang. | offen |
-| H05 | Nach dem Verfahren der Module verfügbare Bodenfläche vor Klappen, Armaturen und Speicher. Trage den für die geplanten Arbeiten benötigten Arbeitsraum ein. | offen |
-| H06 | Notfall-Absperrungen, elektrische Trennstellen und Leckagemelder identifizieren. Miss Position, Größe und Bedienrichtung. Ihr Zugang ist nach Nutzervorgabe erst nach dem Verfahren erforderlich. | offen |
-| H07 | Wärmste erreichbare Rohroberfläche im Nachbarbereich der Holzmodule mit Temperatur und Abstand messen. Feuchte und mögliche Wassereinwirkungen im Stellbereich vermerken. | offen |
+| H01 | Breite und Höhe beider Wandklappen, ihre Öffnungsrichtung und der erforderliche freie Raum davor. | Beide Wandklappen öffnen nach rechts. Sie haben eine Breite von 150 mm. Ihre Höhe beträgt 300 bzw. 200 mm. Der erforderliche Raum davor beträgt 200 mm. |
+| H02 | Niedrigste Höhe und vorderster Vorsprung der horizontalen Rohrzüge. | Der Vorsprung beträgt 140 mm. Die Rohre sind bis auf eine Höhe von 630 mm über Boden angebracht. |
+| H03 | Vorsprung der roten Absperrgriffe und erforderlicher Bedienraum einschließlich Handbewegung. | Die Absperrgriffe haben einen Vorsprung von 60 mm, zur Bedienung werden die Regale bei Bedarf zur Seite gefahren. |
+| H04 | Breite, Höhe und Vorsprung des schwarzen Kastens. Vermerke seine Funktion und den erforderlichen Wartungszugang. | An dieser Stelle ist der Raum durch das Innengerät der Wärmepumpe begrenzt, welches darüber angebracht ist und nicht im Bild zu sehen ist dieses Gerät ragt 470 mm in den Raum rein gemessen von der Wand aus. |
+| H05 | Nach dem Verfahren der Module verfügbare Bodenfläche vor Klappen, Armaturen und Speicher. Trage den für die geplanten Arbeiten benötigten Arbeitsraum ein. | Tiefe 700 mm, Breite 1450 mm. |
+| H06 | Notfall-Absperrungen, elektrische Trennstellen und Leckagemelder identifizieren. Miss Position, Größe und Bedienrichtung. Ihr Zugang ist nach Nutzervorgabe erst nach dem Verfahren erforderlich. | können aufgrund des darüber gelegenen Innengeräts der Wärmepumpe nicht zugestellt werden. |
+| H07 | Wärmste erreichbare Rohroberfläche im Nachbarbereich der Holzmodule mit Temperatur und Abstand messen. Feuchte und mögliche Wassereinwirkungen im Stellbereich vermerken. | 40 Grad |
 
 ## Gitterboden
 
@@ -131,20 +131,20 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
-| G01 | Lichte Maschenöffnung in beiden Richtungen sowie Stegbreite und Stegdicke. Lege ein Lineal für eine zusätzliche Nahaufnahme daneben. | offen |
-| G02 | Länge und Breite des Gitters sowie Höhe und Breite des Rahmens. Miss die Abstände zwischen sichtbaren Auflagern. | offen |
-| G03 | Höhenunterschied und Fugenbreite zwischen Gitter und festem Boden. Miss die verfügbare Auflagebreite für Standplatten. | offen |
-| G04 | Position und Durchmesser der Rohrdurchdringungen sowie deren Abstände zu Gitterkanten und geplanten Rollenspuren. | offen |
-| G05 | Ebenheit, lose Teile und Verschmutzung im Roll- und Stellbereich. Reiche eine Seitenaufnahme von Rahmen, Auflage und darunterliegendem Hohlraum nach. | offen |
+| G01 | Lichte Maschenöffnung in beiden Richtungen sowie Stegbreite und Stegdicke. Lege ein Lineal für eine zusätzliche Nahaufnahme daneben. | Die lichte Maschenöffnung beträgt 33 mm, die Stegbreite und Dicke beträgt 1 mm. |
+| G02 | Länge und Breite des Gitters sowie Höhe und Breite des Rahmens. Miss die Abstände zwischen sichtbaren Auflagern. | Länge und Breite wurden bereits oben genannt. Es gibt zusätzlich keine Auflager. |
+| G03 | Höhenunterschied und Fugenbreite zwischen Gitter und festem Boden. Miss die verfügbare Auflagebreite für Standplatten. | Ein Höhenunterschied existiert nicht, die Fugenbreite beträgt ca. 2-3 mm. Die Frage nach den Standplatten habe ich nicht verstanden. |
+| G04 | Position und Durchmesser der Rohrdurchdringungen sowie deren Abstände zu Gitterkanten und geplanten Rollenspuren. | Die linke Rohrdurchdringung hat eine Größe von 200 mal 150 mm. Sie befindet sich direkt am Rand. Die rechte  Rohrdurchdringung hat eine Größe von 130 x 100 mm.Die Rollenspuren sind zum jetzigen Zeitpunkt noch nicht bekannt. |
+| G05 | Ebenheit, lose Teile und Verschmutzung im Roll- und Stellbereich. Reiche eine Seitenaufnahme von Rahmen, Auflage und darunterliegendem Hohlraum nach. | Gehe davon aus, dass der Boden eben ist, lose Teile und Verschmutzungen nicht vorhanden sind. |
 
 ## Ergänzende Skizzen und Aufnahmen
 
 | ID | Benötigte Grundlage | Wert |
 |---|---|---|
-| S01 | Maßstäbliche Skizze von Stellbereich und Transportweg mit zwei festen Wandbezugspunkten, allen Türen und beiden Richtungswechseln. | offen |
-| S02 | Fotos jeder Tür von beiden Seiten und für beide Fahrtrichtungen. Türblattstellung, Rahmen und Bodenübergang müssen deutlich sichtbar sein. | offen |
+| S01 | Maßstäbliche Skizze von Stellbereich und Transportweg mit zwei festen Wandbezugspunkten, allen Türen und beiden Richtungswechseln. | Ich habe eine handschriftliche Skizze erstellt, sie ist nicht maßstäblich. Wir müssen sie nun gemeinsam verfeinern. Vielleicht überführst du sie in ein ordentliches Format und annotierst, welche Maße du benötigst. Siehe raw-Bilder/Skizze.jpeg |
+| S02 | Fotos jeder Tür von beiden Seiten und für beide Fahrtrichtungen. Türblattstellung, Rahmen und Bodenübergang müssen deutlich sichtbar sein. | Siehe raw-Bilder/Tür\*.jpeg |
 | S03 | Seitenaufnahme des Gitterrahmens und Foto von Speicherkopf, Decke und installierter Anode. | offen |
-| S04 | Skizze des Zielraums mit Aufbaufläche, Abstellfläche, temporärem Lager für den alten Inhalt, Türschwenkung und Gehweg für beide Fahrtrichtungen. | offen |
+| S04 | Skizze des Zielraums mit Aufbaufläche, Abstellfläche, temporärem Lager für den alten Inhalt, Türschwenkung und Gehweg für beide Fahrtrichtungen. | Siehe Skizze oben |
 
 ## Referenz zum Wasserspeicher
 

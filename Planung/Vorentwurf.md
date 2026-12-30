@@ -10,7 +10,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 
 | Modul | Stellfläche | Außenmaß (Entwurf) | Nutzung und Platzbedarf |
 |---|---|---|---|
-| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. |
+| M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Leichtbau mit offenen Plattenwangen, Auslegungsfall bis 120 kg brutto im Stand. |
 | M2, schmales Regal | C1/C2, seitlich neben dem Zugang zu M1 | 550 × 320 × 900 | Für schmale Vorräte. Die Aufstellung darf die Entnahme aus M1 nicht behindern. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 
@@ -51,7 +51,7 @@ Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kur
 
 ## Zwei Holzvarianten und Kostenrahmen
 
-Die beiden Varianten nutzen dieselben Außenmaße. Alle Holzteile bleiben unbehandelt. Die Beträge sind **Planungsansätze in Euro, keine Händlerangebote**. Sie gelten zusammen für M1 bis M3 und schließen Rampe, eventuelle Rollbrücken, Zuschnittservice und Versand nicht ein.
+Die beiden Varianten nutzen dieselben Außenmaße. Alle Holzteile bleiben unbehandelt. Die Beträge sind **Planungsansätze in Euro, keine Händlerangebote**. Sie gelten zusammen für M1 bis M3 und schließen Rampe, eventuelle Rollbrücken, Zuschnittservice und Versand nicht ein. Rollen, Unterrahmen und Verbindungen sind für den neuen Lastfall von M1 noch nicht ausgepreist.
 
 | Position | A: Holzrahmen mit Plattenböden | B: Sperrholzplatten mit offenen Fronten |
 |---|---:|---:|
@@ -66,5 +66,5 @@ Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält 
 
 - **Transport und Rampe:** Reale Hindernisse auf den modellierten Weg übertragen. Prüfen, wo die bisher angegebene Engstelle liegt und wie Türblatt, Griff, Schwellenkante und Rampe den Bewegungsraum begrenzen. Bei höheren Modulen auch die freie Höhe während der Schrägstellung auf der Rampe prüfen. Die Türmaße sind bekannt und werden nicht erneut angefordert.
 - **Rollen und Gitter:** Die Rollenbahnen für M1 und M2 einzeichnen. Wenn sie das Gitter oder eine Öffnung kreuzen, sind Auflager, Punktlast und eine geeignete Rollfläche zu prüfen. Die Maschenmaße allein belegen keine Tragfähigkeit.
-- **Konstruktion und Last:** 30 kg je Fachboden und vorläufig höchstens 80 kg brutto je Modul als getrennte Grenzen behandeln. Eigengewicht, Lastverteilung auf den Rollen, Steifigkeit der Böden, Kippsicherheit, Bremsen und Rollkraft für den beladenen Zustand prüfen. Schwere Gegenstände unten einordnen.
+- **Konstruktion und Last:** 30 kg je Fachboden von der Bruttolast des Regals trennen. Für M1 wird der [Leichtbau mit 120 kg als Auslegungsfall im Stand](Fahrwerk.md#gewicht-des-behältermoduls) geprüft. Für M2 und M3 bleibt der Ansatz bei 80 kg. Die zulässige Masse beim Verfahren über Rampe und Gitter ist gesondert zu bestimmen. Schwere Gegenstände unten einordnen.
 - **Stellplatz und Wartung:** Den geraden Zugriff auf M1 prüfen und die Parkpositionen mit der Wartungsfläche H05 abgleichen. Falls die Zwischenposition neben dem alten Regal nicht reicht, zuerst das alte Regal entfernen und die fertigen Module bis dahin im Zielraum lassen.

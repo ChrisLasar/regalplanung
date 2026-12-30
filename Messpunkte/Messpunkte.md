@@ -15,7 +15,7 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Gurte und Turnringe | Auf ausdrückliche Nutzervorgabe nicht weiter berücksichtigen. |
 | Klimmzugstange | Nach Nutzerangabe oberhalb der Tür und ohne Reduzierung der Durchfahrtshöhe. |
 | Absatz in B13 | Der Weg führt rechts durch die nächste Tür und nicht über die Stufe. |
-| Lastreserve | Vorläufig maximal 80 kg brutto je Modul einschließlich Regal und Beladung. |
+| Lastreserve | Brutto bedeutet Regal einschließlich Beladung. Für M1 werden 80 kg als bisheriger Ansatz und 120 kg als neuer Auslegungsfall verglichen. Für M2 und M3 bleiben 80 kg der vorläufige Ansatz. Die zulässige Last beim Verfahren ist gesondert zu prüfen. |
 | Fachausführung | Offene Fächer mit festen Fachhöhen, ohne Schlösser und ohne Auffangwannen. |
 | Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. |
 | Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
@@ -35,7 +35,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | Keine praktische Testfahrt und keine externe Gegenprüfung | Rollkraft, Kippsicherheit und Türpassagen bleiben bis zur rechnerischen Prüfung unbestätigt. |
 | Notfallzugang erst nach dem Verfahren | Der Zugriff auf sicherheitsrelevante Komponenten kann im geparkten Zustand zeitverzögert sein. |
 | Unbehandeltes Holz und keine Auffangwannen | Für Feuchte und auslaufende Flüssigkeiten ist keine bauliche Schutzmaßnahme festgelegt. |
-| Vorläufige Grenze von 80 kg brutto | Eigengewicht und tatsächliche Beladung müssen vor dem Bau bestätigt werden. |
+| Höherer Auslegungsfall für M1 | Vor dem Bau sind Eigengewicht, Lastverteilung und Tragfähigkeit zu prüfen. Eine Auslegung auf 120 kg im Stand erlaubt nicht automatisch das Verfahren mit 120 kg über die Rampe oder das Gitter. |
 
 ## Bereits genannte Werte
 

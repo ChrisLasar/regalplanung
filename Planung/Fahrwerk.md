@@ -37,13 +37,39 @@ Bei M1 lassen zwei jeweils 44 mm breite Vorderpfosten nur 932 mm von 1020 mm üb
 | Rollenbefestigung | Montage auf lastabtragenden Rahmenteilen oder verstärkten Platten nach Herstellerangaben. Die Bohrlage folgt der Aufstandsskizze erst nach Abgleich der Schwenkgeometrie. | 4 Befestigungsstellen je Modul |
 | Rampe | 250 mm waagerechter Lauf bevorzugt, sofern der Platz reicht. Bündig aufliegender, gegen Verrutschen gesicherter Übergang. Herstellerangaben zu Steigung, punktförmiger Rollenlast und zur Gesamtlast beachten. | 1 |
 
-Wenn bei einem Modul vorübergehend nur zwei Rollen die gesamten 80 kg aufnehmen, sind das rechnerisch bereits 40 kg je Rolle bei gleichmäßiger Verteilung. Einseitige Last und Stöße können darüber liegen. **40 kg sind deshalb kein Einkaufswert.** Die Traglast muss zum Rollenmodell und zur gewählten Befestigung passen. Vor dem endgültigen Zuschnitt gilt: Höhe des Holzkorpus = geplante Gesamthöhe minus tatsächliche Einbauhöhe des kompletten Fahrwerks. Die Bodenfreiheit muss davon getrennt geprüft werden.
+Das [Lastmodell für M1](#radlast-und-rampenlast-bei-120-kg) bestimmt, mit welchen Einzelradlasten Rollen und Befestigungen mindestens zu vergleichen sind. Vor dem endgültigen Zuschnitt gilt: Höhe des Holzkorpus = geplante Gesamthöhe minus tatsächliche Einbauhöhe des kompletten Fahrwerks. Die Bodenfreiheit muss davon getrennt geprüft werden.
 
 ## Gewicht des Behältermoduls
 
-Ein Fachboden für 30 kg bedeutet nicht, dass jedes Fach gleichzeitig mit 30 kg beladen werden darf. Für M1 ergibt ein Beispiel mit zwei 18-mm-Wangen (1570 × 460 mm), vier 18-mm-Platten (984 × 448 mm) und einer angesetzten Plattendichte von 650 kg/m³ rund **38 kg Plattengewicht**. Mit angesetzten 8 kg für Fahrwerk, Träger, Verbindungen und Aussteifung sind es etwa **46 kg Eigengewicht**. Unter der vorläufigen Bruttogrenze bleiben damit etwa **34 kg für den gesamten Inhalt**. Eine zusätzliche 12-mm-Vollrückwand (1570 × 1020 mm) läge im gleichen Ansatz bei weiteren rund 12 kg.
+Für M1 wird ein **offener, ausgesteifter Leichtbau** weiterverfolgt. Die früher angesetzten rund 46 kg gehören zur schweren Vergleichsvariante mit vollen 18-mm-Wangen und vier 18-mm-Platten bei 650 kg/m³. Sie sind kein Pflichtgewicht. Die Außenmaße und die lichte Behälteröffnung bleiben unverändert.
 
-Für M1 ist daher die Variante mit Plattenwangen und ausgesteiftem Rahmen ohne Vollrückwand die bessere Ausgangsbasis, wenn der Behälter schwer ist. Der Ansatz ersetzt weder das tatsächliche Gewicht des Behälters samt Inhalt noch einen Tragfähigkeitsnachweis. Das Fach für den Behälter liegt unten.
+| Bauteilgruppe | Ansatz für die Massenrechnung, kein Zuschnittplan |
+|---|---|
+| Seiten | Zwei 18-mm-Platten mit offenen Feldern. Für die Rechnung wird je Seite das Volumen von drei Feldern à 360 × 300 mm abgezogen. Durchgehende Stege und Anschlüsse für Querträger und Aussteifung bleiben erhalten. |
+| Horizontale Platten | Eine 18-mm-Platte im unteren Bereich und drei 15-mm-Platten. Fachböden werden separat über Querträger bzw. Unterzüge bemessen. Eine Dicke von 15 mm ergibt allein keine Freigabe für 30 kg Fachlast. |
+| Rückseite und Fahrgestell | Aussteifung anstelle einer Vollrückwand, lastabtragender Unterrahmen und Rollen. Für Träger, Aussteifung, Rollen und Verbindungen sind zusammen 9–13 kg angesetzt. |
+
+Mit einer angenommenen Plattendichte von **450–550 kg/m³** ergeben sich rund **28–36 kg Eigengewicht**. Geometrie und Holzqualität der Stege sind noch zu prüfen. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße. Die Rechnung lässt sich mit [`python3 Planung/lastmodell.py`](lastmodell.py) wiederholen.
+
+| Bruttolast | Rechnerische Zuladung mit Leichtbau | Status |
+|---|---:|---|
+| 80 kg | rund 44–52 kg | Bisheriger Auslegungsfall. |
+| 120 kg | rund 84–92 kg | Auslegungsfall für M1, keine freigegebene Zuladung. |
+
+Das Fach für den Behälter bleibt unten. Die angestrebten 30 kg je Fachboden gelten unabhängig von der Bruttolast. Eine höhere Bruttolast erhöht weder diese Fachlast noch die zulässige Masse beim Verfahren.
+
+## Radlast und Rampenlast bei 120 kg
+
+Das statische Modell für M1 nimmt 700 mm Radstand, 340 mm Spurweite und bis zu 40 mm Schwerpunktversatz in Längs- und Querrichtung an. Bei ungleichmäßiger Verteilung kann ein Rad bis zum kleineren Wert aus der Summe auf seiner Achse und auf seiner Seite tragen. Daraus ergibt sich der ungünstige Modellwert in der Ebene. Die angenommene Last auf der Hinterachse ist die Summe beider hinteren Rollen.
+
+| M1 brutto | Hinterachse statisch, bis zu | Einzelrad statisch, bis zu | Hangabtrieb als Vergleich bei 250 mm / 200 mm Rampenlauf |
+|---|---:|---:|---:|
+| 80 kg | 56 kg | rund 49 kg (485 N) | 183 / 226 N |
+| 120 kg | 84 kg | rund 74 kg (727 N) | 275 / 338 N |
+
+Die Einzelradwerte berücksichtigen weder Stöße noch auf der Rampe abhebende Räder. Sie sind keine Rollenfreigabe. Bei 120 kg müssen Rollen, Querträger, Befestigungen, Rampe und gegebenenfalls das Gitter für den tatsächlichen Lastfall geprüft werden. Der Hangabtrieb wäre die Kraft, wenn die gesamte Last auf der jeweiligen Neigung stünde. Er ist ein Vergleichswert, keine Vorhersage der Handkraft am kurzen Übergang.
+
+**Planungsentscheidung:** M1 auf 120 kg Bruttolast im Stand prüfen. Für die Fahrt über die kurze Rampe bleibt die zulässige Masse offen. Bis zu einer Prüfung der Rampe, Lastverteilung und kontrollierten Handhabung ist eine beladene Fahrt mit 120 kg nicht eingeplant. Falls die erforderliche Transportlast darüber liegt, was sich sicher beherrschen lässt, ist vor dem Verfahren zu entladen.
 
 ## Vor dem Zuschnitt
 

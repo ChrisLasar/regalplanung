@@ -42,7 +42,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | Angabe | Aktueller Status |
 |---|---|
 | Türbreiten und Türhöhen | Die Maße aller drei Türen sind bekannt. Die konkreten Einträge T01, T02, T08 und T18 bleiben erhalten. Kein erneutes Aufmaß. |
-| Stufenkante an der Waschküche | Der Höhenunterschied steht unter A5. Eine herausnehmbare Rampe ist vorgesehen. |
+| Stufenkante an der Waschküche | Der Höhenunterschied steht unter A5. Für die herausnehmbare Rampe sind 200–250 mm waagerechter Lauf als Planungsannahme angesetzt. |
 | Erster Flur mit maximal 89 cm Breite | Aus 82 cm Türbreite und 7 cm Zusatzbreite nach Nutzerangabe abgeleitet. Die tatsächlich engste Stelle ist noch zu messen. |
 
 ## Transportweg
@@ -69,7 +69,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | T09 | Lichte Breite und Höhe der vorderen Tür bei geöffneter Stellung einschließlich Griff und Türblatt. | Durch diese Tür müssen wir nicht fahren. Wir fahren davor links. |
 | T10 | Abstände beider Türrahmen zur inneren Wandecke und zur gegenüberliegenden Wand. Miss beide Flurbreiten am Richtungswechsel. | Dieser Messpunkt war mir nicht ganz klar. Der kleinste Abstand einer Türkante zu einer Wand beträgt 940 mm. |
 | T11 | Flurlänge zwischen den Türöffnungen und Länge der geraden Stücke vor und nach dem Richtungswechsel. | Der Flur hat an der schmalsten Stelle eine Breite von 990 mm, die Flurlänge beträgt 2500 mm. |
-| T12 | Vorsprung des Heizkörpers einschließlich Thermostat. Miss die verbleibende Flurbreite bei 200, 1000 und 1800 mm Höhe. | Die schmalste Flurbreite beträgt 900 mm. |
+| T12 | Heizkörper und freie Flurbreite. | Der Heizkörper sitzt zurückversetzt und ragt nicht in den Fahrweg. Die bisher angegebene schmalste Flurbreite beträgt 900 mm; der Heizkörper verursacht diese Engstelle nicht. |
 | T13 | Höhe, Tiefe und Kantenform beider sichtbarer Bodenübergänge. | Es ist der gleiche Übergang wie oben. Beide Bodenbelege gehen eben ineinander über. |
 | T14 | Vorsprung von Sprechanlage und Schalter sowie die verbleibende lichte Flurbreite. | Gleicher Wert wie T07: Die verbleibende Lichtebreite ist 1050 mm. |
 
@@ -80,8 +80,8 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
 | T15 | Vorsprung, Breitenausdehnung und Unterkante des Wandschranks über dem fertigen Boden. | Es handelt sich um einen Sicherungskasten, er schließt eben mit der Wand ab. Seine Maße müssen daher nicht berücksichtigt werden. |
-| T16 | Vorsprung des Heizkörpers einschließlich Thermostat und verbleibende Flurbreite bei 200, 1000 und 1800 mm Höhe. | offen |
-| T17 | Lichte Breite an der engsten Flurstelle bei 200, 1000 und 1800 mm Höhe einschließlich aller Einbauten. | Gleicher Heizkörper wie T12: Gleicher Heizkörper wie T zwölf. |
+| T16 | Heizkörper unter dem Sicherungskasten. | Derselbe zurückversetzte Heizkörper wie bei T12. Kein separates Aufmaß des Vorsprungs erforderlich. |
+| T17 | Lichte Breite an der engsten Flurstelle einschließlich aller Einbauten. | Siehe T12 zur bisher angegebenen schmalsten Flurbreite. |
 | T18 | Lichte Breite und Höhe der rechten Tür einschließlich Türblatt und Griff. | 820 mm |
 
 ## Stellbereich und Wartungsfront
@@ -191,11 +191,11 @@ Die vordere Stellfläche umfasst den Platz unter dem alten Regal. Dahinter kommt
 | C3 | Zusätzliche Fläche hinter C1/C2, von den Rohren bis zur linken Waschküchenwand. | 1300 × 500 mm |
 | C4 | Möglicher Stellplatz rechts vom Wasserspeicher, vom Gang aus gesehen. | 850 mm freie Breite × 750 mm freie Tiefe |
 
-Ragt über C4 ein Rohr oder das Wärmepumpengerät hinein, miss vom Boden bis zu seiner Unterkante. Breite und Tiefe sind bereits erfasst.
+Über C4 ragen weder Rohre noch das Wärmepumpengerät in den Stellplatz. Dafür ist kein zusätzliches Höhenaufmaß nötig.
 
 Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die Überlappung auf einem Foto oder einer Skizze. Die schon erfassten H05-Maße brauchst du dafür nicht erneut zu messen. Im Entwurf muss der Wartungszugang nach dem Verfahren der Module frei sein.
 
-Falls ein Rohr erst weiter oben in diese Fläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
+Falls über C3 ein Rohr in die Stellfläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
 
 **Zum Gitter (G03):** Eine Standplatte wäre eine mögliche Auflage für eine Rolle. Gemeint ist hier die Breite des festen Bodens neben dem Gitter: Miss waagerecht ab der Gitterkante bis zum nächsten Hindernis, aber nur dort, wo eine Platte liegen könnte. Die bekannte Fuge von 2 bis 3 mm ist ein anderes Maß. Die Tragfähigkeit des Gitters ist durch das Aufmaß nicht bestätigt.
 

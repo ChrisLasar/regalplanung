@@ -4,7 +4,9 @@
 from html import escape
 from pathlib import Path
 
-RAHMEN_B, RAHMEN_H = 3100, 2130
+from hoehenpruefung import M1_HINTEN, MODULE, ROLLENEINRUECKUNG
+
+RAHMEN_B, RAHMEN_H = 3100, 2380
 FARBEN = {'UMRISS': ('#172435', 7), 'ZONE': ('#52738c', 4),
           'MODUL': ('#087b49', 3), 'HINWEIS': ('#a54800', 30)}
 svg, dxf = [], []
@@ -73,17 +75,20 @@ def layout():
 
     # Fronten bewusst auf separatem, verkleinertem Maßstab (1:2 zum Grundriss).
     text(70, 1390, 'Frontansichten · Maßstab 1:2 gegenüber der Draufsicht', 43)
-    boden = 2070
-    for name, x, b, h in [('M1', 80, 1020, 1250), ('M2', 1230, 550, 900), ('M3', 2040, 650, 1100)]:
+    boden = 2320
+    for name, x in [('M1', 80), ('M2', 1230), ('M3', 2040)]:
+        b, _, h, _ = MODULE[name]
         oben = boden - h / 2
         rechteck(x, oben, b / 2, h / 2 - 45, 'MODUL')
-        for rad in (x + 28, x + b / 2 - 50):
-            rechteck(rad, boden-45, 22, 40, 'UMRISS')
+        hinten = M1_HINTEN if name == 'M1' else ROLLENEINRUECKUNG
+        for radmitte in (x + hinten / 2, x + (b - ROLLENEINRUECKUNG) / 2):
+            rechteck(radmitte - 11, boden-45, 22, 40, 'UMRISS')
         text(x + b/2 + 45, oben + 45, f'{name} · Höhe {h}', 37)
-    rechteck(90, 1744, 490, 228, 'HINWEIS')
-    text(635, 1849, 'Behälterfach: Ziel licht', 33, 'HINWEIS')
-    text(635, 1895, '980 × 425 × 455 (B × T × H)', 31, 'HINWEIS')
-    text(1260, 2099, 'Weitere Fachaufteilung offen.', 32)
+    rechteck(90, 1994, 490, 228, 'HINWEIS')
+    text(635, 2099, 'Behälterfach: Ziel licht', 33, 'HINWEIS')
+    text(635, 2145, '980 × 425 × 455 (B × T × H)', 31, 'HINWEIS')
+    text(80, 2349, 'Radpositionen schematisch.', 32)
+    text(1260, 2349, 'Weitere Fachaufteilung offen.', 32)
 
 
 def main():
@@ -102,7 +107,7 @@ def main():
         d(code, wert)
     (ordner / 'Vorentwurf.dxf').write_text('\n'.join(dxf) + '\n', encoding='ascii')
     (ordner / 'Vorentwurf.svg').write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="204.07mm" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" '
         f'viewBox="0 0 {RAHMEN_B} {RAHMEN_H}" font-family="system-ui,sans-serif">\n'
         f'<rect width="{RAHMEN_B}" height="{RAHMEN_H}" fill="white"/>\n'
         + '\n'.join(svg) + '\n</svg>\n', encoding='utf-8')

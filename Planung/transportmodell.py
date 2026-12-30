@@ -55,11 +55,12 @@ def auf_raster(x):
     return round(x / RASTER) * RASTER
 
 
-def weg(wand, start, ziel, modul):
+def weg(wand, start, ziel, modul, zusatzbedingung=None):
     """Suche einen Weg durch Verschieben und Drehen in kleinen Schritten."""
     halb = tuple(n / 2 + PUFFER for n in modul)
     radius = hypot(*halb)
-    richtungen = {a: (cos(radians(a)), sin(radians(a))) for a in [i / 2 for i in range(0, 360, 5)]}
+    periode = 360 if zusatzbedingung else 180
+    richtungen = {i / 2: (cos(radians(i / 2)), sin(radians(i / 2))) for i in range(0, 2 * periode, WINKEL)}
     min_x, max_x = min(min(w[0], w[2]) for w in wand), max(max(w[0], w[2]) for w in wand)
     min_y, max_y = min(min(w[1], w[3]) for w in wand), max(max(w[1], w[3]) for w in wand)
 
@@ -68,8 +69,11 @@ def weg(wand, start, ziel, modul):
         if not (min_x + radius * .5 < x < max_x - radius * .5 and
                 min_y + radius * .5 < y < max_y - radius * .5):
             return False
+        richtung = richtungen[a % periode]
+        if zusatzbedingung and not zusatzbedingung(x, y, richtung):
+            return False
         return not any(
-            schneidet(w, x, y, richtungen[a % 180], *halb) for w in wand
+            schneidet(w, x, y, richtung, *halb) for w in wand
             if min(w[0], w[2]) - radius <= x <= max(w[0], w[2]) + radius
             and min(w[1], w[3]) - radius <= y <= max(w[1], w[3]) + radius
         )
@@ -77,7 +81,7 @@ def weg(wand, start, ziel, modul):
     def dist(zustand):
         x, y, a = zustand
         da = abs(a - ziel[2])
-        return (abs(x - ziel[0]) + abs(y - ziel[1])) // RASTER + min(da, 180 - da) // WINKEL
+        return (abs(x - ziel[0]) + abs(y - ziel[1])) // RASTER + min(da, periode - da) // WINKEL
 
     if not (frei(*start) and frei(*ziel)):
         return None
@@ -93,7 +97,7 @@ def weg(wand, start, ziel, modul):
             return g
         x, y, a = alt
         for dx, dy, da in bewegungen:
-            neu = (x + dx, y + dy, (a + da) % 180)
+            neu = (x + dx, y + dy, (a + da) % periode)
             if g + 1 >= kosten.get(neu, float('inf')) or not frei(*neu):
                 continue
             if not frei(x + dx / 2, y + dy / 2, a + da / 2):

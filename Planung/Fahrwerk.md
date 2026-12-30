@@ -41,7 +41,7 @@ Bei M1 lassen zwei jeweils 44 mm breite Vorderpfosten nur 932 mm von 1020 mm üb
 | Rollenbefestigung | Montage auf lastabtragenden Rahmenteilen oder verstärkten Platten nach Herstellerangaben. Die Bohrlage folgt der Aufstandsskizze erst nach Abgleich der Schwenkgeometrie. | 4 Befestigungsstellen je Modul |
 | Rampe | 250 mm waagerechter Lauf bevorzugt, sofern der Platz reicht. Bündig aufliegender, gegen Verrutschen gesicherter Übergang. Herstellerangaben zu Steigung, punktförmiger Rollenlast und zur Gesamtlast beachten. | 1 |
 
-Das [Lastmodell für M1](#radlast-und-rampenlast-bei-120-kg) bestimmt, mit welchen Einzelradlasten Rollen und Befestigungen mindestens zu vergleichen sind. Vor dem endgültigen Zuschnitt gilt: Höhe des Holzkorpus = geplante Gesamthöhe minus tatsächliche Einbauhöhe des kompletten Fahrwerks. Die Bodenfreiheit muss davon getrennt geprüft werden.
+Der [Lastvergleich für den Stand](#radlast-und-rampenlast-bei-120-kg) und die [Rechnung für den kurzen Übergang](#achsauflage-und-haltekraft-am-kurzen-übergang) behandeln getrennte Lastfälle. Vor dem endgültigen Zuschnitt gilt: Höhe des Holzkorpus = geplante Gesamthöhe minus tatsächliche Einbauhöhe des kompletten Fahrwerks. Die Bodenfreiheit muss davon getrennt geprüft werden.
 
 ## Gewicht des Behältermoduls
 
@@ -69,6 +69,25 @@ Das statische Modell für M1 nimmt 700 mm Radstand, 340 mm Spurweite und bis zu 
 Die Einzelradwerte berücksichtigen weder Stöße noch auf der Rampe abhebende Räder. Sie sind keine Rollenfreigabe. Bei 120 kg müssen Rollen, Querträger, Befestigungen, Rampe und gegebenenfalls das Gitter für den tatsächlichen Lastfall geprüft werden. Der Hangabtrieb wäre die Kraft, wenn die gesamte Last auf der jeweiligen Neigung stünde. Er ist ein Vergleichswert, keine Vorhersage der Handkraft am kurzen Übergang.
 
 **Planungsentscheidung:** M1 auf 120 kg Bruttolast im Stand prüfen. Für die Fahrt über die kurze Rampe bleibt die zulässige Masse offen. Bis zu einer Prüfung der Rampe, Lastverteilung und kontrollierten Handhabung ist eine beladene Fahrt mit 120 kg nicht eingeplant. Falls die erforderliche Transportlast darüber liegt, was sich sicher beherrschen lässt, ist vor dem Verfahren zu entladen.
+
+## Achsauflage und Haltekraft am kurzen Übergang
+
+Bei **250 mm Rampenlauf** findet das Modell für M1 bei beiden geprüften Kraftangriffshöhen eine Auflage auf beiden Achsen. Bei M3 fehlt dieses Gleichgewicht in mindestens einer Stellung, wenn die horizontale Kraft in **900 mm Höhe** am talseitigen Regalende angreift. Der höhere Kraftangriff verstärkt das Kippmoment dort, wo nur eine Achse auf der Schräge steht. Weniger Masse allein behebt den Kontaktverlust in diesem Modell nicht: Gewicht, erforderliche Horizontalkraft und Achsreaktionen ändern sich bei gleichem Schwerpunkt proportional.
+
+| Modul und Rampenlauf | Angriffshöhe in der Ebene | Waagerechte Haltekraft, je 10 kg brutto | Größte Normalreaktion einer Achse, je 10 kg brutto |
+|---|---:|---:|---:|
+| M1, 200 mm | 900 mm | 22,4 N | 85,7 N |
+| M1, 200 mm | 1400 mm | Kein Gleichgewicht mit beiden Achsen | keine Lastangabe |
+| M1, 250 mm | 900 mm | 15,7 N | 85,7 N |
+| M1, 250 mm | 1400 mm | 22,0 N | 94,2 N |
+| M3, 200 mm | 500 mm | 26,3 N | 91,4 N |
+| M3, 250 mm | 500 mm | 19,4 N | 84,6 N |
+| M3, 250 mm | 700 mm | 22,3 N | 95,7 N |
+| M3, 250 mm | 900 oder 1400 mm | Kein Gleichgewicht mit beiden Achsen | keine Lastangabe |
+
+Das [Rechenmodell](rampenlast.py) verwendet die [Bodenfreiheitsgeometrie](#bodenfreiheit-an-der-kurzen-rampe) mit nachlaufenden Rollen in beiden Richtungen. Es nimmt einen 900 mm hohen Schwerpunkt mit bis zu 40 mm Längsversatz an. Die Zahlen erfassen die Gewichtskraft und die daraus entstehenden Achsreaktionen bei waagerechter Kraft am talseitigen Ende. Sie enthalten keinen Rollwiderstand, keine Stöße, keine Beschleunigung und keine Schrägfahrt. Die größte Achsreaktion ist eine Summe für eine Rollenreihe; für einen einzelnen Rollenbock darf sie nicht pauschal halbiert werden. Die Griffhöhen sind Rechenpunkte, keine Montage- oder Bedienvorgaben.
+
+Nachrechnen: `python3 Planung/rampenlast.py --griffhoehe 500 700 900 1400`. Für die nächste Korpusprüfung braucht M3 einen tiefen, tragfähigen Kraftangriff, der beim Verfahren erreichbar bleibt. Die zulässige Transportmasse hängt zusätzlich vom tatsächlichen Schwerpunkt, der Rampentragfähigkeit, der Kraftaufnahme des Korpus und einer gesicherten Handhabung ab. Sie ist für beide Regale offen.
 
 ## Vor dem Zuschnitt
 

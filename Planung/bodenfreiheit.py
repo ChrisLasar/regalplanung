@@ -18,17 +18,22 @@ def boden(x, lauf):
     return STUFE * max(0, min(1, (x + lauf) / lauf))
 
 
-def radmittenhoehe(x, lauf, radius):
-    """Höchste Berührung einer Kreisscheibe mit einer der drei Bodenflächen."""
+def radkontakt(x, lauf, radius):
+    """Höchste Berührung: Höhe der Radmitte und Tangentensteigung am Kontakt."""
     steigung = STUFE / lauf
     segmente = ((float('-inf'), -lauf, 0), (-lauf, 0, steigung), (0, float('inf'), 0))
     kandidaten = []
     for lo, hi, m in segmente:
         kontakt = max(lo, min(hi, x + radius * m / hypot(1, m)))
         abstand = kontakt - x
-        if abs(abstand) <= radius:
-            kandidaten.append(boden(kontakt, lauf) + sqrt(radius ** 2 - abstand ** 2))
-    return max(kandidaten)
+        if abs(abstand) < radius:
+            vertikal = sqrt(radius ** 2 - abstand ** 2)
+            kandidaten.append((boden(kontakt, lauf) + vertikal, abstand / vertikal))
+    return max(kandidaten, key=lambda kandidat: kandidat[0])
+
+
+def radmittenhoehe(x, lauf, radius):
+    return radkontakt(x, lauf, radius)[0]
 
 
 def achsen(x0, lauf, radius, radstand):
@@ -98,14 +103,18 @@ def rollenfreiheit(unterboeden, lauf, radstand, fahrtrichtung, koerper):
     return min(grenzen)
 
 
-def kandidaten(name, lauf, fahrtrichtung, koerper=(), schritt=.5):
+def kandidaten_geometrie(name, fahrtrichtung):
     schwenk, ausladung, durchmesser, bauhoehe = KANDIDATEN[name]
     vorn, hinten, *_ = rollenlage(name, schwenk, ausladung)
     # Beide Rollenreihen laufen in dieselbe Richtung nach. x zeigt bergauf.
     hinten -= fahrtrichtung * ausladung
     vorn += fahrtrichtung * ausladung
     radstand = MODULE[name][0] - vorn - hinten
-    radius = durchmesser / 2
+    return hinten, vorn, radstand, durchmesser / 2, bauhoehe
+
+
+def kandidaten(name, lauf, fahrtrichtung, koerper=(), schritt=.5):
+    hinten, vorn, radstand, radius, bauhoehe = kandidaten_geometrie(name, fahrtrichtung)
     lagen = gesampelte_unterboeden(lauf, radius, hinten, vorn, radstand, schritt)
     rest = kleinster_abstand(lagen, lauf, radius, hinten, vorn, radstand, ZIEL_FREIHEIT)
     platte = kleinster_abstand(lagen, lauf, radius, hinten, vorn, radstand, bauhoehe)

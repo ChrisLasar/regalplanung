@@ -57,7 +57,7 @@ Für die obere Auflage ist die [Senkscheibe N0082, Art.-Nr. 7089294](https://esh
 
 Die Stichproben verwenden den Mindestsitzdurchmesser 11,6 mm und den maximalen Freistichdurchmesser 8,75 mm aus dem verlinkten DIN-985-Datenblatt. Das Modell zieht den Schlitz von dieser Ringfläche ab. Der Ring liegt beidseits des offenen Schlitzes nur auf schmalen Flächen auf. Die Rechnung liefert weder die tatsächliche Druckverteilung bei Vorspannung noch einen Nachweis gegen Eindrücken oder Verformen der Rollenplatte. Die Auflage ohne Scheibe ist deshalb nicht freigegeben.
 
-Für den Werkzeugzugang prüft das Modell einen geraden Ansetzweg von unten mit einer **Ø-18-mm-Prüfhülle**. In der Lieferstellung sind an den äußeren Enden zwei Muttern zugänglich, nach 180° Schwenken die beiden anderen. Die gleichen Zugänge bleiben mit Ø 19 mm im Modell frei. Das ist eine geometrische Vorauswahl für eine schlanke SW13-Nuss. Ein konkretes Werkzeug, der Handraum samt Ratsche und die Zugänglichkeit bei montiertem Korpus sind damit nicht nachgewiesen. Auch bündiger Kopfsitz, Sicherung und Durchziehwiderstand der Holzplatte bleiben offen. M8 × 45 ist weiterhin ein Prüfkandidat, keine Stücklistenspezifikation.
+**Für die Nuss zählt der Abstand ihrer Stirn zur Rollenplatte.** Der gerade Ansetzweg schließt auch den tiefer reichenden Zentralbereich der festen Platte ein (STEP-Körper 13). An den äußeren Schlitzenden schneidet eine zylindrische Nuss bis zur Auflageebene die Platte. Bei **Ø 18 mm und 1 mm Stirnabstand** oder **Ø 19 mm und 2 mm Stirnabstand** sind in der STEP-Stellung zwei Positionen frei, nach 180° Schwenken die anderen beiden. An den inneren Schlitzenden schneidet die Nuss bei diesen Ansätzen Gabel und Drehkranz, in den geprüften Stellungen 0° und 180°. Für die Werkzeugvorauswahl sind deshalb die äußeren Schlitzenden günstiger. Das legt keine Bohrposition fest. Reale Nusskontur, Eingriffstiefe am Sechskant, Platz für das Schraubenende in der Nuss sowie Ratsche und Hand sind getrennt zu prüfen.
 
 Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step`. Das Skript ermittelt die Bezugshöhe aus den beiden ebenen Unterseiten an den Langlöchern (STEP-Flächen 189 und 190 in Gmsh 4.13.1). Der tiefste Punkt des gesamten Plattenkörpers liegt im zentralen Bereich und ist dafür keine Bezugsebene.
 
@@ -77,9 +77,22 @@ Mit der Ø-15-mm-Prüfscheibe beginnt das aus dem Gewindeziel abgeleitete Fenste
 
 Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step --scheiben`.
 
+## Gemeinsame Toleranzkette für den bündigen Anschluss
+
+**M1 hat mit der unteren Ø-15-mm-Prüfscheibe kein Nennlängenfenster über den gesamten Holz-Dickenbereich innerhalb der kollisionsfrei geprüften Hülle.** Das gilt auch für frei gewählte Nennlängen mit denselben angesetzten ±0,5 mm Längentoleranz, nicht nur für die geprüften Standardlängen. Ohne untere Scheibe bleibt für M8 × 45 im ideal bündigen Zustand nur 0,1 mm Reserve zum Mindestvorstand und keine Reserve zur geprüften Obergrenze. Die obere Auflage ist dabei noch nicht nachgewiesen.
+
+Die [Grenzmaßrechnung](rollenanschluss_toleranz.py) zieht Holz- und Rollenplattendicke von der Schraubenlänge ab. Liegt die Schraubenkopffläche tiefer als die Holzoberfläche, wächst der Vorstand unten um dieselbe Abweichung; liegt sie höher, sinkt er und der Kopf steht oben über. Bei einer oberen Senkscheibe zählt ebenfalls die tatsächliche Kopffläche. Die Taschentiefe ist nicht zusätzlich von der Schraubenlänge abzuziehen, wenn der Kopf bündig sitzt. Tieferes Senken ist daher kein Ersatz für eine passende Schraubenlänge; es verändert zudem die verbleibende Holzdicke.
+
+| M1 bei exakt bündigem Kopf, konstanter 4-mm-Rollenplatte und 28,1 bis 29,9 mm Holz | Geometrisches Vorstandsziel ab Rollenplatte | Nennlänge bei ±0,5 mm Schraubenlängentoleranz |
+|---|---:|---:|
+| Ohne untere Scheibe | 10,5 bis 13,4 mm | 44,9 bis 45,0 mm |
+| Mit Ø-15-mm-Prüfscheibe, bis 1,8 mm dick | 12,3 bis 13,4 mm | kein Fenster: mindestens 46,7 mm für den Überstand hinter der Mutter, höchstens 45,0 mm für den geprüften Freiraum |
+
+Die **13,4 mm** sind ein im Liefer-STEP geprüfter Vorstand, keine ermittelte Kollisionsgrenze und kein freigegebenes Toleranzmaß. Ein tiefer sitzender Kopf oder eine dünnere Rollenplatte erhöht den Vorstand. Ein um 0,1 mm tieferer Kopfsitz ergibt im ungünstigen Grenzfall mit M8 × 45 bereits 13,5 mm. Das liegt außerhalb des geprüften Fensters, ist aber kein Kollisionsnachweis für 13,5 mm. Die Prüfscheibe braucht für den vollen Holzbereich rechnerisch eine kollisionsfrei nutzbare Obergrenze von mindestens 15,1 mm, ohne weitere Toleranzen. Der untersuchte Ø-15-mm-Aufbau schneidet die Gabel bereits bei 14,0 mm. Er ist damit kein Standardanschluss für die gesamte Dickenstreuung.
+
 ## M3: Kleineres Lochbild und eigener Befestigungssatz
 
-Die [MESO PC4-D75G](Rollenmarkt.md#m3-auf-festem-boden) hat laut Händler vier Ø-6,3-mm-Löcher im Abstand 43 × 43 mm. Ein M6-Senkkopfbolzen ist ein Prüfkandidat. Die Rollenlochgröße legt den Durchmesser im Holz nicht fest. Die Produktseite nennt weder die Plattendicke noch den Freiraum unter den Löchern in beiden Pedalstellungen. Die [Längenrechnung](#m3-längenfenster-und-freiraum) grenzt deshalb nur die Bedingungen für die Schraubenwahl ein.
+Für die [MESO PC4-D75G](Rollenmarkt.md#m3-auf-festem-boden) nennt der Händler 6,3 mm Befestigungslochmaß und 43 × 43 mm Lochabstand. **Das [Produktfoto](https://cdn.webshopapp.com/shops/268684/files/485616663/image.jpg) zeigt Langlöcher.** Es belegt weder Schlitzlänge und Endpositionen noch, auf welchen Punkt im Schlitz sich der Lochabstand bezieht. Ein M6-Senkkopfbolzen ist ein Prüfkandidat; das Rollenlochmaß legt den Durchmesser im Holz nicht fest. Produktseite und Foto belegen weder die Plattendicke noch den Freiraum unter den Löchern in beiden Pedalstellungen. Der angegebene Schwenkradius des Bremshebels hilft bei der äußeren Fahrhülle, aber nicht bei der freien Hülle unter den einzelnen Löchern. Die [Längenrechnung](#m3-längenfenster-und-freiraum) grenzt deshalb nur die Bedingungen für die Schraubenwahl ein.
 
 Der Vergleich setzt für M3 im Holz eine Bohrung von Ø 6,6 mm an. Damit ergibt sich für einen Ø-12-mm-Kopf eine projizierte Auflage von **79 mm²**. Eine beispielhafte Ø-18-mm-Senkscheibe erreicht **220 mm²**. Das sind Rechenmaße ohne Produktfestlegung. Aus den [Achslagen](Rollenauswahl.md#geometrie-der-prüfkandidaten) und den zentrierten Lochbildern liegen die nächstgelegenen oberen Schraubenmitten bei M1 mindestens 66 und 76 mm von den Plattenrändern entfernt, bei M3 rund 65,5 mm in beiden Richtungen. Damit überdecken bündig in die Ecken gestellte 44 × 44 mm Pfosten die Köpfe im Entwurf nicht. Nach innen gerückte Pfosten und Querleisten müssen den späteren Schraubenzugang ebenfalls freilassen.
 
@@ -95,11 +108,21 @@ Der Vergleich setzt für M3 im Holz eine Bohrung von Ø 6,6 mm an. Damit ergibt 
 
 Die [Rechnung](rollenanschluss_m3.py) verwendet das Dickenintervall der Multiplexplatte, ±0,5 mm Schraubenlängentoleranz und die maximale Höhe von 6 mm der flachen M6-Mutter aus dem verlinkten DIN-985-Datenblatt. Die untere Prüfscheibe ist 1,4 bis 1,8 mm dick. Das Überstandsziel von 2 mm entspricht zwei M6-Gewindesteigungen und dient nur als Vergleich. Es belegt nicht, dass das Klemmteil greift. **3 mm Rollenplattendicke sind ein Rechenbeispiel**, kein Messwert. Dort braucht M6 × 45 axial bereits bis zu 14,4 mm Raum unter der Platte, zuzüglich einer noch festzulegenden Reserve.
 
-Bei mittigem Lochbild bleiben vom Lochmittelpunkt **8,5 mm zur nächsten äußeren Plattenkante**. In der Draufsicht bleiben für eine Ø-12-mm-Prüfscheibe 2,5 mm und für eine Ø-14-mm-Werkzeughülle 1,5 mm bis zur Kante. Das sagt nichts über den Raum zum Drehkranz, zur Gabel oder zum Pedal aus. Die Mutter hat ohne Scheibe rechnerisch rund 26,4 mm² konzentrische Ringauflage aus den Grenzmaßen des Datenblatts. Für die reale Lastabtragung zählen auch die ebene Gegenfläche, Vorspannung und Plattensteifigkeit.
+Am angenommenen Punkt eines mittigen 43 × 43-mm-Rasters bleiben **8,5 mm zur nächsten äußeren Plattenkante**. In der Draufsicht bleiben dort für eine Ø-12-mm-Prüfscheibe 2,5 mm und für eine Ø-14-mm-Werkzeughülle 1,5 mm bis zur Kante. Die Werte gelten nicht für beliebige Bolzenlagen im Langloch und sagen nichts über den Raum zum Drehkranz, zur Gabel oder zum Pedal aus. Die rechnerischen 26,4 mm² aus den Grenzmaßen der Mutter sind der **ungestörte Vergleichsring**, nicht die Mutternauflage am Produkt. Für die reale Auflage ist der offene Anteil des Langlochs bei tatsächlicher Bolzenlage abzuziehen. Auch ebene Gegenfläche, Vorspannung und Plattensteifigkeit bleiben zu prüfen.
 
 Für die Schraubenwahl fehlen die **Ist-Dicke an den vier Löchern, die freie Hülle für Mutter und Bolzenspitze über 360° in beiden Pedalstellungen und der Ansetzweg für die Nuss**. Das sind Anschlussmaße am Rollenmodell, keine neuen Aufmaße am Fahrweg. Oben bleiben der vollständige bündige Sitz und der Durchziehwiderstand der Holzplatte nachzuweisen. Die Rechnung legt keine Bestell- oder Bohrmaße fest.
 
 Nachrechnen: `python3 Planung/rollenanschluss_m3.py`. Mit `--platte MIN MAX`, `--holz MIN MAX` und `--bolzen-freiraum MM` lassen sich belegte Bauteilmaße einsetzen. Beim Freiraum ist die vorgesehene Reserve vorher abzuziehen. Das Ergebnis prüft nur die axiale Länge, keine räumliche Kollision.
+
+## Anschlussentscheidung und fehlende Bauteildaten
+
+| Anschluss | Was die Rechnung trägt | Was die Entscheidung noch blockiert |
+|---|---|---|
+| M1, M8 × 45 ohne untere Scheibe | Axialer Prüfkandidat bei ideal bündigem Sitz. | Mutternauflage und Verformung am Langloch unter Vorspannung; Ist-Maße der Rollenplatte; Gegenprobe in der zweiten Pedalstellung; tatsächlicher Nusszugang. |
+| M1, M8 mit unterer Ø-15-mm-Scheibe | Größere Auflage. Kein Anschluss mit einer einheitlichen Nennlänge für den gesamten angesetzten Dickenbereich. | Nur als Kombination aus gemessener Platte und gemessenen Befestigungsteilen weiterprüfen. Scheibenauflage, Vorspannung, zweite Pedalstellung und Montage bleiben nachzuweisen. M8 × 50 und die geprüfte Scheibenhülle Ø 16 mm scheiden in der geprüften Geometrie aus. |
+| M3, M6 × 35 / × 40 / × 45 | × 35 scheidet über den vollen Holzbereich aus. × 40 bleibt nur ohne untere Scheibe und bis 1,6 mm Plattendicke rechnerisch offen. × 45 bleibt ein bedingter Kandidat. | Ist-Dicke und ebene Auflagefläche an allen vier Löchern; Schlitzlänge, Ausrichtung und Endlagen zur Lenkachse; getrennte Hüllen für Mutter, gegebenenfalls Scheibe und Schraubenspitze bei 360° in beiden Pedalstellungen; freier gerader Ansetzweg für die Nuss. |
+
+Für **beide** Rollen fehlen außerdem die Ist-Kontur von Kopf und Senkung, der Nachweis des bündigen Sitzes sowie der Nachweis der Holzverbindung gegen Durchziehen und Verformung. Bei einer oberen Senkscheibe sind deren Sitzprofil und die Restdicke unter der Tasche zusätzlich zu prüfen. Diese offenen Punkte sind Bauteildaten und Verbindungsnachweise, keine neuen Maße am Fahrweg. Es folgt weder eine Schraubenbestellung noch eine Bohrfreigabe.
 
 ## Lastvergleich für die beiden Rollenkandidaten
 
@@ -115,9 +138,11 @@ python3 Planung/rollenanschlussmodell.py --modul M1 --lochbild 80 60 --rollenhoe
 python3 Planung/rollenanschlussmodell.py --modul M3 --lochbild 43 43 --rollenhoehe 137 --schwenkradius 82 --ausladung 23 --kopf 12 --loch 6.6 --senkscheibe 18
 ```
 
-## Freigabe vor dem Bohren
+## Voraussetzungen für die Bohrfreigabe
 
-1. Aus der Rollenzeichnung werden Lochbild, Versatz der Lenkachse, Einbauhöhe, Materialstärke der Rollenplatte und die freie Höhe unter den Montagelöchern übernommen.
-2. Für das konkrete Multiplex sind der Hersteller, der Plattentyp und die zulässige Beanspruchung der Verbindung zu bestimmen. Zu prüfen sind insbesondere Durchziehen des Kopfes oder der Scheibe, Lochleibung, verbleibende Dicke nach dem Senken und die Randabstände.
-3. Erst dann werden Schraubendurchmesser, Senkung, Schraubenlänge und Sicherung festgelegt. Eine Schnittansicht muss zeigen, dass die Oberseite plan und die Rolle unten über den gesamten Schwenkbereich frei bleibt.
-4. Ein geprüftes Befestigungsdetail darf auf ein anderes Modul nur übertragen werden, wenn Last, Lochbild und Freiraum abgedeckt sind. Ohne diesen Abgleich bleiben die Bohrmaße vorläufig.
+**Die rechnerische Vorauswahl ist abgeschlossen. Für M1 und M3 bleibt die Bohrfreigabe offen.** Die Werte auf dieser Seite sind Prüfmaße; die Zeichnungen und Listen enthalten keine freigegebenen Anschlussmaße. Die Prüfung wird mit folgenden Bauteildaten fortgesetzt:
+
+1. **Rollenplatte:** An allen vier Befestigungen die Dicke zwischen den tatsächlichen Auflageflächen und die nutzbare ebene Muttern- oder Scheibenauflage erfassen. Bei M3 zusätzlich Schlitzbreite und die Lage beider Schlitzendmittelpunkte zur Lenkachse belegen. Das Foto genügt dafür nicht.
+2. **Freiraum und Werkzeug:** Ab der lokalen Plattenunterseite den freien Raum für den geplanten Aufbau aus Scheibe, Mutter und Schraubenspitze getrennt belegen, bei beiden Pedalstellungen über den gesamten Schwenkbereich. Für den Ansetzweg die tatsächliche Nuss einschließlich Innenraum für die Schraubenspitze, ausreichendem Sechskanteingriff und Platz für die Ratsche berücksichtigen.
+3. **Bündiger Sitz und Belastbarkeit:** Ist-Dicke der Holzplatte an den Befestigungen, Sitzprofil von Kopf und gegebenenfalls oberer Senkscheibe sowie Schraubenlänge und Sicherung zusammen abgleichen. Für das konkrete Multiplex und die Rollenplatte Durchziehen, Lochleibung, Restdicke, Randabstände und Verformung unter Montagevorspannung nachweisen.
+4. **Anschlussdetail:** Erst nach diesem Abgleich den bündigen Schnitt, die Lochpositionen und die Befestigungsteile je Modul festlegen. Eine Übernahme vom anderen Modul setzt voraus, dass Last, Lochbild und Freiraum abgedeckt sind.

@@ -60,7 +60,8 @@ class AnschlussCAD:
         if abs(z_links - z_rechts) > .001 or abs(z_links - 47.6482) > .001:
             raise ValueError('Auflageebene passt nicht zur erwarteten M1-STEP-Geometrie.')
         self.z = (z_links + z_rechts) / 2
-        self.grenzen = {k: gmsh.model.getBoundingBox(*k) for k in self.koerper}
+        self.platte = (3, PLATTE)
+        self.grenzen = {k: gmsh.model.getBoundingBox(*k) for k in (*self.koerper, self.platte)}
 
     def zylinder(self, x, y, oben, unten, r):
         return (3, self.occ.addCylinder(self.x+x, self.y+y, self.z-unten, 0, 0, unten-oben, r))
@@ -71,10 +72,12 @@ class AnschlussCAD:
         ring, _ = self.occ.cut([aussen], [innen])
         return ring[0]
 
-    def pruefen(self, form):
+    def pruefen(self, form, *, mit_platte=False):
         a = self.occ.getBoundingBox(*form)
         treffer = []
         for k, b in self.grenzen.items():
+            if k == self.platte and not mit_platte:
+                continue
             if any(a[i] > b[i+3] or b[i] > a[i+3] for i in range(3)):
                 continue
             schnitt, _ = self.occ.intersect([form], [k], removeObject=False, removeTool=False)
@@ -104,21 +107,25 @@ class AnschlussCAD:
         return {name: self.pruefen(self.ring(lo-r, hi+r, oben, unten))
                 for name, oben, unten, r in schichten}
 
-    def werkzeug(self, winkel, werkzeug_r=9, ende=115):
-        """Axialer Ansetzweg von unten bei fester Rolle und zylindrischer Werkzeughülle."""
+    def werkzeug(self, winkel, werkzeug_r=9, ende=115, schlitz_x=SCHLITZ_AUSSEN, ansetzabstand=0.):
+        """Axialer Weg einer Nuss mit Stirnfläche mindestens ansetzabstand unter der Platte."""
         c, s = cos(radians(winkel)), sin(radians(winkel))
-        for xp in (-SCHLITZ_AUSSEN, SCHLITZ_AUSSEN):
+        for xp in (-schlitz_x, schlitz_x):
             for yp in (-SCHLITZ_Y, SCHLITZ_Y):
                 x, y = c*xp - s*yp, s*xp + c*yp
                 # Die Nuss muss auf dem ganzen Weg von unten passieren.
-                yield (xp, yp), self.pruefen(self.zylinder(x, y, 0, ende, werkzeug_r))
+                yield (xp, yp), self.pruefen(self.zylinder(x, y, ansetzabstand, ende, werkzeug_r), mit_platte=True)
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('step_datei')
     parser.add_argument('--scheiben', action='store_true', help='Vergleicht kompakte untere Scheiben statt der Direktauflage.')
+    parser.add_argument('--nuss-abstand', type=float, nargs='+', default=(0., 1., 2.),
+                        help='Abstand der Nussstirn von der Auflageebene in mm, nur für Werkzeugvergleich.')
     args = parser.parse_args()
+    if not all(0 <= a < MUTTER_H for a in args.nuss_abstand):
+        parser.error('Abstand der Nussstirn muss mindestens 0 und kleiner als 8 mm sein.')
     gmsh.initialize()
     try:
         gmsh.option.setNumber('General.Terminal', 0)
@@ -152,9 +159,12 @@ def main():
         ):
             print(f'{titel}:', dict(cad.schwenken(x0, x1, spiel=spiel, zugabe=zugabe)))
         for winkel in (0, 180):
-            for radius in (9, 9 + POSITIONSSPIEL):
-                print(f'Werkzeug-Prüfhülle Ø{2*radius:g}, Rolle bei {winkel}°:',
-                      dict(cad.werkzeug(winkel, werkzeug_r=radius)))
+            for schlitz_x in (SCHLITZ_INNEN, SCHLITZ_AUSSEN):
+                for radius in (9, 9 + POSITIONSSPIEL):
+                    for abstand in args.nuss_abstand:
+                        print(f'Nuss Ø{2*radius:g}, x=±{schlitz_x:g}, Rolle {winkel}°, Stirnabstand {abstand:g} mm:',
+                              dict(cad.werkzeug(winkel, werkzeug_r=radius, schlitz_x=schlitz_x,
+                                                 ansetzabstand=abstand)))
         for x, y in ((38.5, 0), (39.25, 0), (40, 0), (39.25, .5)):
             print(f'Mutterauflage bei x={x}, Querversatz={y}: {muttersitz(x, y):.2f} mm²')
     finally:

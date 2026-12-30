@@ -69,9 +69,11 @@ def main():
                 else:
                     status = 'beide Bedingungen nicht im gesamten Eingabebereich erfüllt'
                 print(f'    {name}: {status}.')
-    print(f'Direkter Muttersitz: {ringflaeche(*MUTTER_D):.1f} mm² als konzentrischer Ring.')
+    print(f'Ungestörter Vergleichsring der Mutter: {ringflaeche(*MUTTER_D):.1f} mm²; '
+          'Langlochanteil nicht abgezogen, keine Produktauflage.')
     for name, r in [('Mutter', 10/sqrt(3)), ('Prüfscheibe Ø12', 6), ('Nuss-Prüfumriss Ø14', 7)]:
-        print(f'{name}: {ABSTAND_AUSSENRAND-r:.1f} mm bis zum nächsten äußeren Plattenrand in der Draufsicht.')
+        print(f'{name}: {ABSTAND_AUSSENRAND-r:.1f} mm zum äußeren Plattenrand am nominalen Rasterpunkt; '
+              'keine Prüfung der Schlitzendlagen.')
     print('Kein Nachweis für die dreidimensionale Schwenkhülle, Vorspannung oder Gewindesicherung.')
 
 

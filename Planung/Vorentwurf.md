@@ -13,7 +13,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 | M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über die freie Fläche C1/C2. Offene Plattenwangen. Tragende Multiplex-Bodenplatte wie bei M3. Auslegungsfall 120 kg brutto im Stand. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Prüfvariante: [vier kompakte Rollen für festen Boden](Rollenmarkt.md#m3-auf-festem-boden). Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 
-Für M1 ist eine lichte Öffnung von **980 × 425 × 455 mm** (Breite × Tiefe × Höhe) das Entwurfsziel. Gegenüber dem Behälter bleiben nominell insgesamt 30 mm in der Breite, 25 mm in der Tiefe und 25 mm in der Höhe. Das ist eine Passmaßprüfung. Die Lage der Griffe, der Auszug vor der Fachöffnung und der Platz für die Hände sind noch nicht überprüft. Versteifungen und Vorderkanten dürfen die lichte Öffnung nicht verkleinern. Die übrigen Fachhöhen bleiben offen.
+Für M1 ist eine lichte Öffnung von **980 × 425 × 455 mm** (Breite × Tiefe × Höhe) das Entwurfsziel. Gegenüber dem Behälter bleiben nominell insgesamt 30 mm in der Breite, 25 mm in der Tiefe und 25 mm in der Höhe. Das ist eine Passmaßprüfung. Die Lage der Griffe, der Auszug vor der Fachöffnung und der Platz für die Hände sind noch nicht überprüft. Versteifungen und Vorderkanten dürfen die lichte Öffnung nicht verkleinern. Die [Fachaufteilung für M1](#m1-korpus-und-zuschnitte) ist als Prüfentwurf bemaßt. Die Fachhöhen von M3 bleiben offen.
 
 M3 wird bei Wartung der rechten Seite vollständig entfernt. Beide Regale bleiben im geparkten Zustand von vorne erreichbar. Die Parkpositionen müssen den Zugang zu Absperrungen und elektrischen Trennstellen freihalten.
 
@@ -52,6 +52,23 @@ Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kur
 Die beiden Varianten betreffen den Regalaufbau oberhalb der Multiplex-Bodenplatten. Die Außenmaße bleiben gleich, das Holz bleibt unbehandelt. Die [Preistabelle für acht Rollen](Rollenmarkt.md#kosten-für-acht-rollen) gilt für beide Varianten. Eine Gesamtkalkulation für beide Regale hängt noch von den Korpuszuschnitten, der Bodenplatte und den Verbindungsmitteln ab.
 
 Bei A bilden Holzrahmen und verstärkte Fachböden die Tragstruktur. M1 erhält an der Behälteröffnung schmale Plattenwangen, damit dort keine breiten Vorderpfosten den Einschub versperren. Bei B tragen Plattenwangen die Fachböden. M3 erhält im unteren Bereich eine Unterbrechung für den tiefen Griff. Die Aussteifung sitzt jeweils an der Rückseite, damit die Fachöffnung frei bleibt. Für die Materialauswahl zählen das tatsächliche Eigengewicht, der Lastnachweis und die Befestigung der Rollen. Der Kostenvergleich ersetzt keinen dieser Nachweise.
+
+## M1: Korpus und Zuschnitte
+
+Das [Prüfblatt als PDF](M1-Korpus.pdf) und der [DXF R12](M1-Korpus.dxf) zeigen für beide Varianten ein unteres Behälterfach mit **984 × 448 × 460 mm lichten Nennmaßen**. Zum Entwurfsziel bleiben damit **4 mm in der Breite**, 23 mm in der Tiefe und 5 mm in der Höhe. Die Breitenreserve von 4 mm gilt insgesamt für beide Seiten. Beschläge, Verzug oder vorstehende Leisten dürfen sie nicht aufbrauchen. Der Behälter steht direkt auf der tragenden Bodenplatte. Der niedrigste Träger des ersten erhöhten Fachbodens beginnt 460 mm über deren Oberseite.
+
+| Gemeinsame Korpusmaße | Nennmaß |
+|---|---:|
+| Oberkanten der drei erhöhten Fachböden über der Bodenplatte | 538 / 870 / 1202 mm |
+| Freie Höhe über den ersten beiden erhöhten Böden bis zum nächsten Träger | je 254 mm |
+| Höhe über dem dritten erhöhten Boden bis unter die Kopfplatte | 345 mm nominal, ohne örtliches Rückwandband |
+| Holzbauhöhe über der Bodenplatte | 1565 mm bei nominal 30 mm Bodenplatte und 105 mm Rollenbauhöhe |
+
+Bei A liegen die 18-mm-Seitenstiele flach in der Seitenebene. Die Seitenriegel verbinden sie auf Höhe der Fachbodenträger. Bei B übernehmen 18-mm-Plattenwangen diese Aufgabe. Die 12-mm-Rückwandbänder liegen bündig an der Hinterkante. Der untere Streifen beginnt auf der Bodenplatte, der obere endet an der Unterseite der Kopfplatte. Die [Zuschnittliste je Variante](M1-Zuschnitte.csv) enthält rechteckige Holz-Prüfzuschnitte ohne Sägefugen oder Randbeschnitt. Die Seitenhöhe folgt beim Ablängen der tatsächlichen Dicke von Boden- und Kopfplatte. Die Befestigungen der Träger, die Anschlüsse der Seitenriegel und die Aussteifung durch die Rückwandbänder sind noch nicht bemessen. Sie dürfen seitlich oder nach unten nicht in die Behälteröffnung hineinragen.
+
+Die [Vorprüfung der drei erhöhten Fachböden](korpus_m1.py) setzt vorne und hinten je einen **30 × 60 mm** großen Längsträger mit 60 mm senkrechter Höhe an. Mit 30 kg mittiger Einzellast auf nur einem Träger und seinem Anteil am Eigengewicht ergeben sich **4,25 N/mm²** Biegespannung und **1,16 mm** Durchbiegung bei angenommenen 10 000 N/mm² Elastizitätsmodul. Ein eigener Quercheck mit 30 kg auf einem 100 mm breiten Streifen der 18-mm-Platte ergibt **5,74 N/mm²** und **1,55 mm** bei angenommenen 6000 N/mm². Die wirksame Streifenbreite, die tatsächlichen Materialkennwerte und die Auflageranschlüsse sind nicht bestätigt. Kleinere Kontaktflächen, Verformung der Anschlüsse und die Last beim Verfahren sind nicht abgedeckt. Daraus folgt keine Freigabe für 30 kg je Fachboden.
+
+Die Holzmasse einschließlich Bodenplatte beträgt im Modell **46,27 kg für A** und **56,28 kg für B**, jeweils ohne Rollen und Verbindungsmittel. Damit spart A rund **10 kg** Holzmasse. Die Dichten und Einzelbeiträge stehen im [Rechenmodell](korpus_m1.py) und in der [Zuschnittliste](M1-Zuschnitte.csv). Die 120 kg im Stand schließen Eigengewicht, Fahrwerk und gesamte Beladung ein. Die 30 kg je Fachboden lassen sich daher nicht gleichzeitig für alle Ebenen ausschöpfen.
 
 ## Tiefer Kraftangriff am Korpus von M3
 

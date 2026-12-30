@@ -53,7 +53,7 @@ Für M1 wird ein **offener, ausgesteifter Leichtbau** weiterverfolgt. Die frühe
 | Horizontale Platten | Eine 18-mm-Platte im unteren Bereich und drei 15-mm-Platten. Fachböden werden separat über Querträger bzw. Unterzüge bemessen. Eine Dicke von 15 mm ergibt allein keine Freigabe für 30 kg Fachlast. |
 | Rückseite und Fahrgestell | Aussteifung anstelle einer Vollrückwand, lastabtragender Unterrahmen und Rollen. Für Träger, Aussteifung, Rollen und Verbindungen sind zusammen 9–13 kg angesetzt. |
 
-Die Gewichte für einen Aufbau mit Holzunterrahmen dienen nur als Vergleich. Für den vorgesehenen Aufbau wird das Eigengewicht neu ermittelt, sobald Platte, Aussteifung und Rollensatz feststehen. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße.
+Die Gewichte und Ausschnitte für den Aufbau mit Holzunterrahmen dienen nur als Vergleich. Die [Zuschnittrechnung für den Aufbau mit tragender Multiplexplatte](Vorentwurf.md#m1-korpus-und-zuschnitte) ermittelt die Holzmasse beider Varianten. Rollen, Verbindungsmittel und ausstehende Verstärkungen sind darin nicht enthalten.
 
 Das Fach für den Behälter bleibt unten. Die angestrebten 30 kg je Fachboden gelten unabhängig von der Bruttolast. Eine höhere Bruttolast erhöht weder diese Fachlast noch die zulässige Masse beim Verfahren.
 

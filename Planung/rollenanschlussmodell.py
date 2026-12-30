@@ -5,7 +5,9 @@ from argparse import ArgumentParser
 from math import hypot, pi
 
 from lastmodell import G
-from rollencheck import m1_einzelradlast
+from rollencheck import einzelradlast
+
+BRUTTOMASSE = {'M1': 120, 'M3': 80}
 
 
 def anschluss(last, quot, hoehe, hebel, raster_x, raster_y):
@@ -25,6 +27,7 @@ def ringflaeche(aussen, loch):
 
 def main():
     parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--modul', choices=BRUTTOMASSE, default='M1')
     parser.add_argument('--lochbild', type=float, nargs=2, default=(60, 50), metavar=('X', 'Y'))
     parser.add_argument('--rollenhoehe', type=float, default=130, help='mm, nur Beispielwert')
     parser.add_argument('--schwenkradius', type=float, default=75, help='mm, voller Radius inklusive Feststeller')
@@ -43,13 +46,15 @@ def main():
         parser.error('Der Schwenkradius muss größer als die nichtnegative Ausladung sein.')
 
     try:
-        vertikal = m1_einzelradlast(120, args.schwenkradius, args.ausladung) * G
+        vertikal = einzelradlast(args.modul, BRUTTOMASSE[args.modul],
+                                 args.schwenkradius, args.ausladung) * G
     except ValueError as fehler:
         parser.error(str(fehler))
     hebel = args.ausladung + args.achsversatz
     kopf = ringflaeche(args.kopf, args.loch)
     scheibe = ringflaeche(args.senkscheibe, args.loch)
-    print(f'M1: {vertikal:.0f} N Modell-Radlast, Lochbild {args.lochbild[0]:g} × {args.lochbild[1]:g} mm')
+    print(f'{args.modul}: {vertikal:.0f} N Modell-Radlast, '
+          f'Lochbild {args.lochbild[0]:g} × {args.lochbild[1]:g} mm')
     print(f'Projizierte Kontaktflächen: Kopf {kopf:.0f} mm² / Scheibe {scheibe:.0f} mm²')
     for quot in (0, .3, .5):
         moment, zug, schub = anschluss(vertikal, quot, args.rollenhoehe, hebel, *args.lochbild)

@@ -27,13 +27,43 @@ Bei einer Beispielbohrung von 9 mm hat ein 16-mm-Senkkopf eine projizierte Ringf
 
 Die unterseitige Sicherung darf nicht in den Raum ragen, den Rad, Gabel oder Feststeller beim Schwenken überstreichen. Zu prüfen ist die komplette Einheit aus Schraubenende, Mutter, Rollenplatte und Bremspedal. Sie muss auch die angesetzte Bodenfreiheit einhalten. Kurze Schrauben oder Gewindeeinsätze nur von unten sind für den Prüfaufbau nicht vorgesehen.
 
-## Anschlussvergleich für den Kandidaten CRP-99591
+## M1: Langlöcher begrenzen den Platz für Mutter und Werkzeug
 
-Die [Produktseite](https://www.rollenplus.de/Lenkrolle-m-Feststeller-Apparaterolle-Doppelrollen-75-mm-Rad-m-Kugellager-TPE-Laufflaeche), geprüft am 30.12.2026, nennt 100 mm Einbauhöhe, 32 mm Ausladung, eine 77 × 67 mm große Platte und ein Langlochbild von 56–61,5 × 46,5–51,5 mm. Angegeben ist ein Lochdurchmesser von 8,5 mm an der Rollenplatte. Das ist **kein Bohrdurchmesser für die Multiplexplatte**. Die Position der Lenkachse zum Lochbild und der Freiraum für Muttern sind nicht veröffentlicht.
+Für die [Inter-Rollen 510.231](Rollenmarkt.md#breite-rollen-für-das-offene-gitter) passt eine kompakte unterseitige Anschlusshülle im STEP-Zustand rechnerisch. Die Montageplatte ist dort 105 × 85 × 4 mm groß. Für das Langlochbild liegen die Mittelpunkte der 9 mm breiten Schlitzenden bei x = ±38,5 bzw. ±40 mm und y = ±30 mm zur Lenkachse. Die freie Hülle hängt davon ab, wo der Bolzen im Schlitz sitzt.
 
-Bei **angenommenen 73 mm Schwenkradius** ergibt sich für M1 statisch eine einzelne Radlast von rund 88 kg. Der Anschlussvergleich verwendet den kleinsten Lochabstand je Achse und setzt die Lenkachse vorläufig mittig zum Lochbild an. Unter denselben angenommenen Querkräften wie oben ergibt das rund **752 N bei 30 %** und **994 N bei 50 %** am höchstbelasteten Bolzen. Ein Achsversatz vergrößert das rechnerische Moment. Die Werte helfen bei der Wahl der Kopfauflage. Sie weisen keine Tragfähigkeit nach und geben weder Schraubengröße noch Bohrschablone frei.
+| Abstand des Bolzens zur Lenkachse | Zylindrische Hülle unter der Rollenplatte | Ergebnis über 360° im gelieferten STEP-Zustand |
+|---|---|---|
+| 50 mm, äußeres Schlitzende | Ø 18 × 13 mm oder Ø 17 × 13,4 mm | Kein Volumenschnitt |
+| 50 mm, äußeres Schlitzende | Ø 17 × 13,5 mm | Schnitt mit der Gabel |
+| 48,81 mm, inneres Schlitzende | Ø 16 × 12 mm | Kein Volumenschnitt |
+| 48,81 mm, inneres Schlitzende | Ø 17 × 13,4 mm | Schnitt mit Gabel und Drehkranzbauteil |
+| 50 mm, äußeres Schlitzende | Ø 20 × 1,6 mm | Schnitt mit einem Drehkranzbauteil |
 
-Der Kandidat lässt sich mit `python3 Planung/rollenanschlussmodell.py --lochbild 56 46.5 --rollenhoehe 100 --schwenkradius 73 --ausladung 32` nachrechnen. Der Vergleich bleibt ein Rechenbeispiel. Die Rolle wird ohne veröffentlichten Schwenkradius nicht weiterverfolgt.
+Der Freiraumtest dreht die Hülle vollständig um die Lenkachse. Er gilt für das Liefer-CAD, ohne Teile- und Montagetoleranzen oder Werkzeugzugang. Die Prüfhöhe beginnt in der Unterseitenebene der Langlochplatte. Beispiel: `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --anschluss 47.648241 50 8.5 13.4`.
+
+Mit der [Multiplexdicke von 28,1 bis 29,9 mm](Bodenplatte-und-Rollen.md#plattenkandidat-und-zuschnitte) und der 4-mm-Rollenplatte steht eine bündige [ISO-10642-Schraube M8 × 45](https://eshop.boellhoff.de/out/media/pdf/ISO_10642_Stahl_8.8___en.pdf) rechnerisch **10,6 bis 13,4 mm** unter der Rollenplatte vor. Dabei sind ±0,5 mm Schraubenlängentoleranz angesetzt. Bei einer [flachen DIN-985-Mutter](https://eshop.boellhoff.de/out/media/pdf/DIN_985_Stahl_08_gv___de.pdf) mit höchstens 8 mm Höhe verbleiben ohne untere Scheibe rechnerisch mindestens 2,6 mm Überstand. Am äußeren Schlitzende schöpft die längste Maßkombination jedoch die geprüfte Höhe der Ø-17-mm-Hülle aus. Am inneren Schlitzende ist diese Hülle blockiert. Die Rechnung gibt daher **weder M8 × 45 noch eine bestimmte Schlitzposition frei**. Zu prüfen bleiben der tatsächliche Kopf- und Muttersitz, die Gewindesicherung, ausreichende Auflage am Schlitz und der Schlüsselzugang. Die Ø-20-mm-Hülle ist auch als dünne untere Scheibe keine frei schwenkende Standardlösung.
+
+Für die obere Auflage ist die [Senkscheibe N0082, Art.-Nr. 7089294](https://eshop.schrauben-jaeger.de/N0082-Senkscheibe-90-Edelstahl-fuer-M8-7089294.html) ein Maßkandidat für Variante B. Eine bündige 4,5-mm-Tasche lässt mindestens **23,6 mm** Plattendicke darunter. Die projizierte Auflagefläche beträgt für Ø 22/9 mm rund **317 mm²**, gegenüber **137 mm²** für den direkt versenkten Ø-16-mm-Kopf mit 9-mm-Bohrung. Ein 90°-Winkel auf beiden Teilen belegt noch keinen bündigen und vollflächigen Sitz.
+
+## M3: Kleineres Lochbild und eigener Befestigungssatz
+
+Die [MESO PC4-D75G](Rollenmarkt.md#m3-auf-festem-boden) hat laut Händler vier Ø-6,3-mm-Löcher im Abstand 43 × 43 mm. Ein M6-Senkkopfbolzen ist ein Prüfkandidat. Die Rollenlochgröße legt den Durchmesser im Holz nicht fest. Plattendicke und der Raum für Mutter und Werkzeug in beiden Pedalstellungen sind noch offen. Deshalb lässt sich die Schraubenlänge für M3 noch nicht eingrenzen.
+
+Der Vergleich setzt für M3 im Holz eine Bohrung von Ø 6,6 mm an. Damit ergibt sich für einen Ø-12-mm-Kopf eine projizierte Auflage von **79 mm²**. Eine beispielhafte Ø-18-mm-Senkscheibe erreicht **220 mm²**. Das sind Rechenmaße ohne Produktfestlegung. Aus den [Achslagen](Rollenauswahl.md#geometrie-der-prüfkandidaten) und den zentrierten Lochbildern liegen die nächstgelegenen oberen Schraubenmitten bei M1 mindestens 66 und 76 mm von den Plattenrändern entfernt, bei M3 rund 65,5 mm in beiden Richtungen. Damit überdecken bündig in die Ecken gestellte 44 × 44 mm Pfosten die Köpfe im Entwurf nicht. Nach innen gerückte Pfosten und Querleisten müssen den späteren Schraubenzugang ebenfalls freilassen.
+
+## Lastvergleich für die beiden Rollenkandidaten
+
+| Modul und Modell-Radlast im Stand | Bolzenzug / Bolzenschub bei 30 % Querlast | Bolzenzug / Bolzenschub bei 50 % Querlast |
+|---|---:|---:|
+| M1, 862 N | 440 / 87 N | 628 / 145 N |
+| M3, 496 N | 523 / 65 N | 747 / 109 N |
+
+Der Bolzenzug fällt im Modell bei M3 trotz geringerer Radlast höher aus. Die Rolle baut höher und die Bolzen stehen enger zusammen. Die Querlastanteile dienen dem Vergleich. Stoßlasten, Nachgiebigkeit der Montageplatte und der Durchziehwiderstand im Multiplex sind nicht enthalten.
+
+```sh
+python3 Planung/rollenanschlussmodell.py --modul M1 --lochbild 80 60 --rollenhoehe 105 --schwenkradius 101 --ausladung 17.5 --senkscheibe 22
+python3 Planung/rollenanschlussmodell.py --modul M3 --lochbild 43 43 --rollenhoehe 137 --schwenkradius 82 --ausladung 23 --kopf 12 --loch 6.6 --senkscheibe 18
+```
 
 ## Freigabe vor dem Bohren
 

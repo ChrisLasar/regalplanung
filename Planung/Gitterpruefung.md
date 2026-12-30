@@ -41,9 +41,28 @@ M1 beginnt bei x = 780 mm. Sein Umriss liegt in x mindestens **240 mm** von beid
 
 Die [Inter-Rollen 510.231](Rollenmarkt.md#breite-rollen-für-das-offene-gitter) ist eine rechnerisch geprüfte Alternative zum günstigeren RRM420-125, für den Schwenkhülle und Laufflächenprofil offen sind. Die 510.231 sperrt nur das Rad, nicht den Lenkkranz. Im gelieferten STEP-Zustand liegt der Schwenkradius zwischen 97,35 und 100,01 mm. Das Modell für M1 verwendet **101 mm Radius und 17,5 mm Ausladung**. Es findet einen Rasterweg durch Kurve A, mit rund **66 mm seitlicher und 70 mm längsseitiger statischer Reserve** in den modellierten Lastfällen. Die rechnerische Einzelradlast im Stand beträgt bis zu **87,8 kg** bei 120 kg brutto. Die 101 mm gelten als Prüfwert für die gezeigte Pedalstellung; die Hülle in der anderen Pedalstellung und die Wirkung der Radbremse im Stand sind separat zu prüfen.
 
-Für den Stellplatz ergibt das Modell als mögliche Achsanordnung **x = 1070/1694 mm, y = 856/1104 mm**. Die um 290 mm eingerückte Achsreihe liegt dabei auf der Seite mit kleinerem x. In dieser Anordnung liegt bei geparktem M1 nur der Schwenkkreis bei (1070, 856) innerhalb des Gitters. Die drei anderen Kreise liegen jenseits der linken oder hinteren Gitterkante. Beim geraden Herausziehen zum Gang überquert die Rollenreihe bei x = 1070 mm die Gitterränder; die Reihe bei x = 1694 mm bleibt seitlich außerhalb des Gitters. Beide Rohröffnungen bleiben dabei außerhalb der Schwenkkreise. Diese Anordnung ist keine Bohrschablone.
+Für den Stellplatz ergibt das Modell die Achsen **x = 1070/1694 mm, y = 856/1104 mm**. Die um 290 mm eingerückte Achsreihe liegt auf der Seite mit kleinerem x. Beim geraden Herausziehen überquert die Reihe bei x = 1070 mm die Gitterränder. Ihr 101-mm-Schwenkkreis bleibt in x mindestens **429 mm** von den Rohröffnungen entfernt. Die Reihe bei x = 1694 mm bleibt mit ihrem Schwenkkreis mindestens **93 mm** außerhalb der seitlichen Gitterkante. Die Abstände gelten ohne Drehung oder seitlichen Versatz und für die geprüfte Pedalstellung.
 
-Das Radprofil der 510.231 ergibt in der [STEP-Auswertung](rollen_cad_huelle.py) 37,50 mm Radius in der Mitte und 35,50 mm bei ±24 mm. Der ideale Maschenvergleich ergibt somit rund 2 mm Absenkung. Der Rechenwert ersetzt weder den Nachweis für die realen Stege und Übergänge noch einen Nachweis für schadfreies Parken. Nachrechnen mit `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1` und `python3 Planung/rollencheck.py --rolle 101 17.5`.
+## Übergang zwischen Gitter und festem Boden
+
+Die **2 bis 3 mm breite, niveaugleiche Fuge** aus [G03](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) verursacht bei durchgehender Rahmenauflage und gerader Querung im starren Radmodell höchstens **0,03 mm** Absenkung. Fehlt die Auflage direkt an der Fuge, bestimmt der Abstand zum nächsten tragenden Steg die Absenkung. Für beide Übergänge am geraden Auszug ist deshalb derselbe Randfall angesetzt: Nach der Fuge folgt innerhalb eines 34-mm-Rasterabstands ein durchgehender, zur Gitterkante paralleler Steg. Die Lage dieses ersten Stegs ist am Übergang nicht belegt.
+
+| Auflage im Modell | Höchste Absenkung der Radmitte |
+|---|---:|
+| Innerhalb des Gitters, quadratische lichte Masche von 33 mm | rund **2,0 mm** |
+| Niveaugleiche Fuge von 2 bis 3 mm mit Rahmenauflage, gerade Querung | 0,013 bis **0,030 mm** |
+| Niveaugleicher Randfall ohne Rahmenauflage, bis zu 37 mm Abstand zum nächsten durchgehenden Steg, gerade Querung | **4,88 mm** |
+| Derselbe Randfall, konservative Profilhülle auch bei schräg stehender Rolle | rund **6,05 mm** |
+
+Die [STEP-Auswertung](rollen_cad_huelle.py) ergibt 37,50 mm Radius in der Mitte, rund 36,50 mm bei ±20 mm und rund 35,50 mm bei ±24 mm. Im Gitterinneren bleibt bei rund 2 mm Absenkung ein 48 mm langer Querabschnitt auf Auflagehöhe. Er kann nicht vollständig in einer einzigen quadratischen Masche mit 46,67 mm Diagonale liegen. Für den Randfall nutzt das Modell einen 40 mm breiten Profilkern mit mindestens 36,49 mm Radius. Bei 6,05 mm Absenkung erreicht dessen waagerechter Schnitt mindestens 37 mm Länge in Rollrichtung. Die Projektion dieses Rechtecks quer zur Fuge überbrückt den 37-mm-Spalt auch bei gedrehter Rolle. Das gilt für starre, ebene Auflagen. Lokale Höhenkanten, nachgiebige Stege, Stoßkräfte und die Lastverteilung auf einzelne Stege sind nicht abgedeckt.
+
+Nachrechnen: `python3 Planung/gitteruebergang.py`. Die Profilwerte lassen sich mit `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1 --halbbreite 20` und mit `--halbbreite 24` nachvollziehen.
+
+## Parken mit einer Rolle über dem Gitter
+
+Im Parkstand liegt bei der angenommenen Achslage nur der Schwenkkreis bei **(1070, 856)** über dem Gitter. Die anderen drei liegen jenseits der seitlichen oder hinteren Gitterkante. Der Gitterkontakt lässt sich nicht vernachlässigen: Im Modell mit Aufstandspunkten direkt unter den Lenkachsen läge die Mitte der Bodenplatte bei Kontaktverlust dieser einen Rolle rund **34 mm außerhalb** des Stützdreiecks der übrigen drei. Der Abstand ergibt sich zur Linie von (1070, 1104) nach (1694, 856). Das Beispiel setzt einen mittigen Schwerpunkt voraus und lässt die Schwenkausladung weg. Es beschreibt keine Vorhersage eines Kippens beim Überrollen einer Masche.
+
+Die Parkprüfung bleibt offen: Die Auflage der Gitterrolle muss auch bei dauerhaftem Stillstand erhalten bleiben. Die Radbremse allein sperrt den Lenkkranz nicht. Aus der begrenzten geometrischen Absenkung folgen weder sichere Fixierung noch schadfreier Betrieb. Das Ergebnis gibt keine bewegte Last auf dem Gitter frei.
 
 ## Offene Maße der günstigeren M1-Rolle
 

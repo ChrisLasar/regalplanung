@@ -24,12 +24,12 @@
 <path d="M130 780L130 320" stroke="#087b49" stroke-width="5"/>
 <text x="175" y="519" font-size="42" fill="#087b49">M1 · Behälter</text>
 <text x="175" y="571" font-size="38" fill="#087b49">1020 × 460</text>
-<path d="M1430 820L1980 820" stroke="#087b49" stroke-width="5"/>
-<path d="M1980 820L1980 1140" stroke="#087b49" stroke-width="5"/>
-<path d="M1980 1140L1430 1140" stroke="#087b49" stroke-width="5"/>
-<path d="M1430 1140L1430 820" stroke="#087b49" stroke-width="5"/>
+<path d="M1430 805L1980 805" stroke="#087b49" stroke-width="5"/>
+<path d="M1980 805L1980 1145" stroke="#087b49" stroke-width="5"/>
+<path d="M1980 1145L1430 1145" stroke="#087b49" stroke-width="5"/>
+<path d="M1430 1145L1430 805" stroke="#087b49" stroke-width="5"/>
 <text x="1450" y="970" font-size="37" fill="#087b49">M2 · schmal</text>
-<text x="1450" y="1015" font-size="34" fill="#087b49">550 × 320</text>
+<text x="1450" y="1015" font-size="34" fill="#087b49">550 × 340</text>
 <path d="M2275 558L2925 558" stroke="#087b49" stroke-width="5"/>
 <path d="M2925 558L2925 1108" stroke="#087b49" stroke-width="5"/>
 <path d="M2925 1108L2275 1108" stroke="#087b49" stroke-width="5"/>

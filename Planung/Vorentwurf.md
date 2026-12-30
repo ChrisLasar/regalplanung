@@ -2,7 +2,7 @@
 
 Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Stellfläche **C3** auf. Das schmale Modul **M2** steht seitlich auf der vorderen Fläche. Der Bereich direkt vor M1 bleibt frei, damit der Behälter vom Gang aus erreichbar ist. **M3** nutzt den Platz rechts vom Wasserspeicher. Der Vorentwurf legt Außenmaße für die weitere Prüfung fest. Er ist keine Baufreigabe.
 
-[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
+[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Geprüfte Herstellerartikel](Rollenmarkt.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
 
 ## Aufteilung und Außenmaße
 
@@ -11,7 +11,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 | Modul | Stellfläche | Außenmaß (Entwurf) | Nutzung und Platzbedarf |
 |---|---|---|---|
 | M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über den freigehaltenen Teil von C1/C2. Offene Plattenwangen. Tragende Multiplex-Bodenplatte wie bei M2 und M3. Auslegungsfall 120 kg brutto im Stand. |
-| M2, schmales Regal | C1/C2, seitlich neben dem Zugang zu M1 | 550 × 320 × 900 | Für schmale Vorräte. Die Aufstellung darf die Entnahme aus M1 nicht behindern. |
+| M2, schmales Regal | C1/C2, seitlich neben dem Zugang zu M1 | 550 × 340 × 900 | Für schmale Vorräte. In Parkstellung bleiben insgesamt 10 mm zur Stellplatztiefe frei. Die Aufstellung darf die Entnahme aus M1 nicht behindern. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 
 Für M1 ist eine lichte Öffnung von **980 × 425 × 455 mm** (Breite × Tiefe × Höhe) das Entwurfsziel. Gegenüber dem Behälter bleiben nominell insgesamt 30 mm in der Breite, 25 mm in der Tiefe und 25 mm in der Höhe. Das ist eine Passmaßprüfung. Die Lage der Griffe, der Auszug vor der Fachöffnung und der Platz für die Hände sind noch nicht überprüft. Versteifungen und Vorderkanten dürfen die lichte Öffnung nicht verkleinern. Die übrigen Fachhöhen bleiben offen.
@@ -45,7 +45,7 @@ Im Höhenbedarf stecken konservativ 60 mm Zuschlag für den Niveauwechsel und 30
 
 ### Statische Kipprechnung und offene Prüfungen
 
-Die Rechnung für gerade Fahrt nimmt Schwerpunktlagen bis 900 mm Höhe bei M1 und M3 und bis 550 mm bei M2 an, jeweils bis zu 40 mm außermittig. Seitlich und vorn sind 60 mm Einrückung bis zum Radaufstandspunkt angesetzt. An der Hinterkante gilt bei M1 die oben gezeigte Prüfvariante, bei M2 und M3 ebenfalls 60 mm. Damit ergeben sich im Modell etwa 130 mm Abstand zur nächsten Kippkante bei M1, 60 mm bei M2 und 123 mm bei M3.
+Die Rechnung für gerade Fahrt nimmt Schwerpunktlagen bis 900 mm Höhe bei M1 und M3 und bis 550 mm bei M2 an, jeweils bis zu 40 mm außermittig. Seitlich und vorn sind 60 mm Einrückung bis zum Radaufstandspunkt angesetzt. An der Hinterkante gilt bei M1 die oben gezeigte Prüfvariante, bei M2 und M3 ebenfalls 60 mm. Damit ergeben sich im Modell etwa 130 mm Abstand zur nächsten Kippkante bei M1, 70 mm bei M2 und 123 mm bei M3.
 
 Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kurze Rampe stellt höhere Anforderungen an die Beherrschbarkeit beim Schieben, Bremsen und Überfahren der Kanten. Bodenfreiheit, Rampenbefestigung, ausreichende Tragfähigkeit und die tatsächliche Radaufstandsfläche bei geschwenkten Rollen bleiben zu prüfen. Die Modellwerte sind keine Freigabe für einen beladenen Transport. Falls beide Längen passen, ist 250 mm gegenüber 200 mm die weniger steile Variante.
 

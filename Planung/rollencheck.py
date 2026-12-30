@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Schwenkraum, Kontaktreserve und Kurve A für hypothetische gemeinsame Rollen."""
 
+from argparse import ArgumentParser
 from math import ceil, sqrt
 
 from hoehenpruefung import LASTVERSATZ, MODULE, STUFE, platzbedarf
@@ -10,8 +11,13 @@ LUFT_ZUR_AUSSENKANTE = 5  # mm, Entwurfszuschlag um die angegebene Schwenkhülle
 ZIEL_QUERRESERVE = 20     # mm, nur Filter in der geometrischen Vorprüfung
 
 
-def rollenlage(name, schwenkradius, ausladung, hinterachse_m1=290):
+def abmessungen(name, m2_tiefe):
     b, t, h, z = MODULE[name]
+    return b, m2_tiefe if name == 'M2' and m2_tiefe else t, h, z
+
+
+def rollenlage(name, schwenkradius, ausladung, hinterachse_m1=290, m2_tiefe=None):
+    b, t, h, z = abmessungen(name, m2_tiefe)
     inset = ceil(schwenkradius + LUFT_ZUR_AUSSENKANTE)
     hinten = max(inset, hinterachse_m1) if name == 'M1' else inset
     # Die Bodenaufstandspunkte dürfen in jeder Schwenkrichtung um die Ausladung wandern.
@@ -38,8 +44,8 @@ def m1_einzelradlast(masse, schwenkradius, ausladung):
     return masse * min(hinterachse, belastete_seite)
 
 
-def kurve_a(name, inset, hinten, ausladung):
-    b, t, _, _ = MODULE[name]
+def kurve_a(name, inset, hinten, ausladung, m2_tiefe=None):
+    b, t, _, _ = abmessungen(name, m2_tiefe)
     _, wand, _, ziel = next(tests())
     start = (400 if name == 'M1' else 360, 560, 0)
     x_vorn, x_hinten = b / 2 - inset, -b / 2 + hinten
@@ -54,17 +60,40 @@ def kurve_a(name, inset, hinten, ausladung):
 
 
 if __name__ == '__main__':
-    for label, radius, ausladung in [('kompakt', 75, 20), ('mittel', 85, 30), ('groß', 95, 40)]:
-        print(f'\n{label}: Schwenkhülle Radius {radius} mm, Kontaktausladung {ausladung} mm')
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--rolle', type=float, nargs=2, metavar=('SCHWENKRADIUS', 'AUSLADUNG'),
+                        help='beide Maße in mm aus dem Rollen-Datenblatt')
+    parser.add_argument('--m2-tiefe', type=int, choices=range(320, 351), metavar='320–350',
+                        help='Entwurfsalternative für M2, nicht als Fertigungsmaß freigegeben')
+    args = parser.parse_args()
+    if args.rolle and not args.rolle[0] > args.rolle[1] >= 0:
+        parser.error('Der Schwenkradius muss größer als die nichtnegative Ausladung sein.')
+    faelle = [('kompakt', 75, 20), ('mittel', 85, 30), ('groß', 95, 40)]
+    if args.rolle:
+        faelle = [('eigene Eingabe', *args.rolle)]
+    for label, radius, ausladung in faelle:
+        print(f'\n{label}: Schwenkhülle Radius {radius:g} mm, Kontaktausladung {ausladung:g} mm')
+        print(f'M2-Tiefe: {args.m2_tiefe or MODULE["M2"][1]} mm')
         for modul in MODULE:
-            inset, hinten, quer, laengs, hoehe = rollenlage(modul, radius, ausladung)
-            weg_a = kurve_a(modul, inset, hinten, ausladung)
+            try:
+                inset, hinten, quer, laengs, hoehe = rollenlage(modul, radius, ausladung,
+                                                                m2_tiefe=args.m2_tiefe)
+            except ValueError as fehler:
+                print(f'{modul}: {fehler}')
+                continue
+            weg_a = kurve_a(modul, inset, hinten, ausladung, m2_tiefe=args.m2_tiefe)
             lage = 'Rasterweg gefunden' if weg_a is not None else 'kein Rasterweg gefunden'
             print(f'{modul}: Einrückung {inset}/{hinten} mm, '
                   f'Rest quer {quer:.0f} mm / längs {laengs:.0f} mm, '
                   f'Höhenbedarf {hoehe} mm, {lage}')
-        m2_quer = rollenlage('M2', radius, ausladung)[2]
-        print(f'M2-Entwurfsfilter {ZIEL_QUERRESERVE} mm Querreserve:',
-              'erreicht' if m2_quer >= ZIEL_QUERRESERVE else 'nicht erreicht')
-        print(f'M1 bei 120 kg brutto: statische Obergrenze je Rad '
-              f'{m1_einzelradlast(120, radius, ausladung):.1f} kg')
+        try:
+            m2_quer = rollenlage('M2', radius, ausladung, m2_tiefe=args.m2_tiefe)[2]
+            print(f'M2-Entwurfsfilter {ZIEL_QUERRESERVE} mm Querreserve:',
+                  'erreicht' if m2_quer >= ZIEL_QUERRESERVE else 'nicht erreicht')
+        except ValueError:
+            print('M2-Entwurfsfilter nicht erreicht.')
+        try:
+            print(f'M1 bei 120 kg brutto: statische Obergrenze je Rad '
+                  f'{m1_einzelradlast(120, radius, ausladung):.1f} kg')
+        except ValueError:
+            print('M1: keine passende Aufstandsfläche.')

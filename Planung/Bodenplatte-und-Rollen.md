@@ -19,7 +19,7 @@ Der [Vergleich](bodenplattenmodell.py) legt 120 kg als Einzellast auf einen geda
 | **30 mm** | **9,1 kg** | **8,87 N/mm²** | **2,32 mm** |
 | 36 mm | 11,0 kg | 6,16 N/mm² | 1,34 mm |
 
-Bei 30 mm und voller rechnerischer Plattenbreite halbiert sich die Durchbiegung im Modell auf 1,16 mm. Diese Spanne zeigt, warum die tatsächliche Lasteinleitung und nicht nur die Nenndicke geprüft werden muss. Wenn die vorhandene Bodenplatte entfällt, ersetzt die Multiplexplatte bei M1 rund 10,7–13,0 kg Holz für Unterrahmen und Boden. Dann ist die 30-mm-Platte vor Gegenplatten rund 1,5–3,9 kg leichter. Bleibt der bisherige Boden als eigenes Fach bestehen, gibt es gegenüber dem nackten Unterrahmen keine Gewichtsersparnis. Für M2 und M3 wiegen 30-mm-Platten in ihren Außenmaßen rund 3,4 bzw. 7,0 kg.
+Bei 30 mm und voller rechnerischer Plattenbreite halbiert sich die Durchbiegung im Modell auf 1,16 mm. Diese Spanne zeigt, warum die tatsächliche Lasteinleitung und nicht nur die Nenndicke geprüft werden muss. Wenn die vorhandene Bodenplatte entfällt, ersetzt die Multiplexplatte bei M1 rund 10,7–13,0 kg Holz für Unterrahmen und Boden. Dann ist die 30-mm-Platte vor Gegenplatten rund 1,5–3,9 kg leichter. Bleibt der bisherige Boden als eigenes Fach bestehen, gibt es gegenüber dem nackten Unterrahmen keine Gewichtsersparnis. Für M2 und M3 wiegen 30-mm-Platten in ihren Außenmaßen rund 3,6 bzw. 7,0 kg.
 
 ## Anschluss der Rollen und gemeinsame Ausführung
 

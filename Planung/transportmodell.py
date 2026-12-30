@@ -121,7 +121,7 @@ def tests():
 if __name__ == '__main__':
     for name, wand, start, ziel in tests():
         print(name, flush=True)
-        for modul in [(1020, 460), (550, 320), (650, 550)]:
+        for modul in [(1020, 460), (550, 340), (650, 550)]:
             schritte = weg(wand, start, ziel, modul)
             ergebnis = 'kein Rasterweg gefunden' if schritte is None else f'Rasterweg gefunden ({schritte} Schritte)'
             print(f'  {modul[0]} × {modul[1]} mm: {ergebnis}', flush=True)

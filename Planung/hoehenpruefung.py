@@ -6,7 +6,7 @@ from math import ceil, hypot, sqrt
 from transportmodell import PUFFER, tests, weg
 
 # Breite, Tiefe, Gesamthöhe einschließlich Rollen, angenommene Schwerpunkthöhe.
-MODULE = {'M1': (1020, 460, 1700, 900), 'M2': (550, 320, 900, 550),
+MODULE = {'M1': (1020, 460, 1700, 900), 'M2': (550, 340, 900, 550),
           'M3': (650, 550, 1700, 900)}
 STUFE = 60
 RAMPENLAEUFE = (200, 250)

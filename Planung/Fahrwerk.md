@@ -21,7 +21,7 @@ Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der 
 | Modul | Vorn eingerückt | Hinten eingerückt | Seitlich eingerückt, je Seite | Längsradstand × Spurweite |
 |---|---:|---:|---:|---:|
 | M1 | 60 mm | 260 mm | 60 mm | 700 × 340 mm |
-| M2 | 60 mm | 60 mm | 60 mm | 430 × 200 mm |
+| M2 | 60 mm | 60 mm | 60 mm | 430 × 220 mm |
 | M3 | 60 mm | 60 mm | 60 mm | 530 × 430 mm |
 
 Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Vorgesehen ist eine [tragende Multiplex-Bodenplatte mit einheitlichen Rollen](Bodenplatte-und-Rollen.md). Der [Holzunterrahmen für M1](Unterrahmen-M1.md) bleibt eine Rückfalloption. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.

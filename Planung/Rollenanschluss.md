@@ -43,7 +43,7 @@ Der Freiraumtest dreht die Hülle vollständig um die Lenkachse. Er gilt für da
 
 Mit der [Multiplexdicke von 28,1 bis 29,9 mm](Bodenplatte-und-Rollen.md#plattenkandidat-und-zuschnitte) und der 4-mm-Rollenplatte steht eine bündige [ISO-10642-Schraube M8 × 45](https://eshop.boellhoff.de/out/media/pdf/ISO_10642_Stahl_8.8___en.pdf) rechnerisch **10,6 bis 13,4 mm** unter der Rollenplatte vor. Dabei sind ±0,5 mm Schraubenlängentoleranz angesetzt. Bei einer [flachen DIN-985-Mutter](https://eshop.boellhoff.de/out/media/pdf/DIN_985_Stahl_08_gv___de.pdf) mit höchstens 8 mm Höhe verbleiben ohne untere Scheibe rechnerisch mindestens 2,6 mm Überstand. Die durchgehende Ø-17-mm-Hülle aus der Tabelle schöpft am äußeren Schlitzende die geprüfte Höhe aus und kollidiert am inneren Ende. Die [gestufte Prüfung](#m1-muttersitz-und-werkzeugzugang) bildet Mutter und Schraubenende getrennt ab. Die Ø-20-mm-Hülle ist auch als dünne untere Scheibe keine frei schwenkende Standardlösung.
 
-Für die obere Auflage ist die [Senkscheibe N0082, Art.-Nr. 7089294](https://eshop.schrauben-jaeger.de/N0082-Senkscheibe-90-Edelstahl-fuer-M8-7089294.html) ein Maßkandidat für Variante B. Eine bündige 4,5-mm-Tasche lässt mindestens **23,6 mm** Plattendicke darunter. Die projizierte Auflagefläche beträgt für Ø 22/9 mm rund **317 mm²**, gegenüber **137 mm²** für den direkt versenkten Ø-16-mm-Kopf mit 9-mm-Bohrung. Ein 90°-Winkel auf beiden Teilen belegt noch keinen bündigen und vollflächigen Sitz.
+Für die obere Auflage ist die [Senkscheibe N0082, Art.-Nr. 7089294](https://eshop.schrauben-jaeger.de/N0082-Senkscheibe-90-Edelstahl-fuer-M8-7089294.html) ein Maßkandidat für Variante B. Eine bündige 4,5-mm-Tasche lässt mindestens **23,6 mm** Plattendicke darunter. Die projizierte Auflagefläche beträgt für Ø 22/9 mm rund **317 mm²**. Das verlinkte Böllhoff-Datenblatt nennt beim M8-Senkkopf **15,24 bis 17,92 mm Kopfdurchmesser**, 4,37 bis 4,96 mm Kopfhöhe und 90° bis 92° Kegelwinkel. Die oben verwendeten Ø 16 mm sind nur ein Vergleichswert. Der Außenring der Scheibe belegt keinen passenden Sitz: Benötigt werden der tatsächliche Senkungsdurchmesser und das Profil bis zur Durchgangsbohrung. Ohne diese Maße ist weder für die Scheibe noch für die direkte Holzsenkung eine Senktiefe festgelegt.
 
 ## M1: Muttersitz und Werkzeugzugang
 
@@ -60,6 +60,22 @@ Die Stichproben verwenden den Mindestsitzdurchmesser 11,6 mm und den maximalen F
 Für den Werkzeugzugang prüft das Modell einen geraden Ansetzweg von unten mit einer **Ø-18-mm-Prüfhülle**. In der Lieferstellung sind an den äußeren Enden zwei Muttern zugänglich, nach 180° Schwenken die beiden anderen. Die gleichen Zugänge bleiben mit Ø 19 mm im Modell frei. Das ist eine geometrische Vorauswahl für eine schlanke SW13-Nuss. Ein konkretes Werkzeug, der Handraum samt Ratsche und die Zugänglichkeit bei montiertem Korpus sind damit nicht nachgewiesen. Auch bündiger Kopfsitz, Sicherung und Durchziehwiderstand der Holzplatte bleiben offen. M8 × 45 ist weiterhin ein Prüfkandidat, keine Stücklistenspezifikation.
 
 Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step`. Das Skript ermittelt die Bezugshöhe aus den beiden ebenen Unterseiten an den Langlöchern (STEP-Flächen 189 und 190 in Gmsh 4.13.1). Der tiefste Punkt des gesamten Plattenkörpers liegt im zentralen Bereich und ist dafür keine Bezugsebene.
+
+## M1: Untere Scheibe und Schraubenlänge
+
+**Eine untere Scheibe mit Ø 15 mm schwenkt im Liefer-STEP frei und vergrößert die Auflage. Mit keiner der beiden geprüften Schraubenlängen passt sie jedoch über die gesamte Dickenstreuung.** Im Rechenmodell steigt die Auflage mittig am Langloch von rund 29 mm² bei der Mutter allein auf rund **100 mm²** bei einer Scheibe Ø 15/8,4 mm. Das Modell berechnet nur die Fläche im Kontakt zur Rollenplatte. Die Scheibendicke, mögliche Verformung über dem Langloch und die Vorspannung sind damit nicht nachgewiesen.
+
+| Variante mit unterer Prüfscheibe | Befund bei 28,1 bis 29,9 mm Multiplex |
+|---|---|
+| Ø 15 mm und M8 × 45 | Im Liefer-STEP frei. Im ungünstigsten Fall ragen nur 0,8 mm der Schraube hinter der Mutter heraus. |
+| Ø 15 mm und M8 × 50 | Hinter der Mutter bleiben mindestens 5,8 mm. Das Schraubenende kollidiert beim Schwenken. |
+| Ø 16 mm | Die Prüfhülle der Scheibe schneidet den Drehkranz. Ein größerer Auflagering ist damit kein direkter Ersatz. |
+
+Die [CAD-Prüfung mit Scheiben](rollenanschluss_m1.py) setzt 1,4 bis 1,8 mm Scheibendicke, 0,2 mm möglichen Scheibenversatz zusätzlich zum nominellen Schlitzspiel und 4 mm Rollenplattendicke an. Das sind Prüfmaße und keine Zusage über ein bestimmtes Produkt oder dessen Toleranzen. Der Vergleich verlangt 2,5 mm geometrischen Überstand hinter der Mutter, entsprechend zwei M8-Gewindesteigungen. Er trifft keine Aussage zur Zahl vollständig ausgebildeter Gewindegänge am Schraubenende oder zur Funktion des Klemmeinsatzes.
+
+Mit der Ø-15-mm-Prüfscheibe beginnt das aus dem Gewindeziel abgeleitete Fenster bei **12,3 mm Überstand unter der Rollenplatte**. Der geprüfte Zustand bei 13,4 mm ist im Modell noch frei, der bei 14,0 mm kollidiert bereits. Für M8 × 45 und seine angesetzte Längentoleranz liegt das daraus abgeleitete Holzmaß nur bei **28,1 bis 28,2 mm** innerhalb des Nenndickenbereichs. Dieses enge Fenster gilt ohne weitere Einbau- und Fertigungstoleranzen. Die Scheibenlösung bleibt ein Prüfpfad nach Ist-Maßen. Sie ist keine Bestellungsempfehlung. Kopfauflage, Scheibentragfähigkeit und zweite Pedalstellung bleiben offen.
+
+Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step --scheiben`.
 
 ## M3: Kleineres Lochbild und eigener Befestigungssatz
 

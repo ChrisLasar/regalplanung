@@ -12,6 +12,11 @@ SCHLITZ_Y, SCHLITZ_R = 30, 4.5
 MUTTER_R, MUTTER_H = 7.55, 8.0  # SW13, umschließender idealer Sechskant aufgerundet
 BOLZEN_R, BOLZEN_H = 4.0, 13.4
 POSITIONSSPIEL = .5  # nominell Ø8 in 9-mm-Schlitz; keine Fertigungstoleranz
+HOLZDICKE = (28.1, 29.9)
+PLATTENDICKE = 4  # STEP-Nennmaß an der Auflage, ohne Fertigungstoleranz
+LAENGENTOLERANZ = .5  # M8 × 45 und × 50, Böllhoff ISO 10642
+SCHEIBENDICKE = (1.4, 1.8)  # Prüfkorridor um 1,6 mm, keine Produktfreigabe
+GEWINDEZIEL = 2.5  # rechnerischer Filter: zwei Steigungen, kein Nachweis für die Sicherung
 
 
 def schnittlaenge(x, radius, lo, hi):
@@ -20,9 +25,8 @@ def schnittlaenge(x, radius, lo, hi):
     return 2 * e - max(0, min(e, hi) - max(-e, lo))
 
 
-def muttersitz(x, y, schritte=20_000):
-    """Ebene Mindestauflage laut DIN-985-Datenblatt, abzüglich des Langlochs."""
-    aussen, innen = 11.6 / 2, 8.75 / 2
+def ringsitz(x, y, aussen, innen, schritte=20_000):
+    """Auflagefläche einer ebenen Kreisringfläche, abzüglich des Langlochs."""
     dx = 2 * aussen / schritte
     flaeche = 0.
     for i in range(schritte):
@@ -31,6 +35,15 @@ def muttersitz(x, y, schritte=20_000):
         lo, hi = -schlitz_h - y, schlitz_h - y
         flaeche += (schnittlaenge(u, aussen, lo, hi) - schnittlaenge(u, innen, lo, hi)) * dx
     return flaeche
+
+
+def muttersitz(x, y, schritte=20_000):
+    return ringsitz(x, y, 11.6/2, 8.75/2, schritte)
+
+
+def bolzenbereich(laenge):
+    return (laenge - LAENGENTOLERANZ - HOLZDICKE[1] - PLATTENDICKE,
+            laenge + LAENGENTOLERANZ - HOLZDICKE[0] - PLATTENDICKE)
 
 
 class AnschlussCAD:
@@ -80,6 +93,17 @@ class AnschlussCAD:
             ring = self.ring(lo-radius-zugabe, hi+radius+zugabe, oben, unten+zugabe)
             yield name, self.pruefen(ring)
 
+    def mit_scheibe(self, durchmesser, bolzen_bis, x_von=SCHLITZ_INNEN, x_bis=SCHLITZ_AUSSEN):
+        lo = hypot(x_von, SCHLITZ_Y) - POSITIONSSPIEL
+        hi = hypot(x_bis, SCHLITZ_Y) + POSITIONSSPIEL
+        mutter_bis = MUTTER_H + SCHEIBENDICKE[1]
+        schichten = [('Scheibe', 0, SCHEIBENDICKE[1], durchmesser/2 + .2),
+                     ('Mutter', SCHEIBENDICKE[0], mutter_bis, MUTTER_R)]
+        if bolzen_bis > mutter_bis:
+            schichten.append(('Bolzenende', mutter_bis, bolzen_bis, BOLZEN_R))
+        return {name: self.pruefen(self.ring(lo-r, hi+r, oben, unten))
+                for name, oben, unten, r in schichten}
+
     def werkzeug(self, winkel, werkzeug_r=9, ende=115):
         """Axialer Ansetzweg von unten bei fester Rolle und zylindrischer Werkzeughülle."""
         c, s = cos(radians(winkel)), sin(radians(winkel))
@@ -93,12 +117,29 @@ class AnschlussCAD:
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('step_datei')
+    parser.add_argument('--scheiben', action='store_true', help='Vergleicht kompakte untere Scheiben statt der Direktauflage.')
     args = parser.parse_args()
     gmsh.initialize()
     try:
         gmsh.option.setNumber('General.Terminal', 0)
         gmsh.model.add('anschluss-m1')
         cad = AnschlussCAD(args.step_datei)
+        if args.scheiben:
+            for l in (45, 50):
+                kurz, lang = bolzenbereich(l)
+                print(f'M8 × {l}: Bolzenüberstand {kurz:.2f} bis {lang:.2f} mm, mindestens '
+                      f'{kurz - MUTTER_H - SCHEIBENDICKE[1]:.2f} mm hinter der Mutter mit Scheibe '
+                      f'(Vergleichsziel {GEWINDEZIEL:g} mm).')
+                for d in (15, 16):
+                    print(f'  Ø{d} außen, ganzer Schlitz:', cad.mit_scheibe(d, lang))
+            for d in (15, 16):
+                print(f'Ø{d} außen, Fläche längs mittig/quer zentriert: '
+                      f'{ringsitz(39.25, 0, d/2, 8.4/2):.2f} mm²')
+            for stand in (12.3, 13.4, 14.0, 14.5, 15.0):
+                print(f'Ø15 außen, Bolzenende bei {stand:g} mm: ',
+                      cad.mit_scheibe(15, stand),
+                      'äußeres Schlitzende:', cad.mit_scheibe(15, stand, SCHLITZ_AUSSEN, SCHLITZ_AUSSEN))
+            return
         for titel, x0, x1, spiel, zugabe in (
             ('Gesamter Schlitz, 0,5 mm Positionsspiel', SCHLITZ_INNEN, SCHLITZ_AUSSEN, POSITIONSSPIEL, 0),
             ('Gesamter Schlitz, Positionsspiel und zusätzlich 0,5 mm Hüllzugabe',

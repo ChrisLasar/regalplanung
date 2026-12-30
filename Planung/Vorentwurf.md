@@ -13,7 +13,7 @@ Alle Außenmaße in mm, Breite × Tiefe × Höhe. Die Höhe schließt Rollen und
 | M1, Behälterregal | C3, links hinter der vorderen Fläche | 1020 × 460 × 1700 | Behälter quer in ein tief liegendes Fach. Auf C3 bleiben in der Tiefe insgesamt 40 mm außerhalb des Modulrahmens. Zugang von vorne über die freie Fläche C1/C2. Offene Plattenwangen. Tragende Multiplex-Bodenplatte wie bei M3. Auslegungsfall 120 kg brutto im Stand. |
 | M3, Vorratsregal | C4, rechts vom Speicher | 650 × 550 × 1700 | Tieferes Regal mit Bedienung vom Gang. Über C4 ragen weder Rohr noch Wärmepumpengerät in den Stellplatz. Prüfvariante: [vier kompakte Rollen für festen Boden](Rollenmarkt.md#m3-auf-festem-boden). Die Wartungsfläche bleibt bei der Aufstellung zu berücksichtigen. |
 
-Für M1 ist eine lichte Öffnung von **980 × 425 × 455 mm** (Breite × Tiefe × Höhe) das Entwurfsziel. Gegenüber dem Behälter bleiben nominell insgesamt 30 mm in der Breite, 25 mm in der Tiefe und 25 mm in der Höhe. Das ist eine Passmaßprüfung. Die Lage der Griffe, der Auszug vor der Fachöffnung und der Platz für die Hände sind noch nicht überprüft. Versteifungen und Vorderkanten dürfen die lichte Öffnung nicht verkleinern. Die [Fachaufteilung für M1](#m1-korpus-und-zuschnitte) ist als Prüfentwurf bemaßt. Die Fachhöhen von M3 bleiben offen.
+Für M1 ist eine lichte Öffnung von **980 × 425 × 455 mm** (Breite × Tiefe × Höhe) das Entwurfsziel. Gegenüber dem Behälter bleiben nominell insgesamt 30 mm in der Breite, 25 mm in der Tiefe und 25 mm in der Höhe. Das ist eine Passmaßprüfung. Die Lage der Griffe, der Auszug vor der Fachöffnung und der Platz für die Hände sind noch nicht überprüft. Versteifungen und Vorderkanten dürfen die lichte Öffnung nicht verkleinern. Die Fachaufteilungen für [M1](#m1-korpus-und-zuschnitte) und [M3](#m3-korpus-und-zuschnitte) sind als Prüfentwurf bemaßt.
 
 M3 wird bei Wartung der rechten Seite vollständig entfernt. Beide Regale bleiben im geparkten Zustand von vorne erreichbar. Die Parkpositionen müssen den Zugang zu Absperrungen und elektrischen Trennstellen freihalten.
 
@@ -69,6 +69,19 @@ Bei A liegen die 18-mm-Seitenstiele flach in der Seitenebene. Die Seitenriegel v
 Die [Vorprüfung der drei erhöhten Fachböden](korpus_m1.py) setzt vorne und hinten je einen **30 × 60 mm** großen Längsträger mit 60 mm senkrechter Höhe an. Mit 30 kg mittiger Einzellast auf nur einem Träger und seinem Anteil am Eigengewicht ergeben sich **4,25 N/mm²** Biegespannung und **1,16 mm** Durchbiegung bei angenommenen 10 000 N/mm² Elastizitätsmodul. Ein eigener Quercheck mit 30 kg auf einem 100 mm breiten Streifen der 18-mm-Platte ergibt **5,74 N/mm²** und **1,55 mm** bei angenommenen 6000 N/mm². Die wirksame Streifenbreite, die tatsächlichen Materialkennwerte und die Auflageranschlüsse sind nicht bestätigt. Kleinere Kontaktflächen, Verformung der Anschlüsse und die Last beim Verfahren sind nicht abgedeckt. Daraus folgt keine Freigabe für 30 kg je Fachboden.
 
 Die Holzmasse einschließlich Bodenplatte beträgt im Modell **46,27 kg für A** und **56,28 kg für B**, jeweils ohne Rollen und Verbindungsmittel. Damit spart A rund **10 kg** Holzmasse. Die Dichten und Einzelbeiträge stehen im [Rechenmodell](korpus_m1.py) und in der [Zuschnittliste](M1-Zuschnitte.csv). Die 120 kg im Stand schließen Eigengewicht, Fahrwerk und gesamte Beladung ein. Die 30 kg je Fachboden lassen sich daher nicht gleichzeitig für alle Ebenen ausschöpfen.
+
+## M3: Korpus und Zuschnitte
+
+Das [Prüfblatt als PDF](M3-Korpus.pdf) und der [DXF R12](M3-Korpus.dxf) zeigen drei erhöhte Fachböden über der tragenden Bodenplatte. Ihre Oberkanten liegen **690, 1005 und 1320 mm** über dem Boden. Der erste Träger beginnt bei 612 mm und bleibt damit **17 mm über dem Grifffeld**. Ladung auf der Bodenplatte darf den seitlichen Handraum weiterhin nicht verstellen.
+
+| Holzvariante | Erhöhte Fachböden, Breite × Tiefe | Modellierte Holzmasse mit Bodenplatte | Obergrenze für Zuladung bei 80 kg brutto, noch ohne Abzug für Rollen und Beschläge |
+|---|---:|---:|---:|
+| A, Rahmen mit 44-mm-Eckpfosten | 562 × 538 mm | 36,27 kg | 43,73 kg |
+| B, 18-mm-Plattenwangen mit geteilten Füllfeldern | 614 × 538 mm | 47,31 kg | 32,69 kg |
+
+Die [Zuschnittliste](M3-Zuschnitte.csv) enthält rechteckige Holz-Prüfzuschnitte für beide Varianten. A hat seitliche Riegel zwischen den Eckpfosten. Bei B verbinden rechteckige Füllfelder die durchlaufenden Wangenstreifen ober- und unterhalb der Grifföffnung. Beide Varianten sehen Rückwandbänder zur Aussteifung vor. Verbindungen, Zusatzverstärkungen und die Seitenhöhe nach Ist-Dicke der Grundplatte sind noch festzulegen. Die Obergrenzen in der Tabelle sind daher keine zulässigen Zuladungen.
+
+Das [Rechenmodell](korpus_m3.py) legt 30 kg als mittige Einzellast an. Beim stärker beanspruchten Längsträger in B ergeben sich **2,61 N/mm²** Biegespannung und **0,28 mm** Durchbiegung. Der separate Quercheck der 18-mm-Platte ergibt bei 100 mm angenommener Streifenbreite **6,99 N/mm²** und **2,79 mm**. Die Rechnung verwendet dieselben angenommenen Elastizitätsmodule wie für M1. Der Quercheck hängt von der Lastverteilung in der Platte ab. Werkstoffwerte, Auflager und Anschlüsse sind noch zu bestätigen. Die 30 kg je Fach sind keine Freigabe und dürfen nicht mit dem Gesamtbudget im Stand oder der zulässigen Transportmasse gleichgesetzt werden.
 
 ## Tiefer Kraftangriff am Korpus von M3
 

@@ -1,19 +1,25 @@
 # Fahrwerk und Rampenübergang
 
-Für beide Module sind **65 mm Bodenfreiheit in der Ebene** ein erster Entwurfswert. Gemeint ist der Abstand zum tiefsten starren Teil, einschließlich hervorstehender Schrauben, Querträger und Bedienhebel in Fahrstellung. Der Wert ist keine Angabe zur Einbauhöhe der Rolle. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
+Für den Unterboden beider Module gilt **65 mm Bodenfreiheit in der Ebene** als Prüfwert. Er schließt Querträger und hervorstehende Schrauben ein. Tiefer liegende Teile der Rolle brauchen eine eigene Kollisionsprüfung; für M1 begrenzt die Gabel den berechneten Rampenabstand. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
 
 [Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Rollenauswahl mit Schwenkhülle](Rollenauswahl.md) · [Bodengitter und Parkauflagen](Gitterpruefung.md) · [Berechnung als Python-Skript](bodenfreiheit.py)
 
 ## Bodenfreiheit an der kurzen Rampe
 
-Das Modell fährt gerade über einen idealen Übergang mit 60 mm Steigungshöhe. Es prüft starre kreisförmige Räder mit 100 und 125 mm Durchmesser, den jeweiligen Längsradstand und einen ebenen, starren Unterboden. Die Rampenoberfläche stößt ohne Spalt oder zusätzliche Kante bündig an beide Böden. Das Skript prüft die Achsstellungen im Längsraster von 2 mm.
+**250 mm waagerechter Lauf lassen für beide Rollenkandidaten mehr Abstand als 200 mm.** Das Modell setzt den [60-mm-Niveauwechsel an D1](../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) und bündige Rampenanschlüsse ohne Lippen oder Fugen an. Es prüft die vorgesehenen 75-mm-Räder und die [modellabhängigen Lenkachsen und Ausladungen](Rollenauswahl.md#geometrie-der-prüfkandidaten). Die Rollen laufen bereits vor der Rampe in Fahrtrichtung ausgerichtet nach. Die Längsneigung des Körpers ergibt sich aus den beiden Radachsen. Beide Fahrtrichtungen werden mit 0,5 mm Schrittweite geprüft.
 
-| Modul | Kleinste modellierte Bodenfreiheit in der Ebene bei 200 mm Rampenlauf | Bei 250 mm Rampenlauf | Kleinster Abstand zur Rampe bei 65 mm Bodenfreiheit und 250 mm Rampenlauf |
-|---|---:|---:|---:|
-| M1 | 43 mm | 39 mm | rund 27 mm |
-| M3 | 37 mm | 31 mm | rund 34 mm |
+| Modul | Waagerechter Rampenlauf | Mindestabstand für Unterboden bei 65 mm Bodenfreiheit | Mindestabstand Bodenplattenunterseite | Abstand der Rollenbauteile bergauf / bergab |
+|---|---:|---:|---:|---:|
+| M1, Inter-Rollen 510.231 | 200 mm | 25,0 mm | 65,2 mm | 4,9 / 10,9 mm |
+| M1, Inter-Rollen 510.231 | 250 mm | 29,7 mm | 69,9 mm | 8,0 / 13,8 mm |
+| M3, MESO PC4-D75G | 200 mm | 31,3 mm | 103,9 mm | offen |
+| M3, MESO PC4-D75G | 250 mm | 37,4 mm | 109,8 mm | offen |
 
-Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der beiden geprüften Raddurchmesser. Das Ergebnis berücksichtigt weder Kantenlippen noch Verformungen, Rollenlager, Gitterfugen oder Schrägfahrt. Es zeigt vor allem: **Der Übergang auf den höheren Flurboden ist für die Unterseite von M1 der kritische Punkt.** Bei der Rampenauswahl zählt deshalb der tatsächlich bündige Übergang, nicht nur die Nenntiefe.
+Für Unterboden und Bodenplatte steht der jeweils kleinere vertikale Abstand aus beiden Fahrtrichtungen. Bei M1 umschließen achsparallele Quader die Bauteile des [Hersteller-STEP](Rollenmarkt.md#breite-rollen-für-das-offene-gitter). Die Quader ergeben im Modell eine Untergrenze für den Abstand: bergauf begrenzt die Gabel (Körper 36), bergab das Bremsgestänge (Körper 61). Das Rad selbst ist der vorgesehene Kontakt zum Boden. Die Freiraumwerte gelten nur für die gezeigte Pedalstellung und enthalten keine zusätzliche Anschluss-Hardware. Für M3 fehlt die Geometrie der tief liegenden Rollenbauteile; die Abstände der Bodenplatte sagen nichts über deren Freiraum aus.
+
+Die Rechnung erfasst weder die Schwenkbewegung bei einem Richtungswechsel auf der Rampe noch Versatz durch Schrägfahrt. Kantenlippen, Verformung und Stoßlasten bleiben ebenfalls offen. Die **8,0 mm** an der M1-Gabel bei 250 mm Rampenlauf sind daher Modellabstand, keine zulässige Lippe oder Bautoleranz.
+
+Nachrechnen: `python3 Planung/bodenfreiheit.py --m1-step 510.231.step`. Mit `--kandidaten` läuft die Unterboden- und Bodenplattenrechnung ohne STEP-Datei. Der Skriptlauf ohne Optionen vergleicht die vereinfachte Achslage mit 100 und 125 mm Raddurchmesser.
 
 ## Radaufstandspunkte und Unterkonstruktion
 
@@ -22,7 +28,7 @@ Für Minimum und verbleibenden Abstand steht jeweils der ungünstigere Wert der 
 | M1 | 60 mm | 260 mm | 60 mm | 700 × 340 mm |
 | M3 | 60 mm | 60 mm | 60 mm | 530 × 430 mm |
 
-Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Vorgesehen ist eine [tragende Multiplex-Bodenplatte mit einheitlichen Rollen](Bodenplatte-und-Rollen.md). Der [Holzunterrahmen für M1](Unterrahmen-M1.md) bleibt eine Rückfalloption. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.
+Vorn und hinten beziehen sich auf die Fahrt aus der Waschküche bergauf. Die Maße bezeichnen **die Punkte am Boden**, nicht die Bohrungen der Montageplatten. Bei einer Lenkrolle wandert der Aufstandspunkt beim Schwenken. Vorgesehen ist eine [tragende Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) mit rollenspezifischem Anschluss. Der [Holzunterrahmen für M1](Unterrahmen-M1.md) bleibt eine Rückfalloption. Die 260 mm vom hinteren Ende erzeugen einen Überhang; dort gehört keine schwere Beladung hin. Die Einrückung wird erst nach Wahl des Rollenmodells mit dessen tatsächlicher Geometrie umgesetzt.
 
 Bei M1 lassen zwei jeweils 44 mm breite Vorderpfosten nur 932 mm von 1020 mm übrig. Das reicht nicht für den großen Behälter. Daher bekommt M1 im Rahmenentwurf seitliche, schmale Plattenwangen am Fach statt dieser beiden Vorderpfosten. Mit 18 mm je Seite stehen rechnerisch 984 mm lichte Breite zur Verfügung. Querträger und Aussteifung bleiben außerhalb der geplanten Fachöffnung.
 
@@ -30,7 +36,7 @@ Bei M1 lassen zwei jeweils 44 mm breite Vorderpfosten nur 932 mm von 1020 mm üb
 
 | Position | Für die Auswahl maßgeblich | Menge |
 |---|---|---:|
-| Rollen | Lastangabe für den tatsächlichen dynamischen Einsatz, Plattenmaß, Einbauhöhe, Schwenkausladung und Radbreite beim Übergang über Fugen. Die Bremse darf den Modulgrundriss und die angesetzte Bodenfreiheit nicht verletzen. | 4 je Modul |
+| Rollen | Lastangabe für den tatsächlichen dynamischen Einsatz, Plattenmaß, Einbauhöhe, Schwenkausladung und Radbreite beim Übergang über Fugen. Die Bremse muss innerhalb des Modulgrundrisses bleiben. Ihr Abstand zur Rampe wird separat geprüft. | 4 je Modul |
 | Feststeller | Als Parkbremse für Rad und Schwenkbewegung, soweit vom Rollenhersteller dafür vorgesehen. Feststeller ersetzen keine Kontrolle während der Rampenfahrt. | Mindestens 2 je Modul im Entwurf |
 | Rollenbefestigung | Montage auf lastabtragenden Rahmenteilen oder verstärkten Platten nach Herstellerangaben. Die Bohrlage folgt der Aufstandsskizze erst nach Abgleich der Schwenkgeometrie. | 4 Befestigungsstellen je Modul |
 | Rampe | 250 mm waagerechter Lauf bevorzugt, sofern der Platz reicht. Bündig aufliegender, gegen Verrutschen gesicherter Übergang. Herstellerangaben zu Steigung, punktförmiger Rollenlast und zur Gesamtlast beachten. | 1 |
@@ -47,7 +53,7 @@ Für M1 wird ein **offener, ausgesteifter Leichtbau** weiterverfolgt. Die frühe
 | Horizontale Platten | Eine 18-mm-Platte im unteren Bereich und drei 15-mm-Platten. Fachböden werden separat über Querträger bzw. Unterzüge bemessen. Eine Dicke von 15 mm ergibt allein keine Freigabe für 30 kg Fachlast. |
 | Rückseite und Fahrgestell | Aussteifung anstelle einer Vollrückwand, lastabtragender Unterrahmen und Rollen. Für Träger, Aussteifung, Rollen und Verbindungen sind zusammen 9–13 kg angesetzt. |
 
-Die Gewichte für einen Aufbau mit Holzunterrahmen dienen nur als Vergleich. Für den vorgesehenen Aufbau wird das Eigengewicht neu ermittelt, sobald Platte, Aussteifung und einheitliche Rollen ausgewählt sind. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße.
+Die Gewichte für einen Aufbau mit Holzunterrahmen dienen nur als Vergleich. Für den vorgesehenen Aufbau wird das Eigengewicht neu ermittelt, sobald Platte, Aussteifung und Rollensatz feststehen. Die Ausschnitte aus der Volumenrechnung sind keine Fertigungsmaße.
 
 Das Fach für den Behälter bleibt unten. Die angestrebten 30 kg je Fachboden gelten unabhängig von der Bruttolast. Eine höhere Bruttolast erhöht weder diese Fachlast noch die zulässige Masse beim Verfahren.
 

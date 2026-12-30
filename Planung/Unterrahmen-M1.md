@@ -22,7 +22,7 @@ Die Liste dient der Material- und Gewichtsplanung. Sie ist **keine Zuschnitt- od
 | Innere Querbinder | 2 | 295 × 45 × 90 mm | Zwischen den unverbreiterten Längsträgern. |
 | Unterzüge am Behälterboden | 2 | 984 × 30 × 45 mm | Unter der Fachplatte, außerhalb der lichten Öffnung. |
 
-Die 93 mm sind die **Holzbreite**, kein zulässiges maximales Lochbild. Für die Verbindung ist zu prüfen, ob alle Schrauben oder Durchgangsbolzen mit den erforderlichen Randabständen in lastabtragendem Holz liegen. Das Rollen-Datenblatt muss zur Einbausituation passen. Schwenkraum, Bremshebel und die 65 mm Bodenfreiheit gelten auch nach der Montage. Beim unteren Fach darf kein Unterzug die Höhe der lichten Öffnung von 455 mm verringern.
+Die 93 mm sind die **Holzbreite**, kein zulässiges maximales Lochbild. Für die Verbindung ist zu prüfen, ob alle Schrauben oder Durchgangsbolzen mit den erforderlichen Randabständen in lastabtragendem Holz liegen. Das Rollen-Datenblatt muss zur Einbausituation passen. Nach der Montage bleiben Schwenkraum und Bremshebel separat zu prüfen. Für Unterrahmen und Befestigung gilt der [Prüfwert für die Bodenfreiheit](Fahrwerk.md#bodenfreiheit-an-der-kurzen-rampe). Beim unteren Fach darf kein Unterzug die Höhe der lichten Öffnung von 455 mm verringern.
 
 ## Was die Balkenrechnung zeigt
 

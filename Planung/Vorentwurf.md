@@ -45,7 +45,7 @@ Im Höhenbedarf stecken konservativ 60 mm Zuschlag für den Niveauwechsel und 30
 
 Die Rechnung für gerade Fahrt nimmt bei beiden Regalen Schwerpunktlagen bis 900 mm Höhe und bis zu 40 mm außermittig an. Seitlich und vorn sind 60 mm Einrückung bis zum Radaufstandspunkt angesetzt. An der Hinterkante gilt bei M1 die oben gezeigte Prüfvariante, bei M3 ebenfalls 60 mm. Damit ergeben sich im vereinfachten Modell rund 130 mm Abstand zur nächsten Kippkante bei M1 und 123 mm bei M3. Für die einzelnen Rollenkandidaten gelten die Ergebnisse des [Modells mit wandernden Radaufstandspunkten](Rollenauswahl.md#geometrie-der-prüfkandidaten).
 
-Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kurze Rampe stellt höhere Anforderungen an die Beherrschbarkeit beim Schieben, Bremsen und Überfahren der Kanten. Bodenfreiheit, Rampenbefestigung, ausreichende Tragfähigkeit und die tatsächliche Radaufstandsfläche bei geschwenkten Rollen bleiben zu prüfen. Die Modellwerte sind keine Freigabe für einen beladenen Transport. Falls beide Längen passen, ist 250 mm gegenüber 200 mm die weniger steile Variante.
+Diese Zahlen gelten nur für eine ruhende Last bei Kontakt aller Räder. Die kurze Rampe stellt höhere Anforderungen an die Beherrschbarkeit beim Schieben, Bremsen und Überfahren der Kanten. Die [Bodenfreiheitsrechnung mit den Rollenkandidaten](Fahrwerk.md#bodenfreiheit-an-der-kurzen-rampe) spricht für 250 mm waagerechten Lauf, sofern die Rampe bündig angeschlossen werden kann. Die Freiräume bei Schrägfahrt, die Rampenbefestigung, die Tragfähigkeit und die tatsächliche Radauflage bleiben zu prüfen. Die Modellwerte sind keine Freigabe für einen beladenen Transport.
 
 ## Zwei Holzvarianten und Kostenrahmen
 

@@ -4,7 +4,7 @@
 
 ## Maschen und Rohröffnungen
 
-Das [Aufmaß G01 bis G04](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) nennt 33 mm lichte Maschenöffnung. Die Rohröffnungen sind deutlich größer. Die Stellplatzskizze zeigt das Gitter links vom Speicher. Die genauen Radbahnen und Aufstandspunkte relativ zu den Öffnungen sind noch nicht festgelegt.
+Das [Aufmaß G01 bis G04](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) nennt 33 mm lichte Maschenöffnung. Die Rohröffnungen sind deutlich größer. Die Stellplatzskizze zeigt das Gitter links vom Speicher. Die bemaßte Draufsicht und der erste Vergleich mit den Radbahnen stehen unter [Regalpositionen und Radbahnen](#regalpositionen-und-radbahnen).
 
 Der Raddurchmesser ist für die Überfahrt maßgeblich, nicht der Schwenkradius der Lenkrolle. Im Querschnitt fällt der Mittelpunkt eines starren Rads über einem Spalt um `R − √(R² − (Spalt/2)²)` ab. Dabei ist `R` der halbe Raddurchmesser. Für den Vergleich wird eine quadratische Masche angenommen. Deren Diagonale ist knapp 47 mm. Das Ergebnis beschreibt ein einzelnes Rad zwischen zwei starren Kanten, keinen getesteten Gitterübergang.
 
@@ -30,6 +30,14 @@ Im Modell für M1 kann bei 120 kg Bruttolast statisch ein einzelner Rollenbock r
 4. **Parkstellung gesondert beurteilen.** Beim Abstellen müssen die Laufflächen auch beim Schwenken auf mehreren Stegen oder auf festem Boden ausreichend aufliegen. Eine geeignete Lauffläche und zulässige Radlast für längeren Stillstand sind anhand der Produktdaten zu prüfen. Die derzeitige Annahme zur Tragkraft des Gitters ersetzt diese Prüfung nicht.
 
 Das Aufmaß möglicher Brückenauflager entfällt. Solange kein Modell mit geeigneter Lauffläche, Schwenkhülle und passenden Betriebsbedingungen vorliegt, bleibt die Rollenbestellung für die Gitterpositionen offen.
+
+## Regalpositionen und Radbahnen
+
+Die [bemaßte Draufsicht](../Messpunkte/Gitter-Aufmass.svg) trägt das [Aufmaß G04](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) mit x nach links und y vom Gang weg auf. P2 wird als hintere rechte Ecke der vollständig im Gitter liegenden Öffnung gelesen. Die daraus folgenden Ausschnittrechtecke sind P1: x = 390 bis 540 mm, y = 800 bis 1000 mm; P2: x = 270 bis 370 mm, y = 670 bis 800 mm.
+
+M2 überdeckt am Stellplatz einen Teil von P2 mit dem Bodenplattenumriss. Die Achsen liegen bei x = 52/458 mm und y = 432/628 mm. Die nächstgelegene Achse bei (458, 628) liegt 88 mm seitlich und 42 mm vor der nächstgelegenen Ecke von P2. Der direkte Abstand beträgt rund **97,5 mm**. Mit der 67-mm-Schwenkhülle bleiben damit rund **30,5 mm** geometrischer Abstand am Stellplatz. Bei gerader Verschiebung in Richtung Gang ohne Drehung oder Seitenversatz wächst der Abstand zu beiden Öffnungen. Die Öffnungsprüfung sagt nichts über oberhalb des Gitters liegende Rohre, die Abstützung auf den Maschen oder die weitere Route nach der Ausfahrt aus dem Stellbereich aus.
+
+M1 beginnt bei x = 780 mm. Sein Umriss liegt in x mindestens **240 mm** von beiden Öffnungen entfernt. Dieser Abstand bleibt bei gerader Verschiebung zum Gang ohne Drehung erhalten. Der Regalumriss reicht **300 mm links und 210 mm hinten über die Gitterfläche hinaus**. Laut [Kontrolle vor Ort](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) ist dort genug Platz, und der Boden ist an den vorgesehenen Radstellen eben. Die tatsächlichen Rollenlagen und der Übergang vom Gitter auf den angrenzenden Boden bleiben separat zu prüfen.
 
 ## Schwenkraum und tatsächliche Radbahnen
 

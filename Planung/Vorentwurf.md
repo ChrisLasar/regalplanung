@@ -2,7 +2,7 @@
 
 Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Stellfläche **C3** auf. Das schmale Modul **M2** steht seitlich auf der vorderen Fläche. Der Bereich direkt vor M1 bleibt frei, damit der Behälter vom Gang aus erreichbar ist. **M3** nutzt den Platz rechts vom Wasserspeicher. Der Vorentwurf legt Außenmaße für die weitere Prüfung fest. Er ist keine Baufreigabe.
 
-[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte und gemeinsame Rollen](Bodenplatte-und-Rollen.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
+[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
 
 ## Aufteilung und Außenmaße
 

@@ -2,7 +2,7 @@
 
 Für alle drei Module sind **65 mm Bodenfreiheit in der Ebene** ein erster Entwurfswert. Gemeint ist der Abstand zum tiefsten starren Teil, einschließlich hervorstehender Schrauben, Querträger und Bedienhebel in Fahrstellung. Der Wert ist keine Angabe zur Einbauhöhe der Rolle. Der [Vorentwurf](Vorentwurf.md) behält seine Außenmaße einschließlich Rollen bei.
 
-[Rollenpositionen als Skizze](Rollenpositionen.svg) · [Berechnung als Python-Skript](bodenfreiheit.py)
+[Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Rollenauswahl mit Schwenkhülle](Rollenauswahl.md) · [Berechnung als Python-Skript](bodenfreiheit.py)
 
 ## Bodenfreiheit an der kurzen Rampe
 

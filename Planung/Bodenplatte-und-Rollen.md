@@ -1,8 +1,8 @@
 # Multiplex-Bodenplatte und gemeinsame Rollen
 
-Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und lastverteilenden Gegenplatten** ist der vorgesehene Standardaufbau für alle drei Module. Die Platte ersetzt den separaten Unterrahmen und bildet zugleich den Boden des Regals. **30 mm** sind das Prüfmaß, keine freigegebene Materialdicke. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Ein separater Unterrahmen bleibt eine Rückfalloption, falls die Platte oder der Rollenanschluss nicht ausreichen.
+Eine **durchgehende Multiplex-Bodenplatte mit durchgeschraubten Rollen und planer Oberseite** ist der vorgesehene Standardaufbau für alle drei Module. Die Platte ersetzt den separaten Unterrahmen und bildet zugleich den Boden des Regals. **30 mm** sind das Prüfmaß, keine freigegebene Materialdicke. Beim schwersten Modul M1 bleibt der Auslegungsfall 120 kg brutto im Stand. Ein separater Unterrahmen bleibt eine Rückfalloption, falls die Platte oder der Rollenanschluss nicht ausreichen.
 
-[Einbausituation und Rollenspur](Rollenpositionen.svg) · [Bisheriger Unterrahmen](Unterrahmen-M1.md) · [Plattenvergleich als Python-Skript](bodenplattenmodell.py)
+[Rollenauswahl mit Schwenkprüfung und Stückliste](Rollenauswahl.md) · [Radaufstandspunkte des ersten Modells](Rollenpositionen.svg) · [Bisheriger Unterrahmen](Unterrahmen-M1.md) · [Plattenvergleich als Python-Skript](bodenplattenmodell.py)
 
 ## Warum bisher ein Unterrahmen vorgesehen war
 
@@ -23,15 +23,22 @@ Bei 30 mm und voller rechnerischer Plattenbreite halbiert sich die Durchbiegung 
 
 ## Anschluss der Rollen und gemeinsame Ausführung
 
-Die Rollenplatten sollen unten flächig aufliegen und mit Durchgangsschrauben und Gegenplatten befestigt werden. Der konkrete Anschluss ist für Punktlast, Kippmoment durch die Schwenkausladung sowie Loch- und Randabstände zu prüfen. Kurze Schrauben allein in der Holzplatte sind für diesen Prüfaufbau nicht vorgesehen. Die Befestigung muss außerhalb der lichten Behälteröffnung bleiben. Seitenwangen und eine separate Aussteifung stabilisieren den hohen Aufbau. Eine steife Bodenplatte ersetzt diese Aussteifung nicht.
+Die Rollenplatten liegen unten flächig an. Sie verteilen die senkrechte Drucklast bereits über ihre Auflagefläche. Eine Gegenplatte oben ist deshalb **nicht grundsätzlich nötig**. Ob sie entfallen kann, hängt davon ab, wie die Befestigung Zug, Schub und das Kippmoment der Rolle in die Multiplexplatte überträgt. Beim statischen M1-Vergleich entsprechen 84 kg Radlast und 20 mm Ausladung etwa 16,5 Nm aus der senkrechten Kraft allein. Bremsen und Stöße sind darin nicht erfasst.
 
-**Beschaffungsziel sind zwölf Rollen desselben Modells** mit gleichem Durchmesser, gleicher Einbauhöhe und gleichem Lochbild, auch wenn die Rollen an jedem Modul an anderen Positionen sitzen. M1 bestimmt die Lastanforderung: Der [statische Vergleich](Fahrwerk.md#radlast-und-rampenlast-bei-120-kg) ergibt rund 74 kg an einem einzelnen Rad. Stöße und zeitweise abhebende Räder sind darin nicht enthalten. Der erste Filter für ein Datenblatt ist deshalb eine dynamische Tragfähigkeit von mindestens **100 kg je Rolle** unter den vorgesehenen Einsatzbedingungen. Das ist ein Suchwert, keine Einsatzfreigabe für die Rampe. Parkfeststeller ersetzen keine Kontrolle beim Verfahren.
+| Aufbau, jeweils mit planer Oberseite | Einsatz |
+|---|---|
+| Bündige Senkkopf-Durchgangsschrauben von oben, Sicherung unten. | Bevorzugter, einfacher Aufbau. Ohne Gegenplatte nur, wenn Senkkopfauflage, verbleibende Plattendicke, Randabstände und Anschlusslasten dafür ausreichen. Die Muttern dürfen Rollen und Feststeller nicht behindern. |
+| Senkkopf-Durchgangsschrauben mit bündig eingelassenen Senkscheiben oder einer lokalen Gegenplatte. | Rückfalloption, falls die Schraubenköpfe allein zu wenig Auflage haben. Der Sitz muss plan sein. Die Vertiefung darf die Platte nicht unzulässig schwächen. |
+
+Der [Anschlussvergleich mit Schnittskizze](Rollenanschluss.md) zeigt, wie sich Lochbild, Kopfdurchmesser und Senkscheiben auswirken. Bei der Anschlussprüfung zählen besonders das Durchziehen der Köpfe, die Lochleibung und mögliches Spalten an den Plattenrändern. Die genaue Schraubengröße und Senkung folgen erst aus dem Lochbild der Rolle und der Plattenqualität. Kurze Holzschrauben oder Gewindeeinsätze nur von unten sind für diesen Lastfall nicht der vorgesehene Ersatz. Die Befestigung liegt außerhalb der lichten Behälteröffnung. Seitenwangen und eine separate Aussteifung stabilisieren den hohen Aufbau.
+
+**Beschaffungsziel sind zwölf Rollen desselben Modells** mit gleichem Durchmesser, gleicher Einbauhöhe und gleichem Lochbild, auch wenn die Rollen an jedem Modul an anderen Positionen sitzen. M1 bestimmt die Lastanforderung: Die [erweiterte Rollenauswahl](Rollenauswahl.md#warum-m2-die-rollengröße-begrenzt) berücksichtigt die wandernden Radaufstandspunkte und ergibt statisch bis zu rund 84 kg an einem Rad. Stöße und zeitweise abhebende Räder sind darin nicht enthalten. Der erste Filter für ein Datenblatt ist deshalb eine dynamische Tragfähigkeit von mindestens **100 kg je Rolle** unter den vorgesehenen Einsatzbedingungen. Das ist ein Suchwert, keine Einsatzfreigabe für die Rampe. Parkfeststeller ersetzen keine Kontrolle beim Verfahren.
 
 M2 bestimmt voraussichtlich den verfügbaren Schwenkraum. Bei einer Lenkachse 60 mm von der Seitenkante sind höchstens 60 mm Schwenkradius innerhalb dieser Kante verfügbar. Bei einem Rad mit 125 mm Durchmesser ist schon der Radradius mit 62,5 mm größer. Ein 100-mm-Rad ist deshalb der erste Kandidat für alle Module. Auch dafür ist die tatsächliche Schwenkhülle einschließlich Ausladung, Radbreite und Bremspedal aus dem Datenblatt einzutragen. Passt sie nicht, sind die Montageposition oder der zulässige Gesamtumriss zu ändern. Die Radaufstandspunkte, die Kipprechnung und der Fahrweg müssen danach zur neuen Anordnung passen.
 
 ## Gemeinsamer Aufbau
 
-Für jedes Modul ist ein rechteckiger Plattenzuschnitt vorgesehen. Eine gemeinsame Bohrschablone gibt das Lochbild der Rollenplatten vor. Nur ihre Position auf der Grundplatte unterscheidet sich zwischen den Modulen. Rollen, Gegenplatten und Befestigungssätze sollen in allen drei Modulen gleich sein.
+Für jedes Modul ist ein rechteckiger Plattenzuschnitt vorgesehen. Eine gemeinsame Bohrschablone gibt das Lochbild der Rollenplatten vor. Nur ihre Position auf der Grundplatte unterscheidet sich zwischen den Modulen. Rollen und Befestigungssätze sollen in allen drei Modulen gleich sein. Senkscheiben oder eingelassene Gegenplatten kommen nur hinzu, wenn die Anschlussprüfung sie erfordert.
 
 Montiere das Fahrwerk bei noch freier Oberseite der Grundplatte. Setze danach Seiten, Fachböden und Aussteifung darauf. Beim Aufbau sind gerade Zuschnitte und wiederholbare Verbindungen zu bevorzugen. Ausfräsungen und zusätzliche Holzbauteile gehören nur dann in den Plan, wenn sie für Passform, Gewicht oder Tragfähigkeit nötig sind.
 

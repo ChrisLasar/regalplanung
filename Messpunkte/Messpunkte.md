@@ -18,7 +18,7 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Lastreserve | Brutto bedeutet Regal einschließlich Beladung. Für M1 werden 80 kg als bisheriger Ansatz und 120 kg als neuer Auslegungsfall verglichen. Für M2 und M3 bleiben 80 kg der vorläufige Ansatz. Die zulässige Last beim Verfahren ist gesondert zu prüfen. |
 | Fachausführung | Offene Fächer mit festen Fachhöhen, ohne Schlösser und ohne Auffangwannen. |
 | Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. |
-| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell an allen Regalen. M1 bestimmt die Lastanforderung; die Rollen müssen auch bei M2 innerhalb des verfügbaren Schwenkraums bleiben. |
+| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell an allen Regalen. M1 bestimmt die Lastanforderung; die Rollen müssen auch bei M2 innerhalb des verfügbaren Schwenkraums bleiben. Die Oberseite der Multiplex-Bodenplatte bleibt plan, ohne aufstehende Schraubenköpfe oder Gegenplatten. |
 | Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
 | Prüfung und Termin | Rechnerische Transportprüfung ohne praktische Testfahrt und ohne externe Gegenprüfung. Kein Fertigstellungstermin. |
 | Planformat | PDF plus DXF in einer alten kompatiblen Version. LibreCAD als kostenloser macOS-Viewer. |

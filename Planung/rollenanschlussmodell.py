@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Vergleich von Lochbildern und bündigen Auflagen, ohne Verbindungsnachweis."""
+
+from argparse import ArgumentParser
+from math import hypot, pi
+
+from lastmodell import G
+from rollencheck import m1_einzelradlast
+
+
+def anschluss(last, quot, hoehe, hebel, raster_x, raster_y):
+    """Vier gleich steife Bolzen, vereinfachte Lastverteilung ohne Hebelwirkung der Platte."""
+    querkraft = last * quot
+    kippmoment = last * hebel + querkraft * hoehe
+    drehmoment = querkraft * hebel
+    eckradius = hypot(raster_x, raster_y) / 2
+    zug = kippmoment * hypot(1 / raster_x, 1 / raster_y) / 2
+    schub = querkraft / 4 + drehmoment / (4 * eckradius)
+    return kippmoment, zug, schub
+
+
+def ringflaeche(aussen, loch):
+    return pi / 4 * (aussen ** 2 - loch ** 2)
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--lochbild', type=float, nargs=2, default=(60, 50), metavar=('X', 'Y'))
+    parser.add_argument('--rollenhoehe', type=float, default=130, help='mm, nur Beispielwert')
+    parser.add_argument('--achsversatz', type=float, default=0,
+                        help='Abstand der Lenkachse zur Mitte des Lochbilds in mm')
+    parser.add_argument('--kopf', type=float, default=16, help='angenommener Kopfdurchmesser in mm')
+    parser.add_argument('--loch', type=float, default=9, help='angenommener Bohrungsdurchmesser in mm')
+    parser.add_argument('--senkscheibe', type=float, default=24, help='Außendurchmesser in mm')
+    args = parser.parse_args()
+    if min(*args.lochbild, args.rollenhoehe, args.loch) <= 0 or args.achsversatz < 0:
+        parser.error('Lochabstände, Höhe und Lochdurchmesser müssen positiv sein.')
+    if not args.senkscheibe > args.kopf > args.loch:
+        parser.error('Der Scheibendurchmesser muss größer als Kopf und Bohrloch sein.')
+
+    vertikal = m1_einzelradlast(120, 75, 20) * G
+    # 20 mm Kontaktausladung der kompakten Rolle zuzüglich Versatz zum Lochbild.
+    hebel = 20 + args.achsversatz
+    kopf = ringflaeche(args.kopf, args.loch)
+    scheibe = ringflaeche(args.senkscheibe, args.loch)
+    print(f'M1: {vertikal:.0f} N Modell-Radlast, Lochbild {args.lochbild[0]:g} × {args.lochbild[1]:g} mm')
+    print(f'Projizierte Kontaktflächen: Kopf {kopf:.0f} mm² / Scheibe {scheibe:.0f} mm²')
+    for quot in (0, .3, .5):
+        moment, zug, schub = anschluss(vertikal, quot, args.rollenhoehe, hebel, *args.lochbild)
+        print(f'Querlast {quot:.0%}: {moment/1000:.1f} Nm, '
+              f'{zug:.0f} N Bolzenzug, {schub:.0f} N Bolzenschub, '
+              f'Flächenvergleich {zug/kopf:.2f} / {zug/scheibe:.2f} N/mm²')
+    print('Modellwerte ohne Normnachweis, Pressungsverteilung, Stoß oder Produktfreigabe.')
+
+
+if __name__ == '__main__':
+    main()

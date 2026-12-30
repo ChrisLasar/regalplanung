@@ -39,7 +39,7 @@ Für die erste Kurve bleibt **M1 der kritische Fall**. Mit den hinteren Radaufst
 | M1 mit eingerückten hinteren Rädern | 700 mm | 1872 mm | Rasterweg gefunden |
 | M3 | 530 mm | 1853 mm | Rasterweg gefunden |
 
-Im Höhenbedarf stecken konservativ 60 mm Zuschlag für den Niveauwechsel und 30 mm Planungsreserve. Die erfassten 1965 mm gelten an **D3**, nicht als bestätigte Höhe an **D1**. Falls M1 entgegen der Modellannahme die volle Rampenneigung annimmt, steigt der rechnerische Bedarf auf 2005 mm bei 250 mm Rampenlauf bzw. 2040 mm bei 200 mm. Dieser Vergleich ist kein Ergebnis für eine Kurvenfahrt auf der Rampe.
+Im Höhenbedarf stecken konservativ 60 mm Zuschlag für den Niveauwechsel und 30 mm Planungsreserve. Die erfassten 1965 mm gelten an **D3**, nicht als bestätigte Höhe an **D1**. Falls M1 entgegen der Modellannahme die volle Rampenneigung annimmt, steigt der rechnerische Bedarf auf 2005 mm bei 250 mm Rampenlauf bzw. 2040 mm bei 200 mm. Dieser Vergleich ist kein Ergebnis für eine Kurvenfahrt auf der Rampe. Die [Lasten auf der Rampe und ihrer Sicherung](Fahrwerk.md#lasten-auf-der-rampe-und-sicherung-an-d1) sind getrennt von der Haltekraft am Regal zu prüfen.
 
 ### Statische Kipprechnung und offene Prüfungen
 
@@ -124,7 +124,28 @@ Bei M1 bleibt die nominale Behälteröffnung unverändert, bei M3 liegen die tie
 
 Bei 311 N Auflagerreaktion und voller rechnerischer Auflage von 30 × 24 mm beträgt die mittlere Pressung **0,43 N/mm²**. In einem einfachen Anschlussmodell mit zwei übereinanderliegenden Schrauben im Abstand von 32 mm entfallen bei gleichmäßigem Schubanteil je rund **156 N** auf beide Schrauben. Die obere Befestigung wird durch den Vorsprung zusätzlich auf Zug beansprucht: rechnerisch **117 N** bei mittiger Klotzauflage oder **233 N**, wenn die Kraft an der Außenkante angreift. Das Modell setzt für den Zug und die Gegenpressung einen Hebelarm von 32 mm an. Ein kleinerer tatsächlicher Hebelarm oder ungleiche Schraubensteifigkeiten können die Beanspruchung erhöhen. Der Vergleich ist kein Bohrbild, kein Nachweis für das Holz und keine Angabe einer zulässigen Schraubenlast.
 
-Für die weitere Auswahl sind zwei Anschlussfälle getrennt zu prüfen: Schrauben in den **44-mm-Massivholzpfosten von M3 A** und Verbindungen durch die **18-mm-Sperrholzteile** der übrigen Varianten. Aus dem Massivholzfall darf keine Tragfähigkeit für die dünnen Plattenteile abgeleitet werden. In beiden Fällen müssen die Träger zusätzlich gegen Abheben und Verschieben gesichert sein. Wenn die örtlich geringere Fachhöhe nicht ausreicht, bleibt ein flacher Metallauflageranschluss als eigener Vergleich offen. Für keinen Anschluss sind Bohrung oder Bestellung freigegeben.
+Für die weitere Auswahl sind zwei Anschlussfälle getrennt zu prüfen: Schrauben in den **44-mm-Massivholzpfosten von M3 A** und Verbindungen durch die **18-mm-Sperrholzteile** der übrigen Varianten. Aus dem Massivholzfall darf keine Tragfähigkeit für die dünnen Plattenteile abgeleitet werden. In beiden Fällen müssen die Träger zusätzlich gegen Abheben und Verschieben gesichert sein. Wenn die örtlich geringere Fachhöhe nicht ausreicht, bietet der [flache Stahlwinkel](#prüfvariante-mit-flachem-stahlwinkel) mehr Platz. Für keinen Anschluss sind Bohrung oder Bestellung freigegeben.
+
+### Prüfvariante mit flachem Stahlwinkel
+
+**Ein flacher Winkel gewinnt gegenüber den Holzklötzen örtlich 69 mm Höhe in den Fächern 1 und 2 zurück.** Dafür zieht seine Befestigung stärker an der Seitenwand. Der [Rechenvergleich](korpusanschluss.py) setzt einen Winkel ohne Versteifungsrippe mit **45 mm aufstehendem Schenkel, 30 mm Auflagerschenkel, 30 mm Breite und 4 mm Dicke** an. Das ist eine Prüfgeometrie, kein ausgewähltes Kaufteil. Der aufstehende Schenkel liegt zwischen Trägerende und Seitenwand, nicht im Raum unter dem Träger.
+
+Eine 10-mm-Fuge je Trägerende lässt neben dem 4-mm-Winkelschenkel nominal 6 mm Raum für die innere Befestigung und den Biegeradius. Beide müssen in der Fuge bleiben, damit der Träger vollständig aufsitzt. Von den 30 mm Auflagertiefe greifen nominal 20 mm unter den Träger. Der Winkel wird vor dem Aufsetzen des Trägers an der Seitenwand befestigt. Eine eigene Sicherung hält den Träger gegen Abheben und Verschieben. Einschließlich dieser Sicherung dürfen Winkel und Befestigung unten zusammen höchstens **8 mm** auftragen. Bei 4 mm Stahl bleiben dafür 4 mm unter dem Auflagerschenkel. Die Oberseite des Fachbodens bleibt frei.
+
+| Nennmaß der Winkelvariante | M1 A/B | M3 A | M3 B |
+|---|---:|---:|---:|
+| Trägerlänge mit Endfugen | 964 mm | 542 mm | 594 mm |
+| Fachoberkanten ab Bodenplatte (M1) bzw. ebenem Boden (M3) | 546 / 875 / 1204 mm | 698 / 1010 / 1322 mm | 698 / 1010 / 1322 mm |
+| Freie Höhe über Fachboden 1 und 2 bis zum nächsten Träger | je 251 mm | je 234 mm | je 234 mm |
+| Freie Höhe über Fachboden 1 und 2 örtlich bis zum nächsten Beschlag | je 243 mm | je 226 mm | je 226 mm |
+
+Die Fachböden selbst bleiben gleich breit. Weil der erste Träger um 8 mm angehoben wird, bleibt die tiefste Kante des Beschlags auf Höhe der bisherigen Trägerunterkante. Das hält die **460 mm lichte Behälterhöhe bei M1** und den **17-mm-Abstand zum Grifffeld bei M3** im Modell unverändert. Voraussetzung ist auch hier, dass außen kein Befestigungsteil über den Korpusumriss ragt.
+
+Bei 311 N Auflagerreaktion ergibt sich für den 4-mm-Vollquerschnitt eine rechnerische Biegespannung von **78 bis 117 N/mm²** (Last mittig auf der Auflage bis an der Außenkante). Bei 3 mm Stahl steigt derselbe Wert auf **138 bis 207 N/mm²**. Der obere Befestigungspunkt erhält im Vergleich mit 32 mm Hebelarm **194 bis 292 N Zuganteil**, gegenüber 117 bis 233 N beim Holzklotz. Diese Werte enthalten weder Löcher noch Kerbwirkung am Winkelbogen, Vorspannung oder Fahrstöße. Sie eignen sich zum Vergleich, nicht zum Nachweis eines Stahlwinkels oder seiner Befestigung.
+
+Für die Auswahl zählen daher nicht nur Dicke und Außenmaß: Benötigt werden die reale ebene Auflage nach Abzug des Biegeradius, die Lage der Befestigungslöcher und ein Nachweis für die Last in dieser Einbaurichtung. Besonders bei den 18-mm-Sperrholzteilen bleibt der bündige, ausreichend tragfähige Wandanschluss offen. Zeichnungen und Zuschnittlisten bleiben beim Grundentwurf.
+
+Die [Prüfentscheidung für Auflager, Aussteifung und Griff](Korpus-Pruefentscheidung.md) bündelt die Fächermaße, die Anschlussfälle für Massivholz und Platten sowie die Ausschlusskriterien für die weitere Auswahl.
 
 ## Tiefer Kraftangriff am Korpus von M3
 
@@ -139,7 +160,7 @@ In beiden Entwürfen liegt die äußere Griffholzfläche **8 mm innerhalb des Ko
 
 Als Größenvergleich ergeben sich bei 160 N horizontaler Mittellast rechnerisch rund **0,82 N/mm²** Biegespannung am Griffholz in Variante A und **0,66 N/mm²** in Variante B. Die Rechnung behandelt das Holz als einfach gelagerten Balken (`M = F × Spannweite / 4`, `W = 70 × 44² / 6`). Die Vergleichskraft rundet die quasistatische Modellkraft für M3 bei 80 kg auf der 250-mm-Rampe auf. Anschlüsse, Zug in Gegenrichtung, einseitige Handkräfte und Stöße brauchen einen eigenen Nachweis. Der Vergleich gibt weder den Griff noch 80 kg Transportmasse frei.
 
-Die Griffzeichnung belegt keinen sicheren Platz für eine Person an D1. Bei mittiger Ausrichtung in der 820-mm-Modellöffnung bleiben neben dem 550-mm-Regal je **135 mm**. Das ist Spielraum für das Regal, keine Stand- oder Durchgangsfläche. Der Personenzugang und die kontrollierte Handhabung sind getrennt vom kollisionsfreien Regalweg zu prüfen.
+Die Griffzeichnung belegt keinen sicheren Platz für eine Person an D1. Die [Bedienraumprüfung](Fahrwerk.md#kraftangriff-und-bedienraum-an-d1) zeigt die Abstände zur Flurwand und zur Türöffnung. Diese Abstände sind keine Stand- oder Durchgangsfläche. Der Personenzugang und die kontrollierte Handhabung sind getrennt vom kollisionsfreien Regalweg zu prüfen.
 
 ## Was vor dem Bau zu prüfen bleibt
 

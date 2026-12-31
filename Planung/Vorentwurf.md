@@ -4,6 +4,8 @@ Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Ste
 
 [Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Geprüfte Herstellerartikel](Rollenmarkt.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
 
+[Korpus und Anschlussprüfung](Korpus-Pruefentscheidung.md) · [Material- und Kostenvergleich](Kostenvergleich.md) · [Prüfblatt für D1 und Gitterkontakt von M1](D1-und-Gitter-Pruefblatt.md)
+
 Der [separate Vorentwurf für zwei KLT-Regale](KLT-Regal.md) prüft C3 und C4 als mögliche Stellplätze anstelle von M1 und M3.
 
 ## Aufteilung und Außenmaße

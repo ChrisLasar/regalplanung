@@ -2,7 +2,9 @@
 
 Beide Regale erhalten **offene Holzrahmen ohne flächige Rück- und Seitenwände**. Das breite, flache Regal ist für den möglichen Stellplatz von M1 vorgesehen, das schmale, tiefe Regal für den Stellplatz von M3. Jedes hat drei Hauptfächer mit je zwei KLTs nebeneinander. Ein herausnehmbarer Zwischenboden pro Fach verdoppelt bei Bedarf die Zahl der Plätze für niedrige KLTs.
 
-![Vorderansichten und Draufsichten der beiden KLT-Regale](KLT-Regale-Uebersicht.svg)
+[Aufmaß und Stellplätze](../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Zwischenboden und Musterprüfung](KLT-Zwischenboden.md) · [Befestigung der Auflagewinkel](KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](KLT-Rahmen-Aussteifung.md)
+
+![Vorderansichten, Draufsichten und Seitenansichten der beiden KLT-Regale](KLT-Regale-Uebersicht.svg)
 
 Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) gehört zum Vorentwurf. Bei Änderungen an Korpusmaßen, Fachaufteilung oder Zwischenböden das Zeichenmodell und die SVG gemeinsam aktualisieren. Neu erzeugen: `python3 Planung/klt_uebersicht.py`.
 

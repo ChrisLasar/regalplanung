@@ -10,6 +10,7 @@ Starte mit dem Vorentwurf für das Regal, an dem du arbeitest. Die KLT-Regale un
 | Ursprüngliche Module M1/M3 planen oder vergleichen | [Vorentwurf M1/M3](Planung/Vorentwurf.md) | [Korpus und Anschlüsse](Planung/Korpus-Pruefentscheidung.md) · [Material und Kosten](Planung/Kostenvergleich.md) |
 | Stellplatz, Wartungszugang oder Transportweg prüfen | [Aufmaß](Messpunkte/Messpunkte.md) | [Stellflächen C1 bis C4](Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Transportweg und Türen](Messpunkte/Messpunkte.md#transportweg) · Transportabschnitt des jeweiligen Vorentwurfs |
 | Rollen, Bodenfreiheit, Rampe oder Gitter für M1/M3 prüfen | [Fahrwerk](Planung/Fahrwerk.md) | [Rollenauswahl](Planung/Rollenauswahl.md) · [Rollenanschluss](Planung/Rollenanschluss.md) · [Prüfblatt für D1 und Gitterkontakt von M1](Planung/D1-und-Gitter-Pruefblatt.md) |
+| Offene Prüfungen vor dem Bau finden | [KLT-Regale](Planung/KLT-Regal.md#was-vor-dem-bau-zu-prüfen-bleibt) · [M1/M3](Planung/Vorentwurf.md#was-vor-dem-bau-zu-prüfen-bleibt) | Von dort zu den jeweils zuständigen Prüfblättern und Rechenmodellen. |
 | Einen Messpunkt im Bild nachvollziehen | [Bildindex und Zuordnung](Messpunkte/Messpunkte.md#bildindex) | [Aufbereitete Aufmaßbilder und Skizzen](Messpunkte/) · [Originalaufnahmen](raw-Bilder/) |
 
 ## Quellen und Zeichnungen
@@ -24,6 +25,16 @@ python3 Planung/klt_uebersicht.py --check
 ```
 
 Zeichnungen oder Berechnungen für M1/M3 gelten nicht automatisch für die KLT-Regale. In den jeweiligen Prüfblättern nachsehen, bevor Annahmen oder Ergebnisse auf andere Regale übertragen werden.
+
+## Projektcheck
+
+Nach Änderungen an Dokumenten oder Zeichnungen aus dem Repository-Stamm ausführen:
+
+```sh
+python3 tools/projektcheck.py
+```
+
+Der [Projektcheck](tools/projektcheck.py) prüft lokale Ziele in Markdown-Links und Markdown-Überschriftenanker sowie die KLT-Übersichtszeichnung gegen ihr Zeichenmodell. Links in Codeblöcken und externe Ziele werden nicht geprüft.
 
 ## Verzeichnisübersicht
 

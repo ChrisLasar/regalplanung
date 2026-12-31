@@ -49,3 +49,13 @@ Schmale [Diagonalkreuze aus flachen Zugbändern](KLT-Rahmen-Aussteifung.md) vers
 Beim breiten Regal muss der [herausnehmbare Zwischenboden](KLT-Zwischenboden.md) die lichte Breite ohne Pfosten in der Bedienfront überspannen. Ein zusätzliches Auflager darf den Einschub nicht versperren. Die [Fachbodenrechnung für M1 und M3](Vorentwurf.md#fachbodenauflager-und-aussteifung) gilt weder für die neuen Rahmenknoten noch für die Zwischenböden.
 
 Aus dem [Aufmaß, R02](../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-speicher-und-gitter), kommen 30 kg als Auslegungsziel je belasteter Ablage, hier als Summe der beiden beladenen KLTs. Bei Unterteilung können damit bis zu 60 kg Zuladung pro Hauptfach als Prüflast zusammenkommen. Rahmen, Auflager und Unterbau müssen beide Ebenen gleichzeitig sowie einseitige Beladung abdecken. Die Werte sind keine freigegebene Fach- oder Gesamtlast. Bei einer mobilen Ausführung sind Kippsicherheit, Rollen und Ladungssicherung gesondert zu prüfen.
+
+## Was vor dem Bau zu prüfen bleibt
+
+| Offener Punkt | Wo die Entscheidung vorbereitet ist |
+|---|---|
+| Lichte Breite am M3-Stellplatz, tatsächlicher Gesamtumriss und Ausfahrt | [Stellplätze und Transportweg](#außenmaße-und-mögliche-stellplätze) |
+| Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [Musterprüfung des Zwischenbodens](KLT-Zwischenboden.md#prüfung-am-musterfach) |
+| Tragfähige Auflagewinkel und Befestigung in den seitlichen Längsriegeln | [Kriterien für das Auflagermuster](KLT-Auflager-Befestigung.md#freigabekriterien-für-das-muster) |
+| Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
+| Fahrwerk, Kippsicherheit und Ladungssicherung bei mobiler Ausführung | [Lastannahmen und Grenzen](#offener-rahmen-und-last) |

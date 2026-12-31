@@ -193,6 +193,8 @@ Die vordere Stellfläche umfasst den Platz unter dem alten Regal. Dahinter kommt
 | C3 | Zusätzliche Fläche hinter C1/C2, von den Rohren bis zur linken Waschküchenwand. | 1300 × 500 mm |
 | C4 | Möglicher Stellplatz rechts vom Wasserspeicher, vom Gang aus gesehen. | 850 mm freie Breite × 750 mm freie Tiefe |
 
+Die Tabellenzeile C4 dokumentiert das ursprüngliche Aufmaß. Für die Stellplatzprüfung der KLT-Ausführung gilt zusätzlich die [spätere Nutzerangabe zur verfügbaren Breite](../Planung/KLT-Regal.md#außenmaße-und-mögliche-stellplätze). Eine aktualisierte lichte Grenzbreite ist nicht vermessen.
+
 Über C4 ragen weder Rohre noch das Wärmepumpengerät in den Stellplatz. Dafür ist kein zusätzliches Höhenaufmaß nötig.
 
 Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die Überlappung auf einem Foto oder einer Skizze. Die schon erfassten H05-Maße brauchst du dafür nicht erneut zu messen. Im Entwurf muss der Wartungszugang nach dem Verfahren der Module frei sein.

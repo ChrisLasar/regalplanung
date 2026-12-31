@@ -7,9 +7,17 @@ from html import escape
 from pathlib import Path
 
 MASSSTAB = 0.30
+# Stehender Bezugsaufbau für Detailmodelle; die Übersicht zeigt den mobilen Höhenvergleich.
 GESAMTHOEHE = 1610
 ABLAGEN = (150, 650, 1150)
 FESTER_AUFBAU = 60
+FAHRWERK_BAUHOEHE = 175  # gemeinsame Prüfannahme, kein Rollenprodukt
+FAHRWERK_RAHMEN_H = 60
+FAHRWERK_PLATTE_H = 18
+FAHRWERK_RAD_D = 125  # schematische Darstellung
+MOBILE_HOEHENVERSCHIEBUNG = FAHRWERK_BAUHOEHE + FAHRWERK_RAHMEN_H + FAHRWERK_PLATTE_H - ABLAGEN[0]
+MOBILE_GESAMTHOEHE = GESAMTHOEHE + MOBILE_HOEHENVERSCHIEBUNG
+MOBILE_ABLAGEN = tuple(h + MOBILE_HOEHENVERSCHIEBUNG for h in ABLAGEN)
 KOPFPLATTE = 18
 PFOSTEN_BREITE = 30
 PFOSTEN_TIEFE = 45
@@ -26,8 +34,9 @@ C3_RIEGEL_HOEHE = 45
 C3_HOLZAUFLAGE = 204  # Riegeloberkante über fester Ablage
 C3_HOLZAUFLAGE_BREITE = 14  # je Seite
 C3_HOLZAUFLAGE_DICKE = 36
-FUSSBODEN = 645
-DRAUFSICHT_Y = 745
+FUSSBODEN = 678
+DRAUFSICHT_Y = 778
+SEITEN_FUSSBODEN = 1586
 
 
 @dataclass(frozen=True)
@@ -76,6 +85,9 @@ class Blatt:
     def rect(self, x, y, w, h, klasse):
         self.elemente.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" class="{klasse}"/>')
 
+    def kreis(self, x, y, radius, klasse):
+        self.elemente.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" class="{klasse}"/>')
+
     def knoten(self, x, y):
         self.elemente.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" class="knoten"/>')
 
@@ -98,10 +110,10 @@ class Blatt:
         versatz = 8 if rechts else -8
         self.text(x + versatz, (y1 + y2) / 2 + 4, label, 'mass', 'start' if rechts else 'end')
 
-    def svg(self):
-        kopf = '''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1600" viewBox="0 0 1080 1600" role="img" aria-labelledby="titel beschreibung">
+    def svg(self, hoehe=1666):
+        kopf = '''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1666" viewBox="0 0 1080 1666" role="img" aria-labelledby="titel beschreibung">
   <title id="titel">Übersicht der beiden offenen KLT-Regale</title>
-  <desc id="beschreibung">Vorderansichten, Draufsichten und Seitenansichten im gleichen Maßstab. Offene Rahmen mit rückseitigen und seitlichen Diagonalen; je ein entnehmbarer Zwischenboden ist eingesetzt.</desc>
+  <desc id="beschreibung">Vorderansichten, Draufsichten und Seitenansichten im gleichen Maßstab. Offene Rahmen mit rückseitigen und seitlichen Diagonalen, je einem entnehmbaren Zwischenboden und gemeinsamer Vergleichshöhe auf schematisch gezeichneten Rollen.</desc>
   <style>
     .text, .klein, .titel, .kopf, .mass, .hinweis { font-family: sans-serif; fill: #17212b }
     .titel { font-size: 25px; font-weight: bold }
@@ -117,10 +129,12 @@ class Blatt:
     .knoten { fill: white; stroke: #6e506f; stroke-width: 1.3 }
     .masslinie { stroke: #617180; stroke-width: 1 }
     .boden { stroke: #384554; stroke-width: 1.5 }
+    .rolle { fill: #e6eff5; stroke: #425a72; stroke-width: 1; stroke-dasharray: 4 3 }
     .grenze { stroke: #a9b5bf; stroke-width: 1 }
   </style>
-  <rect width="1080" height="1600" fill="white"/>
+  <rect width="1080" height="1666" fill="white"/>
 '''
+        kopf = kopf.replace('height="1666"', f'height="{hoehe}"').replace('1080 1666', f'1080 {hoehe}')
         return kopf + '  ' + '\n  '.join(self.elemente) + '\n</svg>\n'
 
 
@@ -130,6 +144,17 @@ def abstand(mm):
 
 def z(mm):
     return FUSSBODEN - abstand(mm)
+
+
+def zeichne_fahrwerk(blatt, x, breite, boden):
+    rahmen_o = FAHRWERK_BAUHOEHE + FAHRWERK_RAHMEN_H
+    blatt.rect(x, boden - abstand(rahmen_o), breite, abstand(FAHRWERK_RAHMEN_H), 'holz')
+    radius = abstand(FAHRWERK_RAD_D / 2)
+    for anteil in (.22, .78):  # Darstellung, keine Position der Drehachsen
+        mitte = x + breite * anteil
+        blatt.rect(mitte - radius / 2, boden - abstand(FAHRWERK_BAUHOEHE), radius,
+                   abstand(FAHRWERK_BAUHOEHE - FAHRWERK_RAD_D), 'rolle')
+        blatt.kreis(mitte, boden - radius, radius, 'rolle')
 
 
 def zeichne_regal(blatt, regal):
@@ -142,31 +167,31 @@ def zeichne_regal(blatt, regal):
     blatt.text(x, 101, regal.name, 'kopf')
     blatt.breite(x, x + w, 151, f'{regal.breite} Rahmen')
     c3 = regal.stellplatz == 'C3'
-    pfosten_oben = GESAMTHOEHE - KOPFPLATTE if c3 else GESAMTHOEHE
-    pfosten_unten = ABLAGEN[0] - FESTER_AUFBAU if c3 else ABLAGEN[0]
+    pfosten_oben = MOBILE_GESAMTHOEHE - KOPFPLATTE if c3 else MOBILE_GESAMTHOEHE
+    pfosten_unten = MOBILE_ABLAGEN[0] - FAHRWERK_PLATTE_H
     for seite in (x, x + w - pfosten):
         blatt.rect(seite, z(pfosten_oben), pfosten, abstand(pfosten_oben - pfosten_unten), 'holz')
     zeichne_kreuz(blatt, x + pfosten / 2, x + w - pfosten / 2, FUSSBODEN,
                    'hinten', RUECKKNOTEN_VERSATZ)
     rand = 0 if c3 else pfosten
-    blatt.rect(x + rand, z(GESAMTHOEHE), w - 2 * rand, abstand(KOPFPLATTE), 'holz')
-    for ablage in ABLAGEN:
-        blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(FESTER_AUFBAU), 'holz')
+    blatt.rect(x + rand, z(MOBILE_GESAMTHOEHE), w - 2 * rand, abstand(KOPFPLATTE), 'holz')
+    for i, ablage in enumerate(MOBILE_ABLAGEN):
+        aufbau = FESTER_AUFBAU if i else FAHRWERK_PLATTE_H
+        blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(aufbau), 'holz')
         blatt.line(x + w, z(ablage), x + w + 10, z(ablage))
         blatt.text(x + w + 13, z(ablage) + 4, ablage, 'mass')
-    sockelhoehe = ABLAGEN[0] - FESTER_AUFBAU
-    blatt.rect(x, z(sockelhoehe), w, abstand(sockelhoehe), 'holz' if c3 else 'lage')
-    unten = ABLAGEN[1] + regal.einsatz_unten
-    oben = ABLAGEN[1] + regal.einsatz_oben
+    zeichne_fahrwerk(blatt, x, w, FUSSBODEN)
+    unten = MOBILE_ABLAGEN[1] + regal.einsatz_unten
+    oben = MOBILE_ABLAGEN[1] + regal.einsatz_oben
     blatt.rect(x + pfosten, z(oben), w - 2 * pfosten, abstand(oben - unten), 'einsatz')
     for kx in klt_x:
-        for bodenhoehe, kistenhoehe in ((ABLAGEN[0], 280), (ABLAGEN[1], 147), (oben, 147)):
+        for bodenhoehe, kistenhoehe in ((MOBILE_ABLAGEN[0], 280), (MOBILE_ABLAGEN[1], 147), (oben, 147)):
             blatt.rect(kx, z(bodenhoehe + kistenhoehe), klt_b, abstand(kistenhoehe), 'klt')
             blatt.text(kx + klt_b / 2, z(bodenhoehe + kistenhoehe / 2) + 5, kistenhoehe, 'text', 'middle')
     blatt.line(x - 13, FUSSBODEN, x + w + 13, FUSSBODEN, 'boden')
-    blatt.hoehe(x - 19, z(GESAMTHOEHE), FUSSBODEN, GESAMTHOEHE)
+    blatt.hoehe(x - 19, z(MOBILE_GESAMTHOEHE), FUSSBODEN, MOBILE_GESAMTHOEHE)
     blatt.text(x + w / 2, FUSSBODEN + 21,
-               'Sockel nur zum Vergleich · Fahrwerk offen' if c3 else 'Unterbau / Rollen schematisch', 'klein', 'middle')
+               'C3 · Grundrahmen im Detailblatt' if c3 else 'C4 · Rollenlage noch offen', 'klein', 'middle')
 
     y = DRAUFSICHT_Y
     tiefe_pfosten = abstand(PFOSTEN_TIEFE)
@@ -189,8 +214,9 @@ def zeichne_regal(blatt, regal):
 
 
 def zeichne_kreuz(blatt, x1, x2, boden, klasse, knotenversatz=0):
-    y1 = boden - abstand(KNOTEN_OBEN + knotenversatz)
-    y2 = boden - abstand(KNOTEN_UNTEN + knotenversatz)
+    verschiebung = MOBILE_HOEHENVERSCHIEBUNG + knotenversatz
+    y1 = boden - abstand(KNOTEN_OBEN + verschiebung)
+    y2 = boden - abstand(KNOTEN_UNTEN + verschiebung)
     blatt.line(x1, y1, x2, y2, klasse)
     blatt.line(x1, y2, x2, y1, klasse)
     for x in (x1, x2):
@@ -200,19 +226,19 @@ def zeichne_kreuz(blatt, x1, x2, boden, klasse, knotenversatz=0):
 
 def zeichne_seite(blatt, regal):
     x = regal.x
-    boden = 1520
+    boden = SEITEN_FUSSBODEN
     d = abstand(regal.tiefe)
     p = abstand(PFOSTEN_TIEFE)
-    oben = boden - abstand(GESAMTHOEHE)
-    unten = boden - abstand(ABLAGEN[0])
-    blatt.text(x, 1025, regal.name, 'klein')
+    oben = boden - abstand(MOBILE_GESAMTHOEHE)
+    unten = boden - abstand(MOBILE_ABLAGEN[0])
+    blatt.text(x, 1056, regal.name, 'klein')
     ruecksprung = abstand(RUECKPFOSTEN_VERSATZ)
     riegel_start = x + ruecksprung + p
     riegel_l = d - 2 * p - ruecksprung
     c3 = regal.stellplatz == 'C3'
     decke = abstand(KOPFPLATTE)
     pfosten_oben = oben + decke if c3 else oben
-    pfosten_unten = unten + abstand(FESTER_AUFBAU) if c3 else unten
+    pfosten_unten = unten + abstand(FAHRWERK_PLATTE_H)
     for seite in (x + ruecksprung, x + d - p):
         blatt.rect(seite, pfosten_oben, p, pfosten_unten - pfosten_oben, 'holz')
     if c3:
@@ -220,21 +246,20 @@ def zeichne_seite(blatt, regal):
         blatt.rect(riegel_start, pfosten_oben, riegel_l, abstand(C3_RIEGEL_HOEHE), 'holz')
     else:
         blatt.rect(riegel_start, oben, riegel_l, decke, 'holz')
-    for auflage in ABLAGEN:
-        blatt.rect(riegel_start, boden - abstand(auflage), riegel_l, abstand(FESTER_AUFBAU), 'holz')
-    if regal.stellplatz == 'C3':
-        for ablage in ABLAGEN:
+    for i, auflage in enumerate(MOBILE_ABLAGEN):
+        aufbau = FESTER_AUFBAU if i else FAHRWERK_PLATTE_H
+        blatt.rect(riegel_start, boden - abstand(auflage), riegel_l, abstand(aufbau), 'holz')
+    if c3:
+        for ablage in MOBILE_ABLAGEN:
             blatt.rect(riegel_start, boden - abstand(ablage + C3_HOLZAUFLAGE),
                        riegel_l, abstand(C3_RIEGEL_HOEHE), 'holz')
         blatt.text(x + d + 15, 1280, 'C3: direkte Holzauflage', 'klein')
         blatt.text(x + d + 15, 1299, f'Riegeloberkante +{C3_HOLZAUFLAGE} über Ablage', 'klein')
     else:
         blatt.text(x + d + 13, 1299, 'Detailprüfung offen', 'klein')
-    if c3:
-        blatt.rect(x + ruecksprung, pfosten_unten, d - ruecksprung,
-                   boden - pfosten_unten, 'holz')
+    zeichne_fahrwerk(blatt, x + ruecksprung, d - ruecksprung, boden)
     zeichne_kreuz(blatt, x + ruecksprung + p / 2, x + d - p / 2, boden, 'verstrebung')
-    for hoehe in (KNOTEN_OBEN, KNOTEN_UNTEN):
+    for hoehe in (KNOTEN_OBEN + MOBILE_HOEHENVERSCHIEBUNG, KNOTEN_UNTEN + MOBILE_HOEHENVERSCHIEBUNG):
         y = boden - abstand(hoehe)
         blatt.line(x + d, y, x + d + 10, y)
         blatt.text(x + d + 15, y + 4, f'{hoehe} Achse', 'mass')
@@ -248,17 +273,17 @@ def erzeuge():
     blatt.text(30, 39, 'KLT-Regale · Übersichtszeichnung', 'titel')
     blatt.text(30, 65, 'Offene Rahmen · Vorentwurf · Maße in mm · alle Ansichten im gleichen Maßstab', 'text')
     blatt.text(30, 126, 'Vorderansicht', 'klein')
-    blatt.text(1050, 126, f'Rückkreuzachsen: {KNOTEN_UNTEN + RUECKKNOTEN_VERSATZ} / '
-                           f'{KNOTEN_OBEN + RUECKKNOTEN_VERSATZ} über Boden', 'klein', 'end')
-    blatt.text(30, 711, 'Draufsicht', 'kopf')
-    blatt.text(1050, 711, 'Rückkreuz als Anschlag vorgesehen · KLT-Endlage noch zu prüfen', 'klein', 'end')
-    blatt.text(30, 1012, 'Seitenansicht', 'kopf')
+    blatt.text(1050, 126, f'Mobiler Höhenvergleich: {FAHRWERK_BAUHOEHE} Rollenbauhöhe + '
+                           f'{FAHRWERK_RAHMEN_H} Grundrahmen + {FAHRWERK_PLATTE_H} Ablageplatte', 'klein', 'end')
+    blatt.text(30, 744, 'Draufsicht', 'kopf')
+    blatt.text(1050, 744, 'Rückkreuz als Anschlag vorgesehen · KLT-Endlage noch zu prüfen', 'klein', 'end')
+    blatt.text(30, 1037, 'Seitenansicht', 'kopf')
     for regal in REGALE:
         zeichne_regal(blatt, regal)
         zeichne_seite(blatt, regal)
-    blatt.line(30, 1551, 1050, 1551, 'grenze')
-    blatt.text(30, 1571, 'Rückseitige Diagonalen gestrichelt. Kreise markieren rechnerische Anschlussachsen, keine Bohrpunkte.', 'hinweis')
-    blatt.text(30, 1591, f'Rückpfosten um {RUECKPFOSTEN_VERSATZ} mm eingerückt. Zwischenboden im mittleren Fach als Beispiel.', 'hinweis')
+    blatt.line(30, 1617, 1050, 1617, 'grenze')
+    blatt.text(30, 1637, 'Rollenpositionen schematisch; keine Bohrpunkte. Rückseitige Diagonalen gestrichelt.', 'hinweis')
+    blatt.text(30, 1657, f'Rückpfosten um {RUECKPFOSTEN_VERSATZ} mm eingerückt. Zwischenboden im mittleren Fach als Beispiel.', 'hinweis')
     return blatt.svg()
 
 

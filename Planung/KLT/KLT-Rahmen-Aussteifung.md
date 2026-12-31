@@ -4,7 +4,7 @@
 
 ## Geometrie der Zugkreuze
 
-Jedes Regal erhält ein Zugkreuz auf der Rückseite und je eines an beiden Seiten. Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) zeigt die Anschlussachsen der Seitenkreuze bei 170 mm und 1545 mm über dem Boden. Für das Rückkreuz liegen sie bei 190 mm und 1565 mm. Der senkrechte Abstand bleibt in allen Ebenen 1375 mm. Der Höhenversatz ändert daher die modellierten Bandlängen und Bandzugkräfte nicht. Die Kreise in der Zeichnung markieren rechnerische Knoten auf den Pfostenachsen, keine Bohrpunkte.
+Jedes Regal erhält ein Zugkreuz auf der Rückseite und je eines an beiden Seiten. Im stehenden Höhenbezug der [Eckskizze](KLT-Rahmen-Eckdetail.svg) liegen die Anschlussachsen der Seitenkreuze bei 170 mm und 1545 mm über dem Boden, die des Rückkreuzes bei 190 mm und 1565 mm. In der [mobilen Übersicht](KLT-Regale-Uebersicht.svg) sind Regalaufbau und Bandachsen zusammen um 103 mm angehoben. Die Lage der Bandachsen relativ zu den Ablagen bleibt gleich. Der senkrechte Abstand bleibt in allen Ebenen 1375 mm. Der Höhenversatz ändert daher die modellierten Bandlängen und Bandzugkräfte nicht. Die Kreise in der Zeichnung markieren rechnerische Knoten auf den Pfostenachsen, keine Bohrpunkte.
 
 | Regal und Ebene | Waagerechter Abstand der Pfostenachsen | Länge zwischen den Knoten | Bandzug bei 160 N | Vertikalkomponente am Knoten |
 |---|---:|---:|---:|---:|

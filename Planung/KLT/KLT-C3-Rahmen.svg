@@ -16,6 +16,7 @@
     .knoten { fill: white; stroke: #6e506f; stroke-width: 1.3 }
     .masslinie { stroke: #617180; stroke-width: 1 }
     .boden { stroke: #384554; stroke-width: 1.5 }
+    .rolle { fill: #e6eff5; stroke: #425a72; stroke-width: 1; stroke-dasharray: 4 3 }
     .grenze { stroke: #a9b5bf; stroke-width: 1 }
     .platte { fill: #f4e2c1; stroke: #815728 }
     .auflage { fill: #ffc982; stroke: #9b5516 }

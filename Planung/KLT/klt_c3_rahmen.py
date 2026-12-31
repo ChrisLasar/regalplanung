@@ -6,14 +6,14 @@ from pathlib import Path
 
 from klt_zwischenboden import G, ZULADUNG_FESTE_ABLAGE
 from klt_uebersicht import (
-    ABLAGEN, C3_HOLZAUFLAGE, C3_RIEGEL_HOEHE, FESTER_AUFBAU, GESAMTHOEHE,
+    ABLAGEN, C3_HOLZAUFLAGE, C3_RIEGEL_HOEHE, FAHRWERK_PLATTE_H, FESTER_AUFBAU, GESAMTHOEHE,
     KNOTEN_OBEN, KNOTEN_UNTEN, KOPFPLATTE, PFOSTEN_BREITE, PFOSTEN_TIEFE,
     REGALE, RUECKKNOTEN_VERSATZ, RUECKPFOSTEN_VERSATZ, RUECKSEITIGE_ZONE,
     Blatt,
 )
 
 C3 = REGALE[0]
-BODEN_DICKE = 18  # mm, Prüfmaß
+BODEN_DICKE = FAHRWERK_PLATTE_H  # gleiches Prüfmaß im stehenden Vergleich
 FESTRIEGEL_H = FESTER_AUFBAU - BODEN_DICKE
 PFOSTEN_U = ABLAGEN[0] - FESTER_AUFBAU
 PFOSTEN_O = GESAMTHOEHE - KOPFPLATTE
@@ -116,11 +116,9 @@ def erzeuge():
     blatt.text(750, y + 103, 'Am hinteren Pfosten treffen', 'text')
     blatt.text(750, y + 125, 'Quer- und Seitenriegel rechtwinklig.', 'text')
     blatt.text(750, y + 147, 'Deren Befestiger sind noch offen.', 'text')
-    original = blatt.svg()
-    return (original.replace('height="1600" viewBox="0 0 1080 1600"', 'height="1370" viewBox="0 0 1080 1370"')
-            .replace('height="1600" fill="white"', 'height="1370" fill="white"')
-            .replace('Übersicht der beiden offenen KLT-Regale', 'Rahmenplan des KLT-Regals C3')
-            .replace('Vorderansichten, Draufsichten und Seitenansichten im gleichen Maßstab. Offene Rahmen mit rückseitigen und seitlichen Diagonalen; je ein entnehmbarer Zwischenboden ist eingesetzt.',
+    original = blatt.svg(hoehe=1370)
+    return (original.replace('Übersicht der beiden offenen KLT-Regale', 'Rahmenplan des KLT-Regals C3')
+            .replace('Vorderansichten, Draufsichten und Seitenansichten im gleichen Maßstab. Offene Rahmen mit rückseitigen und seitlichen Diagonalen, je einem entnehmbaren Zwischenboden und gemeinsamer Vergleichshöhe auf schematisch gezeichneten Rollen.',
                      'Rückansicht, Seitenansicht und Grundriss eines festen Ablagerahmens im gleichen Maßstab. Die Zeichnung zeigt Anschlusshöhen, kein Bohrbild.')
             .replace('  </style>', '''    .platte { fill: #f4e2c1; stroke: #815728 }
     .auflage { fill: #ffc982; stroke: #9b5516 }

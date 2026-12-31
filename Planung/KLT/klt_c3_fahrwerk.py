@@ -7,7 +7,9 @@ from math import ceil, hypot, sqrt
 from pathlib import Path
 
 from klt_c3_rahmen import BODEN_DICKE
-from klt_uebersicht import ABLAGEN, GESAMTHOEHE, REGALE
+from klt_uebersicht import (
+    ABLAGEN, FAHRWERK_BAUHOEHE, FAHRWERK_RAD_D, FAHRWERK_RAHMEN_H as RAHMEN_H, GESAMTHOEHE, REGALE,
+)
 
 C3 = REGALE[0]
 STUFE = 60  # mm, Aufmaß A5
@@ -16,7 +18,6 @@ RAND_X = 100  # Drehachsen ab den beiden schmalen Enden
 RAND_Y = 100  # Drehachsen ab den beiden langen Seiten
 SCHWENKRADIUS = 90  # reine Planungshülle, kein Produktmaß
 AUSLADUNG = 25  # Abstand Radachse zu Drehachse, Lenkrollen längs ausgerichtet
-RAHMEN_H = 60  # Bauraum für Grundrahmen, kein bemessener Querschnitt
 AUFBAU_OBEN = GESAMTHOEHE - ABLAGEN[0]
 RADSTAND = C3.breite - 2 * RAND_X
 SPUR = C3.tiefe - 2 * RAND_Y
@@ -50,7 +51,7 @@ class Lage:
 
 
 VARIANTEN = (Variante(100, 125), Variante(125, 150))
-STELLPLATZ_VARIANTE = Variante(125, 175)  # fiktive Rollenbauhöhe für Rohrfreigang
+STELLPLATZ_VARIANTE = Variante(FAHRWERK_RAD_D, FAHRWERK_BAUHOEHE)  # kein Rollenprodukt
 STELLPLATZ_EINRUECKUNG = (340, 100)  # ab den schmalen Rahmenenden
 
 

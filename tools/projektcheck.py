@@ -110,7 +110,11 @@ def main():
     fahrwerk = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_fahrwerk.py', '--check'], cwd=ROOT)
     if fahrwerk.returncode == 0:
         print('C3-Fahrwerkszeichnung entspricht dem Zeichenmodell.')
-    return int(bool(fehler or masse.returncode or svg.returncode or c3.returncode or fahrwerk.returncode))
+    grundrahmen = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_grundrahmen.py', '--check'], cwd=ROOT)
+    if grundrahmen.returncode == 0:
+        print('C3-Grundrahmenzeichnung entspricht dem Zeichenmodell.')
+    return int(bool(fehler or masse.returncode or svg.returncode or c3.returncode
+                    or fahrwerk.returncode or grundrahmen.returncode))
 
 
 if __name__ == '__main__':

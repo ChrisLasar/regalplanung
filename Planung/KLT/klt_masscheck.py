@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 
-from klt_uebersicht import ABLAGEN, FESTER_AUFBAU, GESAMTHOEHE, KOPFPLATTE, REGALE
+from klt_uebersicht import FESTER_AUFBAU, KOPFPLATTE, MOBILE_ABLAGEN, MOBILE_GESAMTHOEHE, REGALE
 
 VORENTWURF = Path(__file__).with_name('KLT-Regal.md')
 
@@ -52,7 +52,7 @@ def mm_werte(text, anzahl):
 def rahmenmasse():
     return {
         regal.stellplatz: {
-            'Rahmenmaß B × T × H': (regal.breite, regal.tiefe, GESAMTHOEHE),
+            'Vergleich B × T × H auf Rollen': (regal.breite, regal.tiefe, MOBILE_GESAMTHOEHE),
             'KLT je Platz B × T': (regal.klt_breite, regal.klt_tiefe),
             'Lichtes Nennmaß B × T': (regal.lichte_breite, regal.lichte_tiefe),
         }
@@ -61,11 +61,11 @@ def rahmenmasse():
 
 
 def fachmasse():
-    decken = [ablage - FESTER_AUFBAU for ablage in ABLAGEN[1:]]
-    decken.append(GESAMTHOEHE - KOPFPLATTE)
+    decken = [ablage - FESTER_AUFBAU for ablage in MOBILE_ABLAGEN[1:]]
+    decken.append(MOBILE_GESAMTHOEHE - KOPFPLATTE)
     return {
         str(index): {'Ablageoberkante über Boden': (ablage,), 'Lichte Fachhöhe': (decke - ablage,)}
-        for index, (ablage, decke) in enumerate(zip(ABLAGEN, decken, strict=True), start=1)
+        for index, (ablage, decke) in enumerate(zip(MOBILE_ABLAGEN, decken, strict=True), start=1)
     }
 
 

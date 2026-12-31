@@ -1,0 +1,36 @@
+# C3: rollender Grundrahmen und Gitterquerung
+
+Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
+
+## Aufbau des Grundrahmens
+
+Zwei seitliche Längsholme tragen die vier Pfosten direkt. Zwei Querriegel zwischen den Holmen liegen auf den vorderen und hinteren Rollenachsen. Sie tragen die Rollen und die unterste Sperrholzablage. Die Rollen sitzen **unter den Querriegeln**, nicht unter den vier Pfosten. Es braucht weder einen zusätzlichen Sockel noch einen zweiten Satz Riegel unter der Ablage. Die Ablage liegt auch auf den über die Pfostenflucht nach innen reichenden Holmen.
+
+| Anzahl | Teil | Prüfmaß |
+|---:|---|---|
+| 2 | Seitliche Längsholme | 433 × 60 × 60 mm; hinten 7 mm eingerückt |
+| 2 | Querriegel für die Rollen | 1158 × 80 × 60 mm; Achsen je 100 mm von Vorder- bzw. Hinterkante des Regals |
+| 1 | Unterste Sperrholzablage | 1218 × 428 × 18 mm; auf den Rahmen gelegt |
+| 4 | Rollenaufnahmen | Rechts 340 mm, links 100 mm vom jeweiligen Rahmenende nach innen. Platte, Lochbild und Verbindungsmittel erst am konkreten Rollenmodell festlegen. |
+
+Die Querriegel stoßen zwischen die Längsholme. Die Stöße müssen neben Druck auch Schub, Verdrehung und Zug aufnehmen; eine Verschraubung allein in die Stirnseite des Holzes ist nicht angesetzt. Der Pfostenfuß braucht ebenfalls eine zugfeste Verbindung zum Längsholm, damit die Kräfte aus den Diagonalbändern in den Grundrahmen gelangen. Das [Fußdetail des stehenden Vergleichs](KLT-C3-Fussknoten.md) ist dafür nicht übertragbar. Querschnitte und Verbindungen sind Prüfmaße, keine fertige Zuschnittliste.
+
+Die Rollen-Montageflächen bleiben in der Ebene der Rahmenunterkante. Keine Schrauben, Muttern oder Beschläge dürfen die Bodenfreiheit über dem Rohr unbemerkt verringern. Bei 175 mm Rahmenunterkante, 60 mm Holz und 18 mm Platte liegt die unterste Ablage rechnerisch bei **253 mm**. Nach der Rollenwahl ist vor allem die rechte Rollenaufnahme auf dem 80 mm tiefen Riegel zu prüfen. Passt die Montageplatte nicht mit ausreichenden Randabständen, muss die Aufnahme verbreitert oder anders konstruiert werden.
+
+## Rechte Rollenspur auf dem Gitter
+
+Das [Gitteraufmaß G01 bis G04](../../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) gibt 33 mm lichte Maschenweite und eine etwa 2 bis 3 mm breite Fuge zum angrenzenden Boden ohne gemeldeten Niveauversatz an. Die rechte Rollenachse fährt im Prüfgrundriss bei `x = 920 mm`. Ihre Schwenkhülle reicht bei angenommenen 90 mm Radius von `x = 830` bis `1010 mm`. Die am weitesten nach links reichende der beiden bekannten Gitteröffnungen endet bei `x = 540 mm`. Der Abstand der Hülle zur Öffnung beträgt in `x` damit mindestens 290 mm. Das gilt für die gerade Spur, nicht für das Rangieren bis in diese Spur.
+
+Beim vollständigen Einschieben vom Gang über `y = 0` überqueren beide rechten Rollen die vordere Gitterkante. Die hintere rechte Rolle verlässt das Gitter bei `y = 1000`; die vordere bleibt in der Prüfparkposition bei `y = 850` auf dem Gitter. Die linke Rollenhülle beginnt bei `x = 1668 mm` und bleibt außerhalb des Gitters. Der Höhenübergang, die tragende Kante und die lokale Radauflage bei `x ≈ 920 mm` sind noch zu bestätigen.
+
+Für ein starres Vergleichsrad **Ø 125 mm** ergibt das [Modell](klt_c3_grundrahmen.py) rund 0,02 mm Absenkung über einer beidseitig tragenden 3-mm-Fuge, 2,22 mm über einer geraden 33-mm-Öffnung und 4,52 mm über der idealisierten Maschendiagonale. Diese Werte beschreiben nur zwei feste Auflagerkanten im Querschnitt. Sie belegen weder eine ausreichende Laufflächenbreite noch die Auflage auf den realen Stegen, die Verformung der Lauffläche oder die Tragfähigkeit. Für die Rollenwahl ist daher die Breite **einer durchgehenden Lauffläche** zu prüfen, nicht bloß die Gesamtbreite eines Doppelrads. M1-Prüfergebnisse gelten nicht für C3.
+
+## Parkauflage und nächste Entscheidung
+
+Bei gleichmäßig verteilter, mittig angenommener Gesamtlast gehen wegen der nach innen gerückten rechten Rollen rund **64 % der statischen Last auf die rechte Seite**. Das ist die Summe beider Rollenreaktionen, keine garantierte Aufteilung zwischen ihnen. Der Vergleich setzt die Radaufstände in die Drehachsen und vernachlässigt Schwenkstellung, Bodenunebenheiten und Lastversatz.
+
+Fällt die vordere rechte Rolle auf dem Gitter als Auflager aus, liegt die mittige Lastprojektion bei dieser Geometrie **33 mm außerhalb des Dreiecks** aus den drei übrigen Rollen. Daher muss die rechte Vorderrolle am Parkpunkt dauerhaft tragfähig aufliegen und fixiert sein. Alternativ braucht C3 eine anders gewählte Parklage oder eine zusätzliche nachgewiesene Parkauflage auf tragfähigem Boden. Eine Radbremse allein löst einen fehlenden Aufstand nicht.
+
+Als Nächstes am vorgesehenen Radpunkt die tragende Gitterkante und den Parkauflagerbereich bestätigen und eine Rolle mit dokumentierter Montageplatte, Schwenkhülle und Laufbreite auswählen. Erst danach lassen sich die Querholzanschlüsse und Rollenbefestiger auslegen. Für die Fahrt bleiben Lastverteilung, Kippsicherheit, Bremswirkung und Ladungssicherung gesondert zu prüfen.
+
+Zeichnung neu erzeugen: `python3 Planung/KLT/klt_c3_grundrahmen.py`.

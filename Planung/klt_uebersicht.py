@@ -16,6 +16,8 @@ PFOSTEN_TIEFE = 45
 RUECKSEITIGE_ZONE = 12
 ZWISCHENBODEN_UNTERKANTE = 202
 BESCHLAG_UEBERSTAND = 7
+KNOTEN_UNTEN = 170  # Prüfmaß, kein Bohrpunkt
+KNOTEN_OBEN = 1545
 FUSSBODEN = 645
 DRAUFSICHT_Y = 745
 
@@ -43,6 +45,9 @@ class Blatt:
 
     def rect(self, x, y, w, h, klasse):
         self.elemente.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" class="{klasse}"/>')
+
+    def knoten(self, x, y):
+        self.elemente.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" class="knoten"/>')
 
     def line(self, x1, y1, x2, y2, klasse='masslinie'):
         self.elemente.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" class="{klasse}"/>')
@@ -79,6 +84,7 @@ class Blatt:
     .lage { fill: none; stroke: #617180; stroke-width: 1; stroke-dasharray: 5 3 }
     .verstrebung { fill: none; stroke: #6e506f; stroke-width: 1.5 }
     .hinten { fill: none; stroke: #6e506f; stroke-width: 1.5; stroke-dasharray: 5 3 }
+    .knoten { fill: white; stroke: #6e506f; stroke-width: 1.3 }
     .masslinie { stroke: #617180; stroke-width: 1 }
     .boden { stroke: #384554; stroke-width: 1.5 }
     .grenze { stroke: #a9b5bf; stroke-width: 1 }
@@ -107,8 +113,7 @@ def zeichne_regal(blatt, regal):
     blatt.breite(x, x + w, 151, f'{regal.breite} Rahmen')
     for seite in (x, x + w - pfosten):
         blatt.rect(seite, z(GESAMTHOEHE), pfosten, abstand(GESAMTHOEHE - ABLAGEN[0]), 'holz')
-    blatt.line(x + pfosten / 2, z(ABLAGEN[0]), x + w - pfosten / 2, z(GESAMTHOEHE - KOPFPLATTE), 'hinten')
-    blatt.line(x + pfosten / 2, z(GESAMTHOEHE - KOPFPLATTE), x + w - pfosten / 2, z(ABLAGEN[0]), 'hinten')
+    zeichne_kreuz(blatt, x + pfosten / 2, x + w - pfosten / 2, FUSSBODEN, 'hinten')
     blatt.rect(x + pfosten, z(GESAMTHOEHE), w - 2 * pfosten, abstand(KOPFPLATTE), 'holz')
     for ablage in ABLAGEN:
         blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(FESTER_AUFBAU), 'holz')
@@ -144,6 +149,16 @@ def zeichne_regal(blatt, regal):
     blatt.text(x + w / 2, y + d + 40, f'≈ {regal.breite + 2 * BESCHLAG_UEBERSTAND} mit Musterbeschlägen', 'klein', 'middle')
 
 
+def zeichne_kreuz(blatt, x1, x2, boden, klasse):
+    y1 = boden - abstand(KNOTEN_OBEN)
+    y2 = boden - abstand(KNOTEN_UNTEN)
+    blatt.line(x1, y1, x2, y2, klasse)
+    blatt.line(x1, y2, x2, y1, klasse)
+    for x in (x1, x2):
+        for y in (y1, y2):
+            blatt.knoten(x, y)
+
+
 def zeichne_seite(blatt, regal):
     x = regal.x
     boden = 1520
@@ -160,8 +175,11 @@ def zeichne_seite(blatt, regal):
     # Der seitliche Riegel sitzt außerhalb des KLT-Einschubs.
     mitte = boden - abstand(ABLAGEN[1] + ZWISCHENBODEN_UNTERKANTE + regal.zwischenboden)
     blatt.line(x + p, mitte, x + d - p, mitte, 'lage')
-    blatt.line(x + p / 2, oben + abstand(KOPFPLATTE), x + d - p / 2, unten, 'verstrebung')
-    blatt.line(x + p / 2, unten, x + d - p / 2, oben + abstand(KOPFPLATTE), 'verstrebung')
+    zeichne_kreuz(blatt, x + p / 2, x + d - p / 2, boden, 'verstrebung')
+    for hoehe in (KNOTEN_OBEN, KNOTEN_UNTEN):
+        y = boden - abstand(hoehe)
+        blatt.line(x + d, y, x + d + 10, y)
+        blatt.text(x + d + 15, y + 4, f'{hoehe} Achse', 'mass')
     blatt.line(x - 10, boden, x + d + 10, boden, 'boden')
     blatt.text(x, boden + 19, 'hinten', 'klein')
     blatt.text(x + d, boden + 19, 'vorn', 'klein', 'end')
@@ -178,7 +196,7 @@ def erzeuge():
         zeichne_regal(blatt, regal)
         zeichne_seite(blatt, regal)
     blatt.line(30, 1551, 1050, 1551, 'grenze')
-    blatt.text(30, 1571, 'Vorderansicht: rückseitige Diagonalen gestrichelt. Seitenansicht: offene Rahmen mit Diagonalen.', 'hinweis')
+    blatt.text(30, 1571, 'Rückseitige Diagonalen gestrichelt. Kreise markieren rechnerische Anschlussachsen, keine Bohrpunkte.', 'hinweis')
     blatt.text(30, 1591, 'Zwischenboden im mittleren Fach als Beispiel. Quer zum Einschub drei Fugen à 6 mm nominal.', 'hinweis')
     return blatt.svg()
 

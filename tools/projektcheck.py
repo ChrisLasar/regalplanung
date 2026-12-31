@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft lokale Markdown-Verweise und den Stand der KLT-Übersichtszeichnung."""
+"""Prüft lokale Markdown-Verweise, KLT-Maße und die KLT-Übersichtszeichnung."""
 
 from collections import Counter
 from functools import cache
@@ -100,10 +100,11 @@ def main():
     for meldung in fehler:
         print(meldung, file=sys.stderr)
     print(f'{anzahl} lokale Markdown-Verweise geprüft, {len(fehler)} Fehler.', flush=True)
+    masse = subprocess.run([sys.executable, '-B', 'Planung/klt_masscheck.py'], cwd=ROOT)
     svg = subprocess.run([sys.executable, 'Planung/klt_uebersicht.py', '--check'], cwd=ROOT)
     if svg.returncode == 0:
         print('KLT-Übersichtszeichnung entspricht dem Zeichenmodell.')
-    return int(bool(fehler or svg.returncode))
+    return int(bool(fehler or masse.returncode or svg.returncode))
 
 
 if __name__ == '__main__':

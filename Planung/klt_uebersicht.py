@@ -25,6 +25,7 @@ DRAUFSICHT_Y = 745
 @dataclass(frozen=True)
 class Regal:
     name: str
+    stellplatz: str
     x: int
     breite: int
     tiefe: int
@@ -32,10 +33,18 @@ class Regal:
     klt_tiefe: int
     zwischenboden: int
 
+    @property
+    def lichte_breite(self):
+        return self.breite - 2 * PFOSTEN_BREITE
+
+    @property
+    def lichte_tiefe(self):
+        return self.tiefe - RUECKSEITIGE_ZONE
+
 
 REGALE = (
-    Regal('Breit und flach · C3 / M1', 135, 1278, 440, 600, 400, 40),
-    Regal('Schmal und tief · C4 / M3', 682, 878, 640, 400, 600, 31),
+    Regal('Breit und flach · C3 / M1', 'C3', 135, 1278, 440, 600, 400, 40),
+    Regal('Schmal und tief · C4 / M3', 'C4', 682, 878, 640, 400, 600, 31),
 )
 
 
@@ -140,7 +149,7 @@ def zeichne_regal(blatt, regal):
     for kx in klt_x:
         blatt.rect(kx, y + h + (d - h - klt_t) / 2, klt_b, klt_t, 'klt')
         blatt.text(kx + klt_b / 2, y + d / 2, f'{regal.klt_breite} × {regal.klt_tiefe}', 'text', 'middle')
-    blatt.breite(x + pfosten, x + w - pfosten, y - 9, f'{regal.breite - 2 * PFOSTEN_BREITE} licht')
+    blatt.breite(x + pfosten, x + w - pfosten, y - 9, f'{regal.lichte_breite} licht')
     blatt.hoehe(x + w + 22, y, y + d, regal.tiefe, rechts=True)
     blatt.text(x + w / 2, y + d + 21, 'Bedienfront', 'klein', 'middle')
     aussen = abstand(BESCHLAG_UEBERSTAND)

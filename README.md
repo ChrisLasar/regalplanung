@@ -34,7 +34,7 @@ Nach Änderungen an Dokumenten oder Zeichnungen aus dem Repository-Stamm ausfüh
 python3 tools/projektcheck.py
 ```
 
-Der [Projektcheck](tools/projektcheck.py) prüft lokale Ziele in Markdown-Links und Markdown-Überschriftenanker sowie die KLT-Übersichtszeichnung gegen ihr Zeichenmodell. Links in Codeblöcken und externe Ziele werden nicht geprüft.
+Der [Projektcheck](tools/projektcheck.py) prüft lokale Ziele in Markdown-Links und Markdown-Überschriftenanker. Für die KLT-Regale gleicht er sowohl die Übersichtszeichnung als auch die Maßtabellen im [KLT-Vorentwurf](Planung/KLT-Regal.md) mit dem Zeichenmodell ab. Der [Maßabgleich](Planung/klt_masscheck.py) umfasst Rahmenmaße, KLT-Grundmaße, lichte Breite und Tiefe sowie Ablagehöhen und lichte Fachhöhen. Links in Codeblöcken und externe Ziele werden nicht geprüft.
 
 ## Verzeichnisübersicht
 

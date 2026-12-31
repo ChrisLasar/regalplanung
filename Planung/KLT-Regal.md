@@ -23,10 +23,10 @@ Der Zwischenboden soll von vorne herausnehmbar und im Einsatz gegen Verschieben 
 
 ## Außenmaße und mögliche Stellplätze
 
-| Regal und Stellplatz | Rahmenmaß B × T × H | KLT je Platz B × T | Lichtes Nennmaß B × T | Lichte Breite für das Sollspiel |
-|---|---:|---:|---:|---:|
-| Breit und flach, C3 | 1278 × 440 × 1610 mm | 600 × 400 mm | 1218 × 428 mm | 1215 bis 1221 mm |
-| Schmal und tief, C4 | 878 × 640 × 1610 mm | 400 × 600 mm | 818 × 628 mm | 815 bis 821 mm |
+| Stellplatz | Regal | Rahmenmaß B × T × H | KLT je Platz B × T | Lichtes Nennmaß B × T | Lichte Breite für das Sollspiel |
+|---|---|---:|---:|---:|---:|
+| C3 | Breit und flach | 1278 × 440 × 1610 mm | 600 × 400 mm | 1218 × 428 mm | 1215 bis 1221 mm |
+| C4 | Schmal und tief | 878 × 640 × 1610 mm | 400 × 600 mm | 818 × 628 mm | 815 bis 821 mm |
 
 **Je 5 bis 7 mm Spiel links, zwischen den KLTs und rechts.** Beide KLTs teilen sich die mittlere Fuge. Die Nennmaße rechnen mit drei Fugen zu je 6 mm und 30 mm breiten Rahmenpfosten je Seite. Hinten bleiben 12 mm der Rahmentiefe für Diagonalen und Anschläge reserviert. Ohne Trennsteg verteilen sich die Fugen je nach Position der KLTs. Die lichte Breite gilt auch an Pfosten, Riegeln und Beschlägen entlang des Einschubs. Vor der Fertigung beide KLT-Höhen an ihrer jeweils breitesten Stelle einschließlich aller Überstände messen.
 
@@ -36,9 +36,15 @@ Das [Rastermodell](transportmodell.py) findet für beide Grundrisse mit dem geze
 
 ## Facheinteilung über dem Boden
 
-Die Gesamthöhe von 1610 mm schließt Unterbau und gegebenenfalls Rollen ein. Der Entwurf setzt die unterste Ablageoberkante bei 150 mm an. Für jeden festen erhöhten Fachboden sind bis zu 60 mm Aufbau und für die Kopfplatte 18 mm angesetzt.
+Die Gesamthöhe schließt Unterbau und gegebenenfalls Rollen ein. Für jeden festen erhöhten Fachboden sind bis zu 60 mm Aufbau und für die Kopfplatte 18 mm angesetzt. Die Facheinteilung gilt für beide Regale.
 
-Die Ablageoberkanten liegen in beiden Regalen bei 150, 650 und 1150 mm über Boden. Von unten nach oben bleiben rechnerisch 440, 440 und 442 mm lichte Fachhöhe. Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrige KLTs. Die Zwischenböden lassen sich auch nur in einzelnen Fächern einsetzen.
+| Ebene von unten | Ablageoberkante über Boden | Lichte Fachhöhe |
+|---:|---:|---:|
+| 1 | 150 mm | 440 mm |
+| 2 | 650 mm | 440 mm |
+| 3 | 1150 mm | 442 mm |
+
+Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrige KLTs. Die Zwischenböden lassen sich auch nur in einzelnen Fächern einsetzen.
 
 ## Offener Rahmen und Last
 

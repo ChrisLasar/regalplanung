@@ -17,7 +17,7 @@ Die Längen gelten zwischen den Modellknoten. Die tatsächlichen Bandlängen hä
 
 ## Lastweg und Anschlussprüfung
 
-Das [Rechenmodell](klt_rahmen.py) übernimmt 160 N als Vergleichsgröße aus dem [Vorentwurf für M1 und M3](Vorentwurf.md#fachbodenauflager-und-aussteifung). Es setzt die Kraft jeweils am oberen Knoten einer Rahmenebene an. Ein Band trägt den Zug, das andere wird nicht angesetzt. In Tiefenrichtung wird die ganze Vergleichskraft einer Seite zugewiesen. Die Ergebnisse sind getrennte Lastfälle, keine gleichzeitigen Kräfte. Das Modell berücksichtigt weder Verformung der Knoten noch Stöße, Kipplasten oder Lasten beim Verfahren.
+Das [Rechenmodell](klt_rahmen.py) übernimmt 160 N als Vergleichsgröße aus dem [Vorentwurf für M1 und M3](../M1-M3/Vorentwurf.md#fachbodenauflager-und-aussteifung). Es setzt die Kraft jeweils am oberen Knoten einer Rahmenebene an. Ein Band trägt den Zug, das andere wird nicht angesetzt. In Tiefenrichtung wird die ganze Vergleichskraft einer Seite zugewiesen. Die Ergebnisse sind getrennte Lastfälle, keine gleichzeitigen Kräfte. Das Modell berücksichtigt weder Verformung der Knoten noch Stöße, Kipplasten oder Lasten beim Verfahren.
 
 Die Bandenden leiten den modellierten Zug in die oberen und unteren Pfostenknoten ein. Die Vertikalkomponente belastet an einer Seite den Rahmen nach unten und hebt ihn auf der Gegenseite an. Deshalb müssen auch die Pfostenanschlüsse an den Unterbau und die Verbindung der oberen Knoten geprüft werden. Die feste Fachbodenkante oder eine einzelne Befestigung in die Stirnseite eines Riegels ersetzt diesen Lastweg nicht. An den Eckpfosten dürfen sich Anschlüsse von Rück- und Seitenkreuz sowie die Auflagewinkel der Zwischenböden nicht in die Quere kommen.
 
@@ -27,4 +27,4 @@ Als erste Prüfoption kommen flache Zugbänder mit dokumentierter Tragfähigkeit
 
 Für das erste Rahmenmuster ist der kurze Seitenrahmen des breiten Regals der maßgebende Vergleich. Erst Band, Endanschlüsse, Pfostenmaterial und obere sowie untere Rahmenknoten gemeinsam auslegen. Dann das Kreuz auf Spiel, bleibenden Verzug und zugängliche KLT-Einschübe prüfen. Die Vergleichskräfte sind keine freigegebenen Prüflasten für ein unbemessenes Muster.
 
-Nachrechnen: `python3 Planung/klt_rahmen.py`.
+Nachrechnen: `python3 Planung/KLT/klt_rahmen.py`.

@@ -2,11 +2,11 @@
 
 Das breite, flache Modul **M1** nimmt den großen Behälter auf der hinteren Stellfläche **C3** auf. Die Fläche davor bleibt frei für Zugang und Ausfahrt. **M3** nutzt den Platz rechts vom Wasserspeicher. Der Vorentwurf legt Außenmaße für die weitere Prüfung fest. Er ist keine Baufreigabe.
 
-[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Geprüfte Herstellerartikel](Rollenmarkt.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../Messpunkte/Messpunkte.md)
+[Entwurfsblatt als PDF](Vorentwurf.pdf) · [DXF R12 für CAD](Vorentwurf.dxf) · [SVG-Vorschau](Vorentwurf.svg) · [Fahrwerk und Bodenfreiheit](Fahrwerk.md) · [Multiplex-Bodenplatte](Bodenplatte-und-Rollen.md) · [Rollenauswahl und Stückliste](Rollenauswahl.md) · [Geprüfte Herstellerartikel](Rollenmarkt.md) · [Holzunterrahmen als Vergleich](Unterrahmen-M1.md) · [Aufmaß](../../Messpunkte/Messpunkte.md)
 
 [Korpus und Anschlussprüfung](Korpus-Pruefentscheidung.md) · [Material- und Kostenvergleich](Kostenvergleich.md) · [Prüfblatt für D1 und Gitterkontakt von M1](D1-und-Gitter-Pruefblatt.md)
 
-Der [separate Vorentwurf für zwei KLT-Regale](KLT-Regal.md) prüft C3 und C4 als mögliche Stellplätze anstelle von M1 und M3.
+Der [separate Vorentwurf für zwei KLT-Regale](../KLT/KLT-Regal.md) prüft C3 und C4 als mögliche Stellplätze anstelle von M1 und M3.
 
 ## Aufteilung und Außenmaße
 
@@ -23,7 +23,7 @@ M3 wird bei Wartung der rechten Seite vollständig entfernt. Beide Regale bleibe
 
 ## Rechnerische Vorprüfung des Transports
 
-Das [Rastermodell](transportmodell.py) prüft nur die Grundrisse. Es nutzt die gemessene Geometrie **A1 bis A4** für die erste Kurve und die bekannten Eckmaße **B1 bis B4** für die zweite Kurve. Im Modell sind die Öffnungen 820 mm breit. Die Türen und Flure sind als gerade Wandkanten mit freien Ausläufen dargestellt. Der Abstand zwischen D2 und der Wand auf der Seite von D3 ist in B nicht festgelegt. Dafür wurden drei angenommene Abstände geprüft.
+Das [Rastermodell](../transportmodell.py) prüft nur die Grundrisse. Es nutzt die gemessene Geometrie **A1 bis A4** für die erste Kurve und die bekannten Eckmaße **B1 bis B4** für die zweite Kurve. Im Modell sind die Öffnungen 820 mm breit. Die Türen und Flure sind als gerade Wandkanten mit freien Ausläufen dargestellt. Der Abstand zwischen D2 und der Wand auf der Seite von D3 ist in B nicht festgelegt. Dafür wurden drei angenommene Abstände geprüft.
 
 | Modellprüfung | M1 | M3 |
 |---|---|---|

@@ -44,4 +44,4 @@ Der Beschlagansatz enthält die Durchgangsverbindungen am Fahrwerk und übliche 
 
 [HORNBACH](https://www.hornbach.de/c/holz-fenster-tueren/moebelbau-holzplatten/multiplexplatten/S24529/) nennt Zuschnitt für bestimmte Multiplexplatten. Für die geplanten Plattenqualitäten lagen bei HORNBACH und [OBI](https://www.obi.de/search/multiplexplatte/) keine bestätigten Preise oder Abrechnungsbedingungen vor. Die Zuschnittvariante lohnt sich nur zu den tatsächlichen Abrechnungsbedingungen: Der Händler kann Nettofläche, Mindestfläche oder ein ganzes Ausgangsformat abrechnen. Die günstigere M1-Rolle bleibt beim Vergleich außen vor, da ihre Geometrie noch nicht für den Entwurf bestätigt ist.
 
-Nachrechnen: `python3 Planung/kostenmodell.py`.
+Nachrechnen: `python3 Planung/M1-M3/kostenmodell.py`.

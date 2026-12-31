@@ -4,7 +4,7 @@
 
 ## Maschen und Rohröffnungen
 
-Das [Aufmaß G01 bis G04](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) nennt 33 mm lichte Maschenöffnung. Die Rohröffnungen sind deutlich größer. Die Stellplatzskizze zeigt das Gitter links vom Speicher. Die bemaßte Draufsicht und der erste Vergleich mit den Radbahnen stehen unter [Regalpositionen und Radbahnen](#regalpositionen-und-radbahnen).
+Das [Aufmaß G01 bis G04](../../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) nennt 33 mm lichte Maschenöffnung. Die Rohröffnungen sind deutlich größer. Die Stellplatzskizze zeigt das Gitter links vom Speicher. Die bemaßte Draufsicht und der erste Vergleich mit den Radbahnen stehen unter [Regalpositionen und Radbahnen](#regalpositionen-und-radbahnen).
 
 Der Raddurchmesser ist für die Überfahrt maßgeblich, nicht der Schwenkradius der Lenkrolle. Im Querschnitt fällt der Mittelpunkt eines starren Rads über einem Spalt um `R − √(R² − (Spalt/2)²)` ab. Dabei ist `R` der halbe Raddurchmesser. Für den Vergleich wird eine quadratische Masche angenommen. Deren Diagonale ist knapp 47 mm. Das Ergebnis beschreibt ein einzelnes Rad zwischen zwei starren Kanten, keinen getesteten Gitterübergang.
 
@@ -33,9 +33,9 @@ Das Aufmaß möglicher Brückenauflager entfällt. Solange kein Modell mit geeig
 
 ## Regalpositionen und Radbahnen
 
-Die [bemaßte Draufsicht](../Messpunkte/Gitter-Aufmass.svg) trägt das [Aufmaß G04](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) mit x nach links und y vom Gang weg auf. P2 wird als hintere rechte Ecke der vollständig im Gitter liegenden Öffnung gelesen. Die daraus folgenden Ausschnittrechtecke sind P1: x = 390 bis 540 mm, y = 800 bis 1000 mm; P2: x = 270 bis 370 mm, y = 670 bis 800 mm.
+Die [bemaßte Draufsicht](../../Messpunkte/Gitter-Aufmass.svg) trägt das [Aufmaß G04](../../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) mit x nach links und y vom Gang weg auf. P2 wird als hintere rechte Ecke der vollständig im Gitter liegenden Öffnung gelesen. Die daraus folgenden Ausschnittrechtecke sind P1: x = 390 bis 540 mm, y = 800 bis 1000 mm; P2: x = 270 bis 370 mm, y = 670 bis 800 mm.
 
-M1 beginnt bei x = 780 mm. Sein Umriss liegt in x mindestens **240 mm** von beiden Öffnungen entfernt. Dieser Abstand bleibt bei gerader Verschiebung zum Gang ohne Drehung erhalten. Der Regalumriss reicht **300 mm links und 210 mm hinten über die Gitterfläche hinaus**. Laut [Kontrolle vor Ort](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) ist dort genug Platz, und der Boden ist an den vorgesehenen Radstellen eben. Der Übergang vom Gitter auf den angrenzenden Boden bleibt separat zu prüfen.
+M1 beginnt bei x = 780 mm. Sein Umriss liegt in x mindestens **240 mm** von beiden Öffnungen entfernt. Dieser Abstand bleibt bei gerader Verschiebung zum Gang ohne Drehung erhalten. Der Regalumriss reicht **300 mm links und 210 mm hinten über die Gitterfläche hinaus**. Laut [Kontrolle vor Ort](../../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) ist dort genug Platz, und der Boden ist an den vorgesehenen Radstellen eben. Der Übergang vom Gitter auf den angrenzenden Boden bleibt separat zu prüfen.
 
 ### M1: Breite Alternativrolle mit STEP-Daten
 
@@ -45,7 +45,7 @@ Für den Stellplatz ergibt das Modell die Achsen **x = 1070/1694 mm, y = 856/110
 
 ## Übergang zwischen Gitter und festem Boden
 
-Die **2 bis 3 mm breite, niveaugleiche Fuge** aus [G03](../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) verursacht bei durchgehender Rahmenauflage und gerader Querung im starren Radmodell höchstens **0,03 mm** Absenkung. Fehlt die Auflage direkt an der Fuge, bestimmt der Abstand zum nächsten tragenden Steg die Absenkung. Für beide Übergänge am geraden Auszug ist deshalb derselbe Randfall angesetzt: Nach der Fuge folgt innerhalb eines 34-mm-Rasterabstands ein durchgehender, zur Gitterkante paralleler Steg. Die Lage dieses ersten Stegs ist am Übergang nicht belegt.
+Die **2 bis 3 mm breite, niveaugleiche Fuge** aus [G03](../../Messpunkte/Messpunkte.md#b07-maschen-rahmen-und-übergänge) verursacht bei durchgehender Rahmenauflage und gerader Querung im starren Radmodell höchstens **0,03 mm** Absenkung. Fehlt die Auflage direkt an der Fuge, bestimmt der Abstand zum nächsten tragenden Steg die Absenkung. Für beide Übergänge am geraden Auszug ist deshalb derselbe Randfall angesetzt: Nach der Fuge folgt innerhalb eines 34-mm-Rasterabstands ein durchgehender, zur Gitterkante paralleler Steg. Die Lage dieses ersten Stegs ist am Übergang nicht belegt.
 
 | Auflage im Modell | Höchste Absenkung der Radmitte |
 |---|---:|
@@ -56,7 +56,7 @@ Die **2 bis 3 mm breite, niveaugleiche Fuge** aus [G03](../Messpunkte/Messpunkte
 
 Die [STEP-Auswertung](rollen_cad_huelle.py) ergibt 37,50 mm Radius in der Mitte, rund 36,50 mm bei ±20 mm und rund 35,50 mm bei ±24 mm. Im Gitterinneren bleibt bei rund 2 mm Absenkung ein 48 mm langer Querabschnitt auf Auflagehöhe. Er kann nicht vollständig in einer einzigen quadratischen Masche mit 46,67 mm Diagonale liegen. Für den Randfall nutzt das Modell einen 40 mm breiten Profilkern mit mindestens 36,49 mm Radius. Bei 6,05 mm Absenkung erreicht dessen waagerechter Schnitt mindestens 37 mm Länge in Rollrichtung. Die Projektion dieses Rechtecks quer zur Fuge überbrückt den 37-mm-Spalt auch bei gedrehter Rolle. Das gilt für starre, ebene Auflagen. Lokale Höhenkanten, nachgiebige Stege, Stoßkräfte und die Lastverteilung auf einzelne Stege sind nicht abgedeckt.
 
-Nachrechnen: `python3 Planung/gitteruebergang.py`. Die Profilwerte lassen sich mit `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1 --halbbreite 20` und mit `--halbbreite 24` nachvollziehen.
+Nachrechnen: `python3 Planung/M1-M3/gitteruebergang.py`. Die Profilwerte lassen sich mit `python3 Planung/M1-M3/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1 --halbbreite 20` und mit `--halbbreite 24` nachvollziehen.
 
 ## Parken mit einer Rolle über dem Gitter
 

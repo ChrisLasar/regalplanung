@@ -52,4 +52,4 @@ Bei **M3 A** überlappen Griffholz und Pfosten in Fahrtrichtung um **36 mm**, ih
 - **Holz und Beschläge:** Plattenqualität, Festigkeit des Vollholzes und passende Anschlussdaten festlegen. Dann Auflager, Sicherung, Aussteifung und Griff auf einer gemeinsamen Detailzeichnung mit Randabständen, Restdicken, Zugänglichkeit und kollisionsfreien Befestigungen prüfen.
 - **Dokumente:** Die Korpus-PDFs, DXFs, Zuschnittlisten und Kosten bleiben beim Grundentwurf. Erst nach einer belastbaren Detailwahl Beschläge, Fachhöhen und gegebenenfalls geänderte Rückwand und Seitenfelder gemeinsam übernehmen.
 
-Nachrechnen: `python3 Planung/korpusanschluss.py`.
+Nachrechnen: `python3 Planung/M1-M3/korpusanschluss.py`.

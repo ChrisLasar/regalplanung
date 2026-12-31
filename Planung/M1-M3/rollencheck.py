@@ -3,8 +3,15 @@
 
 from argparse import ArgumentParser
 from math import ceil, sqrt
+from pathlib import Path
+import sys
 
 from hoehenpruefung import LASTVERSATZ, MODULE, STUFE, platzbedarf
+
+# Das Rastermodell liegt für beide Entwürfe im gemeinsamen Planungsordner.
+planung = str(Path(__file__).resolve().parents[1])
+if planung not in sys.path:
+    sys.path.insert(0, planung)
 from transportmodell import PUFFER, tests, weg
 
 LUFT_ZUR_AUSSENKANTE = 5  # mm, Entwurfszuschlag um die angegebene Schwenkhülle

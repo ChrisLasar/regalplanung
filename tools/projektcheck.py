@@ -100,8 +100,8 @@ def main():
     for meldung in fehler:
         print(meldung, file=sys.stderr)
     print(f'{anzahl} lokale Markdown-Verweise geprüft, {len(fehler)} Fehler.', flush=True)
-    masse = subprocess.run([sys.executable, '-B', 'Planung/klt_masscheck.py'], cwd=ROOT)
-    svg = subprocess.run([sys.executable, 'Planung/klt_uebersicht.py', '--check'], cwd=ROOT)
+    masse = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_masscheck.py'], cwd=ROOT)
+    svg = subprocess.run([sys.executable, 'Planung/KLT/klt_uebersicht.py', '--check'], cwd=ROOT)
     if svg.returncode == 0:
         print('KLT-Übersichtszeichnung entspricht dem Zeichenmodell.')
     return int(bool(fehler or masse.returncode or svg.returncode))

@@ -13,7 +13,7 @@ Die Koordinaten sind **keine Bohrmaße**. `x` läuft von der hinteren, waschküc
 
 Die Einrückung umfasst 5 mm Planungszugabe zur Schwenkhülle. Beim Schwenken wandert der Bodenkontakt um die Ausladung. Das Modell berücksichtigt diese Wanderung und 40 mm Schwerpunktversatz. Für M1 ist ein Entwurfsfilter von 20 mm statischer Querreserve angesetzt. Er ersetzt keinen Standsicherheitsnachweis. Die [Gitterprüfung](Gitterpruefung.md#m1-breite-alternativrolle-mit-step-daten) überträgt die Achslage für M1 in die Draufsicht des Stellplatzes.
 
-Nachrechnen: `python3 Planung/rollencheck.py --modul M1 --rolle 101 17.5` oder `python3 Planung/rollencheck.py --modul M3 --rolle 82 23`. Der Lauf prüft die Rollenlage sowie Kurve A am oberen Rampenende, nicht das Befahren des Gitters oder den realen Transport.
+Nachrechnen: `python3 Planung/M1-M3/rollencheck.py --modul M1 --rolle 101 17.5` oder `python3 Planung/M1-M3/rollencheck.py --modul M3 --rolle 82 23`. Der Lauf prüft die Rollenlage sowie Kurve A am oberen Rampenende, nicht das Befahren des Gitters oder den realen Transport.
 
 ## Stückliste für die beiden Fahrwerke
 

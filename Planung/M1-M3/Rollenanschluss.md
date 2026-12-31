@@ -39,7 +39,7 @@ Für die [Inter-Rollen 510.231](Rollenmarkt.md#breite-rollen-für-das-offene-git
 | 48,81 mm, inneres Schlitzende | Ø 17 × 13,4 mm | Schnitt mit Gabel und Drehkranzbauteil |
 | 50 mm, äußeres Schlitzende | Ø 20 × 1,6 mm | Schnitt mit einem Drehkranzbauteil |
 
-Der Freiraumtest dreht die Hülle vollständig um die Lenkachse. Er gilt für das Liefer-CAD, ohne Teile- und Montagetoleranzen oder Werkzeugzugang. Die Prüfhöhe beginnt in der Unterseitenebene der Langlochplatte. Beispiel: `python3 Planung/rollen_cad_huelle.py 510.231.step --platte 13 --anschluss 47.648241 50 8.5 13.4`.
+Der Freiraumtest dreht die Hülle vollständig um die Lenkachse. Er gilt für das Liefer-CAD, ohne Teile- und Montagetoleranzen oder Werkzeugzugang. Die Prüfhöhe beginnt in der Unterseitenebene der Langlochplatte. Beispiel: `python3 Planung/M1-M3/rollen_cad_huelle.py 510.231.step --platte 13 --anschluss 47.648241 50 8.5 13.4`.
 
 Mit der [Multiplexdicke von 28,1 bis 29,9 mm](Bodenplatte-und-Rollen.md#plattenkandidat-und-zuschnitte) und der 4-mm-Rollenplatte steht eine bündige [ISO-10642-Schraube M8 × 45](https://eshop.boellhoff.de/out/media/pdf/ISO_10642_Stahl_8.8___en.pdf) rechnerisch **10,6 bis 13,4 mm** unter der Rollenplatte vor. Dabei sind ±0,5 mm Schraubenlängentoleranz angesetzt. Bei einer [flachen DIN-985-Mutter](https://eshop.boellhoff.de/out/media/pdf/DIN_985_Stahl_08_gv___de.pdf) mit höchstens 8 mm Höhe verbleiben ohne untere Scheibe rechnerisch mindestens 2,6 mm Überstand. Die durchgehende Ø-17-mm-Hülle aus der Tabelle schöpft am äußeren Schlitzende die geprüfte Höhe aus und kollidiert am inneren Ende. Die [gestufte Prüfung](#m1-muttersitz-und-werkzeugzugang) bildet Mutter und Schraubenende getrennt ab. Die Ø-20-mm-Hülle ist auch als dünne untere Scheibe keine frei schwenkende Standardlösung.
 
@@ -59,7 +59,7 @@ Die Stichproben verwenden den Mindestsitzdurchmesser 11,6 mm und den maximalen F
 
 **Für die Nuss zählt der Abstand ihrer Stirn zur Rollenplatte.** Der gerade Ansetzweg schließt auch den tiefer reichenden Zentralbereich der festen Platte ein (STEP-Körper 13). An den äußeren Schlitzenden schneidet eine zylindrische Nuss bis zur Auflageebene die Platte. Bei **Ø 18 mm und 1 mm Stirnabstand** oder **Ø 19 mm und 2 mm Stirnabstand** sind in der STEP-Stellung zwei Positionen frei, nach 180° Schwenken die anderen beiden. An den inneren Schlitzenden schneidet die Nuss bei diesen Ansätzen Gabel und Drehkranz, in den geprüften Stellungen 0° und 180°. Für die Werkzeugvorauswahl sind deshalb die äußeren Schlitzenden günstiger. Das legt keine Bohrposition fest. Reale Nusskontur, Eingriffstiefe am Sechskant, Platz für das Schraubenende in der Nuss sowie Ratsche und Hand sind getrennt zu prüfen.
 
-Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step`. Das Skript ermittelt die Bezugshöhe aus den beiden ebenen Unterseiten an den Langlöchern (STEP-Flächen 189 und 190 in Gmsh 4.13.1). Der tiefste Punkt des gesamten Plattenkörpers liegt im zentralen Bereich und ist dafür keine Bezugsebene.
+Nachrechnen: `python3 Planung/M1-M3/rollenanschluss_m1.py 510.231.step`. Das Skript ermittelt die Bezugshöhe aus den beiden ebenen Unterseiten an den Langlöchern (STEP-Flächen 189 und 190 in Gmsh 4.13.1). Der tiefste Punkt des gesamten Plattenkörpers liegt im zentralen Bereich und ist dafür keine Bezugsebene.
 
 ## M1: Untere Scheibe und Schraubenlänge
 
@@ -75,7 +75,7 @@ Die [CAD-Prüfung mit Scheiben](rollenanschluss_m1.py) setzt 1,4 bis 1,8 mm Sche
 
 Mit der Ø-15-mm-Prüfscheibe beginnt das aus dem Gewindeziel abgeleitete Fenster bei **12,3 mm Überstand unter der Rollenplatte**. Der geprüfte Zustand bei 13,4 mm ist im Modell noch frei, der bei 14,0 mm kollidiert bereits. Für M8 × 45 und seine angesetzte Längentoleranz liegt das daraus abgeleitete Holzmaß nur bei **28,1 bis 28,2 mm** innerhalb des Nenndickenbereichs. Dieses enge Fenster gilt ohne weitere Einbau- und Fertigungstoleranzen. Die Scheibenlösung bleibt ein Prüfpfad nach Ist-Maßen. Sie ist keine Bestellungsempfehlung. Kopfauflage, Scheibentragfähigkeit und zweite Pedalstellung bleiben offen.
 
-Nachrechnen: `python3 Planung/rollenanschluss_m1.py 510.231.step --scheiben`.
+Nachrechnen: `python3 Planung/M1-M3/rollenanschluss_m1.py 510.231.step --scheiben`.
 
 ## Gemeinsame Toleranzkette für den bündigen Anschluss
 
@@ -112,7 +112,7 @@ Am angenommenen Punkt eines mittigen 43 × 43-mm-Rasters bleiben **8,5 mm zur n�
 
 Für die Schraubenwahl fehlen die **Ist-Dicke an den vier Löchern, die freie Hülle für Mutter und Bolzenspitze über 360° in beiden Pedalstellungen und der Ansetzweg für die Nuss**. Das sind Anschlussmaße am Rollenmodell, keine neuen Aufmaße am Fahrweg. Oben bleiben der vollständige bündige Sitz und der Durchziehwiderstand der Holzplatte nachzuweisen. Die Rechnung legt keine Bestell- oder Bohrmaße fest.
 
-Nachrechnen: `python3 Planung/rollenanschluss_m3.py`. Mit `--platte MIN MAX`, `--holz MIN MAX` und `--bolzen-freiraum MM` lassen sich belegte Bauteilmaße einsetzen. Beim Freiraum ist die vorgesehene Reserve vorher abzuziehen. Das Ergebnis prüft nur die axiale Länge, keine räumliche Kollision.
+Nachrechnen: `python3 Planung/M1-M3/rollenanschluss_m3.py`. Mit `--platte MIN MAX`, `--holz MIN MAX` und `--bolzen-freiraum MM` lassen sich belegte Bauteilmaße einsetzen. Beim Freiraum ist die vorgesehene Reserve vorher abzuziehen. Das Ergebnis prüft nur die axiale Länge, keine räumliche Kollision.
 
 ## Anschlussentscheidung und fehlende Bauteildaten
 
@@ -134,8 +134,8 @@ Für **beide** Rollen fehlen außerdem die Ist-Kontur von Kopf und Senkung, der 
 Der Bolzenzug fällt im Modell bei M3 trotz geringerer Radlast höher aus. Die Rolle baut höher und die Bolzen stehen enger zusammen. Die Querlastanteile dienen dem Vergleich. Stoßlasten, Nachgiebigkeit der Montageplatte und der Durchziehwiderstand im Multiplex sind nicht enthalten.
 
 ```sh
-python3 Planung/rollenanschlussmodell.py --modul M1 --lochbild 80 60 --rollenhoehe 105 --schwenkradius 101 --ausladung 17.5 --senkscheibe 22
-python3 Planung/rollenanschlussmodell.py --modul M3 --lochbild 43 43 --rollenhoehe 137 --schwenkradius 82 --ausladung 23 --kopf 12 --loch 6.6 --senkscheibe 18
+python3 Planung/M1-M3/rollenanschlussmodell.py --modul M1 --lochbild 80 60 --rollenhoehe 105 --schwenkradius 101 --ausladung 17.5 --senkscheibe 22
+python3 Planung/M1-M3/rollenanschlussmodell.py --modul M3 --lochbild 43 43 --rollenhoehe 137 --schwenkradius 82 --ausladung 23 --kopf 12 --loch 6.6 --senkscheibe 18
 ```
 
 ## Voraussetzungen für die Bohrfreigabe

@@ -46,4 +46,4 @@ Das Rechenmodell enthält auch den Vergleich mit Stahlquerträgern. Der breite Z
 2. Den Zwischenboden leer einsetzen. Die lichte Höhe unten an der ungünstigsten Stelle messen und festhalten. Oben und unten je zwei 147-mm-KLTs einsetzen. Mit der vorgesehenen Beladung zuerst beide KLTs und danach die einseitige Beladung prüfen. Dabei an der engsten Stelle erneut messen: Über den 147-mm-KLTs müssen mindestens 50 mm frei bleiben, also mindestens 197 mm Gesamthöhe je Teilfach.
 3. Jeden KLT einzeln herausziehen und die seitlichen Fugen und den Griffraum prüfen. Den leeren Zwischenboden ein- und ausbauen und die Sicherung gegen Abheben und Ausziehen prüfen. Das breite Muster gibt den Zwischenboden des schmalen Regals nicht frei; dessen tieferer Einschub und die dünnere Platte sind separat zu prüfen.
 
-Nachrechnen: `python3 Planung/klt_zwischenboden.py`. Der Prüfentwurf gibt weder einen Zuschnitt noch eine Nutzlast frei.
+Nachrechnen: `python3 Planung/KLT/klt_zwischenboden.py`. Der Prüfentwurf gibt weder einen Zuschnitt noch eine Nutzlast frei.

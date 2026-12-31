@@ -6,7 +6,7 @@ Für den Unterboden beider Module gilt **65 mm Bodenfreiheit in der Ebene** als 
 
 ## Bodenfreiheit an der kurzen Rampe
 
-**250 mm waagerechter Lauf lassen für beide Rollenkandidaten mehr Abstand als 200 mm.** Das Modell setzt den [60-mm-Niveauwechsel an D1](../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) und bündige Rampenanschlüsse ohne Lippen oder Fugen an. Es prüft die vorgesehenen 75-mm-Räder und die [modellabhängigen Lenkachsen und Ausladungen](Rollenauswahl.md#geometrie-der-prüfkandidaten). Die Rollen laufen bereits vor der Rampe in Fahrtrichtung ausgerichtet nach. Die Längsneigung des Körpers ergibt sich aus den beiden Radachsen. Beide Fahrtrichtungen werden mit 0,5 mm Schrittweite geprüft.
+**250 mm waagerechter Lauf lassen für beide Rollenkandidaten mehr Abstand als 200 mm.** Das Modell setzt den [60-mm-Niveauwechsel an D1](../../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) und bündige Rampenanschlüsse ohne Lippen oder Fugen an. Es prüft die vorgesehenen 75-mm-Räder und die [modellabhängigen Lenkachsen und Ausladungen](Rollenauswahl.md#geometrie-der-prüfkandidaten). Die Rollen laufen bereits vor der Rampe in Fahrtrichtung ausgerichtet nach. Die Längsneigung des Körpers ergibt sich aus den beiden Radachsen. Beide Fahrtrichtungen werden mit 0,5 mm Schrittweite geprüft.
 
 | Modul | Waagerechter Rampenlauf | Mindestabstand für Unterboden bei 65 mm Bodenfreiheit | Mindestabstand Bodenplattenunterseite | Abstand der Rollenbauteile bergauf / bergab |
 |---|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ Für Unterboden und Bodenplatte steht der jeweils kleinere vertikale Abstand aus
 
 Die Rechnung erfasst weder die Schwenkbewegung bei einem Richtungswechsel auf der Rampe noch Versatz durch Schrägfahrt. Kantenlippen, Verformung und Stoßlasten bleiben ebenfalls offen. Die **8,0 mm** an der M1-Gabel bei 250 mm Rampenlauf sind daher Modellabstand, keine zulässige Lippe oder Bautoleranz.
 
-Nachrechnen: `python3 Planung/bodenfreiheit.py --m1-step 510.231.step`. Mit `--kandidaten` läuft die Unterboden- und Bodenplattenrechnung ohne STEP-Datei. Der Skriptlauf ohne Optionen vergleicht die vereinfachte Achslage mit 100 und 125 mm Raddurchmesser.
+Nachrechnen: `python3 Planung/M1-M3/bodenfreiheit.py --m1-step 510.231.step`. Mit `--kandidaten` läuft die Unterboden- und Bodenplattenrechnung ohne STEP-Datei. Der Skriptlauf ohne Optionen vergleicht die vereinfachte Achslage mit 100 und 125 mm Raddurchmesser.
 
 ## Radaufstandspunkte und Unterkonstruktion
 
@@ -87,7 +87,7 @@ Bei **250 mm Rampenlauf** findet das Modell für M1 bei beiden geprüften Krafta
 
 Das [Rechenmodell](rampenlast.py) verwendet die [Bodenfreiheitsgeometrie](#bodenfreiheit-an-der-kurzen-rampe) mit nachlaufenden Rollen in beiden Richtungen. Es nimmt einen 900 mm hohen Schwerpunkt mit bis zu 40 mm Längsversatz an. Die Zahlen erfassen die Gewichtskraft und die daraus entstehenden Achsreaktionen bei waagerechter Kraft am talseitigen Ende. Sie enthalten keinen Rollwiderstand, keine Stöße, keine Beschleunigung und keine Schrägfahrt. Die größte Achsreaktion ist eine Summe für eine Rollenreihe; für einen einzelnen Rollenbock darf sie nicht pauschal halbiert werden. Die Griffhöhen sind Rechenpunkte, keine Montage- oder Bedienvorgaben.
 
-Nachrechnen: `python3 Planung/rampenlast.py --griffhoehe 500 700 900 1400`. Für die nächste Korpusprüfung braucht M3 einen tiefen, tragfähigen Kraftangriff, der beim Verfahren erreichbar bleibt. Die zulässige Transportmasse hängt zusätzlich vom tatsächlichen Schwerpunkt, der Rampentragfähigkeit, der Kraftaufnahme des Korpus und einer gesicherten Handhabung ab. Sie ist für beide Regale offen.
+Nachrechnen: `python3 Planung/M1-M3/rampenlast.py --griffhoehe 500 700 900 1400`. Für die nächste Korpusprüfung braucht M3 einen tiefen, tragfähigen Kraftangriff, der beim Verfahren erreichbar bleibt. Die zulässige Transportmasse hängt zusätzlich vom tatsächlichen Schwerpunkt, der Rampentragfähigkeit, der Kraftaufnahme des Korpus und einer gesicherten Handhabung ab. Sie ist für beide Regale offen.
 
 ## Lasten auf der Rampe und Sicherung an D1
 
@@ -108,13 +108,13 @@ Eine lose Keilrampe, die nur auf dem unteren Boden steht, braucht mehr als Reibu
 
 Für einen Rampenkandidaten sind deshalb belastbare Angaben zur **Einzelradlast auch nahe Kanten**, zur **Kraftabtragung in die Stufe oder den Boden** und zur **Sicherung gegen Verschieben und Abheben** nötig. Die Sicherung darf keine Lippe im Fahrweg bilden. Reibung auf dem vorhandenen Boden, Untergrund und Befestigung sind noch nicht nachgewiesen. Kein Nachweis entsteht allein aus Eigengewicht, Antirutschbelag oder einer in Kilogramm angegebenen Flächenlast. Die sichere Bedienposition an D1 und die zulässige Transportmasse bleiben offen.
 
-Nachrechnen: `python3 Planung/rampenauflager.py --schritt .025`.
+Nachrechnen: `python3 Planung/M1-M3/rampenauflager.py --schritt .025`.
 
 ## Kraftangriff und Bedienraum an D1
 
 **Das bergseitige Stirnende löst das Kipp- oder Platzproblem nicht.** Die [Vergleichsrechnung](rampenlast.py) setzt dieselbe horizontale Kraft nach bergauf abwechselnd am berg- und am talseitigen Ende an. Bei 250 mm Rampenlauf bleiben für die bisherigen Vergleichshöhen die Spitzenwerte bis auf 0,1 N je 10 kg gleich: **15,7 N für M1 bei 900 mm** und **19,4 N für M3 bei 500 mm**. Bei M3 in 900 mm Höhe verliert in beiden Fällen mindestens eine Achse zeitweise die Auflage. Auch M1 in 1400 mm Höhe bei 200 mm Lauf verliert in beiden Fällen die Auflage. Die Seite zu wechseln ersetzt folglich keinen tieferen Kraftangriff. Die Rechnung betrachtet gerade Fahrt, keine Körperhaltung und keine schräg eingeleitete Kraft.
 
-Für den Raumvergleich steht das Regal gerade und waagerecht, mit der talseitigen Radachse genau an der oberen Rampenkante. Die [A1-Messung](../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) gibt 930 mm bis zur gegenüberliegenden Wand vor. Die nachlaufenden Rollen führen je nach Bewegungsrichtung zu unterschiedlichen Stirnpositionen. Alle Werte sind reine Modellabstände ohne Person, Türblatt oder Griffbewegung.
+Für den Raumvergleich steht das Regal gerade und waagerecht, mit der talseitigen Radachse genau an der oberen Rampenkante. Die [A1-Messung](../../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) gibt 930 mm bis zur gegenüberliegenden Wand vor. Die nachlaufenden Rollen führen je nach Bewegungsrichtung zu unterschiedlichen Stirnpositionen. Alle Werte sind reine Modellabstände ohne Person, Türblatt oder Griffbewegung.
 
 | Abstand in dieser Stellung | M1 bergauf / bergab | M3 bergauf / bergab |
 |---|---:|---:|
@@ -126,7 +126,7 @@ Jeder weitere Millimeter Fahrweg in Richtung Flurwand verkleinert den geradeaus 
 
 Der Raumvergleich liefert weder eine nachgewiesene Bedienposition noch eine zulässige Transportmasse. Die [Bedienung vom Türrahmen](D1-und-Gitter-Pruefblatt.md#d1-bedienung-als-planungsannahme) ist auf Nutzervorgabe eine Planungsannahme, keine Folgerung aus den Abständen.
 
-Nachrechnen: `python3 Planung/rampenlast.py --kraftseite beide --griffhoehe 500 700 900 1400 --bedienraum-d1`.
+Nachrechnen: `python3 Planung/M1-M3/rampenlast.py --kraftseite beide --griffhoehe 500 700 900 1400 --bedienraum-d1`.
 
 ## Schwerpunkt und Auflagerreserve an D1
 
@@ -146,7 +146,7 @@ Der Vergleich mit **200 mm Rampenlauf** zeigt den Nutzen der längeren Rampe: Be
 
 Für die spätere Beladungsprüfung sind **Eigenmasse und Ladung gemeinsam** zu bilanzieren. Beispiel: Werden in einem 60 kg schweren Modul 10 kg Ladung um 300 mm in Längsrichtung umgesetzt, verschiebt sich der Gesamtschwerpunkt um 50 mm. Schwere Dinge tief zu lagern hilft nicht gegen jeden Längsversatz. Die Teileliste allein liefert noch keinen Schwerpunkt des fertigen und beladenen Regals. Auch mit einem Schwerpunkt innerhalb des Modellfensters bleiben Rampenbefestigung, Griffanschlüsse und Bedienposition getrennt zu prüfen.
 
-Nachrechnen: `python3 Planung/rampen_schwerpunkt.py --schritt .1`. Mit `--hoehe` und `--versatz` lassen sich die beiden Schnitte ändern; `--reserve 0` prüft die rechnerische Grenze ohne zusätzliche Auflagerreserve.
+Nachrechnen: `python3 Planung/M1-M3/rampen_schwerpunkt.py --schritt .1`. Mit `--hoehe` und `--versatz` lassen sich die beiden Schnitte ändern; `--reserve 0` prüft die rechnerische Grenze ohne zusätzliche Auflagerreserve.
 
 ## Holzschwerpunkt und Beladungsbeispiele
 
@@ -163,7 +163,7 @@ Die Beispiele setzen den Schwerpunkt der Zusatzlast auf **350 mm** beziehungswei
 
 Bei M3 A verschiebt die hohe, außermittige Last den Gesamtschwerpunkt auf rund **1110 mm Höhe** und **91 mm aus der Längsmitte**. Die gleiche Last mittig bringt zwar dieselbe Schwerpunkthöhe, lässt aber rechnerisch noch 16,6 % auf der schwächer belasteten Achse. Das zeigt, warum Fachlast und Bruttomasse allein wenig über die Achsauflage beim Verfahren aussagen. Auch das Ergebnis für Holz allein gibt keine Leerfahrt frei: Rampe, Griffanschlüsse und Bedienraum sind davon unabhängig zu prüfen.
 
-Nachrechnen: `python3 Planung/beladungsschwerpunkt.py`. Mit `--modul M3 --masse KG X Z` lassen sich belegte Zusatzmassen einsetzen (`X`: Längsversatz zur Mitte, `Z`: Höhe über dem Boden, je in mm). Die Option ist für mehrere Massen wiederholbar und ersetzt dann die Beispielbeladungen.
+Nachrechnen: `python3 Planung/M1-M3/beladungsschwerpunkt.py`. Mit `--modul M3 --masse KG X Z` lassen sich belegte Zusatzmassen einsetzen (`X`: Längsversatz zur Mitte, `Z`: Höhe über dem Boden, je in mm). Die Option ist für mehrere Massen wiederholbar und ersetzt dann die Beispielbeladungen.
 
 ## Vor dem Zuschnitt
 

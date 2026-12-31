@@ -193,7 +193,7 @@ Die vordere Stellfläche umfasst den Platz unter dem alten Regal. Dahinter kommt
 | C3 | Zusätzliche Fläche hinter C1/C2, von den Rohren bis zur linken Waschküchenwand. | 1300 × 500 mm |
 | C4 | Möglicher Stellplatz rechts vom Wasserspeicher, vom Gang aus gesehen. | 850 mm freie Breite × 750 mm freie Tiefe |
 
-Die Tabellenzeile C4 dokumentiert das ursprüngliche Aufmaß. Für die Stellplatzprüfung der KLT-Ausführung gilt zusätzlich die [spätere Nutzerangabe zur verfügbaren Breite](../Planung/KLT-Regal.md#außenmaße-und-mögliche-stellplätze). Eine aktualisierte lichte Grenzbreite ist nicht vermessen.
+Die Tabellenzeile C4 dokumentiert das ursprüngliche Aufmaß. Für die Stellplatzprüfung der KLT-Ausführung gilt zusätzlich die [spätere Nutzerangabe zur verfügbaren Breite](../Planung/KLT/KLT-Regal.md#außenmaße-und-mögliche-stellplätze). Eine aktualisierte lichte Grenzbreite ist nicht vermessen.
 
 Über C4 ragen weder Rohre noch das Wärmepumpengerät in den Stellplatz. Dafür ist kein zusätzliches Höhenaufmaß nötig.
 
@@ -201,7 +201,7 @@ Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die 
 
 Falls über C3 ein Rohr in die Stellfläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
 
-**Zum Gitter:** Nach Nutzerangabe hat nur M1 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
+**Zum Gitter:** Nach Nutzerangabe hat nur M1 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/M1-M3/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
 
 ## Referenz zum Wasserspeicher
 

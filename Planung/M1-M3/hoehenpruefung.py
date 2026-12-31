@@ -2,7 +2,11 @@
 """Vorprüfung von vertikalem Platzbedarf und Kippreserve auf gerader Rampe."""
 
 from math import ceil, hypot, sqrt
+from pathlib import Path
+import sys
 
+# Das Rastermodell liegt für beide Entwürfe im gemeinsamen Planungsordner.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from transportmodell import PUFFER, tests, weg
 
 # Breite, Tiefe, Gesamthöhe einschließlich Rollen, angenommene Schwerpunkthöhe.

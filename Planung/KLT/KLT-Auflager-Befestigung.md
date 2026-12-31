@@ -25,8 +25,8 @@ Der Lastangriff liegt im Modell 12 oder 20 mm vor der Anlagefläche am Riegel. D
 
 ## Freigabekriterien für das Muster
 
-1. Riegelquerschnitt, Holzqualität und Verbindung zu den Pfosten festlegen. Für den gewählten Winkel und die Befestigung kombinierte Zug- und Querlast, Kopfsitz im dünnen Winkel, Lochleibung und Lastverteilung im Riegel prüfen. Erst danach Anzahl, Abstände und Bohrdurchmesser festlegen. [Andere geprüfte Anschlussfälle für M1 und M3](Korpus-Pruefentscheidung.md#auflager-und-sicherung-getrennt-prüfen) ersetzen diese Prüfung nicht.
+1. Riegelquerschnitt, Holzqualität und Verbindung zu den Pfosten festlegen. Für den gewählten Winkel und die Befestigung kombinierte Zug- und Querlast, Kopfsitz im dünnen Winkel, Lochleibung und Lastverteilung im Riegel prüfen. Erst danach Anzahl, Abstände und Bohrdurchmesser festlegen. [Andere geprüfte Anschlussfälle für M1 und M3](../M1-M3/Korpus-Pruefentscheidung.md#auflager-und-sicherung-getrennt-prüfen) ersetzen diese Prüfung nicht.
 2. Eine einzelne Verbindung am vorgesehenen Längsriegel mit dem tatsächlichen Winkel montieren. Bündigen Schraubenkopf, außen gemessenen Überstand und Sicherung der Mutter prüfen. Erst mit bemessener und montierter Verbindung den [Versuch am breiten Musterfach](KLT-Zwischenboden.md#prüfung-am-musterfach) durchführen.
 3. Vor und nach dem Lastversuch die Lage des Winkels zum Längsriegel kontrollieren. Bei bleibender Verformung, gelockerter Verbindung oder sichtbaren Eindrückungen am Schraubenkopf oder an der Scheibe die Verbindung nicht übernehmen. Ein statisches Muster ersetzt keine Prüfung für beladenes Verfahren.
 
-Nachrechnen: `python3 Planung/klt_auflager.py`.
+Nachrechnen: `python3 Planung/KLT/klt_auflager.py`.

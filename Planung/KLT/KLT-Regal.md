@@ -2,7 +2,7 @@
 
 Beide Regale erhalten **offene Holzrahmen ohne flächige Rück- und Seitenwände**. Das breite, flache Regal ist für den möglichen Stellplatz von M1 vorgesehen, das schmale, tiefe Regal für den Stellplatz von M3. Jedes hat drei Hauptfächer mit je zwei KLTs nebeneinander. Ein herausnehmbarer Zwischenboden pro Fach verdoppelt bei Bedarf die Zahl der Plätze für niedrige KLTs.
 
-[Aufmaß und Stellplätze](../../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Zwischenboden und Musterprüfung](KLT-Zwischenboden.md) · [Befestigung der Auflagewinkel](KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](KLT-Rahmen-Aussteifung.md)
+[Aufmaß und Stellplätze](../../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Zwischenboden und Musterprüfung](KLT-Zwischenboden.md) · [C4-Auflagewinkel](KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](KLT-Rahmen-Aussteifung.md)
 
 ![Vorderansichten, Draufsichten und Seitenansichten der beiden KLT-Regale](KLT-Regale-Uebersicht.svg)
 
@@ -19,7 +19,7 @@ Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) gehört zum Vorentwurf. Be
 
 Die zusätzlichen 10 mm Fachhöhe gegenüber einem 430-mm-Fach schaffen Platz für einen dickeren [Sperrholz-Zwischenboden ohne Stahlrohre](KLT-Zwischenboden.md). Seine leicht erhöhte Lage berücksichtigt die Durchbiegung nach unten. Die lichte Höhe unter Gebrauchslast ist am Musterfach zu bestätigen.
 
-Der Zwischenboden soll von vorne herausnehmbar und im Einsatz gegen Verschieben und Abheben gesichert sein. Ein Mittelpfosten oder eine feste Trennwand an der Front ist nicht vorgesehen. Jeder KLT soll einzeln nach vorne ausziehbar sein. Die Rechnung nimmt für beide KLT-Höhen je 600 × 400 mm Grundmaß an. Vor der Detailplanung den Griffzugang an zwei nebeneinanderstehenden KLTs einschließlich Deckeln und eventueller Überstände prüfen.
+Die Zwischenböden sind von vorne herausnehmbar. Bei C3 blockieren die Vorderpfosten gerades Herausziehen der flach aufgelegten Platte. Eine Sicherung gegen Abheben ist nicht vorgesehen. Ein Mittelpfosten oder eine feste Trennwand an der Front ist nicht vorgesehen. Jeder KLT soll einzeln nach vorne ausziehbar sein. Die Rechnung nimmt für beide KLT-Höhen je 600 × 400 mm Grundmaß an. Vor der Detailplanung den Griffzugang an zwei nebeneinanderstehenden KLTs einschließlich Deckeln und eventueller Überstände prüfen.
 
 ## Außenmaße und mögliche Stellplätze
 
@@ -30,7 +30,7 @@ Der Zwischenboden soll von vorne herausnehmbar und im Einsatz gegen Verschieben 
 
 **Je 5 bis 7 mm Spiel links, zwischen den KLTs und rechts.** Beide KLTs teilen sich die mittlere Fuge. Die Nennmaße rechnen mit drei Fugen zu je 6 mm und 30 mm breiten Rahmenpfosten je Seite. Hinten bleiben 12 mm der Rahmentiefe für das Rückkreuz reserviert. Der [Rücksprung der hinteren Pfosten](KLT-Rahmen-Aussteifung.md#hintere-eckverbindung) schafft Platz für das Rückkreuz innerhalb dieser Zone. Ohne Trennsteg verteilen sich die Fugen je nach Position der KLTs. Die lichte Breite gilt auch an Pfosten, Riegeln und Beschlägen entlang des Einschubs. Vor der Fertigung beide KLT-Höhen an ihrer jeweils breitesten Stelle einschließlich aller Überstände messen.
 
-Laut [Aufmaß](../../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) bleiben auf C3 in der Breite 22 mm und in der Tiefe 60 mm außerhalb des Holzrahmens. Am Stellplatz von M3 ist laut Nutzerangabe auch eine Gesamtbreite über 868 mm möglich. Eine lichte Grenzbreite für C4 ist noch nicht festgelegt. Für die Stellplatzprüfung zählt der [Gesamtumriss mit außenliegenden Beschlägen](KLT-Auflager-Befestigung.md#einbauraum-und-zugänglichkeit) und gegebenenfalls Rollen.
+Laut [Aufmaß](../../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) bleiben auf C3 in der Breite 22 mm und in der Tiefe 60 mm außerhalb des Holzrahmens. Am Stellplatz von M3 ist laut Nutzerangabe auch eine Gesamtbreite über 868 mm möglich. Eine lichte Grenzbreite für C4 ist noch nicht festgelegt. Für die Stellplatzprüfung zählen auch die Beschläge und gegebenenfalls Rollen. Für seitliche Beschläge sind je Seite vorläufig 7 mm vorgesehen. Daraus ergeben sich Umrisse von 1292 × 440 mm für C3 und 892 × 640 mm für C4.
 
 Das [Rastermodell](../transportmodell.py) findet für beide Grundrisse mit dem gezeichneten Beschlagüberstand Wege durch Kurve A und die drei angesetzten Varianten von Kurve B. Das Modell prüft nur die Grundrisse. Montage und Zugriff in C3 sowie Ausfahrt über Gitter und D1-Rampe sind separat zu prüfen. Für C4 bleiben der Auszug der 600 mm tief eingeschobenen KLTs und der Wartungszugang am Speicher zu prüfen.
 
@@ -48,7 +48,7 @@ Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrig
 
 ## Offener Rahmen und Last
 
-Der Prüfentwurf setzt je Regal vier Holzpfosten von **30 × 45 mm** voraus, mit der 30-mm-Seite quer zum Einschub. Feste Fachböden tragen auf Riegeln ab. Für die herausnehmbaren Zwischenböden verbinden seitliche Längsriegel die vorderen und hinteren Pfosten und tragen die Auflagewinkel. Die Längsriegel bleiben einschließlich der Winkelanschlüsse außerhalb der erforderlichen lichten Breite. Knoten, Riegel und Pfosten sind noch zu bemessen.
+Der Prüfentwurf setzt je Regal vier Holzpfosten von **30 × 45 mm** voraus, mit der 30-mm-Seite quer zum Einschub. Feste Fachböden tragen auf Riegeln ab. Seitliche Längsriegel verbinden die vorderen und hinteren Pfosten. Bei C3 tragen sie den [ausgeklinkten Zwischenboden direkt](KLT-Zwischenboden.md#c3-direkte-holzauflage). Bei C4 bleibt die Winkelauflage der Prüfentwurf. Beide Riegel bleiben außerhalb der erforderlichen lichten Breite. Die Anschlussnachweise bleiben offen.
 
 Schmale [Diagonalkreuze aus flachen Zugbändern](KLT-Rahmen-Aussteifung.md) versteifen die Rückseite und beide Seitenebenen. Die Front bleibt frei. Die kurze Seitenebene des breiten Regals bestimmt den Anschlussvergleich. Das [Rückkreuz dient im Entwurf zugleich als hinterer KLT-Anschlag](KLT-Rahmen-Aussteifung.md#rückkreuz-als-klt-anschlag). Separate Leisten entfallen. Für eine mobile Ausführung sind außerdem Sicherungen gegen seitliches und vorderes Herausrutschen zu prüfen.
 
@@ -61,7 +61,7 @@ Aus dem [Aufmaß, R02](../../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-spe
 | Offener Punkt | Wo die Entscheidung vorbereitet ist |
 |---|---|
 | Lichte Breite am M3-Stellplatz, tatsächlicher Gesamtumriss und Ausfahrt | [Stellplätze und Transportweg](#außenmaße-und-mögliche-stellplätze) |
-| Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [Musterprüfung des Zwischenbodens](KLT-Zwischenboden.md#prüfung-am-musterfach) |
-| Tragfähige Auflagewinkel und Befestigung in den seitlichen Längsriegeln | [Kriterien für das Auflagermuster](KLT-Auflager-Befestigung.md#freigabekriterien-für-das-muster) |
+| Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [C3-Zwischenboden](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [C4-Zwischenboden](KLT-Zwischenboden.md#c4-winkelauflage) |
+| Anschluss der Längsriegel und Befestigung der C4-Winkel | [Direkte Holzauflage für C3](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [Winkelauflage als Prüfoption für C4](KLT-Auflager-Befestigung.md) |
 | Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Musterteile für die hintere Ecke](KLT-Rahmen-Aussteifung.md#hintere-eckverbindung) und [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
 | Fahrwerk, Kippsicherheit und Ladungssicherung bei mobiler Ausführung | [Lastannahmen und Grenzen](#offener-rahmen-und-last) |

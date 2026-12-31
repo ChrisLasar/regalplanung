@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Statischer Vergleich der Zugkreuze der offenen KLT-Rahmen."""
 
-from math import ceil, floor, hypot
+from math import hypot
 
 from klt_uebersicht import (
     ABLAGEN,
@@ -10,8 +10,6 @@ from klt_uebersicht import (
     PFOSTEN_BREITE,
     REGALE,
     RUECKKNOTEN_VERSATZ,
-    ZWISCHENBODEN_UNTERKANTE,
-    bandzonen,
 )
 
 HORIZONTALLAST = 160.0  # N, Vergleichsgröße aus Vorentwurf.md
@@ -68,16 +66,11 @@ def main():
             print(f'{regal.name}, {ebene}: Achsabstand {abstand} mm, '
                   f'Diagonale {laenge:.0f} mm, Zug {zug:.0f} N, vertikal {vertikal:.0f} N')
         for ablage in ABLAGEN:
-            zwischen = ablage + ZWISCHENBODEN_UNTERKANTE + regal.zwischenboden
+            zwischen = ablage + regal.einsatz_oben
             for boden, klt in ((ablage, 280), (ablage, 147), (zwischen, 147)):
                 treffer = tuple(bool(s) for s in schnitte_mit_klt(regal, boden, klt))
                 print(f'{regal.stellplatz}: Boden {boden} mm, KLT {klt} mm: '
                       f'{sum(treffer)}/2 Nennrechtecke schneiden mindestens eine Rückbandachse')
-    for ablage in ABLAGEN:
-        zonen = sorted(bandzonen(REGALE[0], ablage))
-        print(f'C3, Ablage {ablage} mm: ' +
-              ', '.join(f'{floor(a)} bis {ceil(b)} mm' for a, b in zonen) +
-              ' ab Hinterkante')
 
 
 if __name__ == '__main__':

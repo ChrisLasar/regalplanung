@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="843" viewBox="0 0 960 843" role="img" aria-labelledby="t d">
+  <title id="t">C3: Breiter Zwischenboden auf bündigen Holzriegeln</title>
+  <desc id="d">Draufsicht mit vier ausgeklinkten Ecken und zwei seitlichen Auflagestreifen. Drei Vorderansichten zeigen das schräge Einschieben, das Aufrichten bei seitlich versetzter Platte und das Absetzen auf beide Riegel.</desc>
+  <style>
+    text { font: 16px sans-serif; fill: #17212b }
+    .title { font: bold 26px sans-serif }
+    .head { font: bold 18px sans-serif }
+    .note { font: 14px sans-serif; fill: #42505d }
+    .holz { fill: #edc890; stroke: #815728; stroke-width: 1.3 }
+    .platte { fill: #d7eaf4; stroke: #225773; stroke-width: 1.6 }
+    .auflage { fill: #f7ab59; stroke: #985217; stroke-width: 1 }
+    .linie { fill: none; stroke: #617180; stroke-width: 1.3 }
+    .bezug { fill: none; stroke: #617180; stroke-width: 1.1; stroke-dasharray: 4 3 }
+  </style>
+  <rect width="960" height="843" fill="white"/>
+  <text x="28" y="40" class="title">C3 · Zwischenboden direkt auf den Holzriegeln</text>
+  <text x="28" y="67" class="note">C3-Konstruktionsstand · Maße in mm · Ansichten schematisch · Anschlüsse nicht freigegeben</text>
+
+  <text x="28" y="109" class="head">Draufsicht · vier Ecken ausgeklinkt</text>
+  <rect x="82" y="146" width="24" height="35" class="holz"/>
+  <rect x="452" y="146" width="24" height="35" class="holz"/>
+  <rect x="82" y="260" width="24" height="35" class="holz"/>
+  <rect x="452" y="260" width="24" height="35" class="holz"/>
+  <rect x="82" y="181" width="24" height="79" class="holz"/>
+  <rect x="452" y="181" width="24" height="79" class="holz"/>
+  <path d="M117 157H441V185H464V256H441V284H117V256H94V185H117Z" class="platte"/>
+  <rect x="94" y="185" width="12" height="71" class="auflage"/>
+  <rect x="452" y="185" width="12" height="71" class="auflage"/>
+  <text x="279" y="219" text-anchor="middle">Zwischenboden · 416 tief</text>
+  <text x="279" y="242" class="note" text-anchor="middle">Orange: 14 mm Auflage je Seite</text>
+  <path d="M94 303V312H464V303 M117 152V140H441V152" class="linie"/>
+  <text x="279" y="134" class="note" text-anchor="middle">1176 an den Enden</text>
+  <text x="279" y="333" class="note" text-anchor="middle">1246 über den Auflagen</text>
+  <text x="279" y="355" class="note" text-anchor="middle">Bedienfront</text>
+  <path d="M466 195H515L543 165H570 M472 266H546L569 244" class="linie"/>
+  <text x="578" y="161">Orange Streifen liegen auf den Riegeln.</text>
+  <text x="578" y="183" class="note">Die Riegel ragen nicht in den KLT-Einschub.</text>
+  <text x="578" y="243">Die schmalen Enden bleiben zwischen</text>
+  <text x="578" y="266">den vorderen und hinteren Pfosten.</text>
+  <text x="578" y="300" class="note">Ausklinkungen je 35 breit, vorn 43 und hinten 38 tief.</text>
+  <text x="578" y="323" class="note">Riegeloberkante 204 über der unteren Ablage.</text>
+
+  <path d="M28 377H932" stroke="#a9b5bf"/>
+  <text x="28" y="408" class="head">Einschubfolge · Blick von vorn</text>
+  <g transform="translate(32 0)">
+    <text x="0" y="443" class="head">1 · Schräg einschieben</text>
+    <path d="M12 556V462 M246 556V462" class="bezug"/>
+    <path d="M0 517H12V536H0Z M246 517H258V536H246Z" class="holz"/>
+    <path d="M15 548L242 481L241 470L14 537Z" class="platte"/>
+    <text x="0" y="586" class="note">Mit ca. 15,5° durch die Front.</text>
+  </g>
+  <g transform="translate(342 0)">
+    <text x="0" y="443" class="head">2 · Seitlich Platz nutzen</text>
+    <path d="M12 556V462 M246 556V462" class="bezug"/>
+    <path d="M0 517H12V536H0Z M246 517H258V536H246Z" class="holz"/>
+    <path d="M15 515L255 486L254 475L14 504Z" class="platte"/>
+    <text x="0" y="586" class="note">Flacher drehen und anheben.</text>
+    <text x="0" y="606" class="note">Die hohe Seite läuft über den Riegel.</text>
+  </g>
+  <g transform="translate(652 0)">
+    <text x="0" y="443" class="head">3 · Mittig absetzen</text>
+    <path d="M12 556V462 M246 556V462" class="bezug"/>
+    <path d="M0 517H12V536H0Z M246 517H258V536H246Z" class="holz"/>
+    <rect x="6" y="506" width="246" height="11" class="platte"/>
+    <text x="0" y="586" class="note">Über beiden Riegeln waagerecht drehen,</text>
+    <text x="0" y="606" class="note">dann flach auf beiden Riegeln ablegen.</text>
+  </g>
+  <text x="28" y="645" class="note">Die drei Querschnitte zeigen die Bewegung; Pfosten, Beschläge und Hände sind dort nicht dargestellt.</text>
+  <path d="M28 666H932" stroke="#a9b5bf"/>
+  <text x="28" y="699" class="head">Gerades Herausziehen · Draufsicht an der linken Vorderkante</text>
+  <rect x="53" y="738" width="54" height="70" class="holz"/>
+  <path d="M79 714H323V797H145V731H79Z" class="platte"/>
+  <path d="M91 714V735M85 729L91 735L97 729" class="linie"/>
+  <text x="80" y="829" class="note" text-anchor="middle">Vorderpfosten</text>
+  <text x="233" y="818" class="note" text-anchor="middle">Plattenende</text>
+  <text x="368" y="738">Der Auflageflügel trifft nach 4 mm auf den Pfosten.</text>
+  <text x="368" y="766" class="note">Die Platte liegt lose auf. Keine Niederhaltung.</text>
+  <text x="368" y="791" class="note">Zum Herausnehmen die leere Platte anheben und kippen.</text>
+</svg>

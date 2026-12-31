@@ -19,7 +19,7 @@ Die Längen gelten zwischen den Modellknoten. Die tatsächlichen Bandlängen hä
 
 Das [Rechenmodell](klt_rahmen.py) übernimmt 160 N als Vergleichsgröße aus dem [Vorentwurf für M1 und M3](../M1-M3/Vorentwurf.md#fachbodenauflager-und-aussteifung). Es setzt die Kraft jeweils am oberen Knoten einer Rahmenebene an. Ein Band trägt den Zug, das andere wird nicht angesetzt. In Tiefenrichtung wird die ganze Vergleichskraft einer Seite zugewiesen. Die Ergebnisse sind getrennte Lastfälle, keine gleichzeitigen Kräfte. Das Modell berücksichtigt weder Verformung der Knoten noch Stöße, Kipplasten oder Lasten beim Verfahren.
 
-Die Bandenden leiten den modellierten Zug in die oberen und unteren Pfostenknoten ein. Die Vertikalkomponente belastet an einer Seite den Rahmen nach unten und hebt ihn auf der Gegenseite an. Deshalb müssen auch die Pfostenanschlüsse an den Unterbau und die Verbindung der oberen Knoten geprüft werden. Die feste Fachbodenkante oder eine einzelne Befestigung in die Stirnseite eines Riegels ersetzt diesen Lastweg nicht. An den Eckpfosten dürfen sich Anschlüsse von Rück- und Seitenkreuz sowie die Auflagewinkel der Zwischenböden nicht in die Quere kommen.
+Die Bandenden leiten den modellierten Zug in die oberen und unteren Pfostenknoten ein. Die Vertikalkomponente belastet an einer Seite den Rahmen nach unten und hebt ihn auf der Gegenseite an. Deshalb müssen auch die Pfostenanschlüsse an den Unterbau und die Verbindung der oberen Knoten geprüft werden. Die feste Fachbodenkante oder eine einzelne Befestigung in die Stirnseite eines Riegels ersetzt diesen Lastweg nicht. An den Eckpfosten dürfen sich die Anschlüsse von Rück- und Seitenkreuz und die Anschlüsse der Auflageriegel nicht in die Quere kommen.
 
 ## Platzbedarf und Muster
 
@@ -38,7 +38,7 @@ Für die hintere Ecke des breiten Regals sind zwei Kaufteile für die **Trockenp
 
 Die **20 mm Höhenversatz** bleiben die Ausgangslage. Für je eine mittig angenommene CSA5.0X25 ergibt sich bei 2 mm Blech eine nominelle Einschraubtiefe von 23 mm. In der Draufsicht reichen die Wege damit bis zur möglichen Kreuzungsstelle: seitlich 15 mm und von hinten 22,5 mm. Bei gleicher Schraubenhöhe können sie kollidieren. Die [Eckskizze](KLT-Rahmen-Eckdetail.svg) zeigt diese Projektion. Für mehrere Schrauben zählen die wirklichen Lochhöhen. Oben ist zusätzlich der Kopfriegel zu berücksichtigen. Die 45 mm zwischen oberer Rückbandachse und Regaloberkante sind kein Holzrandabstand.
 
-Für die Trockenprobe Band und Lochblech am Eckmuster anlegen und die vorgesehenen Löcher auf beiden Pfostenflächen markieren. Schraubenwege einschließlich Durchmesser, Holzrandabstände und Platz für den Bit prüfen. Das gilt auch für die Schrauben des Grund- und Kopfriegels. Außen den höchsten Punkt von Blech, Kopf und Bandkreuzung messen. Das 25-mm-Band ist ein Musterkandidat; die orange Winkelzone in der Übersicht beruht weiter auf 20 mm. Bei Übernahme des breiteren Bands die Zonen neu berechnen. Wenn das Lochbild nicht passt, die Anschlussgeometrie ändern und die Hülle nachprüfen.
+Für die Trockenprobe Band und Lochblech am Eckmuster anlegen und die vorgesehenen Löcher auf beiden Pfostenflächen markieren. Schraubenwege einschließlich Durchmesser, Holzrandabstände und Platz für den Bit prüfen. Das gilt auch für die Schrauben des Grund- und Kopfriegels. Außen den höchsten Punkt von Blech, Kopf und Bandkreuzung messen. Das 25-mm-Band ist ein Musterkandidat. Wenn das Lochbild nicht passt, die Anschlussgeometrie ändern und die Hülle nachprüfen.
 
 ## Rückkreuz als KLT-Anschlag
 
@@ -50,24 +50,12 @@ Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt die [Auflageprüfung für den 
 
 ## Seitenrahmen des breiten Regals als Muster
 
-**Das Band liegt außen, der Auflagewinkel innen.** Für das Muster laufen Vorder- und Hinterpfosten bis in den unteren Rahmen durch. Das untere Bandende sitzt am Pfosten oberhalb des Grundriegels. Eine zugfeste Verbindung vom Pfosten zum Grundriegel ist nötig, weil der Bandzug den unteren Knoten anheben kann. Der Grundriegel verbindet die beiden Pfosten mit dem Unterbau. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Erst die Anschlüsse zwischen Pfosten, Riegeln und Unterbau auslegen, dann die Endbeschläge festlegen. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
-
-### Platz für die Befestigung der Auflagewinkel
-
-Die orange markierten Bereiche in der [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) zeigen, wo die seitlichen Zugbänder die Winkelzone kreuzen. Für die Rechnung liegen 20 mm breite Bänder auf den eingezeichneten Achsen. Die Winkelzone reicht von 206 bis 226 mm über der festen Ablage und umfasst damit den senkrechten Winkelschenkel. Die Werte sind auf ganze Millimeter nach außen gerundet.
-
-| Feste Ablage über Boden | Vom Band belegte Zone, ab Hinterkante des Rahmens |
-|---:|---|
-| 150 mm | 71 bis 99 mm und 348 bis 376 mm |
-| 650 mm | 207 bis 240 mm (beide Bänder überlappen) |
-| 1150 mm | 66 bis 94 mm und 353 bis 381 mm |
-
-Außenliegende Scheiben und Muttern vollständig neben diesen Zonen anordnen. Die Zonen enthalten noch keinen Zuschlag für Befestiger, Montagetoleranzen oder Werkzeug. Für das Bohrbild zusätzlich die tatsächliche Außenkontur und die Randabstände der Holzverbindung berücksichtigen. Wenn der Winkel dort nicht ausreichend befestigt werden kann, den Aufbau ändern und neu prüfen. Zugbänder nicht für die Winkelbefestigung durchbohren oder über Muttern führen.
+**Das Band liegt außen. Die Auflageriegel schließen innen bündig mit den Pfosten ab.** Für das Muster laufen Vorder- und Hinterpfosten bis in den unteren Rahmen durch. Das untere Bandende sitzt am Pfosten oberhalb des Grundriegels. Eine zugfeste Verbindung vom Pfosten zum Grundriegel ist nötig, weil der Bandzug den unteren Knoten anheben kann. Der Grundriegel verbindet die beiden Pfosten mit dem Unterbau. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Erst die Anschlüsse zwischen Pfosten, Riegeln und Unterbau auslegen, dann die Endbeschläge festlegen. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
 
 ### Was das Muster klären muss
 
 1. Die Eckknoten mit den tatsächlichen Bandenden, Riegelanschlüssen und dem vorgesehenen Pfostenquerschnitt trocken zusammenstecken. Am hinteren Pfosten auch den Beschlag des Rückkreuzes mit anlegen. Randabstände, Montagezugang und den seitlichen Überstand an den Bandkreuzungen prüfen.
-2. Einen Auflagewinkel samt außenliegender Verschraubung anhalten. Prüfen, dass Band und Beschläge aneinander vorbeilaufen und der Zwischenboden von vorne eingeschoben werden kann. Falls die Beschlaghülle nicht reicht, den Gesamtumriss in Zeichnung und Stellplatzprüfung nachführen.
+2. Die Dübel der C3-Auflageriegel mit den übrigen Pfostenanschlüssen abgleichen. Den seitlichen Überstand der Bandbeschläge am Rahmen messen und die Stellplatzprüfung bei Abweichungen nachführen.
 3. Nach der Anschlussbemessung den Seitenrahmen für beide Lastrichtungen am vorgesehenen Unterbau prüfen. Spiel, bleibenden Verzug und gelockerte Anschlüsse kontrollieren. Die Modellkräfte sind keine freigegebenen Prüflasten, und ein einzelner Seitenrahmen ersetzt keine Prüfung des ganzen Regals.
 
 Nachrechnen: `python3 Planung/KLT/klt_rahmen.py`.

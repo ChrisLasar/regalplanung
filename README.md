@@ -6,7 +6,7 @@ Starte mit dem Vorentwurf für das Regal, an dem du arbeitest. Die KLT-Regale un
 
 | Aufgabe | Zuerst lesen | Bei Bedarf vertiefen |
 |---|---|---|
-| Offene KLT-Regale planen oder ändern | [KLT-Vorentwurf](Planung/KLT/KLT-Regal.md) · [Übersichtszeichnung](Planung/KLT/KLT-Regale-Uebersicht.svg) | [Zwischenboden](Planung/KLT/KLT-Zwischenboden.md) · [Auflagerbefestigung](Planung/KLT/KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](Planung/KLT/KLT-Rahmen-Aussteifung.md) |
+| Offene KLT-Regale planen oder ändern | [KLT-Vorentwurf](Planung/KLT/KLT-Regal.md) · [Übersichtszeichnung](Planung/KLT/KLT-Regale-Uebersicht.svg) | [Zwischenboden](Planung/KLT/KLT-Zwischenboden.md) · [C4-Auflagewinkel](Planung/KLT/KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](Planung/KLT/KLT-Rahmen-Aussteifung.md) |
 | Ursprüngliche Module M1/M3 planen oder vergleichen | [Vorentwurf M1/M3](Planung/M1-M3/Vorentwurf.md) | [Korpus und Anschlüsse](Planung/M1-M3/Korpus-Pruefentscheidung.md) · [Material und Kosten](Planung/M1-M3/Kostenvergleich.md) |
 | Stellplatz, Wartungszugang oder Transportweg prüfen | [Aufmaß](Messpunkte/Messpunkte.md) | [Stellflächen C1 bis C4](Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Transportweg und Türen](Messpunkte/Messpunkte.md#transportweg) · Transportabschnitt des jeweiligen Vorentwurfs |
 | Rollen, Bodenfreiheit, Rampe oder Gitter für M1/M3 prüfen | [Fahrwerk](Planung/M1-M3/Fahrwerk.md) | [Rollenauswahl](Planung/M1-M3/Rollenauswahl.md) · [Rollenanschluss](Planung/M1-M3/Rollenanschluss.md) · [Prüfblatt für D1 und Gitterkontakt von M1](Planung/M1-M3/D1-und-Gitter-Pruefblatt.md) |

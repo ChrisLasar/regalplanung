@@ -1,55 +1,40 @@
-# Prüfentwurf für einen herausnehmbaren Sperrholz-Zwischenboden
+# Herausnehmbare Zwischenböden für C3 und C4
 
-**Vorgesehen ist eine zugeschnittene Sperrholzplatte auf seitlichen Auflagen.** Der Zwischenboden braucht keine zugeschnittenen oder verschweißten Stahlrohre. Für das breite Regal sind 36 mm Plattendicke angesetzt, für das schmale 27 mm. Beim breiten Regal muss ein Lastversuch zeigen, ob die Durchbiegung klein genug bleibt. Die [KLT-Regale](KLT-Regal.md) behalten ihre Außenmaße und seitlichen Fugen.
+**C3 erhält einen ausgeklinkten Sperrholz-Zwischenboden direkt auf den Holzriegeln.** Die Vorderpfosten blockieren gerades Herausziehen. Die Platte bleibt zum Ausbau anhebbar; eine Niederhaltung ist nicht vorgesehen. Für C4 bleibt die [Winkelauflage](#c4-winkelauflage) ein eigener Prüfentwurf.
 
-## Aufbau und Einbaulage
+## C3: direkte Holzauflage
 
-| Regal | Plattendicke | Aufbau mit Auflagen | Lichte Höhe unten / oben unbelastet im kleinsten Hauptfach |
-|---|---:|---:|---:|
-| Breit und flach | 36 mm | bis 40 mm | 202 / 198 mm |
-| Schmal und tief | 27 mm | bis 31 mm | 202 / 207 mm |
+Die [Detailzeichnung](KLT-Holzauflage-Muster.svg) zeigt den Zuschnitt und die Einlegebewegung. Der Zwischenboden liegt auf zwei Riegeln von 30 × 45 mm, hochkant und bündig in der Pfostenflucht. So bleibt das Fach ohne Zwischenboden seitlich frei. Die Riegeloberkanten liegen 204 mm und die Plattenoberkante 240 mm über der festen Ablage.
 
-Die 202 mm unten reichen von der festen Ablage bis zum tiefsten Teil von Platte, Auflagen oder Sicherung. Für Teile unter der Platte sind im Aufbau maximal 4 mm angesetzt. Als Auflagen kommen flache, vorgebohrte Kaufbeschläge infrage. Ihre Befestigung an den seitlichen Längsriegeln, ihre Tragfähigkeit und die Auflagelänge sind noch auszulegen. Kein Beschlag darf an den KLTs hängen bleiben oder die lichte Einschubbreite verkleinern. Die maßgebliche Steifigkeitsrichtung der gewählten Platte muss quer zur Einschubrichtung liegen, also von Auflager zu Auflager.
+| C3-Zuschnitt je Fach | Nennmaß |
+|---|---|
+| Sperrholzplatte, größtes Rechteck | 1246 × 416 × 36 mm, steife Spannrichtung quer zur Einschubrichtung; Elastizitätsmodul in Spannrichtung mindestens 9000 N/mm² laut Datenblatt |
+| Vier Ausklinkungen | Je 35 mm quer zur Einschubrichtung; an den vorderen Ecken 43 mm und an den hinteren Ecken 38 mm tief. Die Plattenenden bleiben 1176 mm breit. |
+| Seitliche Auflage | Je 14 mm breit und 335 mm lang. Lage 56 bis 391 mm ab hinterer Rahmenkante. |
+| Auflageriegel | Zwei Stück 343 × 30 × 45 mm nominal. Innenflächen bündig mit den Pfosten. |
+| Lichte Höhe unbelastet im kleinsten Fach | 204 mm unten und 200 mm oben |
 
-Der Zwischenboden soll leer von vorne einschiebbar und gegen Ausziehen und Abheben gesichert sein. Auf der Oberseite darf keine Befestigung vorstehen. Für Zuschnitt und Montage sind gerade Plattenkanten und lösbare Beschläge vorgesehen. Die 4 mm sind ein Platzbudget, keine festgelegte Blechdicke.
+Je Riegelende sind zwei verleimte Holzdübel Ø 8 × 40 mm vorgesehen. Sie sitzen mittig in der 30-mm-Breite und auf 10,5 und 34,5 mm Höhe über der Riegelunterkante. Die Dübel greifen nominal je 20 mm in Riegel und Pfosten. Der Anschluss muss die Auflagerreaktion von 360 N je Riegel und ihren exzentrischen Angriff aufnehmen. Bei Last nahe einem Pfosten kann fast die ganze Reaktion dort ankommen. Der [Biegevergleich](klt_holzauflage.py) ergibt mit einem 100-mm-Ersatzstreifen rund 4,3 mm Absenkung aus Platte und Riegel zusammen. Er bewertet weder den Dübelanschluss noch Setzungen oder die Bewegung der festen Ablagen. Die Mindesthöhe unter Gebrauchslast beträgt 197 mm in beiden Teilfächern.
 
-## Auflagerdetail für das Musterfach
+Das Modell lässt die Platte mit 15,5° Neigung passieren. In Einschubtiefe wird sie flacher gedreht, angehoben, mittig ausgerichtet und waagerecht auf beide Riegel abgesenkt. Die Stichprobe ergibt rund 2,9 mm Nennluft in der Frontöffnung und 4,0 mm zur seitlichen Rahmenebene. Flach eingelegt treffen die Auflageflügel nach nominal 4 mm Vorwärtsbewegung auf die Vorderpfosten. Zum Ausbau die leere Platte anheben, kippen und nach vorne herausnehmen. Beim Nachpassen nur die streifende Ausklinkung bearbeiten. Die tragenden 14 mm je Seite müssen erhalten bleiben. In Gebrauch muss die Platte auf beiden Riegeln aufliegen; alle KLT-Füße müssen vollständig aufstehen.
 
-Die [Maßskizze für das Auflager](KLT-Zwischenboden-Auflager.svg) setzt pro Seite einen durchgehenden, auf Länge bestellten Auflagewinkel mit **20 × 20 × 3 mm Nennquerschnitt** an. Der senkrechte Schenkel zeigt nach oben und liegt neben der Plattenkante. Schraubenköpfe müssen dort bündig bleiben. Die Platte liegt direkt auf dem waagerechten Schenkel; kein Rohrzuschnitt und keine Schweißarbeit sind vorgesehen. Für die rechnerische Vorprüfung bleibt die größere lichte Regalbreite als Spannweite angesetzt.
+## C4: Winkelauflage
 
-| Prüfmaß | Breit und flach | Schmal und tief |
-|---|---:|---:|
-| Platte, Breite × Tiefe × Dicke | 1210 × 416 × 36 mm | 810 × 616 × 27 mm |
-| Auflagefläche des Winkels, ab Oberseite des festen Fachbodens | 206 mm | 206 mm |
-| Oberseite der eingelegten Platte, ab Oberseite des festen Fachbodens | 242 mm | 233 mm |
+Die [Maßskizze](KLT-Zwischenboden-Auflager.svg) setzt pro Seite einen durchgehenden Auflagewinkel von 20 × 20 × 3 mm an. Sein senkrechter Schenkel zeigt nach oben. Die Köpfe der [Winkelbefestigung](KLT-Auflager-Befestigung.md) müssen dort bündig sitzen. Eine Niederhaltung ist nicht vorgesehen. Wie die Platte gegen gerades Herausziehen gesichert wird und ob der Winkel den hohen KLT behindert, bleibt für C4 offen.
 
-Die Plattenmaße lassen je Seite 4 mm bis zur inneren Rahmenflucht und vorne und hinten je 6 mm bis zum Ende der lichten Tiefe. Bei einem 3-mm-Schenkel bleibt nominell 1 mm zum Einschieben pro Seite. Die rechnerische Auflage beträgt je Seite 16 mm vor Abzug von Biegeradius und Toleranzen. Flach sitzende Plattenkanten, tatsächliche Auflage und die Länge der Winkel erst am Muster bestätigen. Die seitlichen 4 mm betreffen die **Platte**, nicht die KLTs: Oberhalb der Platte bleiben die bisherigen lichten Fachbreiten und KLT-Fugen maßgebend.
+| Prüfmaß | C4 |
+|---|---:|
+| Sperrholzplatte, Breite × Tiefe × Dicke | 810 × 616 × 27 mm |
+| Winkelauflage über der festen Ablage | 206 mm |
+| Plattenoberkante über der festen Ablage | 233 mm |
+| Lichte Höhe im kleinsten Fach unbelastet | 202 mm unten mit 4 mm Beschlagbudget und 207 mm oben |
 
-Der Winkel steht rechnerisch 3 mm nach unten vor; bis zur unteren Grenze des Aufbaus bleibt 1 mm. Für das Auflager ist eine statische Reaktion von rund **0,36 kN je Seite** beim breiten Regal zu prüfen. Der Vergleich setzt die 30 kg Zuladung nahe einer Seite und die Hälfte der Plattenmasse auf derselben Seite an. Das ist ein Lastansatz für die Auslegung, keine zulässige Last. Für eine durchgehende Auflage müssen Beschlag, Befestigung, seitlicher Holzriegel und dessen Anschlüsse an beide Pfosten zusammen beurteilt werden. Der [Befestigungsentwurf](KLT-Auflager-Befestigung.md) vergleicht den Zug aus dem Winkelhebel und legt das Platzbudget für bündige Köpfe und außenliegende Beschläge fest. Ohne Prüfung der ausgewählten Teile bleiben Bohrbild und Sicherung offen.
+Je Seite bleiben 4 mm bis zur inneren Rahmenflucht und damit nominell 1 mm Einschubspiel neben dem Winkelschenkel. Die Platte liegt rechnerisch 16 mm auf jedem Winkel auf, vor Abzug von Biegeradius und Toleranzen. Die Hauptsteifigkeit der Platte liegt quer zur Einschubrichtung.
+
+Das [C4-Rechenmodell](klt_zwischenboden.py) setzt 30 kg mittig an und verteilt das Eigengewicht der Platte gleichmäßig. Mit angenommenen 6000 N/mm² Elastizitätsmodul und 700 kg/m³ Dichte ergeben sich 2,04 mm Durchbiegung bei einem 200 mm breiten Ersatzstreifen und 4,08 mm bei 100 mm. Unten verbleiben rechnerisch 199,96 bzw. 197,92 mm. Die Rechnung erfasst weder das Nachgeben der Winkelanschlüsse noch die Bewegung der fest eingebauten Ablagen. Vor der Nutzung bleiben mindestens 197 mm lichte Höhe in beiden Teilfächern unter Gebrauchslast und der unabhängige Auszug der KLTs zu bestätigen.
 
 ## Hinterer KLT-Anschlag
 
 **Der Zwischenboden bleibt ohne Leiste.** Das [Rückkreuz soll den Einschub begrenzen](KLT-Rahmen-Aussteifung.md#rückkreuz-als-klt-anschlag). Der Zwischenboden endet nominal 18 mm vor der hinteren Rahmenkante. Beim Einschieben bis zum Band kann die KLT-Rückwand hinter der Plattenkante stehen. Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt diesen Überstand.
 
 Am Muster prüfen, dass in Endlage alle KLT-Füße auf dem Boden stehen und jeder KLT einzeln gegriffen und herausgezogen werden kann. Falls die Füße die Plattenkante erreichen, die Plattentiefe oder die Lage des Rückkreuzes prüfen. Die gezeichnete KLT-Stellung ist keine bestätigte Endlage.
-
-## Rechnerische Vorprüfung
-
-Das [Rechenmodell](klt_zwischenboden.py) setzt die gesamten 30 kg Zuladung als mittige Einzellast an. Dazu kommt die gesamte Plattenmasse als gleichmäßig verteilte Eigenlast. Ein frei gelagerter Ersatzstreifen repräsentiert die mittragende Breite der Platte in Einschubrichtung. Das Modell nimmt 6000 N/mm² Elastizitätsmodul und 700 kg/m³ Dichte an. Welcher Streifen tatsächlich mitträgt, hängt von Plattenaufbau, Auflager und KLT-Füßen ab.
-
-| Regal | Plattenmasse ohne Beschläge | Durchbiegung bei 200 mm wirksamer Streifenbreite | Unten lichte Höhe bei 200 mm | Unten lichte Höhe bei 100 mm |
-|---|---:|---:|---:|---:|
-| Breit und flach | 13,14 kg | 3,02 mm | 198,98 mm | 195,95 mm |
-| Schmal und tief | 9,71 kg | 2,05 mm | 199,95 mm | 197,90 mm |
-
-Für einen 147 mm hohen KLT mit 50 mm Griffraum sind unter Last mindestens 197 mm nötig. Beim breiten Regal unterschreitet der Vergleich mit schmalerem Streifen dieses Maß. Die Holzlösung ist dort daher erst nach Prüfung mit der tatsächlichen Platte, den vorgesehenen Auflagen und den tatsächlichen KLT-Füßen geeignet. Falls der Versuch das Maß verfehlt, eine steifere Platte prüfen oder die lichte Fachhöhe vergrößern. Nicht den Griffraum verkleinern.
-
-Das Rechenmodell enthält auch den Vergleich mit Stahlquerträgern. Der breite Zwischenboden wird mit der Sperrholzplatte gegenüber dem Rohrentwurf nur wenig leichter. Der Hauptvorteil ist der einfachere Zuschnitt. Beim schmalen Regal spart der Plattenentwurf zusätzlich rund 3 kg je Zwischenboden, jeweils ohne Beschläge.
-
-## Prüfung am Musterfach
-
-1. Mit einem breiten Musterfach beginnen. Plattenkennwerte für die Spannrichtung prüfen. Auflagen und Befestigung auslegen, bevor das Muster belastet wird.
-2. Den Zwischenboden leer einsetzen. Die lichte Höhe unten an der ungünstigsten Stelle messen und festhalten. Oben und unten je zwei 147-mm-KLTs einsetzen. Mit der vorgesehenen Beladung zuerst beide KLTs und danach die einseitige Beladung prüfen. Dabei an der engsten Stelle erneut messen: Über den 147-mm-KLTs müssen mindestens 50 mm frei bleiben, also mindestens 197 mm Gesamthöhe je Teilfach.
-3. Jeden KLT einzeln herausziehen und die seitlichen Fugen und den Griffraum prüfen. Den leeren Zwischenboden ein- und ausbauen und die Sicherung gegen Abheben und Ausziehen prüfen. Das breite Muster gibt den Zwischenboden des schmalen Regals nicht frei; dessen tieferer Einschub und die dünnere Platte sind separat zu prüfen.
-
-Nachrechnen: `python3 Planung/KLT/klt_zwischenboden.py`. Der Prüfentwurf gibt weder einen Zuschnitt noch eine Nutzlast frei.

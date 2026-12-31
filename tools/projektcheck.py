@@ -104,7 +104,10 @@ def main():
     svg = subprocess.run([sys.executable, 'Planung/KLT/klt_uebersicht.py', '--check'], cwd=ROOT)
     if svg.returncode == 0:
         print('KLT-Übersichtszeichnung entspricht dem Zeichenmodell.')
-    return int(bool(fehler or masse.returncode or svg.returncode))
+    c3 = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_rahmen.py', '--check'], cwd=ROOT)
+    if c3.returncode == 0:
+        print('C3-Rahmenzeichnung entspricht dem Zeichenmodell.')
+    return int(bool(fehler or masse.returncode or svg.returncode or c3.returncode))
 
 
 if __name__ == '__main__':

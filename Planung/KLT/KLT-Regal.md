@@ -48,7 +48,7 @@ Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrig
 
 ## Offener Rahmen und Last
 
-Der Prüfentwurf setzt je Regal vier Holzpfosten von **30 × 45 mm** voraus, mit der 30-mm-Seite quer zum Einschub. Feste Fachböden tragen auf Riegeln ab. Seitliche Längsriegel verbinden die vorderen und hinteren Pfosten. Bei C3 tragen sie den [ausgeklinkten Zwischenboden direkt](KLT-Zwischenboden.md#c3-direkte-holzauflage). Bei C4 bleibt die Winkelauflage der Prüfentwurf. Beide Riegel bleiben außerhalb der erforderlichen lichten Breite. Die Anschlussnachweise bleiben offen.
+Der Prüfentwurf setzt je Regal vier Holzpfosten von **30 × 45 mm** voraus, mit der 30-mm-Seite quer zum Einschub. Feste Fachböden tragen auf Riegeln ab. Seitliche Längsriegel verbinden die vorderen und hinteren Pfosten. Bei C3 tragen sie den [ausgeklinkten Zwischenboden direkt](KLT-Zwischenboden.md#c3-direkte-holzauflage). Bei C4 bleibt die Winkelauflage der Prüfentwurf. Beide Riegel bleiben außerhalb der erforderlichen lichten Breite. Der [C3-Rahmenplan mit vorläufiger Stückliste](KLT-C3-Rahmen.md) zeigt die Riegel und Anschlüsse über die ganze Pfostenhöhe. Die Anschlussnachweise bleiben offen.
 
 Schmale [Diagonalkreuze aus flachen Zugbändern](KLT-Rahmen-Aussteifung.md) versteifen die Rückseite und beide Seitenebenen. Die Front bleibt frei. Die kurze Seitenebene des breiten Regals bestimmt den Anschlussvergleich. Das [Rückkreuz dient im Entwurf zugleich als hinterer KLT-Anschlag](KLT-Rahmen-Aussteifung.md#rückkreuz-als-klt-anschlag). Separate Leisten entfallen. Für eine mobile Ausführung sind außerdem Sicherungen gegen seitliches und vorderes Herausrutschen zu prüfen.
 
@@ -63,5 +63,6 @@ Aus dem [Aufmaß, R02](../../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-spe
 | Lichte Breite am M3-Stellplatz, tatsächlicher Gesamtumriss und Ausfahrt | [Stellplätze und Transportweg](#außenmaße-und-mögliche-stellplätze) |
 | Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [C3-Zwischenboden](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [C4-Zwischenboden](KLT-Zwischenboden.md#c4-winkelauflage) |
 | Anschluss der Längsriegel und Befestigung der C4-Winkel | [Direkte Holzauflage für C3](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [Winkelauflage als Prüfoption für C4](KLT-Auflager-Befestigung.md) |
+| Steifigkeit der festen Ablagen und Anschlusshöhen in C3 | [C3-Rahmenplan](KLT-C3-Rahmen.md#entscheidung-vor-der-fertigung) |
 | Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Musterteile für die hintere Ecke](KLT-Rahmen-Aussteifung.md#hintere-eckverbindung) und [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
 | Fahrwerk, Kippsicherheit und Ladungssicherung bei mobiler Ausführung | [Lastannahmen und Grenzen](#offener-rahmen-und-last) |

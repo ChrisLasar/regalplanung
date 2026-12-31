@@ -50,6 +50,8 @@ Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt die [Auflageprüfung für den 
 
 ## Seitenrahmen des breiten Regals als Muster
 
+Der [C3-Rahmenplan](KLT-C3-Rahmen.md#hinteren-pfosten-auf-anschlüsse-prüfen) ordnet Grund- und Kopfriegel, Bandknoten und Dübel über die gesamte Pfostenhöhe ein.
+
 **Das Band liegt außen. Die Auflageriegel schließen innen bündig mit den Pfosten ab.** Für das Muster laufen Vorder- und Hinterpfosten bis in den unteren Rahmen durch. Das untere Bandende sitzt am Pfosten oberhalb des Grundriegels. Eine zugfeste Verbindung vom Pfosten zum Grundriegel ist nötig, weil der Bandzug den unteren Knoten anheben kann. Der Grundriegel verbindet die beiden Pfosten mit dem Unterbau. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Erst die Anschlüsse zwischen Pfosten, Riegeln und Unterbau auslegen, dann die Endbeschläge festlegen. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
 
 ### Was das Muster klären muss

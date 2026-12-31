@@ -31,15 +31,15 @@
   <line x1="135.00" y1="146.00" x2="135.00" y2="156.00" class="masslinie"/>
   <line x1="518.40" y1="146.00" x2="518.40" y2="156.00" class="masslinie"/>
   <text x="326.70" y="144.00" class="mass" text-anchor="middle">1278 Rahmen</text>
-  <rect x="135.00" y="162.00" width="9.00" height="438.00" class="holz"/>
-  <rect x="509.40" y="162.00" width="9.00" height="438.00" class="holz"/>
+  <rect x="135.00" y="167.40" width="9.00" height="450.60" class="holz"/>
+  <rect x="509.40" y="167.40" width="9.00" height="450.60" class="holz"/>
   <line x1="139.50" y1="175.50" x2="513.90" y2="588.00" class="hinten"/>
   <line x1="139.50" y1="588.00" x2="513.90" y2="175.50" class="hinten"/>
   <circle cx="139.50" cy="175.50" r="3" class="knoten"/>
   <circle cx="139.50" cy="588.00" r="3" class="knoten"/>
   <circle cx="513.90" cy="175.50" r="3" class="knoten"/>
   <circle cx="513.90" cy="588.00" r="3" class="knoten"/>
-  <rect x="144.00" y="162.00" width="365.40" height="5.40" class="holz"/>
+  <rect x="135.00" y="162.00" width="383.40" height="5.40" class="holz"/>
   <rect x="144.00" y="600.00" width="365.40" height="18.00" class="holz"/>
   <line x1="518.40" y1="600.00" x2="528.40" y2="600.00" class="masslinie"/>
   <text x="531.40" y="604.00" class="mass" text-anchor="start">150</text>
@@ -91,9 +91,10 @@
   <rect x="518.40" y="755.00" width="2.10" height="112.00" class="lage"/>
   <text x="326.70" y="917.00" class="klein" text-anchor="middle">≈ 1292 mit Musterbeschlägen</text>
   <text x="135.00" y="1025.00" class="klein" text-anchor="start">Breit und flach · C3 / M1</text>
-  <rect x="137.10" y="1037.00" width="13.50" height="438.00" class="holz"/>
-  <rect x="253.50" y="1037.00" width="13.50" height="438.00" class="holz"/>
-  <rect x="150.60" y="1037.00" width="102.90" height="5.40" class="holz"/>
+  <rect x="137.10" y="1042.40" width="13.50" height="450.60" class="holz"/>
+  <rect x="253.50" y="1042.40" width="13.50" height="450.60" class="holz"/>
+  <rect x="135.00" y="1037.00" width="132.00" height="5.40" class="holz"/>
+  <rect x="150.60" y="1042.40" width="102.90" height="13.50" class="holz"/>
   <rect x="150.60" y="1475.00" width="102.90" height="18.00" class="holz"/>
   <rect x="150.60" y="1325.00" width="102.90" height="18.00" class="holz"/>
   <rect x="150.60" y="1175.00" width="102.90" height="18.00" class="holz"/>

@@ -141,11 +141,15 @@ def zeichne_regal(blatt, regal):
     klt_x = [x + pfosten + fugen + i * (klt_b + fugen) for i in range(2)]
     blatt.text(x, 101, regal.name, 'kopf')
     blatt.breite(x, x + w, 151, f'{regal.breite} Rahmen')
+    c3 = regal.stellplatz == 'C3'
+    pfosten_oben = GESAMTHOEHE - KOPFPLATTE if c3 else GESAMTHOEHE
+    pfosten_unten = ABLAGEN[0] - FESTER_AUFBAU if c3 else ABLAGEN[0]
     for seite in (x, x + w - pfosten):
-        blatt.rect(seite, z(GESAMTHOEHE), pfosten, abstand(GESAMTHOEHE - ABLAGEN[0]), 'holz')
+        blatt.rect(seite, z(pfosten_oben), pfosten, abstand(pfosten_oben - pfosten_unten), 'holz')
     zeichne_kreuz(blatt, x + pfosten / 2, x + w - pfosten / 2, FUSSBODEN,
                    'hinten', RUECKKNOTEN_VERSATZ)
-    blatt.rect(x + pfosten, z(GESAMTHOEHE), w - 2 * pfosten, abstand(KOPFPLATTE), 'holz')
+    rand = 0 if c3 else pfosten
+    blatt.rect(x + rand, z(GESAMTHOEHE), w - 2 * rand, abstand(KOPFPLATTE), 'holz')
     for ablage in ABLAGEN:
         blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(FESTER_AUFBAU), 'holz')
         blatt.line(x + w, z(ablage), x + w + 10, z(ablage))
@@ -203,9 +207,17 @@ def zeichne_seite(blatt, regal):
     ruecksprung = abstand(RUECKPFOSTEN_VERSATZ)
     riegel_start = x + ruecksprung + p
     riegel_l = d - 2 * p - ruecksprung
+    c3 = regal.stellplatz == 'C3'
+    decke = abstand(KOPFPLATTE)
+    pfosten_oben = oben + decke if c3 else oben
+    pfosten_unten = unten + abstand(FESTER_AUFBAU) if c3 else unten
     for seite in (x + ruecksprung, x + d - p):
-        blatt.rect(seite, oben, p, unten - oben, 'holz')
-    blatt.rect(riegel_start, oben, riegel_l, abstand(KOPFPLATTE), 'holz')
+        blatt.rect(seite, pfosten_oben, p, pfosten_unten - pfosten_oben, 'holz')
+    if c3:
+        blatt.rect(x, oben, d, decke, 'holz')
+        blatt.rect(riegel_start, pfosten_oben, riegel_l, abstand(C3_RIEGEL_HOEHE), 'holz')
+    else:
+        blatt.rect(riegel_start, oben, riegel_l, decke, 'holz')
     for auflage in ABLAGEN:
         blatt.rect(riegel_start, boden - abstand(auflage), riegel_l, abstand(FESTER_AUFBAU), 'holz')
     if regal.stellplatz == 'C3':

@@ -49,7 +49,7 @@
   <rect x="144.00" y="300.00" width="365.40" height="18.00" class="holz"/>
   <line x1="518.40" y1="300.00" x2="528.40" y2="300.00" class="masslinie"/>
   <text x="531.40" y="304.00" class="mass" text-anchor="start">1150</text>
-  <rect x="135.00" y="618.00" width="383.40" height="27.00" class="lage"/>
+  <rect x="135.00" y="618.00" width="383.40" height="27.00" class="holz"/>
   <rect x="144.00" y="378.00" width="365.40" height="10.80" class="einsatz"/>
   <rect x="145.80" y="516.00" width="180.00" height="84.00" class="klt"/>
   <text x="235.80" y="563.00" class="text" text-anchor="middle">280</text>
@@ -68,7 +68,7 @@
   <line x1="111.00" y1="162.00" x2="121.00" y2="162.00" class="masslinie"/>
   <line x1="111.00" y1="645.00" x2="121.00" y2="645.00" class="masslinie"/>
   <text x="108.00" y="407.50" class="mass" text-anchor="end">1610</text>
-  <text x="326.70" y="666.00" class="klein" text-anchor="middle">Unterbau / Rollen schematisch</text>
+  <text x="326.70" y="666.00" class="klein" text-anchor="middle">Sockel nur zum Vergleich · Fahrwerk offen</text>
   <rect x="135.00" y="747.10" width="9.00" height="13.50" class="holz"/>
   <rect x="135.00" y="863.50" width="9.00" height="13.50" class="holz"/>
   <rect x="509.40" y="747.10" width="9.00" height="13.50" class="holz"/>
@@ -103,6 +103,7 @@
   <rect x="150.60" y="1113.80" width="102.90" height="13.50" class="holz"/>
   <text x="282.00" y="1280.00" class="klein" text-anchor="start">C3: direkte Holzauflage</text>
   <text x="282.00" y="1299.00" class="klein" text-anchor="start">Riegeloberkante +204 über Ablage</text>
+  <rect x="137.10" y="1493.00" width="129.90" height="27.00" class="holz"/>
   <line x1="143.85" y1="1056.50" x2="260.25" y2="1469.00" class="verstrebung"/>
   <line x1="143.85" y1="1469.00" x2="260.25" y2="1056.50" class="verstrebung"/>
   <circle cx="143.85" cy="1056.50" r="3" class="knoten"/>

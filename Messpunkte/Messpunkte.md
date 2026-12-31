@@ -203,6 +203,21 @@ Falls über C3 ein Rohr in die Stellfläche ragt, markiere es auf einem Foto und
 
 **Zum Gitter:** Nach Nutzerangabe hat nur M1 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/M1-M3/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
 
+#### Bodenhindernisse an C3: Rohr und Kabelschacht
+
+[Hilfsskizze zum Ausfüllen](C3-Bodenhindernisse-Aufmass.svg). Laut Nutzerangabe verlaufen Rohr und Kabelschacht vom Gitter zur hinteren Wand über den Boden. Die senkrecht aufsteigenden Störkonturen und die vorhandenen Rohröffnungen bleiben davon getrennt.
+
+Verwende den [bekannten Nullpunkt P0](Gitter-Aufmass.svg) an der rechten Gitterecke am Gang. Vom Gang aus zeigt `x` nach links und `y` zur hinteren Wand. Miss die beiden Koordinaten getrennt, nicht diagonal von P0 zum Hindernis. Gib je Hindernis den Mittelpunkt am gitterseitigen Ende (`G`) und am wandseitigen Ende (`W`) an. Bei einem Knick einen weiteren Mittelpunkt ergänzen. Liegt `G` genau an der hinteren Gitterkante, kann `y = 1000 mm` übernommen werden.
+
+| Hindernis | Gitterseite `G (x, y)` | Wandseite `W (x, y)` | Größte Breite quer zum Verlauf | Größte Höhe über dem Boden der möglichen Radspur |
+|---|---|---|---|---|
+| Bodennahes Rohr | (750, 920) mm | (750, 1230) mm | 95 mm | 150 mm |
+| Kabelschacht | (1090, 920) mm | (1090, 1230) mm | 85 mm | 40 mm |
+
+**Nutzeraufmaß:** Die bisherigen Hindernisse und Gitteröffnungen bleiben bestehen. C3 soll ungefähr am für M1 vorgesehenen Ort stehen. Der Punkt P4 aus G04 dient nur als Bezug für die [C3-Stellplatzprüfung](../Planung/KLT/KLT-C3-Fahrwerk.md#stellplatzvergleich-am-bisherigen-m1-bezugspunkt), nicht als festgelegte C3-Position. Von P4 bis zur linken Wand sind es laut Nutzeraufmaß 1120 mm nach links. Damit liegt die Wand auf dieser Messlinie bei `x = 1900 mm` ab P0. Der Wandverlauf über die gesamte Regaltiefe ist damit noch nicht vermessen. Laut Nutzerangabe ist P1 das erste feste Hindernis rechts von P4; dort verläuft ein senkrechtes Rohr. Für den Grundrissvergleich dient die bekannte Öffnung P1 als Hindernisumriss; ein Überstand des Rohrs über die Öffnung ist damit nicht geprüft. Die Lage der jeweils höchsten und breitesten Einzelstelle ist nicht angegeben. Für den ersten Vergleich gilt deshalb die maximale Breite und Höhe über den ganzen gemeldeten Verlauf.
+
+Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzelnen breiteren oder höheren Stelle deren Lage dazuschreiben; bei Höhensprüngen an der möglichen Radspur den Bodenbezug angeben. Falls die Parkposition oder Einschubrichtung von C3 schon feststeht, in derselben Skizze markieren. Die Radspuren müssen dafür noch nicht festgelegt sein.
+
 ## Referenz zum Wasserspeicher
 
 Das Typenschild in `raw-Bilder/DB5ADF4E-92B9-480F-9972-1AE1AA54C44B.heic` nennt „WAS 300 LE/Eco/A#2“. Die Weishaupt-Anleitung 83301001 1/2019-05 betrifft die Baureihe WAS 200 bis 500 LE/Eco/A. Für WAS 300 LE nennt sie eine Höhe von 1344 mm und einen Deckendurchmesser von 748 mm. Der genannte Deckenabstand beträgt 760 mm bei Stabanode oder 200 mm bei Kettenanode. Quelle: [Montage- und Betriebsanleitung, Kapitel 3.4.8 und 4.2](https://www.loebbeshop.de/media/52179/file/static/pdf/weishaupt/manual-was-le.pdf).

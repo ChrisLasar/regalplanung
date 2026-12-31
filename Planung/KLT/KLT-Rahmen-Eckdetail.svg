@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="1080" viewBox="0 0 880 1080" role="img" aria-labelledby="title desc">
   <title id="title">Zwei Bänder am selben hinteren Pfosten</title>
-  <desc id="desc">Eine räumliche Skizze zeigt dasselbe Holz von links und von hinten. Das blaue Seitenband sitzt außen links, das violette Rückband außen hinten. Zwei Ansichten zeigen den Höhenversatz. Unten zeigt eine Draufsicht die Überkreuzung angenommener Schraubenwege. Daneben ist das Lochblech am Grundriegel schematisch eingezeichnet.</desc>
+  <desc id="desc">Eine räumliche Skizze zeigt dasselbe Holz von links und von hinten. Das blaue Seitenband sitzt außen links, das violette Rückband außen hinten. Zwei Ansichten zeigen den Höhenversatz. Unten zeigt eine Draufsicht die Überkreuzung angenommener Schraubenwege. Daneben verweist die Zeichnung auf den gesonderten C3-Sockelanschluss.</desc>
   <style>
     text { font: 16px sans-serif; fill: #17212b }
     .title { font: bold 26px sans-serif }
@@ -81,14 +81,11 @@
   <text x="258" y="959" class="note">sich in der Draufsicht.</text>
   <text x="180" y="1023" class="note" text-anchor="middle">Pfosten 30 × 45 mm</text>
 
-  <!-- Nominelle Lage des Lochblechs an bündigen Innenflächen -->
-  <text x="465" y="787" class="heading">Grundriegel von innen</text>
-  <path d="M500 998V812H566V920H826V998Z" class="wood" fill="#edc58c"/>
-  <path d="M566 920V998" stroke="#815728"/>
-  <rect x="525" y="932" width="213" height="47" fill="#d1d8dd" stroke="#51616b" stroke-dasharray="4 3"/>
-  <text x="533" y="864" class="note" text-anchor="middle">Pfosten</text>
-  <text x="712" y="907" class="note">Grundriegel</text>
-  <text x="631" y="961" text-anchor="middle" class="note">NP20/40/120</text>
-  <text x="498" y="1023" class="note">Lochblech innen über dem Stoß, unter der Ablage.</text>
+  <text x="465" y="787" class="heading">Unterer C3-Knoten</text>
+  <text x="465" y="833" class="note">Pfosten und Ablageriegel stehen auf Sockelschwellen.</text>
+  <text x="465" y="861" class="note">Das Lochblech liegt außen über dem Pfostenfuß.</text>
+  <a href="KLT-C3-Fussknoten.svg">
+    <text x="465" y="902" class="blue">Zum bemaßten C3-Fußknoten</text>
+  </a>
   <text x="32" y="1058" class="note">Schraubenwege beispielhaft in Flächenmitte. Tatsächliches Lochbild und Höhen am Muster prüfen.</text>
 </svg>

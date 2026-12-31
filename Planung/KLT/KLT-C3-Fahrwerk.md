@@ -1,0 +1,49 @@
+# C3: Rollenlage und Freigang an D1
+
+**Der Grundrahmen berührt die idealisierte D1-Rampe in beiden verglichenen Rollenvarianten nicht.** Die [Zeichnung](KLT-C3-Fahrwerk.svg) zeigt die Rollenlage und den engsten Abstand des Rahmens am oberen Rampenknick. Das Ergebnis gilt für gerade Fahrt mit dem 440 mm schmalen Ende voraus. Es ist weder eine Rollenauswahl noch eine Freigabe für die Fahrt. Insbesondere Gabeln und Bremsen sind noch nicht geprüft.
+
+## Vergleichsgeometrie
+
+- **Rampe:** Das [Aufmaß A5/A6](../../Messpunkte/Messpunkte.md#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) ergibt 60 mm Höhenwechsel an einer einzelnen Kante. Für den C3-Vergleich wird ein linearer, bündiger Übergang mit 250 mm waagerechtem Lauf angesetzt (24 %). Ein Lauf von 200 mm (30 %) dient als ungünstigerer Profilvergleich. Lippen und seitliches Anfahren sind nicht modelliert.
+- **Rollen:** Vier Rollenstellen, deren Drehachsen jeweils 100 mm von den beiden angrenzenden Rahmenkanten liegen. Die Achsabstände betragen 1078 mm längs und 240 mm quer. Als Vergleich werden je Rolle 25 mm Ausladung der Radachse und 90 mm Schwenkradius einschließlich aller vorstehenden Teile angesetzt. Die Schwenkhülle bleibt damit nominal 10 mm innerhalb des Grundrisses. Das ist keine zugesicherte Produkteigenschaft. Auf der Rampe stehen die Radachsen im Modell parallel zueinander; der Längsversatz wird in beiden Ausrichtungen geprüft.
+- **Grundrahmen:** Unterseite auf Höhe der Rollen-Montagefläche, keine nach unten ragenden Verbinder oder Querstreben im Modell. Darüber sind 60 mm Rahmenhöhe und 18 mm Sperrholzablage angesetzt. Die Rahmenhöhe ist eine Bauraumannahme, kein bemessener Querschnitt. Die Abstände der weiteren Ablagen bleiben unverändert; aus der Rollenbauhöhe ergibt sich die Höhe der untersten Ablage.
+
+## Ergebnisse der Rampenrechnung
+
+| Rad-Ø / Rollenbauhöhe | Unterste Ablage / Regalhöhe auf Ebene | Kleinster vertikaler Abstand der Rahmenunterseite bei 250 / 200 mm Lauf | Maximale Höhe während der Fahrt über dem oberen Flurboden bei 250 mm Lauf |
+|---|---:|---:|---:|
+| 100 / 125 mm | 203 / 1663 mm | 79,4 / 76,7 mm | 1667,5 mm |
+| 125 / 150 mm | 228 / 1688 mm | 104,5 / 101,8 mm | 1692,4 mm |
+
+Das [C3-Rechenmodell](klt_c3_fahrwerk.py) bewegt zwei Radkreise mit festem Längsabstand über das Bodenprofil. Für jede Lage vergleicht es die Rahmenunterkante mit beiden Rampenknicken und den Rahmenenden. Ein Raster von 0,25 mm statt 1 mm änderte die tabellierten Abstände um weniger als 0,1 mm. Die Hüllhöhe beschreibt den höchsten Punkt während der geraden Fahrt. Sie ersetzt keinen Abgleich mit Türblatt, Griff und tatsächlicher lichter Höhe. Die berechnete Rahmenfreiheit gilt nicht für Gabeln, Bremshebel, Schrauben oder das Überfahren von Rohr und Kabelschacht.
+
+Der höhere Vergleich gewinnt rund **25 mm Freiraum am Rampenknick** und erhöht dabei das gesamte Regal um **25 mm**. Nur aus der idealen Rahmenfreiheit an D1 ergibt sich deshalb noch kein Grund, die höhere Ausführung festzulegen.
+
+## Stellplatzvergleich am bisherigen M1-Bezugspunkt
+
+Der erste Vergleich nutzt die [Nutzermaße für Rohr und Kabelschacht](../../Messpunkte/Messpunkte.md#bodenhindernisse-an-c3-rohr-und-kabelschacht) und setzt die vordere rechte Ecke von C3 bei P4, dem bisherigen M1-Bezugspunkt `(780, 750)`, an. Die [Draufsicht](KLT-C3-Stellplatzvergleich.svg) zeigt P4 und die weiter unten beschriebene versetzte Prüfposition. C3 reicht damit in der Draufsicht von `x = 780` bis `2058 mm` und von `y = 750` bis `1190 mm`. Das ist keine festgelegte Parkposition. Die bekannten Gitteröffnungen und sonstigen Bestandskonturen bleiben erhalten.
+
+- **Rohr:** Der Streifen reicht von `x = 702,5` bis `797,5 mm` und ragt in dieser Lage **17,5 mm unter den Rahmen**. Die hintere rechte Schwenkhülle mit Drehachse bei `(880, 1090)` reicht bis `x = 790 mm`: eine Überlappung von **7,5 mm**. Das ist eine Überschneidung der Hüllen in der Draufsicht, kein Nachweis eines Radkontakts in jeder Schwenkstellung. Bei 150 mm Rohrhöhe reichen 125 mm Bodenfreiheit nicht. 150 mm ergeben auf ebenem Boden rechnerisch null Abstand, noch ohne Toleranzen und vorstehende Beschläge.
+- **Kabelschacht:** Er reicht von `x = 1047,5` bis `1132,5 mm`. Am Vergleichsstellplatz liegt er unter dem Rahmen, aber zwischen den seitlichen Rollenhüllen. Beide Rahmenvarianten liegen auf ebenem Boden nominell über den gemessenen 40 mm. Das deckt weder eine geschwenkte Anfahrt noch vorstehende Teile ab.
+
+**Der Versatz nach links scheidet auf Höhe von P4 aus.** Die gemessene Wand liegt dort bei `x = 1900 mm`. Ab P4 stehen 1120 mm für den 1278-mm-Holzrahmen zur Verfügung: Es fehlen **158 mm**, noch ohne Beschlag. Mit 7 mm zusätzlicher Hülle an der Wandseite fehlen **165 mm**. Ein Versatz vom Rohr weg nach links vergrößert die Überdeckung. Der Messwert bei P4 ist von der allgemeinen Angabe zur Zusatzfläche C3 zu unterscheiden; der Wandverlauf über die Regaltiefe ist nicht erfasst.
+
+## Prüfposition zwischen P1 und Wand
+
+P1 ist laut Nutzerangabe das erste feste Hindernis rechts von P4. Das senkrechte Rohr wird im Grundriss mit dem bekannten P1-Umriss angesetzt. Seine dem Regal zugewandte Kante liegt bei `x = 540 mm`. Bis zur bei P4 gemessenen Wandposition `x = 1900 mm` liegen rechnerisch **1360 mm**. Bei einer Rahmenhülle von 1292 mm bleiben **68 mm Nennspiel zusammen**, sofern die Wand über die Regaltiefe so verläuft und das Rohr nicht über den bekannten Umriss hinausragt.
+
+Für die [gezeichnete Prüfposition](KLT-C3-Stellplatzvergleich.svg) liegt die vordere rechte Holzecke bei **`(580, 750)`**, also **200 mm rechts von P4**. Der Holzrahmen reicht bis `x = 1858 mm`. Einschließlich 7 mm Beschlagüberstand je Seite bleiben nominal 33 mm zu P1 und 35 mm zur Wand. Der Rahmen steht über dem bodennahen Rohr und dem Kabelschacht.
+
+- **Rechte Rollen:** Drehachsen bei `x = 920 mm`, also 340 mm vom rechten Rahmenende nach innen. Bei 90 mm Schwenkradius reicht die Hülle von `x = 830` bis `1010 mm`. Sie bleibt damit 32,5 mm vom bodennahen Rohr und 37,5 mm vom Kabelschacht entfernt. Das gilt am Prüfstellplatz und bei gerader Fahrt entlang `y` ohne seitlichen Versatz.
+- **Linke Rollen:** Drehachsen bei `x = 1758 mm`, weiterhin 100 mm vom linken Rahmenende. Beide Reihen liegen bei `y = 850` und `1090 mm`. Die Drehachsen liegen in Längsrichtung jetzt 838 statt 1078 mm auseinander. Der größere Rahmenüberhang rechts und die geringere Abstützlänge sind für Rampenfahrt, Kippsicherheit und Rahmenanschluss zu berücksichtigen.
+- **Bodenfreiheit:** Für die Vorplanung sind **175 mm freie Rahmenunterkante auf ebenem Boden** angesetzt, also 25 mm nomineller Abstand über dem 150-mm-Rohr. Maßgebend ist das tiefste Teil, das über das Rohr fährt. Die 25 mm sind noch nicht auf Bodentoleranzen oder Verformung bemessen. Mit einem geometrischen Vergleichsrad Ø 125 mm, 175 mm Rollenbauhöhe und der neuen Achslage ergibt das [Rampenmodell](klt_c3_fahrwerk.py) an D1 rund 115 mm Rahmenabstand bei 250 und 200 mm Lauf; die maximale Hüllhöhe über dem oberen Boden liegt bei rund 1735 mm. Die Rechnung vergleicht beide möglichen Orientierungen des asymmetrischen Fahrwerks. Sie enthält weder reale Rollengehäuse noch die Fahrt über das Rohr und wählt kein Produkt aus.
+
+Die vordere rechte Rolle liegt in der Prüfposition über dem Gitter. Beim geraden Einschieben bewegen sich die rechten Rollen in der Gitterspur, bis die hintere Rolle die hintere Gitterkante überquert. Die linken Rollen liegen seitlich außerhalb des Gitters. Auflage, Übergang, Lastverteilung und Haltewirkung in der Parkstellung sind für C3 gesondert zu prüfen.
+
+## Entscheidung vor der Rollenauswahl
+
+1. An einem konkreten Rollenkandidaten die tatsächliche Bauhöhe, Montageplatte, Schwenkhülle sowie Rad-, Gabel- und Bremskontur erfassen. Mit diesen Daten beide Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
+2. Die Prüfposition über die volle Regaltiefe gegen Wandverlauf und den tatsächlichen Rohrumriss P1 abgleichen. Die gerade Einschubspur und den Übergang vom Rangieren zur Geradeausfahrt mit Schwenkhüllen, Gitterkanten und allen weiteren Bestandskonturen prüfen.
+3. Fahrmasse, Schwerpunkt und Lasten an den Rollenaufnahmen festlegen. Die Querabstützung ist bei 240 mm Abstand der Drehachsen schmal; tatsächliche Radaufstände hängen von der Schwenkstellung ab. Kippsicherheit, Bremswirkung, Sicherung der KLTs und belastbarer Anschluss der Rollen am Rahmen sind separat zu prüfen. Die vorgesehene Standzuladung ist keine freigegebene Fahrzuladung.
+
+Rechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py`. Zeichnung neu erzeugen: denselben Befehl mit `--svg` ausführen.

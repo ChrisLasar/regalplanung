@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="800" viewBox="0 0 1080 800" role="img" aria-labelledby="t d">
+  <title id="t">C3: linker hinterer Fußknoten</title>
+  <desc id="d">Seitenansicht, Rückansicht und Draufsicht des Fußpunkts mit direkter Holzauflage und seitlichem Lochblech. Bandachsen und Schraubenprojektionen sind keine Bohrpunkte.</desc>
+  <style>
+    text {font: 15px sans-serif;fill:#17212b}
+    .title {font: bold 25px sans-serif} .head {font:bold 18px sans-serif}
+    .note {font:14px sans-serif;fill:#42505d}
+    .holz {fill:#ecc794;stroke:#815728} .sockel {fill:#dbb785;stroke:#815728}
+    .platte {fill:#dcebf1;stroke:#426779} .projektion {stroke-dasharray:5 3} .blech {fill:#d7e0e7;stroke:#51616b;stroke-dasharray:4 2}
+    .linie {fill:none;stroke:#617180} .zone {fill:none;stroke:#617180;stroke-dasharray:4 3}
+    .seite {fill:none;stroke:#2676a1;stroke-width:2} .rueck {fill:none;stroke:#795184;stroke-width:2}
+  </style>
+  <rect width="1080" height="800" fill="white"/>
+  <text x="28" y="39" class="title">C3 · linker hinterer Fußknoten</text>
+  <text x="28" y="65" class="note">Alle Maße in mm. z gibt die Höhe über dem Fußboden an (z = 0). Die Kreise markieren Bandachsen, keine Bohrpunkte.</text>
+
+  <text x="28" y="118" class="head">Linke Außenseite · Tiefe y nach rechts</text>
+  <!-- Ansichten mit 1,6 px/mm und z=0 bei y=496 px. -->
+  <rect x="104" y="352" width="300" height="144" class="sockel"/>
+  <rect x="104" y="147" width="72" height="205" class="holz"/>
+  <rect x="176" y="285" width="228" height="67" class="holz"/>
+  <rect x="176" y="256" width="228" height="29" class="platte projektion"/>
+  <text x="187" y="276" class="note">Ablageplatte hinter der Ansicht</text>
+  <rect x="108" y="272" width="64" height="192" class="blech"/>
+  <path d="M140 224L163 147" class="seite"/>
+  <circle cx="140" cy="224" r="4" fill="white" class="seite"/>
+  <path d="M136 224H80 M108 272H80 M104 352H80 M108 464H80 M80 496H414" class="linie"/>
+  <g text-anchor="end">
+    <text x="74" y="229">z = 170</text><text x="74" y="277">z = 140</text><text x="74" y="357">z = 90</text>
+    <text x="74" y="469">z = 20</text><text x="74" y="501">z = 0</text>
+  </g>
+  <text x="189" y="229" class="note">untere Seitenbandachse</text>
+  <text x="233" y="481" class="note">Seitenschwelle, 90 hoch</text>
+  <text x="233" y="514" class="note">Fußboden</text>
+  <path d="M172 310H226" class="linie"/>
+  <text x="233" y="316" class="note">seitlicher Grundriegel</text>
+  <text x="233" y="336" class="note">auf der Seitenschwelle</text>
+  <path d="M172 397H226" class="linie"/>
+  <text x="233" y="402">NP20/40/120</text>
+  <text x="233" y="423" class="note">Breite 40 auf Holzbreite 45</text>
+  <text x="233" y="447" class="note">50 am Pfosten / 70 an der Schwelle</text>
+  <text x="106" y="540" class="note">Pfosten und Schwelle: hinten 7 mm eingerückt</text>
+
+  <text x="492" y="118" class="head">Rückansicht · x nach links</text>
+  <rect x="530" y="352" width="174" height="144" class="sockel"/>
+  <rect x="704" y="352" width="48" height="144" class="sockel"/>
+  <rect x="704" y="147" width="48" height="205" class="holz"/>
+  <rect x="530" y="285" width="174" height="67" class="holz"/>
+  <rect x="530" y="256" width="174" height="29" class="platte"/>
+  <rect x="752" y="272" width="3.2" height="192" class="blech"/>
+  <path d="M728 192L686 147" class="rueck"/>
+  <circle cx="728" cy="192" r="4" fill="white" class="rueck"/>
+  <path d="M738 192H771 M756 256H771 M756 285H771 M756 352H771 M520 496H771" class="linie"/>
+  <text x="779" y="197">z = 190 · untere Rückbandachse</text>
+  <text x="779" y="261">z = 150 · Oberkante Ablage</text>
+  <text x="779" y="290">z = 132 · Oberkante Querriegel</text>
+  <text x="779" y="357">z = 90 · Oberkante Schwellen</text>
+  <text x="779" y="501">z = 0 · Fußboden</text>
+  <text x="542" y="276" class="note">Ablageplatte · 18 dick</text>
+  <text x="542" y="325" class="note">Querriegel · 42 hoch</text>
+  <text x="542" y="428" class="note">Querschwelle · 90 hoch</text>
+  <text x="530" y="540" class="note">Die Ablageplatte liegt auf den Querriegeln, nicht auf einer zweiten Platte.</text>
+
+  <path d="M28 560H1052" class="linie"/>
+  <text x="28" y="591" class="head">Schraubenwege am Pfosten · Draufsicht</text>
+  <!-- x nach rechts, y nach unten, 2,4 px/mm. -->
+  <path d="M120 617H192" class="zone"/>
+  <rect x="120" y="634" width="72" height="108" class="holz"/>
+  <path d="M120 688H175.2" class="seite"/>
+  <path d="M156 634V689.2" class="rueck"/>
+  <path d="M156 688L215 661H241" class="linie"/>
+  <text x="250" y="664">Möglicher Schnittpunkt in der Draufsicht</text>
+  <text x="250" y="687" class="note">15 von links, 22,5 von der Pfostenrückseite.</text>
+  <text x="250" y="709" class="note">Jeweils 23 nominelle Einschraubtiefe.</text>
+  <text x="250" y="732" class="note">Ob sie sich treffen, hängt von den Lochhöhen ab.</text>
+
+  <text x="668" y="591" class="head">Ganzer Sockel · Draufsicht</text>
+  <!-- 0,27 px/mm, vier Schwellen, keine Platte. -->
+  <rect x="690" y="620" width="8.1" height="117" class="sockel"/>
+  <rect x="1026.96" y="620" width="8.1" height="117" class="sockel"/>
+  <rect x="698.1" y="620" width="328.86" height="12.15" class="sockel"/>
+  <rect x="698.1" y="724.85" width="328.86" height="12.15" class="sockel"/>
+  <text x="863" y="614" text-anchor="middle" class="note">hinten</text>
+  <text x="863" y="676" text-anchor="middle">Mitte offen</text>
+  <text x="863" y="755" text-anchor="middle" class="note">Vier Holzschwellen, keine Bodenplatte</text>
+</svg>

@@ -154,7 +154,8 @@ def zeichne_regal(blatt, regal):
         blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(FESTER_AUFBAU), 'holz')
         blatt.line(x + w, z(ablage), x + w + 10, z(ablage))
         blatt.text(x + w + 13, z(ablage) + 4, ablage, 'mass')
-    blatt.rect(x, z(ABLAGEN[0] - FESTER_AUFBAU), w, abstand(ABLAGEN[0] - FESTER_AUFBAU), 'lage')
+    sockelhoehe = ABLAGEN[0] - FESTER_AUFBAU
+    blatt.rect(x, z(sockelhoehe), w, abstand(sockelhoehe), 'holz' if c3 else 'lage')
     unten = ABLAGEN[1] + regal.einsatz_unten
     oben = ABLAGEN[1] + regal.einsatz_oben
     blatt.rect(x + pfosten, z(oben), w - 2 * pfosten, abstand(oben - unten), 'einsatz')
@@ -164,7 +165,8 @@ def zeichne_regal(blatt, regal):
             blatt.text(kx + klt_b / 2, z(bodenhoehe + kistenhoehe / 2) + 5, kistenhoehe, 'text', 'middle')
     blatt.line(x - 13, FUSSBODEN, x + w + 13, FUSSBODEN, 'boden')
     blatt.hoehe(x - 19, z(GESAMTHOEHE), FUSSBODEN, GESAMTHOEHE)
-    blatt.text(x + w / 2, FUSSBODEN + 21, 'Unterbau / Rollen schematisch', 'klein', 'middle')
+    blatt.text(x + w / 2, FUSSBODEN + 21,
+               'Sockel nur zum Vergleich · Fahrwerk offen' if c3 else 'Unterbau / Rollen schematisch', 'klein', 'middle')
 
     y = DRAUFSICHT_Y
     tiefe_pfosten = abstand(PFOSTEN_TIEFE)
@@ -228,6 +230,9 @@ def zeichne_seite(blatt, regal):
         blatt.text(x + d + 15, 1299, f'Riegeloberkante +{C3_HOLZAUFLAGE} über Ablage', 'klein')
     else:
         blatt.text(x + d + 13, 1299, 'Detailprüfung offen', 'klein')
+    if c3:
+        blatt.rect(x + ruecksprung, pfosten_unten, d - ruecksprung,
+                   boden - pfosten_unten, 'holz')
     zeichne_kreuz(blatt, x + ruecksprung + p / 2, x + d - p / 2, boden, 'verstrebung')
     for hoehe in (KNOTEN_OBEN, KNOTEN_UNTEN):
         y = boden - abstand(hoehe)

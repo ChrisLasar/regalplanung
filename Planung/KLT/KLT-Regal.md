@@ -36,7 +36,7 @@ Das [Rastermodell](../transportmodell.py) findet für beide Grundrisse mit dem g
 
 ## Facheinteilung über dem Boden
 
-Die Gesamthöhe schließt Unterbau und gegebenenfalls Rollen ein. Für jeden festen erhöhten Fachboden sind bis zu 60 mm Aufbau und für die Kopfplatte 18 mm angesetzt. Die Facheinteilung gilt für beide Regale.
+Die Tabelle zeigt die Bezugshöhen des gezeichneten Vorentwurfs. Für C3 bestimmt das [Fahrwerk](KLT-C3-Rahmen.md#anforderungen-an-den-rollenden-unterbau) später die Höhe der untersten Ablage und damit die gesamte Höhe über dem Fußboden. Die lichten Fachhöhen bleiben zunächst unverändert. Für jeden festen erhöhten Fachboden sind bis zu 60 mm Aufbau und für die Kopfplatte 18 mm angesetzt.
 
 | Ebene von unten | Ablageoberkante über Boden | Lichte Fachhöhe |
 |---:|---:|---:|
@@ -64,5 +64,5 @@ Für die festen Ablagen bleiben **30 kg Zuladung** aus dem [Aufmaß R02](../../M
 | Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [C3-Zwischenboden](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [C4-Zwischenboden](KLT-Zwischenboden.md#c4-winkelauflage) |
 | Anschluss der Längsriegel und Befestigung der C4-Winkel | [Direkte Holzauflage für C3](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [Winkelauflage als Prüfoption für C4](KLT-Auflager-Befestigung.md) |
 | Steifigkeit der festen Ablagen und Anschlusshöhen in C3 | [C3-Rahmenplan](KLT-C3-Rahmen.md#entscheidung-vor-der-fertigung) |
-| Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Musterteile für die hintere Ecke](KLT-Rahmen-Aussteifung.md#hintere-eckverbindung) und [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
-| Fahrwerk, Kippsicherheit und Ladungssicherung bei mobiler Ausführung | [Lastannahmen und Grenzen](#offener-rahmen-und-last) |
+| Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Unterer C3-Eckanschluss](KLT-C3-Fussknoten.md) · [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
+| Fahrwerk, Kippsicherheit und Ladungssicherung | [C3-Fahrwerksvergleich an D1](KLT-C3-Fahrwerk.md) · [Rohr und Kabelschacht](KLT-C3-Rahmen.md#anforderungen-an-den-rollenden-unterbau) · [Lastannahmen und Grenzen](#offener-rahmen-und-last) |

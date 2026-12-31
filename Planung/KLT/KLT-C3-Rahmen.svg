@@ -22,7 +22,7 @@
     .duebel { stroke: #784511; stroke-width: 2 }
     .seite { stroke: #2676a1; stroke-width: 1.5 }
     .rueck { stroke: #795184; stroke-width: 1.5 }
-    .unterbau, .plattenkante { fill: none; stroke: #617180; stroke-dasharray: 5 3 }
+    .plattenkante { fill: none; stroke: #617180; stroke-dasharray: 5 3 }
   </style>
   <rect width="1080" height="1370" fill="white"/>
   <text x="32.00" y="38.00" class="titel" text-anchor="start">C3 · Holzrahmen und hinterer Pfosten</text>
@@ -45,7 +45,7 @@
   <circle cx="82.50" cy="152.50" r="3" class="knoten"/>
   <circle cx="706.50" cy="152.50" r="3" class="knoten"/>
   <line x1="75.00" y1="935.00" x2="714.00" y2="935.00" class="masslinie"/>
-  <rect x="75.00" y="890.00" width="639.00" height="45.00" class="unterbau"/>
+  <rect x="75.00" y="890.00" width="639.00" height="45.00" class="holz"/>
   <line x1="75.00" y1="840.00" x2="66.00" y2="840.00" class="masslinie"/>
   <text x="61.00" y="844.00" class="klein" text-anchor="end">190</text>
   <line x1="75.00" y1="152.50" x2="66.00" y2="157.00" class="masslinie"/>
@@ -62,7 +62,7 @@
   <text x="61.00" y="143.00" class="klein" text-anchor="end">1592</text>
   <line x1="75.00" y1="130.00" x2="66.00" y2="121.00" class="masslinie"/>
   <text x="61.00" y="125.00" class="klein" text-anchor="end">1610</text>
-  <text x="394.50" y="916.50" class="klein" text-anchor="middle">Unterbau bis z = 90 · Anschluss offen</text>
+  <text x="394.50" y="916.50" class="klein" text-anchor="middle">Fester Sockel nur zum Vergleich · Fahrwerk offen</text>
   <rect x="771.50" y="139.00" width="22.50" height="751.00" class="holz"/>
   <rect x="965.50" y="139.00" width="22.50" height="751.00" class="holz"/>
   <rect x="768.00" y="130.00" width="220.00" height="9.00" class="holz"/>
@@ -95,7 +95,7 @@
   <circle cx="782.75" cy="162.50" r="3" class="knoten"/>
   <circle cx="976.75" cy="162.50" r="3" class="knoten"/>
   <line x1="768.00" y1="935.00" x2="988.00" y2="935.00" class="masslinie"/>
-  <rect x="768.00" y="890.00" width="220.00" height="45.00" class="unterbau"/>
+  <rect x="771.50" y="890.00" width="216.50" height="45.00" class="holz"/>
   <line x1="988.00" y1="850.00" x2="997.00" y2="850.00" class="masslinie"/>
   <text x="1002.00" y="854.00" class="klein" text-anchor="start">170</text>
   <line x1="988.00" y1="162.50" x2="997.00" y2="162.50" class="masslinie"/>

@@ -67,7 +67,7 @@ def zeichne_ansicht(blatt, x, aussen, pfosten, rueck, seite):
         for px in (p, q):
             blatt.knoten(px, z(h))
     blatt.line(x, z(0), x + s * aussen, z(0))
-    blatt.rect(x, z(PFOSTEN_U), s * aussen, s * PFOSTEN_U, 'unterbau')
+    blatt.rect(x + s * rueck, z(PFOSTEN_U), s * (aussen - rueck), s * PFOSTEN_U, 'holz')
     if seite:
         for h in (*knoten, *(o for _, o in einsatzriegel())):
             blatt.line(x + s * aussen, z(h), x + s * aussen + 9, z(h))
@@ -80,7 +80,7 @@ def zeichne_ansicht(blatt, x, aussen, pfosten, rueck, seite):
             y = oben_label.get(h, z(h))
             blatt.line(x, z(h), x - 9, y)
             blatt.text(x - 14, y + 4, h, 'klein', 'end')
-        blatt.text(x + s * aussen / 2, z(45) + 4, 'Unterbau bis z = 90 · Anschluss offen', 'klein', 'middle')
+        blatt.text(x + s * aussen / 2, z(45) + 4, 'Fester Sockel nur zum Vergleich · Fahrwerk offen', 'klein', 'middle')
 
 
 def erzeuge():
@@ -127,7 +127,7 @@ def erzeuge():
     .duebel { stroke: #784511; stroke-width: 2 }
     .seite { stroke: #2676a1; stroke-width: 1.5 }
     .rueck { stroke: #795184; stroke-width: 1.5 }
-    .unterbau, .plattenkante { fill: none; stroke: #617180; stroke-dasharray: 5 3 }
+    .plattenkante { fill: none; stroke: #617180; stroke-dasharray: 5 3 }
   </style>'''))
 
 

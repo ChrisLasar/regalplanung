@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1600" viewBox="0 0 1080 1600" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Übersicht der beiden offenen KLT-Regale</title>
+  <desc id="beschreibung">Vorderansichten, Draufsichten und Seitenansichten im gleichen Maßstab. Offene Rahmen mit rückseitigen und seitlichen Diagonalen; je ein entnehmbarer Zwischenboden ist eingesetzt.</desc>
+  <style>
+    .text, .klein, .titel, .kopf, .mass, .hinweis { font-family: sans-serif; fill: #17212b }
+    .titel { font-size: 25px; font-weight: bold }
+    .kopf { font-size: 16px; font-weight: bold }
+    .text, .mass { font-size: 14px }
+    .klein, .hinweis { font-size: 13px }
+    .holz { fill: #e9c692; stroke: #815728; stroke-width: 1 }
+    .einsatz { fill: #f0d8b4; stroke: #815728; stroke-width: 1; stroke-dasharray: 4 2 }
+    .klt { fill: #d5e8f1; stroke: #37637f; stroke-width: 1 }
+    .lage { fill: none; stroke: #617180; stroke-width: 1; stroke-dasharray: 5 3 }
+    .verstrebung { fill: none; stroke: #6e506f; stroke-width: 1.5 }
+    .hinten { fill: none; stroke: #6e506f; stroke-width: 1.5; stroke-dasharray: 5 3 }
+    .masslinie { stroke: #617180; stroke-width: 1 }
+    .boden { stroke: #384554; stroke-width: 1.5 }
+    .grenze { stroke: #a9b5bf; stroke-width: 1 }
+  </style>
+  <rect width="1080" height="1600" fill="white"/>
+  <text x="30.00" y="39.00" class="titel" text-anchor="start">KLT-Regale · Übersichtszeichnung</text>
+  <text x="30.00" y="65.00" class="text" text-anchor="start">Offene Rahmen · Vorentwurf · Maße in mm · alle Ansichten im gleichen Maßstab</text>
+  <text x="30.00" y="126.00" class="klein" text-anchor="start">Vorderansicht</text>
+  <text x="30.00" y="711.00" class="kopf" text-anchor="start">Draufsicht</text>
+  <text x="30.00" y="1012.00" class="kopf" text-anchor="start">Seitenansicht</text>
+  <text x="135.00" y="101.00" class="kopf" text-anchor="start">Breit und flach · C3 / M1</text>
+  <line x1="135.00" y1="151.00" x2="518.40" y2="151.00" class="masslinie"/>
+  <line x1="135.00" y1="146.00" x2="135.00" y2="156.00" class="masslinie"/>
+  <line x1="518.40" y1="146.00" x2="518.40" y2="156.00" class="masslinie"/>
+  <text x="326.70" y="144.00" class="mass" text-anchor="middle">1278 Rahmen</text>
+  <rect x="135.00" y="162.00" width="9.00" height="438.00" class="holz"/>
+  <rect x="509.40" y="162.00" width="9.00" height="438.00" class="holz"/>
+  <line x1="139.50" y1="600.00" x2="513.90" y2="167.40" class="hinten"/>
+  <line x1="139.50" y1="167.40" x2="513.90" y2="600.00" class="hinten"/>
+  <rect x="144.00" y="162.00" width="365.40" height="5.40" class="holz"/>
+  <rect x="144.00" y="600.00" width="365.40" height="18.00" class="holz"/>
+  <line x1="518.40" y1="600.00" x2="528.40" y2="600.00" class="masslinie"/>
+  <text x="531.40" y="604.00" class="mass" text-anchor="start">150</text>
+  <rect x="144.00" y="450.00" width="365.40" height="18.00" class="holz"/>
+  <line x1="518.40" y1="450.00" x2="528.40" y2="450.00" class="masslinie"/>
+  <text x="531.40" y="454.00" class="mass" text-anchor="start">650</text>
+  <rect x="144.00" y="300.00" width="365.40" height="18.00" class="holz"/>
+  <line x1="518.40" y1="300.00" x2="528.40" y2="300.00" class="masslinie"/>
+  <text x="531.40" y="304.00" class="mass" text-anchor="start">1150</text>
+  <rect x="135.00" y="618.00" width="383.40" height="27.00" class="lage"/>
+  <rect x="144.00" y="377.40" width="365.40" height="12.00" class="einsatz"/>
+  <rect x="145.80" y="516.00" width="180.00" height="84.00" class="klt"/>
+  <text x="235.80" y="563.00" class="text" text-anchor="middle">280</text>
+  <rect x="145.80" y="405.90" width="180.00" height="44.10" class="klt"/>
+  <text x="235.80" y="432.95" class="text" text-anchor="middle">147</text>
+  <rect x="145.80" y="333.30" width="180.00" height="44.10" class="klt"/>
+  <text x="235.80" y="360.35" class="text" text-anchor="middle">147</text>
+  <rect x="327.60" y="516.00" width="180.00" height="84.00" class="klt"/>
+  <text x="417.60" y="563.00" class="text" text-anchor="middle">280</text>
+  <rect x="327.60" y="405.90" width="180.00" height="44.10" class="klt"/>
+  <text x="417.60" y="432.95" class="text" text-anchor="middle">147</text>
+  <rect x="327.60" y="333.30" width="180.00" height="44.10" class="klt"/>
+  <text x="417.60" y="360.35" class="text" text-anchor="middle">147</text>
+  <line x1="122.00" y1="645.00" x2="531.40" y2="645.00" class="boden"/>
+  <line x1="116.00" y1="162.00" x2="116.00" y2="645.00" class="masslinie"/>
+  <line x1="111.00" y1="162.00" x2="121.00" y2="162.00" class="masslinie"/>
+  <line x1="111.00" y1="645.00" x2="121.00" y2="645.00" class="masslinie"/>
+  <text x="108.00" y="407.50" class="mass" text-anchor="end">1610</text>
+  <text x="326.70" y="666.00" class="klein" text-anchor="middle">Unterbau / Rollen schematisch</text>
+  <rect x="135.00" y="745.00" width="9.00" height="13.50" class="holz"/>
+  <rect x="135.00" y="863.50" width="9.00" height="13.50" class="holz"/>
+  <rect x="509.40" y="745.00" width="9.00" height="13.50" class="holz"/>
+  <rect x="509.40" y="863.50" width="9.00" height="13.50" class="holz"/>
+  <line x1="144.00" y1="748.60" x2="509.40" y2="748.60" class="hinten"/>
+  <rect x="145.80" y="752.80" width="180.00" height="120.00" class="klt"/>
+  <text x="235.80" y="811.00" class="text" text-anchor="middle">600 × 400</text>
+  <rect x="327.60" y="752.80" width="180.00" height="120.00" class="klt"/>
+  <text x="417.60" y="811.00" class="text" text-anchor="middle">600 × 400</text>
+  <line x1="144.00" y1="736.00" x2="509.40" y2="736.00" class="masslinie"/>
+  <line x1="144.00" y1="731.00" x2="144.00" y2="741.00" class="masslinie"/>
+  <line x1="509.40" y1="731.00" x2="509.40" y2="741.00" class="masslinie"/>
+  <text x="326.70" y="729.00" class="mass" text-anchor="middle">1218 licht</text>
+  <line x1="540.40" y1="745.00" x2="540.40" y2="877.00" class="masslinie"/>
+  <line x1="535.40" y1="745.00" x2="545.40" y2="745.00" class="masslinie"/>
+  <line x1="535.40" y1="877.00" x2="545.40" y2="877.00" class="masslinie"/>
+  <text x="548.40" y="815.00" class="mass" text-anchor="start">440</text>
+  <text x="326.70" y="898.00" class="klein" text-anchor="middle">Bedienfront</text>
+  <rect x="132.90" y="755.00" width="2.10" height="112.00" class="lage"/>
+  <rect x="518.40" y="755.00" width="2.10" height="112.00" class="lage"/>
+  <text x="326.70" y="917.00" class="klein" text-anchor="middle">≈ 1292 mit Musterbeschlägen</text>
+  <text x="135.00" y="1025.00" class="klein" text-anchor="start">Breit und flach · C3 / M1</text>
+  <rect x="135.00" y="1037.00" width="13.50" height="438.00" class="holz"/>
+  <rect x="253.50" y="1037.00" width="13.50" height="438.00" class="holz"/>
+  <rect x="148.50" y="1037.00" width="105.00" height="5.40" class="holz"/>
+  <rect x="148.50" y="1475.00" width="105.00" height="18.00" class="holz"/>
+  <rect x="148.50" y="1325.00" width="105.00" height="18.00" class="holz"/>
+  <rect x="148.50" y="1175.00" width="105.00" height="18.00" class="holz"/>
+  <line x1="148.50" y1="1252.40" x2="253.50" y2="1252.40" class="lage"/>
+  <line x1="141.75" y1="1042.40" x2="260.25" y2="1475.00" class="verstrebung"/>
+  <line x1="141.75" y1="1475.00" x2="260.25" y2="1042.40" class="verstrebung"/>
+  <line x1="125.00" y1="1520.00" x2="277.00" y2="1520.00" class="boden"/>
+  <text x="135.00" y="1539.00" class="klein" text-anchor="start">hinten</text>
+  <text x="267.00" y="1539.00" class="klein" text-anchor="end">vorn</text>
+  <text x="682.00" y="101.00" class="kopf" text-anchor="start">Schmal und tief · C4 / M3</text>
+  <line x1="682.00" y1="151.00" x2="945.40" y2="151.00" class="masslinie"/>
+  <line x1="682.00" y1="146.00" x2="682.00" y2="156.00" class="masslinie"/>
+  <line x1="945.40" y1="146.00" x2="945.40" y2="156.00" class="masslinie"/>
+  <text x="813.70" y="144.00" class="mass" text-anchor="middle">878 Rahmen</text>
+  <rect x="682.00" y="162.00" width="9.00" height="438.00" class="holz"/>
+  <rect x="936.40" y="162.00" width="9.00" height="438.00" class="holz"/>
+  <line x1="686.50" y1="600.00" x2="940.90" y2="167.40" class="hinten"/>
+  <line x1="686.50" y1="167.40" x2="940.90" y2="600.00" class="hinten"/>
+  <rect x="691.00" y="162.00" width="245.40" height="5.40" class="holz"/>
+  <rect x="691.00" y="600.00" width="245.40" height="18.00" class="holz"/>
+  <line x1="945.40" y1="600.00" x2="955.40" y2="600.00" class="masslinie"/>
+  <text x="958.40" y="604.00" class="mass" text-anchor="start">150</text>
+  <rect x="691.00" y="450.00" width="245.40" height="18.00" class="holz"/>
+  <line x1="945.40" y1="450.00" x2="955.40" y2="450.00" class="masslinie"/>
+  <text x="958.40" y="454.00" class="mass" text-anchor="start">650</text>
+  <rect x="691.00" y="300.00" width="245.40" height="18.00" class="holz"/>
+  <line x1="945.40" y1="300.00" x2="955.40" y2="300.00" class="masslinie"/>
+  <text x="958.40" y="304.00" class="mass" text-anchor="start">1150</text>
+  <rect x="682.00" y="618.00" width="263.40" height="27.00" class="lage"/>
+  <rect x="691.00" y="380.10" width="245.40" height="9.30" class="einsatz"/>
+  <rect x="692.80" y="516.00" width="120.00" height="84.00" class="klt"/>
+  <text x="752.80" y="563.00" class="text" text-anchor="middle">280</text>
+  <rect x="692.80" y="405.90" width="120.00" height="44.10" class="klt"/>
+  <text x="752.80" y="432.95" class="text" text-anchor="middle">147</text>
+  <rect x="692.80" y="336.00" width="120.00" height="44.10" class="klt"/>
+  <text x="752.80" y="363.05" class="text" text-anchor="middle">147</text>
+  <rect x="814.60" y="516.00" width="120.00" height="84.00" class="klt"/>
+  <text x="874.60" y="563.00" class="text" text-anchor="middle">280</text>
+  <rect x="814.60" y="405.90" width="120.00" height="44.10" class="klt"/>
+  <text x="874.60" y="432.95" class="text" text-anchor="middle">147</text>
+  <rect x="814.60" y="336.00" width="120.00" height="44.10" class="klt"/>
+  <text x="874.60" y="363.05" class="text" text-anchor="middle">147</text>
+  <line x1="669.00" y1="645.00" x2="958.40" y2="645.00" class="boden"/>
+  <line x1="663.00" y1="162.00" x2="663.00" y2="645.00" class="masslinie"/>
+  <line x1="658.00" y1="162.00" x2="668.00" y2="162.00" class="masslinie"/>
+  <line x1="658.00" y1="645.00" x2="668.00" y2="645.00" class="masslinie"/>
+  <text x="655.00" y="407.50" class="mass" text-anchor="end">1610</text>
+  <text x="813.70" y="666.00" class="klein" text-anchor="middle">Unterbau / Rollen schematisch</text>
+  <rect x="682.00" y="745.00" width="9.00" height="13.50" class="holz"/>
+  <rect x="682.00" y="923.50" width="9.00" height="13.50" class="holz"/>
+  <rect x="936.40" y="745.00" width="9.00" height="13.50" class="holz"/>
+  <rect x="936.40" y="923.50" width="9.00" height="13.50" class="holz"/>
+  <line x1="691.00" y1="748.60" x2="936.40" y2="748.60" class="hinten"/>
+  <rect x="692.80" y="752.80" width="120.00" height="180.00" class="klt"/>
+  <text x="752.80" y="841.00" class="text" text-anchor="middle">400 × 600</text>
+  <rect x="814.60" y="752.80" width="120.00" height="180.00" class="klt"/>
+  <text x="874.60" y="841.00" class="text" text-anchor="middle">400 × 600</text>
+  <line x1="691.00" y1="736.00" x2="936.40" y2="736.00" class="masslinie"/>
+  <line x1="691.00" y1="731.00" x2="691.00" y2="741.00" class="masslinie"/>
+  <line x1="936.40" y1="731.00" x2="936.40" y2="741.00" class="masslinie"/>
+  <text x="813.70" y="729.00" class="mass" text-anchor="middle">818 licht</text>
+  <line x1="967.40" y1="745.00" x2="967.40" y2="937.00" class="masslinie"/>
+  <line x1="962.40" y1="745.00" x2="972.40" y2="745.00" class="masslinie"/>
+  <line x1="962.40" y1="937.00" x2="972.40" y2="937.00" class="masslinie"/>
+  <text x="975.40" y="845.00" class="mass" text-anchor="start">640</text>
+  <text x="813.70" y="958.00" class="klein" text-anchor="middle">Bedienfront</text>
+  <rect x="679.90" y="755.00" width="2.10" height="172.00" class="lage"/>
+  <rect x="945.40" y="755.00" width="2.10" height="172.00" class="lage"/>
+  <text x="813.70" y="977.00" class="klein" text-anchor="middle">≈ 892 mit Musterbeschlägen</text>
+  <text x="682.00" y="1025.00" class="klein" text-anchor="start">Schmal und tief · C4 / M3</text>
+  <rect x="682.00" y="1037.00" width="13.50" height="438.00" class="holz"/>
+  <rect x="860.50" y="1037.00" width="13.50" height="438.00" class="holz"/>
+  <rect x="695.50" y="1037.00" width="165.00" height="5.40" class="holz"/>
+  <rect x="695.50" y="1475.00" width="165.00" height="18.00" class="holz"/>
+  <rect x="695.50" y="1325.00" width="165.00" height="18.00" class="holz"/>
+  <rect x="695.50" y="1175.00" width="165.00" height="18.00" class="holz"/>
+  <line x1="695.50" y1="1255.10" x2="860.50" y2="1255.10" class="lage"/>
+  <line x1="688.75" y1="1042.40" x2="867.25" y2="1475.00" class="verstrebung"/>
+  <line x1="688.75" y1="1475.00" x2="867.25" y2="1042.40" class="verstrebung"/>
+  <line x1="672.00" y1="1520.00" x2="884.00" y2="1520.00" class="boden"/>
+  <text x="682.00" y="1539.00" class="klein" text-anchor="start">hinten</text>
+  <text x="874.00" y="1539.00" class="klein" text-anchor="end">vorn</text>
+  <line x1="30.00" y1="1551.00" x2="1050.00" y2="1551.00" class="grenze"/>
+  <text x="30.00" y="1571.00" class="hinweis" text-anchor="start">Vorderansicht: rückseitige Diagonalen gestrichelt. Seitenansicht: offene Rahmen mit Diagonalen.</text>
+  <text x="30.00" y="1591.00" class="hinweis" text-anchor="start">Zwischenboden im mittleren Fach als Beispiel. Quer zum Einschub drei Fugen à 6 mm nominal.</text>
+</svg>

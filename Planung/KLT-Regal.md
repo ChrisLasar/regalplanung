@@ -1,6 +1,10 @@
 # Vorentwurf für zwei KLT-Regale
 
-Das breite, flache Regal ist für den möglichen Stellplatz von M1 vorgesehen, das schmale, tiefe Regal für den Stellplatz von M3. Beide Regale haben **drei Hauptfächer mit je zwei KLTs nebeneinander**. Ein herausnehmbarer Zwischenboden pro Fach verdoppelt bei Bedarf die Zahl der Plätze für niedrige KLTs.
+Beide Regale erhalten **offene Holzrahmen ohne flächige Rück- und Seitenwände**. Das breite, flache Regal ist für den möglichen Stellplatz von M1 vorgesehen, das schmale, tiefe Regal für den Stellplatz von M3. Jedes hat drei Hauptfächer mit je zwei KLTs nebeneinander. Ein herausnehmbarer Zwischenboden pro Fach verdoppelt bei Bedarf die Zahl der Plätze für niedrige KLTs.
+
+![Vorderansichten und Draufsichten der beiden KLT-Regale](KLT-Regale-Uebersicht.svg)
+
+Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) gehört zum Vorentwurf. Bei Änderungen an Korpusmaßen, Fachaufteilung oder Zwischenböden das Zeichenmodell und die SVG gemeinsam aktualisieren. Neu erzeugen: `python3 Planung/klt_uebersicht.py`.
 
 ## Fachhöhe und Zwischenboden
 
@@ -17,16 +21,16 @@ Der Zwischenboden soll von vorne herausnehmbar und im Einsatz gegen Verschieben 
 
 ## Außenmaße und mögliche Stellplätze
 
-| Regal und Stellplatz | Außenmaß B × T × H | KLT je Platz B × T | Lichtes Nennmaß B × T | Lichte Breite für das Sollspiel |
+| Regal und Stellplatz | Rahmenmaß B × T × H | KLT je Platz B × T | Lichtes Nennmaß B × T | Lichte Breite für das Sollspiel |
 |---|---:|---:|---:|---:|
-| Breit und flach, C3 | 1254 × 440 × 1610 mm | 600 × 400 mm | 1218 × 428 mm | 1215 bis 1221 mm |
-| Schmal und tief, C4 | 854 × 640 × 1610 mm | 400 × 600 mm | 818 × 628 mm | 815 bis 821 mm |
+| Breit und flach, C3 | 1278 × 440 × 1610 mm | 600 × 400 mm | 1218 × 428 mm | 1215 bis 1221 mm |
+| Schmal und tief, C4 | 878 × 640 × 1610 mm | 400 × 600 mm | 818 × 628 mm | 815 bis 821 mm |
 
-**Je 5 bis 7 mm Spiel links, zwischen den KLTs und rechts.** Beide KLTs teilen sich die mittlere Fuge. Das ergibt zusammen 15 bis 21 mm zusätzlich zur Breite beider KLTs. Das Nennmaß setzt drei Fugen zu je 6 mm, zwei 18-mm-Wangen und eine 12-mm-Rückwand an. Ohne Trennsteg verteilen sich die Fugen je nach Position der KLTs. Die lichten Breiten gelten auch entlang des Einschubs und auf den Zwischenböden. Vor der Fertigung beide KLT-Höhen an ihrer jeweils breitesten Stelle einschließlich aller Überstände messen und das Fachmaß bei Bedarf anpassen.
+**Je 5 bis 7 mm Spiel links, zwischen den KLTs und rechts.** Beide KLTs teilen sich die mittlere Fuge. Die Nennmaße rechnen mit drei Fugen zu je 6 mm und 30 mm breiten Rahmenpfosten je Seite. Hinten bleiben 12 mm der Rahmentiefe für Diagonalen und Anschläge reserviert. Ohne Trennsteg verteilen sich die Fugen je nach Position der KLTs. Die lichte Breite gilt auch an Pfosten, Riegeln und Beschlägen entlang des Einschubs. Vor der Fertigung beide KLT-Höhen an ihrer jeweils breitesten Stelle einschließlich aller Überstände messen.
 
-Laut [Aufmaß](../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) bleiben auf C3 in der Breite 46 mm und in der Tiefe 60 mm außerhalb des Korpus. Für C4 gelten nach Nutzerangabe 870 mm als verfügbare Breite am Stellplatz von M3. Daraus ergeben sich 16 mm seitliche Reserve insgesamt. Rollen und Beschläge müssen innerhalb des Außenmaßes bleiben.
+Laut [Aufmaß](../Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) bleiben auf C3 in der Breite 22 mm und in der Tiefe 60 mm außerhalb des Holzrahmens. Am Stellplatz von M3 ist laut Nutzerangabe auch eine Gesamtbreite über 868 mm möglich. Eine lichte Grenzbreite für C4 ist noch nicht festgelegt. Für die Stellplatzprüfung zählt der [Gesamtumriss mit außenliegenden Beschlägen](KLT-Auflager-Befestigung.md#einbauraum-und-zugänglichkeit) und gegebenenfalls Rollen.
 
-Das [Rastermodell](transportmodell.py) findet für beide Grundrisse Wege durch Kurve A und die drei angesetzten Varianten von Kurve B. Das Modell prüft nur die Grundrisse. Montage und Zugriff in C3 sowie Ausfahrt über Gitter und D1-Rampe sind separat zu prüfen. Für C4 bleiben der Auszug der 600 mm tief eingeschobenen KLTs und der Wartungszugang am Speicher zu prüfen.
+Das [Rastermodell](transportmodell.py) findet für beide Grundrisse mit dem gezeichneten Beschlagüberstand Wege durch Kurve A und die drei angesetzten Varianten von Kurve B. Das Modell prüft nur die Grundrisse. Montage und Zugriff in C3 sowie Ausfahrt über Gitter und D1-Rampe sind separat zu prüfen. Für C4 bleiben der Auszug der 600 mm tief eingeschobenen KLTs und der Wartungszugang am Speicher zu prüfen.
 
 ## Facheinteilung über dem Boden
 
@@ -34,8 +38,12 @@ Die Gesamthöhe von 1610 mm schließt Unterbau und gegebenenfalls Rollen ein. De
 
 Die Ablageoberkanten liegen in beiden Regalen bei 150, 650 und 1150 mm über Boden. Von unten nach oben bleiben rechnerisch 440, 440 und 442 mm lichte Fachhöhe. Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrige KLTs. Die Zwischenböden lassen sich auch nur in einzelnen Fächern einsetzen.
 
-## Auflager und Last
+## Offener Rahmen und Last
 
-Durchgehende Seitenwangen oder ein entsprechend ausgesteifter Rahmen tragen die festen Fachböden. Beim breiten Regal muss der herausnehmbare Zwischenboden die in der Maßtabelle angegebene lichte Breite mit dem vorgesehenen Aufbau überspannen. Falls ein zusätzliches Auflager nötig ist, darf es den Einschub nicht versperren. Die [Fachbodenrechnung für M1 und M3](Vorentwurf.md#fachbodenauflager-und-aussteifung) deckt das nicht ab.
+Der Prüfentwurf setzt je Regal vier Holzpfosten von **30 × 45 mm** voraus, mit der 30-mm-Seite quer zum Einschub. Feste Fachböden tragen auf Riegeln ab. Für die herausnehmbaren Zwischenböden verbinden seitliche Längsriegel die vorderen und hinteren Pfosten und tragen die Auflagewinkel. Die Längsriegel bleiben einschließlich der Winkelanschlüsse außerhalb der erforderlichen lichten Breite. Knoten, Riegel und Pfosten sind noch zu bemessen.
 
-Aus dem [Aufmaß, R02](../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-speicher-und-gitter), kommen 30 kg als Auslegungsziel je belasteter Ablage, hier als Summe der beiden beladenen KLTs. Bei Unterteilung können damit bis zu 60 kg Zuladung pro Hauptfach als Prüflast zusammenkommen. Seitenwangen, Auflager und Unterbau müssen beide Ebenen gleichzeitig sowie einseitige Beladung abdecken. Die Werte sind keine freigegebene Fach- oder Gesamtlast. Bei einer mobilen Ausführung sind Kippsicherheit, Rollen und Ladungssicherung gesondert zu prüfen.
+Schmale Diagonalkreuze versteifen die Rückseite und beide Seitenebenen. Die Front bleibt frei. Als Diagonalen sind flache Zugbänder vorgesehen; je Kreuz übernimmt je nach Lastrichtung eines der beiden Bänder den Zug. Die Anschlüsse müssen die Kräfte in den oberen und unteren Rahmen einleiten. Hinten begrenzt ein schmaler Anschlag je beladener Ebene die Einschubtiefe, damit kein KLT durch den offenen Rahmen geschoben werden kann. An den Zwischenböden läuft der Anschlag mit dem Boden mit. Bandkreuzungen, Befestigungsköpfe und Anschläge müssen innerhalb der rückseitigen Zone bleiben. Für eine mobile Ausführung sind außerdem Sicherungen gegen seitliches und vorderes Herausrutschen zu prüfen.
+
+Beim breiten Regal muss der [herausnehmbare Zwischenboden](KLT-Zwischenboden.md) die lichte Breite ohne Pfosten in der Bedienfront überspannen. Ein zusätzliches Auflager darf den Einschub nicht versperren. Die [Fachbodenrechnung für M1 und M3](Vorentwurf.md#fachbodenauflager-und-aussteifung) gilt weder für die neuen Rahmenknoten noch für die Zwischenböden.
+
+Aus dem [Aufmaß, R02](../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-speicher-und-gitter), kommen 30 kg als Auslegungsziel je belasteter Ablage, hier als Summe der beiden beladenen KLTs. Bei Unterteilung können damit bis zu 60 kg Zuladung pro Hauptfach als Prüflast zusammenkommen. Rahmen, Auflager und Unterbau müssen beide Ebenen gleichzeitig sowie einseitige Beladung abdecken. Die Werte sind keine freigegebene Fach- oder Gesamtlast. Bei einer mobilen Ausführung sind Kippsicherheit, Rollen und Ladungssicherung gesondert zu prüfen.

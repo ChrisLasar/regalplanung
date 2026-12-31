@@ -27,11 +27,11 @@
   <text x="436" y="312">202 nominal</text>
   <text class="note" x="130" y="397">Maße: breites / schmales Regal</text>
   <text class="section" x="580" y="105">Linkes Auflager im Schnitt</text>
-  <rect class="wood" x="581" y="146" width="54" height="214"/>
+  <rect class="wood" x="545" y="146" width="90" height="214"/>
   <path class="steel" d="M 635 222 h 9 v 51 h 51 v 9 h -60 z"/>
   <rect class="wood" x="647" y="181" width="210" height="92"/>
   <path class="line" d="M 647 170 v -9 h -12 v 9 M 688 269 v -24 h 84 M 695 282 v 32 h 74 M 857 181 h 14 v 92 h -14"/>
-  <text x="657" y="165">4 zur Wange</text>
+  <text x="657" y="165">4 zum Längsriegel</text>
   <text x="778" y="248">16 Auflage nominal</text>
   <text x="776" y="319">3 Winkelstärke</text>
   <text x="878" y="230">36 / 27</text>

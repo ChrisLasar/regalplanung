@@ -4,6 +4,7 @@
 import argparse
 from dataclasses import dataclass
 from html import escape
+from math import hypot
 from pathlib import Path
 
 MASSSTAB = 0.30
@@ -18,6 +19,9 @@ ZWISCHENBODEN_UNTERKANTE = 202
 BESCHLAG_UEBERSTAND = 7
 KNOTEN_UNTEN = 170  # Prüfmaß, kein Bohrpunkt
 KNOTEN_OBEN = 1545
+BAND_BREITE = 20  # mm, geometrischer Startwert
+WINKEL_AUFLAGE = 206  # mm über fester Ablage, siehe KLT-Zwischenboden.md
+WINKEL_ZONE = 20  # mm oberhalb der Auflage, konservativ
 FUSSBODEN = 645
 DRAUFSICHT_Y = 745
 
@@ -91,6 +95,7 @@ class Blatt:
     .einsatz { fill: #f0d8b4; stroke: #815728; stroke-width: 1; stroke-dasharray: 4 2 }
     .klt { fill: #d5e8f1; stroke: #37637f; stroke-width: 1 }
     .lage { fill: none; stroke: #617180; stroke-width: 1; stroke-dasharray: 5 3 }
+    .bandzone { fill: #ffd490; stroke: #9a570f; stroke-width: 0.8 }
     .verstrebung { fill: none; stroke: #6e506f; stroke-width: 1.5 }
     .hinten { fill: none; stroke: #6e506f; stroke-width: 1.5; stroke-dasharray: 5 3 }
     .knoten { fill: white; stroke: #6e506f; stroke-width: 1.3 }
@@ -168,6 +173,16 @@ def zeichne_kreuz(blatt, x1, x2, boden, klasse):
             blatt.knoten(x, y)
 
 
+def bandzonen(tiefe, ablage, bandbreite=BAND_BREITE):
+    """Seitliche Projektion beider Bänder auf die Winkelzone, ab Hinterkante."""
+    dx = tiefe - PFOSTEN_TIEFE
+    dz = KNOTEN_OBEN - KNOTEN_UNTEN
+    halb = bandbreite * hypot(dx, dz) / (2 * dz)
+    start = PFOSTEN_TIEFE / 2 + dx * (ablage + WINKEL_AUFLAGE - KNOTEN_UNTEN) / dz
+    ende = start + dx * WINKEL_ZONE / dz
+    return (start - halb, ende + halb), (tiefe - ende - halb, tiefe - start + halb)
+
+
 def zeichne_seite(blatt, regal):
     x = regal.x
     boden = 1520
@@ -181,9 +196,15 @@ def zeichne_seite(blatt, regal):
     blatt.rect(x + p, oben, d - 2 * p, abstand(KOPFPLATTE), 'holz')
     for auflage in ABLAGEN:
         blatt.rect(x + p, boden - abstand(auflage), d - 2 * p, abstand(FESTER_AUFBAU), 'holz')
-    # Der seitliche Riegel sitzt außerhalb des KLT-Einschubs.
-    mitte = boden - abstand(ABLAGEN[1] + ZWISCHENBODEN_UNTERKANTE + regal.zwischenboden)
-    blatt.line(x + p, mitte, x + d - p, mitte, 'lage')
+    # Projektion der Winkelzonen auf die seitlichen Längsriegel, keine Bohrschablone.
+    if regal.stellplatz == 'C3':
+        h = abstand(WINKEL_ZONE)
+        for ablage in ABLAGEN:
+            y = boden - abstand(ablage + WINKEL_AUFLAGE + WINKEL_ZONE)
+            blatt.rect(x + p, y, d - 2 * p, h, 'lage')
+            for start, ende in bandzonen(regal.tiefe, ablage):
+                blatt.rect(x + abstand(start), y, abstand(ende - start), h, 'bandzone')
+        blatt.text(x + d + 15, 1299, 'Orange: Bandzone am Auflagewinkel', 'klein')
     zeichne_kreuz(blatt, x + p / 2, x + d - p / 2, boden, 'verstrebung')
     for hoehe in (KNOTEN_OBEN, KNOTEN_UNTEN):
         y = boden - abstand(hoehe)

@@ -25,6 +25,26 @@ Die Bandenden leiten den modellierten Zug in die oberen und unteren Pfostenknote
 
 Als erste Prüfoption kommen flache Zugbänder mit dokumentierter Tragfähigkeit für **Band und Endanschluss** infrage. Eine Bandbreite von etwa 20 mm ist ein geometrischer Startpunkt für die 30-mm-Pfostenfläche auf der Rückseite, kein Beschlagvorschlag mit freigegebenen Randabständen. Seitlich müssen Band, Kreuzung und Befestigung in die bereits gezeichnete Beschlaghülle passen. Hinten bleiben die Zugkreuze und die KLT-Anschläge innerhalb der 12-mm-Zone, damit die nutzbare Fachtiefe erhalten bleibt. Falls eine Überlagerung zu dick wird, Anschlag und Bandkreuzung räumlich trennen oder die rückseitige Hülle neu bemaßen.
 
-Für das erste Rahmenmuster ist der kurze Seitenrahmen des breiten Regals der maßgebende Vergleich. Erst Band, Endanschlüsse, Pfostenmaterial und obere sowie untere Rahmenknoten gemeinsam auslegen. Dann das Kreuz auf Spiel, bleibenden Verzug und zugängliche KLT-Einschübe prüfen. Die Vergleichskräfte sind keine freigegebenen Prüflasten für ein unbemessenes Muster.
+## Seitenrahmen des breiten Regals als Muster
+
+**Das Band liegt außen, der Auflagewinkel innen.** Für das Muster laufen Vorder- und Hinterpfosten bis in den unteren Rahmen durch. Das untere Bandende sitzt am Pfosten oberhalb des Grundriegels. Eine zugfeste Verbindung vom Pfosten zum Grundriegel ist nötig, weil der Bandzug den unteren Knoten anheben kann. Der Grundriegel verbindet die beiden Pfosten mit dem Unterbau. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Erst die Anschlüsse zwischen Pfosten, Riegeln und Unterbau auslegen, dann die Endbeschläge festlegen. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
+
+### Platz für die Befestigung der Auflagewinkel
+
+Die orange markierten Bereiche in der [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) zeigen, wo die seitlichen Zugbänder die Winkelzone kreuzen. Für die Rechnung liegen 20 mm breite Bänder auf den eingezeichneten Achsen. Die Winkelzone reicht von 206 bis 226 mm über der festen Ablage und umfasst damit den senkrechten Winkelschenkel. Die Werte sind auf ganze Millimeter nach außen gerundet.
+
+| Feste Ablage über Boden | Vom Band belegte Zone, ab Hinterkante des Rahmens |
+|---:|---|
+| 150 mm | 65 bis 93 mm und 347 bis 375 mm |
+| 650 mm | 204 bis 236 mm (beide Bänder überlappen) |
+| 1150 mm | 60 bis 88 mm und 352 bis 380 mm |
+
+Außenliegende Scheiben und Muttern vollständig neben diesen Zonen anordnen. Die Zonen enthalten noch keinen Zuschlag für Befestiger, Montagetoleranzen oder Werkzeug. Für das Bohrbild zusätzlich die tatsächliche Außenkontur und die Randabstände der Holzverbindung berücksichtigen. Wenn der Winkel dort nicht ausreichend befestigt werden kann, den Aufbau ändern und neu prüfen. Zugbänder nicht für die Winkelbefestigung durchbohren oder über Muttern führen.
+
+### Was das Muster klären muss
+
+1. Die Eckknoten mit den tatsächlichen Bandenden, Riegelanschlüssen und dem vorgesehenen Pfostenquerschnitt trocken zusammenstecken. Am hinteren Pfosten auch den Beschlag des Rückkreuzes mit anlegen. Randabstände, Montagezugang und den seitlichen Überstand an den Bandkreuzungen prüfen.
+2. Einen Auflagewinkel samt außenliegender Verschraubung anhalten. Prüfen, dass Band und Beschläge aneinander vorbeilaufen und der Zwischenboden von vorne eingeschoben werden kann. Falls die Beschlaghülle nicht reicht, den Gesamtumriss in Zeichnung und Stellplatzprüfung nachführen.
+3. Nach der Anschlussbemessung den Seitenrahmen für beide Lastrichtungen am vorgesehenen Unterbau prüfen. Spiel, bleibenden Verzug und gelockerte Anschlüsse kontrollieren. Die Modellkräfte sind keine freigegebenen Prüflasten, und ein einzelner Seitenrahmen ersetzt keine Prüfung des ganzen Regals.
 
 Nachrechnen: `python3 Planung/KLT/klt_rahmen.py`.

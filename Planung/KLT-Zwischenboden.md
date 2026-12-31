@@ -13,6 +13,20 @@ Die 202 mm unten reichen von der festen Ablage bis zum tiefsten Teil von Platte,
 
 Der Zwischenboden soll leer von vorne einschiebbar und gegen Ausziehen und Abheben gesichert sein. Auf der Oberseite darf keine Befestigung vorstehen. Für Zuschnitt und Montage sind gerade Plattenkanten und lösbare Beschläge vorgesehen. Die 4 mm sind ein Platzbudget, keine festgelegte Blechdicke.
 
+## Auflagerdetail für das Musterfach
+
+Die [Maßskizze für das Auflager](KLT-Zwischenboden-Auflager.svg) setzt pro Seite einen durchgehenden, auf Länge bestellten Auflagewinkel mit **20 × 20 × 3 mm Nennquerschnitt** an. Der senkrechte Schenkel zeigt nach oben und liegt neben der Plattenkante. Schraubenköpfe müssen dort bündig bleiben. Die Platte liegt direkt auf dem waagerechten Schenkel; kein Rohrzuschnitt und keine Schweißarbeit sind vorgesehen. Für die rechnerische Vorprüfung bleibt die größere lichte Regalbreite als Spannweite angesetzt.
+
+| Prüfmaß | Breit und flach | Schmal und tief |
+|---|---:|---:|
+| Platte, Breite × Tiefe × Dicke | 1210 × 416 × 36 mm | 810 × 616 × 27 mm |
+| Auflagefläche des Winkels, ab Oberseite des festen Fachbodens | 206 mm | 206 mm |
+| Oberseite der eingelegten Platte, ab Oberseite des festen Fachbodens | 242 mm | 233 mm |
+
+Die Plattenmaße lassen je Seite 4 mm bis zur Wange und vorne und hinten je 6 mm bis zum Ende der lichten Tiefe. Bei einem 3-mm-Schenkel bleibt nominell 1 mm zum Einschieben pro Seite. Die rechnerische Auflage beträgt je Seite 16 mm vor Abzug von Biegeradius und Toleranzen. Flach sitzende Plattenkanten, tatsächliche Auflage und die Länge der Winkel erst am Muster bestätigen. Die seitlichen 4 mm betreffen die **Platte**, nicht die KLTs: Oberhalb der Platte bleiben die bisherigen lichten Fachbreiten und KLT-Fugen maßgebend.
+
+Der Winkel steht rechnerisch 3 mm nach unten vor; bis zur unteren Grenze des Aufbaus bleibt 1 mm. Für das Auflager ist eine statische Reaktion von rund **0,36 kN je Seite** beim breiten Regal zu prüfen. Der Vergleich setzt die 30 kg Zuladung nahe einer Seite und die Hälfte der Plattenmasse auf derselben Seite an. Das ist ein Lastansatz für die Auslegung, keine zulässige Last. Für eine durchgehende Auflage in der 18-mm-Wange müssen Beschlag, Befestigung und das tatsächliche Plattenmaterial zusammen beurteilt werden. Ohne diese Prüfung bleiben Bohrbild und Sicherung offen.
+
 ## Rechnerische Vorprüfung
 
 Das [Rechenmodell](klt_zwischenboden.py) setzt die gesamten 30 kg Zuladung als mittige Einzellast an. Dazu kommt die gesamte Plattenmasse als gleichmäßig verteilte Eigenlast. Ein frei gelagerter Ersatzstreifen repräsentiert die mittragende Breite der Platte in Einschubrichtung. Das Modell nimmt 6000 N/mm² Elastizitätsmodul und 700 kg/m³ Dichte an. Welcher Streifen tatsächlich mitträgt, hängt von Plattenaufbau, Auflager und KLT-Füßen ab.
@@ -28,8 +42,8 @@ Das Rechenmodell enthält auch den Vergleich mit Stahlquerträgern. Der breite Z
 
 ## Prüfung am Musterfach
 
-1. Plattenkennwerte für die Spannrichtung prüfen. Auflagen und ihre Befestigung für Plattenmasse und Zuladung auslegen, auch für eine einseitig beladene Ablage.
-2. Im Musterfach je zwei niedrige KLTs einsetzen. Bei vorgesehener Beladung oben und unten die lichte Höhe an der engsten Stelle messen. Auch nach der Durchbiegung müssen mindestens 197 mm frei bleiben.
-3. Jeden KLT einzeln herausziehen und die seitlichen Fugen und den Griffraum prüfen. Den leeren Zwischenboden ein- und ausbauen und die Sicherung gegen Abheben und Ausziehen prüfen.
+1. Mit einem breiten Musterfach beginnen. Plattenkennwerte für die Spannrichtung prüfen. Auflagen und Befestigung auslegen, bevor das Muster belastet wird.
+2. Den Zwischenboden leer einsetzen. Die lichte Höhe unten an der ungünstigsten Stelle messen und festhalten. Oben und unten je zwei 147-mm-KLTs einsetzen. Mit der vorgesehenen Beladung zuerst beide KLTs und danach die einseitige Beladung prüfen. Dabei an der engsten Stelle erneut messen: Über den 147-mm-KLTs müssen mindestens 50 mm frei bleiben, also mindestens 197 mm Gesamthöhe je Teilfach.
+3. Jeden KLT einzeln herausziehen und die seitlichen Fugen und den Griffraum prüfen. Den leeren Zwischenboden ein- und ausbauen und die Sicherung gegen Abheben und Ausziehen prüfen. Das breite Muster gibt den Zwischenboden des schmalen Regals nicht frei; dessen tieferer Einschub und die dünnere Platte sind separat zu prüfen.
 
 Nachrechnen: `python3 Planung/klt_zwischenboden.py`. Der Prüfentwurf gibt weder einen Zuschnitt noch eine Nutzlast frei.

@@ -44,6 +44,6 @@ Die [Grundrahmen- und Gitterprüfung](KLT-C3-Grundrahmen.md) zeigt die Querriege
 
 1. An einem konkreten Rollenkandidaten die tatsächliche Bauhöhe, Montageplatte, Schwenkhülle sowie Rad-, Gabel- und Bremskontur erfassen. Mit diesen Daten beide Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
 2. Die Prüfposition über die volle Regaltiefe gegen Wandverlauf und den tatsächlichen Rohrumriss P1 abgleichen. Die gerade Einschubspur und den Übergang vom Rangieren zur Geradeausfahrt mit Schwenkhüllen, Gitterkanten und allen weiteren Bestandskonturen prüfen.
-3. Fahrmasse, Schwerpunkt und Lasten an den Rollenaufnahmen festlegen. Die Querabstützung ist bei 240 mm Abstand der Drehachsen schmal; tatsächliche Radaufstände hängen von der Schwenkstellung ab. Kippsicherheit, Bremswirkung, Sicherung der KLTs und belastbarer Anschluss der Rollen am Rahmen sind separat zu prüfen. Die vorgesehene Standzuladung ist keine freigegebene Fahrzuladung.
+3. Die [C3-Lastfälle](KLT-C3-Lastfaelle.md) mit den tatsächlichen Radaufständen und den Bremsdaten nachrechnen. Das Prüfblatt trennt die Standzuladung von der leeren Fahrkonfiguration und nennt die Sperren für den Fahrnachweis.
 
 Rechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py`. Zeichnung neu erzeugen: denselben Befehl mit `--svg` ausführen.

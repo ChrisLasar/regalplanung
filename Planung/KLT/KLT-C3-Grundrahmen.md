@@ -31,6 +31,6 @@ Bei gleichmäßig verteilter, mittig angenommener Gesamtlast gehen wegen der nac
 
 Fällt die vordere rechte Rolle auf dem Gitter als Auflager aus, liegt die mittige Lastprojektion bei dieser Geometrie **33 mm außerhalb des Dreiecks** aus den drei übrigen Rollen. Daher muss die rechte Vorderrolle am Parkpunkt dauerhaft tragfähig aufliegen und fixiert sein. Alternativ braucht C3 eine anders gewählte Parklage oder eine zusätzliche nachgewiesene Parkauflage auf tragfähigem Boden. Eine Radbremse allein löst einen fehlenden Aufstand nicht.
 
-Als Nächstes am vorgesehenen Radpunkt die tragende Gitterkante und den Parkauflagerbereich bestätigen und eine Rolle mit dokumentierter Montageplatte, Schwenkhülle und Laufbreite auswählen. Erst danach lassen sich die Querholzanschlüsse und Rollenbefestiger auslegen. Für die Fahrt bleiben Lastverteilung, Kippsicherheit, Bremswirkung und Ladungssicherung gesondert zu prüfen.
+Als Nächstes am vorgesehenen Radpunkt die tragende Gitterkante und den Parkauflagerbereich bestätigen und eine Rolle mit dokumentierter Montageplatte, Schwenkhülle und Laufbreite auswählen. Erst danach lassen sich die Querholzanschlüsse und Rollenbefestiger auslegen. Die [C3-Lastfälle](KLT-C3-Lastfaelle.md#statische-radreaktionen-und-vorläufige-übergabe) liefern vorläufige Einzelradlasten für Gitter und Anschlüsse.
 
 Zeichnung neu erzeugen: `python3 Planung/KLT/klt_c3_grundrahmen.py`.

@@ -1,17 +1,17 @@
 # Prüfentwurf für die Aussteifung der offenen KLT-Rahmen
 
-**Das breite Regal stellt an den seitlichen Zugverband die höchste Anforderung.** Seine Seitenpfosten stehen am engsten zusammen. Bei der angesetzten horizontalen Vergleichskraft von 160 N ergibt sich dort ein Bandzug von rund 580 N. Der Anschluss des Bands an den Holzrahmen und der Weiterweg der Kräfte in den Unterbau sind noch nachzuweisen.
+**Das breite Regal stellt an den seitlichen Zugverband die höchste Anforderung.** Seine Seitenpfosten stehen am engsten zusammen. Bei der angesetzten horizontalen Vergleichskraft von 160 N ergibt sich dort ein Bandzug von rund 590 N. Der Anschluss des Bands an den Holzrahmen und der Weiterweg der Kräfte in den Unterbau sind noch nachzuweisen.
 
 ## Geometrie der Zugkreuze
 
-Jedes Regal erhält ein Zugkreuz auf der Rückseite und je eines an beiden Seiten. Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) zeigt die unteren Anschlussachsen bei 170 mm und die oberen bei 1545 mm über dem Boden. Der senkrechte Abstand beträgt 1375 mm. Die Kreise in der Zeichnung markieren rechnerische Knoten auf den Pfostenachsen, keine Bohrpunkte.
+Jedes Regal erhält ein Zugkreuz auf der Rückseite und je eines an beiden Seiten. Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) zeigt die Anschlussachsen der Seitenkreuze bei 170 mm und 1545 mm über dem Boden. Für das Rückkreuz liegen sie bei 190 mm und 1565 mm. Der senkrechte Abstand bleibt in allen Ebenen 1375 mm. Der Höhenversatz ändert daher die modellierten Bandlängen und Bandzugkräfte nicht. Die Kreise in der Zeichnung markieren rechnerische Knoten auf den Pfostenachsen, keine Bohrpunkte.
 
 | Regal und Ebene | Waagerechter Abstand der Pfostenachsen | Länge zwischen den Knoten | Bandzug bei 160 N | Vertikalkomponente am Knoten |
 |---|---:|---:|---:|---:|
 | Breit, Rückseite | 1248 mm | 1857 mm | 238 N | 176 N |
-| Breit, je Seite | 395 mm | 1431 mm | 579 N | 557 N |
+| Breit, je Seite | 388 mm | 1429 mm | 589 N | 567 N |
 | Schmal, Rückseite | 848 mm | 1615 mm | 305 N | 259 N |
-| Schmal, je Seite | 595 mm | 1498 mm | 403 N | 370 N |
+| Schmal, je Seite | 588 mm | 1495 mm | 407 N | 374 N |
 
 Die Längen gelten zwischen den Modellknoten. Die tatsächlichen Bandlängen hängen von den Endanschlüssen ab. Die Front bleibt frei. Beim Wechsel der Belastungsrichtung übernimmt das jeweils andere Band im Kreuz den Zug.
 
@@ -23,7 +23,25 @@ Die Bandenden leiten den modellierten Zug in die oberen und unteren Pfostenknote
 
 ## Platzbedarf und Muster
 
-Als erste Prüfoption kommen flache Zugbänder mit dokumentierter Tragfähigkeit für **Band und Endanschluss** infrage. Eine Bandbreite von etwa 20 mm ist ein geometrischer Startpunkt für die 30-mm-Pfostenfläche auf der Rückseite, kein Beschlagvorschlag mit freigegebenen Randabständen. Seitlich müssen Band, Kreuzung und Befestigung in die bereits gezeichnete Beschlaghülle passen. Hinten bleiben die Zugkreuze und die KLT-Anschläge innerhalb der 12-mm-Zone, damit die nutzbare Fachtiefe erhalten bleibt. Falls eine Überlagerung zu dick wird, Anschlag und Bandkreuzung räumlich trennen oder die rückseitige Hülle neu bemaßen.
+Als erste Prüfoption kommen flache Zugbänder mit dokumentierter Tragfähigkeit für **Band und Endanschluss** infrage. Eine Bandbreite von etwa 20 mm ist ein geometrischer Startpunkt für die 30-mm-Pfostenfläche auf der Rückseite, kein Beschlagvorschlag mit freigegebenen Randabständen. Seitlich müssen Band, Kreuzung und Befestigung in die bereits gezeichnete Beschlaghülle passen.
+
+### Hintere Eckverbindung
+
+**Die hinteren Pfosten rücken im Entwurf um 7 mm nach vorn.** So bleibt hinter der Pfostenfläche Platz für das Zugkreuz samt Endbeschlägen, ohne den äußeren Grundriss zu vergrößern. Die [Eckskizze](KLT-Rahmen-Eckdetail.svg) zeigt den Pfosten von außen: Das Seitenband sitzt auf der linken Fläche, das Rückband auf der hinteren. Am Muster prüfen, dass auch Bandkreuzung und Befestigungsköpfe innerhalb der vorgesehenen Hülle bleiben.
+
+Erste Prüfoption für die Bandenden sind flache Systemlaschen mit den vom Hersteller vorgesehenen Befestigern in den Längsholzflächen. Der Anschluss muss für den gewählten Pfostenquerschnitt und den schrägen Lastangriff geeignet sein. Die Anschlussachsen des Rückkreuzes liegen im Prüfentwurf **20 mm höher** als die Seitenachsen. Damit lässt sich zuerst eine Anordnung mit getrennten Befestigerhöhen prüfen. Der Versatz allein garantiert keine kollisionsfreie Verschraubung: Mehrere Schrauben einer Lasche können über und unter ihrer Anschlussachse liegen. Der obere Rückknoten liegt rechnerisch 45 mm unter der Regaloberkante. Das ist kein Randabstand für eine Schraube.
+
+Für das Eckmuster die tatsächlichen Laschen am Pfosten anlegen und jede Schraube mit Richtung, Außendurchmesser und Eindringtiefe eintragen. Ragt die seitliche Befestigerhülle beispielsweise 7 mm nach oben und die rückseitige 8 mm nach unten, bleiben zwischen beiden Hüllen rechnerisch 5 mm. Davon gehen Montage- und Bohrtoleranzen ab. Überschneiden sich die Höhenbereiche, die tatsächlichen Schraubenwege in der Draufsicht prüfen. In beiden Fällen zusätzlich die Befestiger der Riegel, die Holzrandabstände und den Werkzeugzugang prüfen. Das Zahlenbeispiel ist kein Mindestabstand und gibt kein Bohrbild vor.
+
+Für Pfosten und Grundriegel ist ein zug- und querkrafttauglicher Anschluss mit verschraubten Laschen die erste Prüfoption. Die Laschen liegen unter der untersten Ablage und dürfen weder den KLT-Einschub noch den Anschluss des Unterbaus blockieren. Eine flache Bandlasche ersetzt diesen Anschluss nicht. Passen Systembeschlag oder Befestiger nicht auf den Pfosten, die Ecke konstruktiv ändern und den Gesamtumriss nachprüfen, statt Randabstände zu verkleinern.
+
+## Rückkreuz als KLT-Anschlag
+
+**Das Rückkreuz soll zugleich den Einschub begrenzen.** Separate Anschlagleisten sind nicht vorgesehen. In der rechnerischen Rückansicht schneidet bei beiden Regalen mindestens eine Bandachse jeden nominalen KLT-Umriss: links und rechts, auf den festen Böden und auf den Zwischenböden. Das [Modell](klt_rahmen.py) setzt rechteckige KLT-Rückseiten und Nennfugen an. Es überprüft weder die reale Kontaktstelle noch das Aufliegen der Füße.
+
+Beim Anstoßen drückt die Kiste das Band **quer zu seiner Ebene**. Der Zugvergleich für die Rahmenaussteifung deckt diese Belastung nicht ab. Für die Doppelfunktion prüfen, ob Band und Endanschlüsse den Einschubstoß aufnehmen und das Band nicht zu weit nach hinten nachgibt. Falls ein flaches Zugband dafür nicht steif genug ist, ein steiferes Rückkreuz prüfen. Die Rückseite bleibt offen.
+
+Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt die [Auflageprüfung für den Zwischenboden](KLT-Zwischenboden.md#hinterer-klt-anschlag). Ein Einschubanschlag ersetzt keine Ladungssicherung beim Verfahren.
 
 ## Seitenrahmen des breiten Regals als Muster
 
@@ -35,9 +53,9 @@ Die orange markierten Bereiche in der [Übersichtszeichnung](KLT-Regale-Uebersic
 
 | Feste Ablage über Boden | Vom Band belegte Zone, ab Hinterkante des Rahmens |
 |---:|---|
-| 150 mm | 65 bis 93 mm und 347 bis 375 mm |
-| 650 mm | 204 bis 236 mm (beide Bänder überlappen) |
-| 1150 mm | 60 bis 88 mm und 352 bis 380 mm |
+| 150 mm | 71 bis 99 mm und 348 bis 376 mm |
+| 650 mm | 207 bis 240 mm (beide Bänder überlappen) |
+| 1150 mm | 66 bis 94 mm und 353 bis 381 mm |
 
 Außenliegende Scheiben und Muttern vollständig neben diesen Zonen anordnen. Die Zonen enthalten noch keinen Zuschlag für Befestiger, Montagetoleranzen oder Werkzeug. Für das Bohrbild zusätzlich die tatsächliche Außenkontur und die Randabstände der Holzverbindung berücksichtigen. Wenn der Winkel dort nicht ausreichend befestigt werden kann, den Aufbau ändern und neu prüfen. Zugbänder nicht für die Winkelbefestigung durchbohren oder über Muttern führen.
 

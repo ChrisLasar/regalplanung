@@ -15,10 +15,14 @@ KOPFPLATTE = 18
 PFOSTEN_BREITE = 30
 PFOSTEN_TIEFE = 45
 RUECKSEITIGE_ZONE = 12
+RUECKPFOSTEN_VERSATZ = 7  # Platz für das Zugkreuz auf der Rückseite
+PLATTENABSTAND_TIEFE = 6  # Zwischenbodenabstand zu beiden Enden der lichten Tiefe
+ZWISCHENBODEN_HINTEN = RUECKSEITIGE_ZONE + PLATTENABSTAND_TIEFE
 ZWISCHENBODEN_UNTERKANTE = 202
 BESCHLAG_UEBERSTAND = 7
 KNOTEN_UNTEN = 170  # Prüfmaß, kein Bohrpunkt
 KNOTEN_OBEN = 1545
+RUECKKNOTEN_VERSATZ = 20  # Prüfgeometrie für getrennte Befestiger, kein Bohrmaß
 BAND_BREITE = 20  # mm, geometrischer Startwert
 WINKEL_AUFLAGE = 206  # mm über fester Ablage, siehe KLT-Zwischenboden.md
 WINKEL_ZONE = 20  # mm oberhalb der Auflage, konservativ
@@ -40,6 +44,10 @@ class Regal:
     @property
     def lichte_breite(self):
         return self.breite - 2 * PFOSTEN_BREITE
+
+    @property
+    def seitenachsabstand(self):
+        return self.tiefe - PFOSTEN_TIEFE - RUECKPFOSTEN_VERSATZ
 
     @property
     def lichte_tiefe(self):
@@ -127,7 +135,8 @@ def zeichne_regal(blatt, regal):
     blatt.breite(x, x + w, 151, f'{regal.breite} Rahmen')
     for seite in (x, x + w - pfosten):
         blatt.rect(seite, z(GESAMTHOEHE), pfosten, abstand(GESAMTHOEHE - ABLAGEN[0]), 'holz')
-    zeichne_kreuz(blatt, x + pfosten / 2, x + w - pfosten / 2, FUSSBODEN, 'hinten')
+    zeichne_kreuz(blatt, x + pfosten / 2, x + w - pfosten / 2, FUSSBODEN,
+                   'hinten', RUECKKNOTEN_VERSATZ)
     blatt.rect(x + pfosten, z(GESAMTHOEHE), w - 2 * pfosten, abstand(KOPFPLATTE), 'holz')
     for ablage in ABLAGEN:
         blatt.rect(x + pfosten, z(ablage), w - 2 * pfosten, abstand(FESTER_AUFBAU), 'holz')
@@ -145,15 +154,16 @@ def zeichne_regal(blatt, regal):
     blatt.text(x + w / 2, FUSSBODEN + 21, 'Unterbau / Rollen schematisch', 'klein', 'middle')
 
     y = DRAUFSICHT_Y
-    h = abstand(RUECKSEITIGE_ZONE)
     tiefe_pfosten = abstand(PFOSTEN_TIEFE)
     for px in (x, x + w - pfosten):
-        for py in (y, y + d - tiefe_pfosten):
+        for py in (y + abstand(RUECKPFOSTEN_VERSATZ), y + d - tiefe_pfosten):
             blatt.rect(px, py, pfosten, tiefe_pfosten, 'holz')
-    blatt.line(x + pfosten, y + h, x + w - pfosten, y + h, 'hinten')
+    blatt.rect(x, y, w, abstand(RUECKPFOSTEN_VERSATZ), 'hinten')
+    # Beispielstellung, nicht die geprüfte Endlage am Rückkreuz.
+    klt_y = y + abstand(ZWISCHENBODEN_HINTEN)
     for kx in klt_x:
-        blatt.rect(kx, y + h + (d - h - klt_t) / 2, klt_b, klt_t, 'klt')
-        blatt.text(kx + klt_b / 2, y + d / 2, f'{regal.klt_breite} × {regal.klt_tiefe}', 'text', 'middle')
+        blatt.rect(kx, klt_y, klt_b, klt_t, 'klt')
+        blatt.text(kx + klt_b / 2, klt_y + klt_t / 2, f'{regal.klt_breite} × {regal.klt_tiefe}', 'text', 'middle')
     blatt.breite(x + pfosten, x + w - pfosten, y - 9, f'{regal.lichte_breite} licht')
     blatt.hoehe(x + w + 22, y, y + d, regal.tiefe, rechts=True)
     blatt.text(x + w / 2, y + d + 21, 'Bedienfront', 'klein', 'middle')
@@ -163,9 +173,9 @@ def zeichne_regal(blatt, regal):
     blatt.text(x + w / 2, y + d + 40, f'≈ {regal.breite + 2 * BESCHLAG_UEBERSTAND} mit Musterbeschlägen', 'klein', 'middle')
 
 
-def zeichne_kreuz(blatt, x1, x2, boden, klasse):
-    y1 = boden - abstand(KNOTEN_OBEN)
-    y2 = boden - abstand(KNOTEN_UNTEN)
+def zeichne_kreuz(blatt, x1, x2, boden, klasse, knotenversatz=0):
+    y1 = boden - abstand(KNOTEN_OBEN + knotenversatz)
+    y2 = boden - abstand(KNOTEN_UNTEN + knotenversatz)
     blatt.line(x1, y1, x2, y2, klasse)
     blatt.line(x1, y2, x2, y1, klasse)
     for x in (x1, x2):
@@ -173,14 +183,17 @@ def zeichne_kreuz(blatt, x1, x2, boden, klasse):
             blatt.knoten(x, y)
 
 
-def bandzonen(tiefe, ablage, bandbreite=BAND_BREITE):
+def bandzonen(regal, ablage, bandbreite=BAND_BREITE):
     """Seitliche Projektion beider Bänder auf die Winkelzone, ab Hinterkante."""
-    dx = tiefe - PFOSTEN_TIEFE
+    dx = regal.seitenachsabstand
     dz = KNOTEN_OBEN - KNOTEN_UNTEN
     halb = bandbreite * hypot(dx, dz) / (2 * dz)
-    start = PFOSTEN_TIEFE / 2 + dx * (ablage + WINKEL_AUFLAGE - KNOTEN_UNTEN) / dz
+    hinten = RUECKPFOSTEN_VERSATZ + PFOSTEN_TIEFE / 2
+    vorn = regal.tiefe - PFOSTEN_TIEFE / 2
+    start = dx * (ablage + WINKEL_AUFLAGE - KNOTEN_UNTEN) / dz
     ende = start + dx * WINKEL_ZONE / dz
-    return (start - halb, ende + halb), (tiefe - ende - halb, tiefe - start + halb)
+    return ((hinten + start - halb, hinten + ende + halb),
+            (vorn - ende - halb, vorn - start + halb))
 
 
 def zeichne_seite(blatt, regal):
@@ -191,21 +204,24 @@ def zeichne_seite(blatt, regal):
     oben = boden - abstand(GESAMTHOEHE)
     unten = boden - abstand(ABLAGEN[0])
     blatt.text(x, 1025, regal.name, 'klein')
-    for seite in (x, x + d - p):
+    ruecksprung = abstand(RUECKPFOSTEN_VERSATZ)
+    riegel_start = x + ruecksprung + p
+    riegel_l = d - 2 * p - ruecksprung
+    for seite in (x + ruecksprung, x + d - p):
         blatt.rect(seite, oben, p, unten - oben, 'holz')
-    blatt.rect(x + p, oben, d - 2 * p, abstand(KOPFPLATTE), 'holz')
+    blatt.rect(riegel_start, oben, riegel_l, abstand(KOPFPLATTE), 'holz')
     for auflage in ABLAGEN:
-        blatt.rect(x + p, boden - abstand(auflage), d - 2 * p, abstand(FESTER_AUFBAU), 'holz')
+        blatt.rect(riegel_start, boden - abstand(auflage), riegel_l, abstand(FESTER_AUFBAU), 'holz')
     # Projektion der Winkelzonen auf die seitlichen Längsriegel, keine Bohrschablone.
     if regal.stellplatz == 'C3':
         h = abstand(WINKEL_ZONE)
         for ablage in ABLAGEN:
             y = boden - abstand(ablage + WINKEL_AUFLAGE + WINKEL_ZONE)
-            blatt.rect(x + p, y, d - 2 * p, h, 'lage')
-            for start, ende in bandzonen(regal.tiefe, ablage):
+            blatt.rect(riegel_start, y, riegel_l, h, 'lage')
+            for start, ende in bandzonen(regal, ablage):
                 blatt.rect(x + abstand(start), y, abstand(ende - start), h, 'bandzone')
         blatt.text(x + d + 15, 1299, 'Orange: Bandzone am Auflagewinkel', 'klein')
-    zeichne_kreuz(blatt, x + p / 2, x + d - p / 2, boden, 'verstrebung')
+    zeichne_kreuz(blatt, x + ruecksprung + p / 2, x + d - p / 2, boden, 'verstrebung')
     for hoehe in (KNOTEN_OBEN, KNOTEN_UNTEN):
         y = boden - abstand(hoehe)
         blatt.line(x + d, y, x + d + 10, y)
@@ -220,14 +236,17 @@ def erzeuge():
     blatt.text(30, 39, 'KLT-Regale · Übersichtszeichnung', 'titel')
     blatt.text(30, 65, 'Offene Rahmen · Vorentwurf · Maße in mm · alle Ansichten im gleichen Maßstab', 'text')
     blatt.text(30, 126, 'Vorderansicht', 'klein')
+    blatt.text(1050, 126, f'Rückkreuzachsen: {KNOTEN_UNTEN + RUECKKNOTEN_VERSATZ} / '
+                           f'{KNOTEN_OBEN + RUECKKNOTEN_VERSATZ} über Boden', 'klein', 'end')
     blatt.text(30, 711, 'Draufsicht', 'kopf')
+    blatt.text(1050, 711, 'Rückkreuz als Anschlag vorgesehen · KLT-Endlage noch zu prüfen', 'klein', 'end')
     blatt.text(30, 1012, 'Seitenansicht', 'kopf')
     for regal in REGALE:
         zeichne_regal(blatt, regal)
         zeichne_seite(blatt, regal)
     blatt.line(30, 1551, 1050, 1551, 'grenze')
     blatt.text(30, 1571, 'Rückseitige Diagonalen gestrichelt. Kreise markieren rechnerische Anschlussachsen, keine Bohrpunkte.', 'hinweis')
-    blatt.text(30, 1591, 'Zwischenboden im mittleren Fach als Beispiel. Quer zum Einschub drei Fugen à 6 mm nominal.', 'hinweis')
+    blatt.text(30, 1591, f'Rückpfosten um {RUECKPFOSTEN_VERSATZ} mm eingerückt. Zwischenboden im mittleren Fach als Beispiel.', 'hinweis')
     return blatt.svg()
 
 

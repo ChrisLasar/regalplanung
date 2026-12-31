@@ -23,9 +23,15 @@ Die [Maßskizze für das Auflager](KLT-Zwischenboden-Auflager.svg) setzt pro Sei
 | Auflagefläche des Winkels, ab Oberseite des festen Fachbodens | 206 mm | 206 mm |
 | Oberseite der eingelegten Platte, ab Oberseite des festen Fachbodens | 242 mm | 233 mm |
 
-Die Plattenmaße lassen je Seite 4 mm bis zur inneren Rahmenflucht und vorne und hinten je 6 mm bis zum Ende der lichten Tiefe. Den flachen rückwärtigen Anschlag am Zwischenboden in dieser Tiefenreserve oder der rückseitigen Beschlagzone unterbringen, ohne die KLT-Standfläche einzuschränken. Bei einem 3-mm-Schenkel bleibt nominell 1 mm zum Einschieben pro Seite. Die rechnerische Auflage beträgt je Seite 16 mm vor Abzug von Biegeradius und Toleranzen. Flach sitzende Plattenkanten, tatsächliche Auflage und die Länge der Winkel erst am Muster bestätigen. Die seitlichen 4 mm betreffen die **Platte**, nicht die KLTs: Oberhalb der Platte bleiben die bisherigen lichten Fachbreiten und KLT-Fugen maßgebend.
+Die Plattenmaße lassen je Seite 4 mm bis zur inneren Rahmenflucht und vorne und hinten je 6 mm bis zum Ende der lichten Tiefe. Bei einem 3-mm-Schenkel bleibt nominell 1 mm zum Einschieben pro Seite. Die rechnerische Auflage beträgt je Seite 16 mm vor Abzug von Biegeradius und Toleranzen. Flach sitzende Plattenkanten, tatsächliche Auflage und die Länge der Winkel erst am Muster bestätigen. Die seitlichen 4 mm betreffen die **Platte**, nicht die KLTs: Oberhalb der Platte bleiben die bisherigen lichten Fachbreiten und KLT-Fugen maßgebend.
 
 Der Winkel steht rechnerisch 3 mm nach unten vor; bis zur unteren Grenze des Aufbaus bleibt 1 mm. Für das Auflager ist eine statische Reaktion von rund **0,36 kN je Seite** beim breiten Regal zu prüfen. Der Vergleich setzt die 30 kg Zuladung nahe einer Seite und die Hälfte der Plattenmasse auf derselben Seite an. Das ist ein Lastansatz für die Auslegung, keine zulässige Last. Für eine durchgehende Auflage müssen Beschlag, Befestigung, seitlicher Holzriegel und dessen Anschlüsse an beide Pfosten zusammen beurteilt werden. Der [Befestigungsentwurf](KLT-Auflager-Befestigung.md) vergleicht den Zug aus dem Winkelhebel und legt das Platzbudget für bündige Köpfe und außenliegende Beschläge fest. Ohne Prüfung der ausgewählten Teile bleiben Bohrbild und Sicherung offen.
+
+## Hinterer KLT-Anschlag
+
+**Der Zwischenboden bleibt ohne Leiste.** Das [Rückkreuz soll den Einschub begrenzen](KLT-Rahmen-Aussteifung.md#rückkreuz-als-klt-anschlag). Der Zwischenboden endet nominal 18 mm vor der hinteren Rahmenkante. Beim Einschieben bis zum Band kann die KLT-Rückwand hinter der Plattenkante stehen. Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt diesen Überstand.
+
+Am Muster prüfen, dass in Endlage alle KLT-Füße auf dem Boden stehen und jeder KLT einzeln gegriffen und herausgezogen werden kann. Falls die Füße die Plattenkante erreichen, die Plattentiefe oder die Lage des Rückkreuzes prüfen. Die gezeichnete KLT-Stellung ist keine bestätigte Endlage.
 
 ## Rechnerische Vorprüfung
 

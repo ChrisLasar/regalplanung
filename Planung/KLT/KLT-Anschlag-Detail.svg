@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Das Rückkreuz stoppt den KLT</title>
+  <desc id="beschreibung">Seitlicher Ausschnitt. Der KLT wird von rechts auf dem Zwischenboden eingeschoben. Seine Rückseite soll am violetten Zugband stoppen. Der Zwischenboden endet vor dem Zugband. Am Muster muss geprüft werden, ob die KLT-Füße in der Endlage noch auf dem Boden stehen.</desc>
+  <style>
+    text {font: 16px sans-serif; fill: #17212b}
+    .titel {font: bold 25px sans-serif}
+    .klein {font: 14px sans-serif}
+    .mass {fill: none; stroke: #617180}
+  </style>
+  <rect width="800" height="400" fill="white"/>
+  <text x="30" y="39" class="titel">Das Rückkreuz stoppt den KLT</text>
+  <text x="30" y="66">Seitlicher Ausschnitt · schematisch · keine separate Anschlagleiste</text>
+  <text x="97" y="108">hinten</text>
+  <text x="735" y="108" text-anchor="end">vorn / KLT-Einschub</text>
+  <rect x="190" y="246" width="545" height="35" fill="#edc58c" stroke="#815728"/>
+  <rect x="135" y="164" width="599" height="82" fill="#d5e8f1" stroke="#37637f"/>
+  <text x="460" y="209" text-anchor="middle">KLT (Umriss vereinfacht)</text>
+  <path d="M591 139H342l11-7m-11 7l11 7" stroke="#37637f" fill="none" stroke-width="2"/>
+  <text x="465" y="128" text-anchor="middle" class="klein">Einschubrichtung</text>
+  <circle cx="130" cy="195" r="5" fill="#80438e"/>
+  <path d="M123 195H94V158" class="mass"/>
+  <text x="35" y="148" class="klein">Zugband im Schnitt</text>
+  <text x="465" y="270" text-anchor="middle">Zwischenboden</text>
+  <path d="M135 252V315M190 282V315M135 308H190" class="mass"/>
+  <text x="205" y="313">Boden endet vor dem Band</text>
+  <text x="30" y="355">Am Muster prüfen: Trifft der KLT das Band und bleiben alle Füße auf dem Boden?</text>
+  <text x="30" y="380" class="klein">Die endgültige Lage hängt von KLT-Form, Bandlage und Verformung beim Anstoßen ab.</text>
+</svg>

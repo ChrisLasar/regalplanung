@@ -4,5 +4,14 @@
   "defaultModel": "mistralai/mistral-5-flash",
   "enabledModels": ["openrouter/**"],
   "defaultThinkingLevel": "max",
-  "externalEditor": "nano --softwrap --nowrap"
+  "externalEditor": "nano --softwrap --nowrap",
+  "compaction": {
+    "enabled": true,
+    "modelOverrides": {
+      "openrouter/openai/gpt-6.2-sol": {
+        "reserveTokens": 810000,
+        "keepRecentTokens": 32768
+      }
+    }
+  }
 }

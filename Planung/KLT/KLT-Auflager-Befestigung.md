@@ -14,6 +14,6 @@ Der Gesamtumriss einschließlich Beschlägen und gegebenenfalls Rollen ist vor d
 
 ## Lastansatz und offene Nachweise
 
-Das [Rechenmodell](klt_auflager.py) weist 30 kg Zuladung und die halbe Plattenmasse einer Regalseite zu. Daraus folgen rund 341 N vertikale Reaktion. Bei 20 mm Lasthebel und 6 mm Abstand zwischen Schraubenzug und Gegenpressung ergeben sich rechnerisch 1135 N Schraubenzug. Das Modell weist die Gesamtreaktion einer einzelnen Befestigungsstelle zu. Es setzt keine Verteilung auf mehrere Schrauben voraus.
+Das [Rechenmodell](klt_auflager.py) weist 20 kg Zuladung und die halbe Plattenmasse einer Regalseite zu. Daraus folgen rund 242 N vertikale Reaktion. Bei 20 mm Lasthebel und 6 mm Abstand zwischen Schraubenzug und Gegenpressung ergeben sich rechnerisch 808 N Schraubenzug. Das Modell weist die Gesamtreaktion einer einzelnen Befestigungsstelle zu. Es setzt keine Verteilung auf mehrere Schrauben voraus.
 
 Vor dem Festlegen des Bohrbilds sind Riegelquerschnitt, Holzqualität und die Anschlüsse zu den Pfosten zu bemessen. Mit den tatsächlichen Teilen müssen auch Senksitz, Lochleibung, Zug- und Querlast, Holzpressung, Randabstände, Werkzeugzugang und der Überstand geprüft werden. Andere Anschlussfälle für M1 und M3 ersetzen diese Prüfung nicht.

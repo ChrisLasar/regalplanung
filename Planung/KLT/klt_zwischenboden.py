@@ -4,7 +4,8 @@
 from klt_uebersicht import REGALE, ZWISCHENBODEN_UNTERKANTE
 
 G = 9.81  # m/s²
-FACHLAST = 30.0  # kg, beide KLTs zusammen
+ZULADUNG_FESTE_ABLAGE = 30.0  # kg, beide KLTs zusammen
+ZULADUNG_ZWISCHENBODEN = 20.0  # kg, beide KLTs zusammen
 RHO_PLATTE = 700.0  # kg/m³, Annahme
 C4_DICKE = 27  # mm
 C4_TIEFE = 616  # mm
@@ -20,7 +21,7 @@ def c4_durchbiegung(streifen):
     l = regal.lichte_breite
     q = c4_plattenmasse() * G / l
     i = streifen * C4_DICKE**3 / 12
-    return (FACHLAST * G * l**3 / 48 + 5 * q * l**4 / 384) / (C4_E_MODUL * i)
+    return (ZULADUNG_ZWISCHENBODEN * G * l**3 / 48 + 5 * q * l**4 / 384) / (C4_E_MODUL * i)
 
 
 def main():

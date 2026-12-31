@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Statischer Vergleich für eine Befestigungsstelle des C4-Auflagewinkels."""
 
-from klt_zwischenboden import FACHLAST, G, c4_plattenmasse
+from klt_zwischenboden import G, ZULADUNG_ZWISCHENBODEN, c4_plattenmasse
 
 
 def main():
-    schub = G * (FACHLAST + c4_plattenmasse() / 2)
+    schub = G * (ZULADUNG_ZWISCHENBODEN + c4_plattenmasse() / 2)
     print(f'C4: {schub:.1f} N vertikale Reaktion an einer Seite')
     for zughebel in (6, 8, 10):
         zuege = [schub * lasthebel / zughebel for lasthebel in (12, 20)]

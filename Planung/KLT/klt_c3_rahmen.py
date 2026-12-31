@@ -4,7 +4,7 @@
 import argparse
 from pathlib import Path
 
-from klt_zwischenboden import FACHLAST, G
+from klt_zwischenboden import G, ZULADUNG_FESTE_ABLAGE
 from klt_uebersicht import (
     ABLAGEN, C3_HOLZAUFLAGE, C3_RIEGEL_HOEHE, FESTER_AUFBAU, GESAMTHOEHE,
     KNOTEN_OBEN, KNOTEN_UNTEN, KOPFPLATTE, PFOSTEN_BREITE, PFOSTEN_TIEFE,
@@ -32,7 +32,7 @@ def einsatzriegel():
 
 def durchbiegung_quertraeger():
     i = PFOSTEN_TIEFE * FESTRIEGEL_H**3 / 12
-    return FACHLAST * G * C3.lichte_breite**3 / (48 * HOLZ_E * i)
+    return ZULADUNG_FESTE_ABLAGE * G * C3.lichte_breite**3 / (48 * HOLZ_E * i)
 
 
 def zeichne_ansicht(blatt, x, aussen, pfosten, rueck, seite):

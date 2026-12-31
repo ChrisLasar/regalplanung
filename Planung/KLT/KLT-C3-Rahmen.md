@@ -1,6 +1,6 @@
 # C3: Rahmenplan und vorläufige Stückliste
 
-Der [Rahmenplan](KLT-C3-Rahmen.svg) legt die Bauteile und Anschlusshöhen für C3 zusammen. **Der Aufbau passt in die vorgesehene Geometrie, aber die festen Querriegel können den Griffraum im Fach darunter zu stark verkleinern.** Querriegel, Eckverbindungen und Unterbau sind deshalb noch nicht zur Fertigung freigegeben. C4 ist nicht Gegenstand dieses Plans.
+Der [Rahmenplan](KLT-C3-Rahmen.svg) legt die Bauteile und Anschlusshöhen für C3 zusammen. Der Aufbau passt in die vorgesehene Geometrie. **Wie viel Griffraum unter einer belasteten festen Ablage bleibt, ist noch zu bestimmen.** Querriegel, Eckverbindungen und Unterbau sind noch nicht zur Fertigung freigegeben. C4 ist nicht Gegenstand dieses Plans.
 
 ## Aufbau und Lastweg
 
@@ -43,8 +43,8 @@ Die folgenden Maße sind Nennmaße ohne Schnittzugabe, Toleranzen oder Bearbeitu
 
 ## Entscheidung vor der Fertigung
 
-Der [Biegevergleich](klt_c3_rahmen.py) belastet einen einzelnen Querriegel mit 30 kg mittig, setzt 9000 N/mm² für das Holz an und rechnet mit 1218 mm freier Spannweite. Er ergibt rund **4,4 mm Durchbiegung**, ohne Plattenmitwirkung, Eigengewicht oder Anschlussnachgiebigkeit. Dem stehen in den beiden unteren Hauptfächern **nur 3 mm nominelle Reserve** über dem oberen niedrigen KLT gegenüber (200 statt 197 mm). Wenn die obere feste Ablage absinkt und der Zwischenboden darunter unbelastet bleibt, kann die Reserve verloren gehen. Der Vergleich sagt nicht voraus, wie viel Last die Platte auf die beiden Riegel verteilt; er zeigt, warum der Querschnitt noch offen ist.
+Der [Biegevergleich](klt_c3_rahmen.py) belastet einen einzelnen Querriegel mit 30 kg mittig, setzt 9000 N/mm² für das Holz an und rechnet mit 1218 mm freier Spannweite. Er ergibt rund **4,4 mm Durchbiegung**, ohne Plattenmitwirkung, Eigengewicht oder Anschlussnachgiebigkeit. Dem stehen in den beiden unteren Hauptfächern **nur 3 mm nominelle Reserve** über dem oberen niedrigen KLT gegenüber (200 statt 197 mm). Überträgt man die volle rechnerische Absenkung auf die Obergrenze des Fachs und lässt den Zwischenboden darunter unbelastet, bleiben rund 195,6 mm. Das sind etwa 1,4 mm unter dem Zielmaß. Dieser Vergleichswert ist keine Vorhersage für die komplette Ablage. Die auf 20 kg reduzierte Zuladung der Zwischenböden ändert den 30-kg-Lastansatz der festen Ablage nicht.
 
-Zuerst die feste Ablage als Einheit aus Platte, beiden Querriegeln und Endanschlüssen auslegen. Dabei eine obere feste Ablage belasten, während der Zwischenboden darunter unbelastet bleibt. Auch die einseitige Last und die umgekehrte Lastverteilung prüfen. An jeder Engstelle müssen im Betrieb mindestens 197 mm lichte Höhe bleiben. Reicht die Steifigkeit nicht, Platte und Riegel versteifen, ohne die zulässigen 60 mm Aufbauhöhe zu überschreiten. Anschließend die Bohrbilder an den hinteren Eckpfosten und den Anschluss zum Unterbau festlegen.
+Zuerst die feste Ablage als Einheit aus Platte, beiden Querriegeln und Endanschlüssen auslegen. Dabei eine obere feste Ablage belasten, während der Zwischenboden darunter unbelastet bleibt. Auch die einseitige Last und die umgekehrte Lastverteilung prüfen. 197 mm bleiben das [Zielmaß für den Griffraum](KLT-Regal.md#fachhöhe-und-zwischenboden), keine starre Untergrenze. Wenn ein KLT an einer Engstelle nicht mehr gut greifbar oder einzeln herausziehbar ist, Platte und Riegel versteifen, ohne die zulässigen 60 mm Aufbauhöhe zu überschreiten. Anschließend die Bohrbilder an den hinteren Eckpfosten und den Anschluss zum Unterbau festlegen.
 
 Zeichnung erzeugen und prüfen: `python3 Planung/KLT/klt_c3_rahmen.py` bzw. mit `--check`.

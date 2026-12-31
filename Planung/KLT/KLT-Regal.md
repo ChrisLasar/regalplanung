@@ -15,9 +15,9 @@ Die [Übersichtszeichnung](KLT-Regale-Uebersicht.svg) gehört zum Vorentwurf. Be
 | Nutzung eines Hauptfachs | Anordnung | Lichte Höhe je Ebene | Freiraum über dem KLT |
 |---|---|---:|---:|
 | Ohne Zwischenboden | Zwei 280-mm-KLTs nebeneinander | mindestens 440 mm | mindestens 160 mm |
-| Mit Zwischenboden | Je zwei 147-mm-KLTs unten und oben | mindestens 197 mm unter Gebrauchslast | mindestens 50 mm |
+| Mit Zwischenboden | Je zwei 147-mm-KLTs unten und oben | Ziel: 197 mm unter Gebrauchslast | Ziel: 50 mm |
 
-Die zusätzlichen 10 mm Fachhöhe gegenüber einem 430-mm-Fach schaffen Platz für einen dickeren [Sperrholz-Zwischenboden ohne Stahlrohre](KLT-Zwischenboden.md). Seine leicht erhöhte Lage berücksichtigt die Durchbiegung nach unten. Die lichte Höhe unter Gebrauchslast ist am Musterfach zu bestätigen.
+Die zusätzlichen 10 mm Fachhöhe gegenüber einem 430-mm-Fach schaffen Platz für einen dickeren [Sperrholz-Zwischenboden ohne Stahlrohre](KLT-Zwischenboden.md). Seine leicht erhöhte Lage berücksichtigt die Durchbiegung nach unten. Ein leichtes Unterschreiten des Zielmaßes ist laut Nutzerangabe akzeptabel. Ein niedrigeres Grenzmaß ist nicht festgelegt. Entscheidend bleibt, dass sich jeder KLT auch an der engsten Stelle unter Last gut greifen und einzeln herausziehen lässt.
 
 Die Zwischenböden sind von vorne herausnehmbar. Bei C3 blockieren die Vorderpfosten gerades Herausziehen der flach aufgelegten Platte. Eine Sicherung gegen Abheben ist nicht vorgesehen. Ein Mittelpfosten oder eine feste Trennwand an der Front ist nicht vorgesehen. Jeder KLT soll einzeln nach vorne ausziehbar sein. Die Rechnung nimmt für beide KLT-Höhen je 600 × 400 mm Grundmaß an. Vor der Detailplanung den Griffzugang an zwei nebeneinanderstehenden KLTs einschließlich Deckeln und eventueller Überstände prüfen.
 
@@ -54,7 +54,7 @@ Schmale [Diagonalkreuze aus flachen Zugbändern](KLT-Rahmen-Aussteifung.md) vers
 
 Beim breiten Regal muss der [herausnehmbare Zwischenboden](KLT-Zwischenboden.md) die lichte Breite ohne Pfosten in der Bedienfront überspannen. Ein zusätzliches Auflager darf den Einschub nicht versperren. Die [Fachbodenrechnung für M1 und M3](../M1-M3/Vorentwurf.md#fachbodenauflager-und-aussteifung) gilt weder für die neuen Rahmenknoten noch für die Zwischenböden.
 
-Aus dem [Aufmaß, R02](../../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-speicher-und-gitter), kommen 30 kg als Auslegungsziel je belasteter Ablage, hier als Summe der beiden beladenen KLTs. Bei Unterteilung können damit bis zu 60 kg Zuladung pro Hauptfach als Prüflast zusammenkommen. Rahmen, Auflager und Unterbau müssen beide Ebenen gleichzeitig sowie einseitige Beladung abdecken. Die Werte sind keine freigegebene Fach- oder Gesamtlast. Bei einer mobilen Ausführung sind Kippsicherheit, Rollen und Ladungssicherung gesondert zu prüfen.
+Für die festen Ablagen bleiben **30 kg Zuladung** aus dem [Aufmaß R02](../../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-speicher-und-gitter) angesetzt. Für die herausnehmbaren Zwischenböden gelten laut Nutzerangabe **20 kg Zuladung**. Je Ebene zählt die Summe beider beladenen KLTs. Ein unterteiltes Hauptfach hat damit **50 kg angesetzte Zuladung** zuzüglich Eigengewicht der Böden. Rahmen, Auflager und Unterbau müssen beide Ebenen gleichzeitig sowie einseitige Beladung abdecken. Die Werte sind keine freigegebene Fach- oder Gesamtlast. Bei einer mobilen Ausführung sind Kippsicherheit, Rollen und Ladungssicherung gesondert zu prüfen.
 
 ## Was vor dem Bau zu prüfen bleibt
 

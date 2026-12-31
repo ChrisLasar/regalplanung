@@ -76,16 +76,18 @@ def main():
           f'zu Seitenebenen {luft_aussen:.1f} mm; Enden zu Pfosten {luft_pfosten:.1f} mm')
     print(f'Lichte Höhen unbelastet im Modell ohne vorstehende Sicherung: {AUFLAGE} / '
           f'{FACHHOEHE - AUFLAGE - DICKE} mm')
-    from klt_zwischenboden import FACHLAST, G, RHO_PLATTE
+    from klt_zwischenboden import G, RHO_PLATTE, ZULADUNG_ZWISCHENBODEN
 
     l = LICHT + C3_HOLZAUFLAGE_BREITE  # Auflagerresultierende in Streifenmitte
     masse = BREIT * (VORN - HINTEN) * DICKE * RHO_PLATTE / 1e9  # volles Rechteck
     i = 100 * DICKE**3 / 12  # wirksamer Ersatzstreifen als Annahme
-    f = (FACHLAST * G * l**3 / 48 + 5 * masse * G * l**3 / 384) / (E_PLATTE_MIN * i)
+    f = (ZULADUNG_ZWISCHENBODEN * G * l**3 / 48 + 5 * masse * G * l**3 / 384) / (E_PLATTE_MIN * i)
     # Einfach gelagerter Riegel mit mittiger Einzellast, ohne Fugenspiel.
     l_riegel = REGAL.tiefe - RUECKPFOSTEN_VERSATZ - 2 * PFOSTEN_TIEFE
     i_riegel = PFOSTEN_BREITE * C3_RIEGEL_HOEHE**3 / 12
-    f_riegel = 360 * l_riegel**3 / (48 * 9000 * i_riegel)
+    reaktion = G * (ZULADUNG_ZWISCHENBODEN + masse / 2)
+    f_riegel = reaktion * l_riegel**3 / (48 * 9000 * i_riegel)
+    print(f'Einseitiger Lastansatz: {reaktion:.1f} N vertikale Auflagerreaktion')
     print(f'Biegevergleich: {f:.2f} mm Platte + {f_riegel:.2f} mm Riegel; '
           f'untere lichte Höhe {AUFLAGE - f - f_riegel:.2f} mm (ohne Fugenspiel)')
 

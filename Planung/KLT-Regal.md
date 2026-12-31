@@ -4,14 +4,14 @@ Das breite, flache Regal ist für den möglichen Stellplatz von M1 vorgesehen, d
 
 ## Fachhöhe und Zwischenboden
 
-**Jedes Hauptfach erhält mindestens 430 mm lichte Höhe.** Die geforderten 80 mm über dem 280-mm-KLT sind ein Mindestmaß. Ein Fach mit genau 360 mm lichter Höhe lässt sich nicht wie gewünscht unterteilen: Zwei Ebenen brauchen zusammen bereits `2 × (147 + 50) = 394 mm`, noch ohne Zwischenboden.
+**Jedes Hauptfach erhält mindestens 440 mm lichte Höhe.** Die geforderten 80 mm über dem 280-mm-KLT sind ein Mindestmaß. Ein Fach mit genau 360 mm lichter Höhe lässt sich nicht wie gewünscht unterteilen: Zwei Ebenen brauchen zusammen bereits `2 × (147 + 50) = 394 mm`, noch ohne Zwischenboden.
 
 | Nutzung eines Hauptfachs | Anordnung | Lichte Höhe je Ebene | Freiraum über dem KLT |
 |---|---|---:|---:|
-| Ohne Zwischenboden | Zwei 280-mm-KLTs nebeneinander | mindestens 430 mm | mindestens 150 mm |
-| Mit Zwischenboden | Je zwei 147-mm-KLTs unten und oben | mindestens 200 mm | mindestens 53 mm |
+| Ohne Zwischenboden | Zwei 280-mm-KLTs nebeneinander | mindestens 440 mm | mindestens 160 mm |
+| Mit Zwischenboden | Je zwei 147-mm-KLTs unten und oben | mindestens 197 mm unter Gebrauchslast | mindestens 50 mm |
 
-Die Maßkette für das unterteilte Nennfach lautet **200 mm frei + 30 mm Zwischenbodenaufbau + 200 mm frei**. Die Unterkante des Zwischenbodens liegt nominal 200 mm über der unteren Auflage. Zum Aufbau zählen Platte, Verstärkung und alle nach unten ragenden Auflager oder Sicherungen. Die 30 mm sind ein Zielmaß für den Aufbau, keine festgelegte Plattendicke. Wenn ein tragfähiger Zwischenboden mehr Raum braucht, muss das Fach entsprechend wachsen. An der engsten Stelle müssen beide Teilfächer nach Einbau mindestens 197 mm frei bleiben.
+Die zusätzlichen 10 mm Fachhöhe gegenüber einem 430-mm-Fach schaffen Platz für einen dickeren [Sperrholz-Zwischenboden ohne Stahlrohre](KLT-Zwischenboden.md). Seine leicht erhöhte Lage berücksichtigt die Durchbiegung nach unten. Die lichte Höhe unter Gebrauchslast ist am Musterfach zu bestätigen.
 
 Der Zwischenboden soll von vorne herausnehmbar und im Einsatz gegen Verschieben und Abheben gesichert sein. Ein Mittelpfosten oder eine feste Trennwand an der Front ist nicht vorgesehen. Jeder KLT soll einzeln nach vorne ausziehbar sein. Die Rechnung nimmt für beide KLT-Höhen je 600 × 400 mm Grundmaß an. Vor der Detailplanung den Griffzugang an zwei nebeneinanderstehenden KLTs einschließlich Deckeln und eventueller Überstände prüfen.
 
@@ -32,7 +32,7 @@ Das [Rastermodell](transportmodell.py) findet für beide Grundrisse Wege durch K
 
 Die Gesamthöhe von 1610 mm schließt Unterbau und gegebenenfalls Rollen ein. Der Entwurf setzt die unterste Ablageoberkante bei 150 mm an. Für jeden festen erhöhten Fachboden sind bis zu 60 mm Aufbau und für die Kopfplatte 18 mm angesetzt.
 
-Die Ablageoberkanten liegen in beiden Regalen bei 150, 640 und 1130 mm über Boden. Von unten nach oben bleiben rechnerisch 430, 430 und 462 mm lichte Fachhöhe. Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrige KLTs. Die Zwischenböden lassen sich auch nur in einzelnen Fächern einsetzen.
+Die Ablageoberkanten liegen in beiden Regalen bei 150, 650 und 1150 mm über Boden. Von unten nach oben bleiben rechnerisch 440, 440 und 442 mm lichte Fachhöhe. Jedes Regal fasst sechs hohe oder bei vollständiger Unterteilung zwölf niedrige KLTs. Die Zwischenböden lassen sich auch nur in einzelnen Fächern einsetzen.
 
 ## Auflager und Last
 

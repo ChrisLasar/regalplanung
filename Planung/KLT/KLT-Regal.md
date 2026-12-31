@@ -63,5 +63,5 @@ Aus dem [Aufmaß, R02](../../Messpunkte/Messpunkte.md#b06-bestandregal-rohre-spe
 | Lichte Breite am M3-Stellplatz, tatsächlicher Gesamtumriss und Ausfahrt | [Stellplätze und Transportweg](#außenmaße-und-mögliche-stellplätze) |
 | Passung, Griffraum und Durchbiegung unter Last mit tatsächlichen KLTs | [Musterprüfung des Zwischenbodens](KLT-Zwischenboden.md#prüfung-am-musterfach) |
 | Tragfähige Auflagewinkel und Befestigung in den seitlichen Längsriegeln | [Kriterien für das Auflagermuster](KLT-Auflager-Befestigung.md#freigabekriterien-für-das-muster) |
-| Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
+| Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Musterteile für die hintere Ecke](KLT-Rahmen-Aussteifung.md#hintere-eckverbindung) und [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
 | Fahrwerk, Kippsicherheit und Ladungssicherung bei mobiler Ausführung | [Lastannahmen und Grenzen](#offener-rahmen-und-last) |

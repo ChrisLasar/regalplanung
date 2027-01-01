@@ -8,6 +8,7 @@
     .pfosten {fill:#c29059;stroke:#69462b} .platte {fill:none;stroke:#426779;stroke-dasharray:5 4}
     .schwenk {fill:none;stroke:#268382;stroke-dasharray:4 3} .achse {stroke:#17555d;stroke-width:1.5}
     .linie {fill:none;stroke:#526777}
+    .aufnahme {fill:#c5d8e4;stroke:#426779} .kopfplatte {fill:none;stroke:#426779;stroke-dasharray:2 2}
   </style>
   <rect width="1020" height="660" fill="white"/>
   <text x="28" y="39" class="titel">C3 · Grundrahmen auf vier Rollen</text>
@@ -17,13 +18,21 @@
   <rect x="93.20" y="146.20" width="36.00" height="259.80" class="holm"/>
   <rect x="129.20" y="178.00" width="694.80" height="48.00" class="quer"/>
   <rect x="129.20" y="322.00" width="694.80" height="48.00" class="quer"/>
-  <circle cx="656.00" cy="202.00" r="54.00" class="schwenk"/>
+  <rect x="620.00" y="172.00" width="72.00" height="60.00" class="aufnahme"/>
+  <rect x="594.20" y="178.00" width="82.80" height="48.00" class="kopfplatte"/>
+  <circle cx="656.00" cy="202.00" r="60.60" class="schwenk"/>
   <path d="M650.00 202.00h12m-6 -6v12" class="achse"/>
-  <circle cx="656.00" cy="346.00" r="54.00" class="schwenk"/>
+  <rect x="620.00" y="316.00" width="72.00" height="60.00" class="aufnahme"/>
+  <rect x="594.20" y="322.00" width="82.80" height="48.00" class="kopfplatte"/>
+  <circle cx="656.00" cy="346.00" r="60.60" class="schwenk"/>
   <path d="M650.00 346.00h12m-6 -6v12" class="achse"/>
-  <circle cx="153.20" cy="202.00" r="54.00" class="schwenk"/>
+  <rect x="117.20" y="172.00" width="72.00" height="60.00" class="aufnahme"/>
+  <rect x="132.20" y="178.00" width="82.80" height="48.00" class="kopfplatte"/>
+  <circle cx="153.20" cy="202.00" r="60.60" class="schwenk"/>
   <path d="M147.20 202.00h12m-6 -6v12" class="achse"/>
-  <circle cx="153.20" cy="346.00" r="54.00" class="schwenk"/>
+  <rect x="117.20" y="316.00" width="72.00" height="60.00" class="aufnahme"/>
+  <rect x="132.20" y="322.00" width="82.80" height="48.00" class="kopfplatte"/>
+  <circle cx="153.20" cy="346.00" r="60.60" class="schwenk"/>
   <path d="M147.20 346.00h12m-6 -6v12" class="achse"/>
   <rect x="842.00" y="146.20" width="18.00" height="27.00" class="pfosten"/>
   <rect x="842.00" y="379.00" width="18.00" height="27.00" class="pfosten"/>
@@ -41,18 +50,20 @@
   <text x="873" y="205" class="note">100 ab hinten</text>
   <text x="873" y="277" class="note">240 Achsabstand</text>
   <text x="873" y="349" class="note">100 ab vorn</text>
-  <text x="29" y="453" class="note">Braun: Pfosten und Längsholme · hell: Querriegel · gestrichelt blau: Ablagekontur · grün: Schwenkhülle</text>
+  <text x="29" y="453" class="note">Braun: Holz · blau: Ablagekontur und Stahlaufnahme · grün: R 101 (eine CAD-Pedalstellung)</text>
   <text x="29" y="489" class="kopf">Höhen am Rohr · schematischer Ausschnitt</text>
   <rect x="45" y="528" width="470" height="24" class="quer"/>
   <rect x="45" y="517" width="470" height="11" fill="#dceaf1" stroke="#426779"/>
   <path d="M45 630H515" class="linie"/>
-  <circle cx="377" cy="591" r="39" fill="#e3eef4" stroke="#426779"/>
-  <path d="M366 552H388V561H366Z" class="holm"/>
+  <circle cx="377" cy="615" r="15" fill="#e3eef4" stroke="#426779"/>
+  <rect x="369" y="552" width="16" height="27" class="aufnahme"/>
+  <rect x="353" y="579" width="48" height="4" class="aufnahme"/>
+  <path d="M370 583H384L383 615H373Z" fill="#91beba" stroke="#235d5c"/>
   <rect x="188" y="563" width="48" height="67" rx="7" fill="#fac299" stroke="#a24715"/>
   <path d="M239 552H264V563H239" class="linie"/>
   <text x="274" y="565" class="note">25 nominal</text>
   <text x="541" y="526">253 · Ablageoberkante als Vergleich</text>
-  <text x="541" y="552">175 · Unterkante Grundrahmen als Ziel</text>
-  <text x="541" y="578">150 · gemessene Rohrhöhe</text>
-  <text x="541" y="604" class="note">Keine vorstehenden Verbinder im Rohrbereich.</text>
+  <text x="541" y="552">175 · Holzunterkante als Ziel / 150 · Rohrhöhe</text>
+  <text x="541" y="578">105 · Montagefläche lokal um 70 abgesenkt</text>
+  <text x="541" y="604" class="note">Stahlaufnahme seitlich neben dem Rohr; Details im Anschlussblatt.</text>
 </svg>

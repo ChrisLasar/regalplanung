@@ -18,6 +18,8 @@ Je Riegelende sind zwei verleimte Holzdübel Ø 8 × 40 mm vorgesehen. Sie sitze
 
 Das Modell lässt die Platte mit 15,5° Neigung passieren. In Einschubtiefe wird sie flacher gedreht, angehoben, mittig ausgerichtet und waagerecht auf beide Riegel abgesenkt. Die Stichprobe ergibt rund 2,9 mm Nennluft in der Frontöffnung und 4,0 mm zur seitlichen Rahmenebene. Flach eingelegt treffen die Auflageflügel nach nominal 4 mm Vorwärtsbewegung auf die Vorderpfosten. Zum Ausbau die leere Platte anheben, kippen und nach vorne herausnehmen. Beim Nachpassen nur die streifende Ausklinkung bearbeiten. Die tragenden 14 mm je Seite müssen erhalten bleiben. In Gebrauch muss die Platte auf beiden Riegeln aufliegen; alle KLT-Füße müssen vollständig aufstehen.
 
+Für den gemeinsamen Lastversuch am untersten Hauptfach gilt das [Auflagerbild der untersten festen Ablage auf dem rollenden C3-Grundrahmen](KLT-C3-Grundrahmen-Anschluesse.md#auflagerbild-für-die-unterste-ablage). Es ersetzt dort das Auflagerbild des stehenden Vergleichs.
+
 ## C4: Winkelauflage
 
 Die [Maßskizze](KLT-Zwischenboden-Auflager.svg) setzt pro Seite einen durchgehenden Auflagewinkel von 20 × 20 × 3 mm an. Sein senkrechter Schenkel zeigt nach oben. Die Köpfe der [Winkelbefestigung](KLT-Auflager-Befestigung.md) müssen dort bündig sitzen. Eine Niederhaltung ist nicht vorgesehen. Wie die Platte gegen gerades Herausziehen gesichert wird und ob der Winkel den hohen KLT behindert, bleibt für C4 offen.

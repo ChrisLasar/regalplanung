@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="1020" viewBox="0 0 1030 1020" role="img" aria-labelledby="t">
+  <title id="t">C3: Prüfzeichnung für Rollenaufnahme, Querriegelstoß und Pfostenfuß</title>
+  <style>
+    text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
+    .kopf {font:bold 18px system-ui,sans-serif} .holz {fill:#f5d9a8;stroke:#815728}
+    .stahl {fill:#c5d8e4;stroke:#426779} .kontur {fill:none;stroke:#426779;stroke-dasharray:5 3}
+    .rolle {fill:#91beba;stroke:#235d5c} .loch {fill:#fff;stroke:#17212b}
+  </style>
+  <rect width="1030" height="1020" fill="white"/>
+  <text x="28" y="42" class="titel">C3 · Anschlüsse des rollenden Grundrahmens</text>
+  <text x="28" y="68" class="">Prüfgeometrie in mm · keine Bohrschablone oder Fertigungsfreigabe</text>
+  <text x="28" y="113" class="kopf">A · Rollenaufnahme: Draufsicht (Holz ausgeblendet)</text>
+  <rect x="110.0" y="145.0" width="120" height="100" class="stahl"/>
+  <rect x="135" y="155.0" width="138" height="80" class="kontur"/>
+  <rect x="145.0" y="180.0" width="50" height="30" class="stahl"/>
+  <circle cx="210" cy="175" r="4.5" class="loch"/>
+  <circle cx="210" cy="215" r="4.5" class="loch"/>
+  <circle cx="258" cy="175" r="4.5" class="loch"/>
+  <circle cx="258" cy="215" r="4.5" class="loch"/>
+  <circle cx="131.5" cy="165" r="4.0" class="loch"/>
+  <circle cx="131.5" cy="225" r="4.0" class="loch"/>
+  <circle cx="208.5" cy="165" r="4.0" class="loch"/>
+  <circle cx="208.5" cy="225" r="4.0" class="loch"/>
+  <circle cx="170" cy="195" r="2.0" class="loch"/>
+  <text x="300" y="157" class="">Sohle 120 × 100 × 12, 4 × M8 bei u = ±38,5 / y = ±30</text>
+  <text x="300" y="183" class="">Kopf 138 × 80 × 20, u = -35 bis +103, 4 × Ø9 bei u = 40/88 / y = ±20</text>
+  <text x="300" y="209" class="">u = 0: Lenkachse · +u zur Rahmenmitte; links und rechts spiegeln</text>
+  <text x="300" y="235" class="">Kopf gestrichelt, Profil mittig; Rolle unter der Sohle</text>
+  <text x="28" y="285" class="kopf">A · Schnitt durch die Lenkachse, Blick in Richtung y</text>
+  <rect x="68" y="328" width="225" height="60" class="holz"/>
+  <rect x="135" y="388" width="138" height="20" class="stahl"/>
+  <rect x="145.0" y="408" width="50" height="38" class="stahl"/>
+  <rect x="110.0" y="446" width="120" height="12" class="stahl"/>
+  <rect x="117.5" y="458" width="105" height="4" class="rolle"/>
+  <rect x="206" y="333" width="8" height="95" class="loch"/>
+  <rect x="254" y="333" width="8" height="95" class="loch"/>
+  <rect x="127.5" y="448" width="8" height="20" class="loch"/>
+  <rect x="204.5" y="448" width="8" height="20" class="loch"/>
+  <text x="315" y="337" class="">z = 235 · Unterseite der Ablage / Holzoberkante, Schraubensitze bündig</text>
+  <text x="315" y="382" class="">z = 175 · Holzunterkante, kein Unterzug im Rohrband</text>
+  <text x="315" y="418" class="">Kopf und Sohle am Profil: umlaufende Nähte, a = 3 als Prüfmaß</text>
+  <text x="315" y="452" class="">z = 105 · Rollenanlage; Schraubenhülle nach unten bis z = 95</text>
+  <text x="28" y="523" class="kopf">B · Querriegelstoß: Draufsicht, rechte Seite dargestellt</text>
+  <rect x="85" y="549" width="60" height="187" class="holz"/>
+  <rect x="145" y="602.0" width="165" height="80" class="holz"/>
+  <rect x="145" y="596" width="75" height="6" class="stahl"/>
+  <rect x="145" y="570" width="6" height="32" class="stahl"/>
+  <rect x="101" y="579" width="50" height="6" class="loch"/>
+  <rect x="145" y="682" width="75" height="6" class="stahl"/>
+  <rect x="145" y="682" width="6" height="32" class="stahl"/>
+  <rect x="101" y="699" width="50" height="6" class="loch"/>
+  <rect x="201" y="591" width="8" height="102" class="loch"/>
+  <text x="340" y="571" class="">Zwei Winkel 75 × 32 × 60 hoch, t = 6; am Stoß gespiegelt</text>
+  <text x="340" y="597" class="">Durch Querholz: 1 × M8, Achse 60 ab Stoß und 30 über Unterkante</text>
+  <text x="340" y="623" class="">In Holm: je Winkel 2 × Ø6 × 50, y = ±60 ab Achse des Riegels</text>
+  <text x="340" y="649" class="">Schraubenhöhen: 15/45 über Unterkante (Holzrand 15)</text>
+  <text x="340" y="675" class="">Holm-Endabstand: mindestens 33 hinten / 40 vorn</text>
+  <text x="340" y="701" class="">Alle Beschläge einschließlich Köpfen auf oder über z = 175</text>
+  <text x="28" y="783" class="kopf">C · Pfostenfuß: Seitenfläche und senkrechte Stirnfläche</text>
+  <rect x="72" y="907" width="60" height="60" class="holz"/>
+  <rect x="79.5" y="807" width="45" height="100" class="holz"/>
+  <rect x="84.0" y="875" width="36" height="80" class="stahl"/>
+  <circle cx="102" cy="945" r="2.5" class="loch"/>
+  <circle cx="102" cy="921" r="2.5" class="loch"/>
+  <circle cx="102" cy="897" r="2.5" class="loch"/>
+  <circle cx="102" cy="881" r="2.5" class="loch"/>
+  <text x="82" y="993" class="">Seite</text>
+  <rect x="203" y="907" width="60" height="60" class="holz"/>
+  <rect x="218.0" y="807" width="30" height="100" class="holz"/>
+  <rect x="220.0" y="871" width="26" height="90" class="stahl"/>
+  <circle cx="233" cy="953" r="2.5" class="loch"/>
+  <circle cx="233" cy="929" r="2.5" class="loch"/>
+  <circle cx="233" cy="889" r="2.5" class="loch"/>
+  <circle cx="233" cy="877" r="2.5" class="loch"/>
+  <text x="213" y="993" class="">Quer</text>
+  <text x="340" y="825" class="">Zwei eingelassene Bleche, t = 4; Stoß bei z = 235</text>
+  <text x="340" y="851" class="">Seite: 36 × 80, Achsen bei −38 / −14 / +10 / +26 zum Stoß</text>
+  <text x="340" y="877" class="">Quer: 26 × 90, Achsen bei −46 / −22 / +18 / +30 zum Stoß</text>
+  <text x="340" y="903" class="">Je Blech 4 × Senkkopf-Holzschraube Ø5 × 25 als Hüllmaß</text>
+  <text x="340" y="929" class="">Rand der Pfostenflächen zur Schraubenachse: 22,5 / 15</text>
+  <text x="340" y="955" class="">Bandachsen hinten: Seite +38, Rückseite +58; keine Bohrpunkte</text>
+</svg>

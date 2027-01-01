@@ -13,6 +13,23 @@ workspace:
   path: ${{ env.projectDir }}
 #  clone: true
 
+lifecycle:
+  postCreate:
+    - name: LAN sperren und lesenden Webzugriff freigeben
+      timeout: 30s
+      command: |
+        set -eu
+        : "${SBX_SANDBOX_NAME:?Kein Sandbox-Name gesetzt}"
+        # Private, lokale und Link-Local-Zielnetze für IPv4 und IPv6.
+        sbx --no-input policy deny network --sandbox "$SBX_SANDBOX_NAME" \
+          '0.0.0.0/8,10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,::/128,::1/128,fc00::/7,fe80::/10'
+        sbx --no-input policy deny network --sandbox "$SBX_SANDBOX_NAME" \
+          'localhost,**.localhost,local,**.local,home.arpa,**.home.arpa,host.docker.internal,gateway.docker.internal'
+        # Die zusätzliche Freigabe gilt nur für GET und HEAD auf HTTP(S)-Standardports.
+        # Bestehende Standard- und Kit-Freigaben bleiben unverändert.
+        sbx --no-input policy allow network --sandbox "$SBX_SANDBOX_NAME" \
+          '**:80,**:443' --method GET,HEAD
+
 kits:
   - docker.io/sbx/pi:latest
   - sbx/pi-sessions:latest

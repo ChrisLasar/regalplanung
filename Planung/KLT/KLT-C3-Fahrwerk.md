@@ -42,9 +42,9 @@ Die [Grundrahmen- und Gitterprüfung](KLT-C3-Grundrahmen.md) zeigt die Querriege
 
 ## Entscheidung vor der Rollenauswahl
 
-Der [Rollenvergleich](KLT-C3-Rollenvergleich.md) dokumentiert den bevorzugten Prüfkandidaten mit eigener Rollenaufnahme und kleinerer Schwenkhülle als die direkt montierten Vergleichskandidaten. Die Zeichnungen auf diesem Blatt zeigen weiterhin den geometrischen Vergleich.
+Der [Rollenvergleich](KLT-C3-Rollenvergleich.md) dokumentiert den bevorzugten Prüfkandidaten mit eigener Rollenaufnahme. Er enthält den [Abgleich mit dem vorhandenen Aufmaß](KLT-C3-Rollenvergleich.md#abgleich-mit-dem-vorhandenen-aufmaß), einschließlich der Rampenrechnung mit Gabel und Bremse in einer CAD-Pedalstellung. Die Zeichnungen auf diesem Blatt zeigen den geometrischen Vergleich ohne Produktkonturen.
 
-1. Die noch offenen Konturen der Gabel und Bremse am Prüfkandidaten erfassen. Mit diesen Daten beide Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
+1. Die fehlende Pedalstellung, den Bedienweg und die Einbaukontur der Aufnahme erfassen. Damit beide realen Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
 2. Mit der tatsächlichen Schwenkhülle und dem Radaufstand die gerade Ausfahrt, den Übergang zum freien Fahrweg und den Parkpunkt gegen Gitterkanten und Bestandskonturen prüfen.
 3. Die [C3-Lastfälle](KLT-C3-Lastfaelle.md) mit den tatsächlichen Radaufständen und den Bremsdaten nachrechnen. Das Prüfblatt trennt die Standzuladung von der leeren Fahrkonfiguration und nennt die Sperren für den Fahrnachweis.
 

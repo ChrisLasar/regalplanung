@@ -116,6 +116,34 @@ def vergleich(variante, lauf=LAUF, schritt=1, einrueckung=(RAND_X, RAND_X), ausl
     return min_unten, max_oben, engste_lage, engster_punkt
 
 
+# Umschließende CAD-Quader für 510.231, auf ganze mm nach außen gerundet.
+# (x_min, x_max, z_min) ab Lenkachse und Radaufstand auf ebener Fläche.
+# Nur eine Pedalstellung; Zuordnung der STEP-Körper im Rollenvergleich.
+INTER_ROLLEN_KONTUREN = {
+    'Gabel': (-44, 51, 21),
+    'Achsbefestigung': (-2, 37, 18),
+    'Bremsmechanik': (6, 75, 26),
+    'Pedal': (48, 97, 53),
+    'Platte/Drehkranz': (-53, 53, 83),
+}
+
+
+def inter_rollen_unterkanten(lauf, schritt=.25):
+    """Untere Abstandsschranken der CAD-Quader für gerade Fahrt in beiden Richtungen."""
+    r, ausladung = 37.5, 17.5
+    radstand = C3.breite - sum(STELLPLATZ_EINRUECKUNG)
+    start, ende = -lauf - radstand - 150, 150
+    minimum = dict.fromkeys(INTER_ROLLEN_KONTUREN, float('inf'))
+    for i in range(ceil((ende - start) / schritt) + 1):
+        lage = pose(start + i * schritt, r, lauf, 0, radstand)
+        for name, (u0, u1, z) in INTER_ROLLEN_KONTUREN.items():
+            for a, b in ((u0 - ausladung, u1 - ausladung), (ausladung - u1, ausladung - u0)):
+                for offset in (0, radstand):
+                    frei, _ = min(abstand(lage, lauf, offset + a, offset + b, z - r))
+                    minimum[name] = min(minimum[name], frei)
+    return minimum
+
+
 def zeichnung(ergebnis):
     variante = VARIANTEN[0]
     frei, _, lage, (px, pz) = ergebnis
@@ -210,8 +238,10 @@ def main():
             aufnahme, *_ = vergleich(Variante(75, 105), lauf=lauf, schritt=.25,
                                      einrueckung=STELLPLATZ_EINRUECKUNG, ausladung=17.5)
             print(f'Lauf {lauf} mm: Rahmenfreiheit {frei:.1f} mm; '
-                  f'Vergleichsbene Aufnahme {aufnahme:.1f} mm; '
+                  f'Vergleichsebene Aufnahme {aufnahme:.1f} mm; '
                   f'Hüllhöhe über oberem Boden {oben:.1f} mm')
+            for name, frei in inter_rollen_unterkanten(lauf).items():
+                print(f'  CAD-Quader {name}: {frei:.1f} mm')
         return
     for i, v in enumerate(VARIANTEN):
         nominal = vergleich(v)

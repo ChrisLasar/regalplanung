@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940" role="img" aria-labelledby="titel beschreibung">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1180" viewBox="0 0 1240 1180" role="img" aria-labelledby="titel beschreibung">
   <title id="titel">C3: Aufmaßskizze für Stellplatz, Gitter und Fahrweg</title>
-  <desc id="beschreibung">Maßstäbliche Draufsicht mit vorhandenen Maßen, geplanter Rollenspur und fünf nummerierten Prüfpunkten. D1 ist als separates, unmaßstäbliches Seitenprofil dargestellt.</desc>
+  <desc id="beschreibung">Maßstäbliche Draufsicht mit vorhandenen Maßen, geplanter Achsenspur und fünf Messpunkten. Die blauen Kreise zeigen Vergleichshüllen, keine Radaufstände. D1 ist als separates, unmaßstäbliches Seitenprofil dargestellt.</desc>
   <defs>
     <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#344e61"/>
+    </marker>
+    <marker id="masspfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#982c24"/>
     </marker>
     <style>
       text {font:16px system-ui,sans-serif;fill:#172c3d}
@@ -13,11 +16,13 @@
       .achse {fill:none;stroke:#344e61;stroke-width:1.6;marker-end:url(#pfeil)}
       .plan {fill:none;stroke:#235c94;stroke-width:2;stroke-dasharray:6 4}
       .frage {fill:none;stroke:#982c24;stroke-width:1.5}
+      .mass {fill:none;stroke:#982c24;stroke-width:1.5;marker-start:url(#masspfeil);marker-end:url(#masspfeil)}
+      .schema {fill:none;stroke:#607987;stroke-width:2;stroke-dasharray:4 4}
       .marke circle {fill:white;stroke:#982c24;stroke-width:2}
       .marke text {fill:#982c24;font:bold 15px system-ui,sans-serif;text-anchor:middle}
     </style>
   </defs>
-  <rect width="1240" height="940" fill="white"/>
+  <rect width="1240" height="1180" fill="white"/>
   <text x="30" y="46" class="titel">C3: Stellplatz, Gitter und Fahrweg aufmessen</text>
   <text x="30" y="76">Draufsicht ab P0 · Maße in mm · Seitenprofil D1 separat und nicht maßstäblich</text>
   <path d="M30 102H62" stroke="#607987" stroke-width="2"/>
@@ -40,7 +45,8 @@
       <circle cx="1758" cy="850" r="90"/><circle cx="1758" cy="1090" r="90"/>
     </g>
     <circle cx="780" cy="750" r="10" fill="#344e61"/>
-    <circle cx="920" cy="850" r="10" fill="#235c94"/>
+    <circle cx="920" cy="850" r="17.5" fill="none" stroke="#235c94" stroke-dasharray="4 3" stroke-width="3"/>
+    <circle cx="920" cy="850" r="8" fill="#235c94"/>
     <circle cx="1900" cy="750" r="10" fill="#344e61"/>
   </g>
   <path d="M760 570H177 M760 570V144" class="achse"/>
@@ -65,7 +71,10 @@
   <text x="290" y="349" text-anchor="middle" class="klein halo">1120 von P4 zur Wand, nur auf y = 750 gemessen</text>
   <text x="93" y="385" class="klein halo">Wandpunkt x = 1900</text>
   <text x="481" y="329" class="klein halo">P4</text>
-  <path d="M95 153.5V300 M87 153.5H103 M87 230.5H103" class="frage" stroke-dasharray="4 4"/>
+  <path d="M95 153.5V307.5 M87 153.5H103 M87 230.5H103 M87 307.5H103" class="frage" stroke-dasharray="4 4"/>
+  <text x="109" y="159" class="klein halo">y = 1190</text>
+  <text x="109" y="236" class="klein halo">y = 970</text>
+  <text x="109" y="313" class="klein halo">y = 750</text>
   <path d="M590 187L570 219" class="frage"/>
   <g class="marke" transform="translate(95 230.5)"><circle r="12"/><text y="5">1</text></g>
   <g class="marke" transform="translate(590 187)"><circle r="12"/><text y="5">1</text></g>
@@ -73,6 +82,7 @@
   <path d="M438 188V628" class="plan" marker-end="url(#pfeil)"/>
   <text x="451" y="519" class="fett halo">Spur der rechten Drehachsen: x = 920</text>
   <text x="451" y="286" class="klein halo">Drehachse (920, 850)</text>
+  <text x="451" y="303" class="klein halo">Kleiner Kreis: Bahn der Aufstandsmitte (CAD)</text>
   <path d="M410 220H432 M410 570H432 M405 287L429 274" class="frage"/>
   <g class="marke" transform="translate(398 220)"><circle r="12"/><text y="5">2</text></g>
   <g class="marke" transform="translate(398 570)"><circle r="12"/><text y="5">2</text></g>
@@ -85,25 +95,25 @@
   <g class="marke" transform="translate(837 185)"><circle r="12"/><text y="5">1</text></g>
   <text x="857" y="190" class="fett">P1 und Wand über 440 mm Tiefe</text>
   <text x="829" y="215" class="klein">Rohr ragt nicht über die Öffnung P1 hinaus.</text>
-  <text x="829" y="236" class="klein">Linke Wand verläuft gerade laut Nutzerangabe.</text>
-  <text x="829" y="257" class="klein">Wandkoordinate aus der Messung bei P4: x = 1900.</text>
+  <text x="829" y="236" class="klein">Rohr parallel zur Wand; C3 passt auf voller Tiefe.</text>
+  <text x="829" y="257" class="klein">Wand bei P4: x = 1900. Keine bemaßte Gesamtkontur.</text>
   <g class="marke" transform="translate(837 286)"><circle r="12"/><text y="5">2</text></g>
   <text x="857" y="291" class="fett">Vordere und hintere Gitterkante</text>
   <text x="829" y="316" class="klein">Fugen im C3-Bereich höchstens 5 mm breit.</text>
-  <text x="829" y="337" class="klein">G03: allgemein kein Höhenversatz gemeldet.</text>
-  <text x="829" y="358" class="klein">Ein lokales Höhenprofil liegt nicht vor.</text>
-  <text x="829" y="379" class="klein">Übergänge mit der konkreten Rolle abgleichen.</text>
+  <text x="829" y="337" class="klein">C3-Übergänge laut Nutzer ohne Höhenversatz.</text>
+  <text x="829" y="358" class="klein">Lage von Rahmen und Auflagern an der Spur offen.</text>
   <g class="marke" transform="translate(837 408)"><circle r="12"/><text y="5">3</text></g>
   <text x="857" y="413" class="fett">Lokale Auflage der vorderen rechten Rolle</text>
   <text x="829" y="438" class="klein">Maschen wie in G01, keine zusätzlichen Stege.</text>
-  <text x="829" y="459" class="klein">Radaufstand zur Masche mit der konkreten Rolle</text>
-  <text x="829" y="480" class="klein">aus #2 abgleichen.</text>
+  <text x="829" y="459" class="klein">Parkzone beurteilen, keine einzelnen Stege einmessen.</text>
+  <text x="829" y="480" class="klein">CAD: Aufstandsmitte läuft auf R 17,5 um die Achse.</text>
   <g class="marke" transform="translate(837 509)"><circle r="12"/><text y="5">4</text></g>
   <text x="857" y="514" class="fett">Rangieren und Übergang zur geraden Spur</text>
   <text x="829" y="539" class="klein">Zuerst gerade zwischen Wand und P1 herausziehen.</text>
-  <text x="829" y="560" class="klein">Danach ist der Weg zu D1 laut Nutzerangabe frei.</text>
-  <text x="829" y="581" class="klein">Schwenkhülle am Übergang noch abgleichen.</text>
-  <text x="829" y="618" class="klein">Koordinaten x und y getrennt ab P0 messen.</text>
+  <text x="829" y="560" class="klein">Dann nach rechts bis durch D1 verschieben.</text>
+  <text x="829" y="581" class="klein">Weg bis zur Rampe als eben und breit genug angesetzt.</text>
+  <text x="829" y="609" class="klein">Große Kreise: Vergleichshüllen R 90 aus dem Entwurf.</text>
+  <text x="829" y="629" class="klein">Messanleitung: Messpunkte.md, Abschnitt C3.</text>
 
   <rect x="30" y="659" width="1180" height="173" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
   <g class="marke" transform="translate(54 684)"><circle r="12"/><text y="5">5</text></g>
@@ -114,12 +124,51 @@
   <text x="233" y="777" class="fett">60</text>
   <text x="309" y="782" class="klein">Waschküche</text>
   <text x="50" y="814" class="klein">Einzelne Stufenkante, waagerechte Schwellentiefe 0</text>
-  <text x="530" y="726">Nur die Tür begrenzt den Durchgang laut Nutzerangabe.</text>
+  <text x="530" y="726">Laut Nutzer passen Regal und Rollen an Tür, Griff und Rampe vorbei.</text>
   <text x="530" y="752">Rampe: 60 mm Höhe auf 250 mm waagerechtem Lauf (24 %).</text>
-  <text x="530" y="778">Türdurchgang und Rampenübergänge mit realer Rollenhülle prüfen.</text>
-  <text x="530" y="804">Die Rampe ist hier nicht eingezeichnet.</text>
+  <text x="530" y="778">Rampe über volle Türbreite. Anschlüsse ohne Fugen.</text>
+  <text x="530" y="804">Kein größerer Versatz, keine vorstehenden Lippen oder Befestiger.</text>
 
-  <text x="30" y="864" class="fett">Tragfähigkeit: Maßgebende Einzelradlast am Parkpunkt und beim Befahren beachten.</text>
-  <text x="30" y="887" class="klein">Dieses Aufmaß erbringt keinen Tragfähigkeitsnachweis und gibt Parken oder Befahren nicht frei.</text>
-  <text x="30" y="918" class="klein">Grundlagen: Messpunkte.md (G01 bis G04, A5/A6, Bodenhindernisse) und KLT-C3-Fahrwerk.md (Prüfposition).</text>
+  <rect x="30" y="849" width="380" height="230" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <text x="48" y="878" class="kopf">2 · Gitterübergang im Profil</text>
+  <text x="48" y="901" class="klein">Höhengleich laut Nutzerangabe, Profil schematisch.</text>
+  <path d="M58 992H172 M206 992H382" class="schema"/>
+  <path d="M172 955V1018 M206 955V1018" class="frage"/>
+  <path d="M172 954H206" class="mass"/>
+  <text x="223" y="959" class="klein">Fugenbreite in Fahrtrichtung</text>
+  <circle cx="172" cy="992" r="4" fill="#982c24"/>
+  <circle cx="206" cy="992" r="4" fill="#982c24"/>
+  <text x="48" y="1038" class="klein">Fugenbreite laut Nutzer höchstens 5 mm.</text>
+  <text x="48" y="1060" class="klein">Rahmen und sichtbare Auflager zuordnen.</text>
+
+  <rect x="430" y="849" width="380" height="230" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <text x="448" y="878" class="kopf">3 · Parkzone der Vorderrolle</text>
+  <text x="448" y="901" class="klein">Blick auf die Zone, nicht auf einzelne Stege.</text>
+  <path d="M456 922H791" class="schema"/>
+  <text x="637" y="943" class="klein">Gitterkante (schematisch)</text>
+  <circle cx="510" cy="978" r="22" class="plan"/>
+  <circle cx="510" cy="978" r="4" fill="#235c94"/>
+  <path d="M533 978H571" class="frage"/>
+  <text x="583" y="982" class="klein">Zone um die Drehachse</text>
+  <text x="448" y="1038" class="klein">Gitterkanten und sichtbare Auflager zuordnen.</text>
+  <text x="448" y="1060" class="klein">Kein Nachweis der Parkauflage.</text>
+
+  <rect x="830" y="849" width="380" height="230" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <text x="848" y="878" class="kopf">4/5 · Rangierweg und D1</text>
+  <text x="848" y="901" class="klein">Weg schematisch; Aufmaß beginnt an D1.</text>
+  <rect x="851" y="909" width="64" height="22" class="plan"/>
+  <rect x="851" y="972" width="64" height="22" class="plan"/>
+  <rect x="966" y="972" width="64" height="22" class="plan"/>
+  <path d="M883 920V977 M883 983H1147" class="plan" marker-end="url(#pfeil)"/>
+  <text x="905" y="954" class="klein">1 · Vorziehen</text>
+  <text x="938" y="1016" class="klein">2 · Nach rechts verschieben</text>
+  <path d="M1130 947V960 M1130 1006V1032 M1130 960L1180 952" class="schema"/>
+  <path d="M1115 960V1006" class="mass"/>
+  <text x="1044" y="942" class="klein">D1: 820 mm</text>
+  <text x="848" y="1038" class="klein">Anfahrt bis zur Rampe als frei angesetzt.</text>
+  <text x="848" y="1060" class="klein">Die Rampe reicht über die ganze Türbreite.</text>
+
+  <text x="30" y="1108" class="fett">Tragfähigkeit: Maßgebende Einzelradlast am Parkpunkt und beim Befahren beachten.</text>
+  <text x="30" y="1131" class="klein">Dieses Aufmaß erbringt keinen Tragfähigkeitsnachweis und gibt Parken oder Befahren nicht frei.</text>
+  <text x="30" y="1162" class="klein">Grundlagen: Messpunkte.md (G01 bis G04, A5/A6, Bodenhindernisse) und KLT-C3-Fahrwerk.md (Prüfposition).</text>
 </svg>

@@ -46,6 +46,6 @@ Der [Rollenvergleich](KLT-C3-Rollenvergleich.md) dokumentiert den bevorzugten Pr
 
 1. Die fehlende Pedalstellung, den Bedienweg und die Einbaukontur der Aufnahme erfassen. Damit beide realen Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
 2. Mit der tatsächlichen Schwenkhülle und dem Radaufstand die gerade Ausfahrt, den Übergang zum freien Fahrweg und den Parkpunkt gegen Gitterkanten und Bestandskonturen prüfen.
-3. Die [C3-Lastfälle](KLT-C3-Lastfaelle.md) mit den tatsächlichen Radaufständen und den Bremsdaten nachrechnen. Das Prüfblatt trennt die Standzuladung von der leeren Fahrkonfiguration und nennt die Sperren für den Fahrnachweis.
+3. Die [C3-Lastfälle für Rangieren und D1](KLT-C3-Lastfaelle.md#parken-rangieren-und-d1) mit dem tatsächlichen Profil, den Radaufständen und der Bremswirkung abgleichen. Der dortige Kipp- und Haltevergleich gilt für Leerfahrt ohne lose Zwischenböden.
 
 Rechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py`. Zeichnung neu erzeugen: denselben Befehl mit `--svg` ausführen.

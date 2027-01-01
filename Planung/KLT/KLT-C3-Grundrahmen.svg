@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1020" height="660" viewBox="0 0 1020 660" role="img" aria-labelledby="t d">
   <title id="t">C3: rollender Grundrahmen</title>
-  <desc id="d">Draufsicht mit zwei seitlichen Längsholmen, zwei Querriegeln unter den Rollen und den vier Pfosten. Darunter ein schematischer Schnitt über dem bodennahen Rohr.</desc>
+  <desc id="d">Draufsicht mit zwei seitlichen Längsholmen, zwei Querriegeln unter den Rollen und den vier Pfosten. Die rechte Vorderrolle ist als kritische Parkauflage markiert. Darunter ein schematischer Schnitt über dem bodennahen Rohr.</desc>
   <style>
     text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
     .kopf {font:bold 18px system-ui,sans-serif} .note {font:14px system-ui,sans-serif;fill:#42505d}
@@ -36,6 +36,8 @@
   <text x="652" y="222" class="note">rechts: 340 bis Rollenachse</text>
   <text x="447" y="284" text-anchor="middle">838 zwischen Rollenachsen</text>
   <path d="M153 292H656" class="linie"/>
+  <path d="M656.00 353.00v21h46" class="linie"/>
+  <text x="709" y="380" class="note">Vorn rechts: kritische Parkauflage</text>
   <text x="873" y="205" class="note">100 ab hinten</text>
   <text x="873" y="277" class="note">240 Achsabstand</text>
   <text x="873" y="349" class="note">100 ab vorn</text>

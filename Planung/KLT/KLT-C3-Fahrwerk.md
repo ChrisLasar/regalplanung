@@ -42,7 +42,9 @@ Die [Grundrahmen- und Gitterprüfung](KLT-C3-Grundrahmen.md) zeigt die Querriege
 
 ## Entscheidung vor der Rollenauswahl
 
-1. An einem konkreten Rollenkandidaten die tatsächliche Bauhöhe, Montageplatte, Schwenkhülle sowie Rad-, Gabel- und Bremskontur erfassen. Mit diesen Daten beide Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
+Der [Rollenvergleich](KLT-C3-Rollenvergleich.md) dokumentiert den bevorzugten Prüfkandidaten mit eigener Rollenaufnahme und kleinerer Schwenkhülle als die direkt montierten Vergleichskandidaten. Die Zeichnungen auf diesem Blatt zeigen weiterhin den geometrischen Vergleich.
+
+1. Die noch offenen Konturen der Gabel und Bremse am Prüfkandidaten erfassen. Mit diesen Daten beide Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
 2. Mit der tatsächlichen Schwenkhülle und dem Radaufstand die gerade Ausfahrt, den Übergang zum freien Fahrweg und den Parkpunkt gegen Gitterkanten und Bestandskonturen prüfen.
 3. Fahrmasse, Schwerpunkt und Lasten an den Rollenaufnahmen festlegen. Die Querabstützung ist bei 240 mm Abstand der Drehachsen schmal; tatsächliche Radaufstände hängen von der Schwenkstellung ab. Kippsicherheit, Bremswirkung, Sicherung der KLTs und belastbarer Anschluss der Rollen am Rahmen sind separat zu prüfen. Die vorgesehene Standzuladung ist keine freigegebene Fahrzuladung.
 

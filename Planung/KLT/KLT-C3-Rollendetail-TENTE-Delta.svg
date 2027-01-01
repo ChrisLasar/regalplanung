@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="466" viewBox="0 0 960 466" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">C3: Schwenkhülle und Plattenauflage der TENTE Delta</title>
+  <desc id="beschreibung">Links überdecken sich die nominellen Schwenkhüllen mit der hinteren Gitterkante, nicht mit Rohr oder Kabelschacht. Rechts ragt die 105 mm breite Platte beidseitig über den 80 mm tiefen Querriegel. Die Zeichnung ist keine Bohrvorlage.</desc>
+  <style>
+    text {font:15px sans-serif;fill:#17212b} .titel {font:bold 24px sans-serif} .kopf {font:bold 17px sans-serif}
+    .gitter {fill:#e3eef4;stroke:#536578} .holz {fill:#f2d2a2;stroke:#815728} .kontur {fill:none;stroke:#815728}
+    .rolle {fill:none;stroke:#17555d;stroke-width:2;stroke-dasharray:6 4} .achse {fill:#17555d}
+    .platte {fill:none;stroke:#17555d;stroke-width:2} .loch {fill:none;stroke:#975421;stroke-width:1.5}
+  </style>
+  <rect width="960" height="466" fill="white"/>
+  <text x="28" y="35" class="titel">C3 · TENTE Delta 3642ITP125P63 f.d-lock</text>
+  <text x="28" y="60">Prüfposition und Plattenauflage · Nennmaße in mm · keine Bohrvorlage</text>
+  <text x="28" y="100" class="kopf">Rechte Rollen am Parkpunkt · Ausschnitt</text>
+  <!-- Aufmaß: x nach links, y vom Gang weg. Ausschnitt x=665..1165 und y=700..1250. -->
+  <g transform="translate(28 118) scale(-.52 .52) translate(-1165 -700)">
+    <rect class="gitter" x="665" y="700" width="500" height="300" vector-effect="non-scaling-stroke"/>
+    <path class="kontur" d="M665 750H1165M665 1190H1165" vector-effect="non-scaling-stroke"/>
+    <rect x="702.5" y="920" width="95" height="310" fill="#fac299" stroke="#a24715" vector-effect="non-scaling-stroke"/>
+    <rect x="1047.5" y="920" width="85" height="310" fill="#d9d0ed" stroke="#685677" vector-effect="non-scaling-stroke"/>
+    <circle class="rolle" cx="920" cy="850" r="117.5" vector-effect="non-scaling-stroke"/>
+    <circle class="rolle" cx="920" cy="1090" r="117.5" vector-effect="non-scaling-stroke"/>
+    <circle class="achse" cx="920" cy="850" r="5"/>
+    <circle class="achse" cx="920" cy="1090" r="5"/>
+  </g>
+  <text x="340" y="196">vorn: (920, 850)</text>
+  <text x="340" y="271">Gitterkante y = 1000</text>
+  <text x="340" y="317">hinten: (920, 1090)</text>
+  <text x="28" y="418">Violett: Kabelschacht · Orange: Rohr · Strichkreis: R 117,5</text>
+  <text x="28" y="442">Achskoordinaten ab P0; kein Nachweis der Gitterauflage.</text>
+  <text x="542" y="100" class="kopf">Rechte Platte am Querriegel · Draufsicht</text>
+  <g transform="translate(730 235) scale(1.8)">
+    <rect class="holz" x="-100" y="-40" width="200" height="80" vector-effect="non-scaling-stroke"/>
+    <rect class="platte" x="-68.5" y="-52.5" width="137" height="105" vector-effect="non-scaling-stroke"/>
+    <circle class="achse" r="2"/>
+    <!-- Befestigungsöffnungen schematisch bei 80 mm Lochabstand. -->
+    <circle class="loch" cx="-52.5" cy="-40" r="5.5" vector-effect="non-scaling-stroke"/>
+    <circle class="loch" cx="52.5" cy="-40" r="5.5" vector-effect="non-scaling-stroke"/>
+    <circle class="loch" cx="-52.5" cy="40" r="5.5" vector-effect="non-scaling-stroke"/>
+    <circle class="loch" cx="52.5" cy="40" r="5.5" vector-effect="non-scaling-stroke"/>
+  </g>
+  <text x="730" y="132" text-anchor="middle">137 längs zum Querriegel</text>
+  <text x="542" y="359">Platte 137 × 105 · Querriegel 80 tief</text>
+  <text x="542" y="383">Lochbild 105 × 75/80 · Öffnung 11</text>
+  <text x="542" y="418">Gezeigt: 80er Lochabstand auf Riegelkante.</text>
+  <text x="542" y="442">Mit 75 mm: Lochmitte 2,5 mm von der Kante.</text>
+</svg>

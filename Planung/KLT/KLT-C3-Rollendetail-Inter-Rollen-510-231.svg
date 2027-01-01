@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="374" viewBox="0 0 960 374" role="img" aria-labelledby="t d">
+  <title id="t">C3: lokale Rollenaufnahme für Inter-Rollen 510.231</title>
+  <desc id="d">Schnitt durch den rechten Querriegel über Rohr und Kabelschacht. Die Rollenaufnahme endet 70 mm unter dem Holz, aber seitlich außerhalb der Hindernisse. Die Draufsicht zeigt den maximal angesetzten Plattenumriss und das Lochbild.</desc>
+  <style>
+    text {font:15px sans-serif;fill:#17212b} .title {font:bold 24px sans-serif} .head {font:bold 17px sans-serif}
+    .holz {fill:#f2d2a2;stroke:#815728} .aufnahme {fill:#e3eef4;stroke:#34566b;stroke-dasharray:5 3}
+    .rolle {fill:#dce5eb;stroke:#34566b} .linie {fill:none;stroke:#526777} .loch {fill:white;stroke:#34566b}
+  </style>
+  <rect width="960" height="374" fill="white"/>
+  <text x="28" y="35" class="title">C3 · Inter-Rollen 510.231 mit lokaler Aufnahme</text>
+  <text x="28" y="60">Schematischer Prüfentwurf · Maße in mm · keine Bohrvorlage</text>
+  <text x="28" y="100" class="head">Querschnitt an der rechten Rollenachse</text>
+  <!-- x nach links, z nach oben. Aufnahme gestrichelt, da noch nicht bemessen. -->
+  <g transform="translate(40 330) scale(-.95 -.95) translate(-1170 0)">
+    <path d="M667 0H1170" class="linie"/>
+    <rect x="667" y="175" width="503" height="45" class="holz"/>
+    <rect x="702.5" y="0" width="95" height="150" rx="6" fill="#fac299" stroke="#a24715"/>
+    <rect x="1047.5" y="0" width="85" height="40" rx="2" fill="#d9d0ed" stroke="#685677"/>
+    <rect x="867.5" y="105" width="105" height="70" class="aufnahme"/>
+    <path d="M867.5 105H972.5M895 102V37.5M945 102V37.5" class="linie"/>
+    <rect x="895" y="0" width="50" height="75" rx="3" class="rolle"/>
+    <path d="M920 175V35M800 150H815V175H800" class="linie"/>
+  </g>
+  <text x="199" y="120">70 tiefe Aufnahme über der Rollenachse</text>
+  <text x="337" y="181">25 nominal</text>
+  <text x="70" y="321">Kabelschacht</text>
+  <text x="405" y="317">Rohr</text>
+  <text x="544" y="100" class="head">Platte und Lochbild · Draufsicht</text>
+  <g transform="translate(744 210) scale(1.55)">
+    <rect x="-102" y="-40" width="204" height="80" class="holz"/>
+    <rect x="-52.5" y="-42.5" width="105" height="85" class="aufnahme"/>
+    <circle cx="-40" cy="-30" r="4.5" class="loch"/>
+    <circle cx="40" cy="-30" r="4.5" class="loch"/>
+    <circle cx="-40" cy="30" r="4.5" class="loch"/>
+    <circle cx="40" cy="30" r="4.5" class="loch"/>
+    <path d="M-4 0H4M0 -4V4" class="linie"/>
+  </g>
+  <text x="544" y="308">105 × 85 Plattenumriss · 80 Riegeltiefe</text>
+  <text x="544" y="332">80 × 60 Lochbild · Öffnungen Ø 9</text>
+  <text x="28" y="355">175 Rahmenunterkante = 105 Rollenbauhöhe + 70 Aufnahme.</text>
+</svg>

@@ -15,7 +15,7 @@ Zwei seitliche Längsholme tragen die vier Pfosten direkt. Zwei Querriegel zwisc
 
 Die Querriegel stoßen zwischen die Längsholme. Die Stöße müssen neben Druck auch Schub, Verdrehung und Zug aufnehmen; eine Verschraubung allein in die Stirnseite des Holzes ist nicht angesetzt. Der Pfostenfuß braucht ebenfalls eine zugfeste Verbindung zum Längsholm, damit die Kräfte aus den Diagonalbändern in den Grundrahmen gelangen. Das [Fußdetail des stehenden Vergleichs](KLT-C3-Fussknoten.md) ist dafür nicht übertragbar. Querschnitte und Verbindungen sind Prüfmaße, keine fertige Zuschnittliste.
 
-Die Rollen-Montageflächen bleiben in der Ebene der Rahmenunterkante. Keine Schrauben, Muttern oder Beschläge dürfen die Bodenfreiheit über dem Rohr unbemerkt verringern. Bei 175 mm Rahmenunterkante, 60 mm Holz und 18 mm Platte liegt die unterste Ablage rechnerisch bei **253 mm**. Nach der Rollenwahl ist vor allem die rechte Rollenaufnahme auf dem 80 mm tiefen Riegel zu prüfen. Passt die Montageplatte nicht mit ausreichenden Randabständen, muss die Aufnahme verbreitert oder anders konstruiert werden.
+Die Zeichnung setzt die Rollen-Montageflächen in der Ebene der Rahmenunterkante an. Für den [bevorzugten Rollenkandidaten](KLT-C3-Rollenvergleich.md#prüfaufnahme-für-die-inter-rollen-510231) ist stattdessen eine lokal abgesenkte Aufnahme zu bemessen. Keine Schrauben, Muttern oder Beschläge dürfen die Bodenfreiheit über dem Rohr verringern. Bei 175 mm Rahmenunterkante, 60 mm Holz und 18 mm Platte liegt die unterste Ablage rechnerisch bei **253 mm**.
 
 ## Rechte Rollenspur auf dem Gitter
 
@@ -33,6 +33,6 @@ Fällt die vordere rechte Rolle auf dem Gitter als Auflager aus, liegt die mitti
 
 **Hinweis zur Tragfähigkeit:** Die betroffenen Gitterbereiche müssen die maßgebende Einzelradlast beim Befahren und am Parkpunkt aufnehmen können. Die Tragfähigkeit ist nicht nachgewiesen. Das geometrische Aufmaß ersetzt diesen Nachweis nicht und gibt weder das Parken noch das Befahren des Gitters frei.
 
-Als Nächstes die lokale Radauflage und die Gitterübergänge mit einer konkreten Rolle abgleichen. Dazu ihre Montageplatte, Schwenkhülle und Laufbreite erfassen. Erst danach lassen sich die Querholzanschlüsse und Rollenbefestiger auslegen. Für die Fahrt bleiben Lastverteilung, Kippsicherheit, Bremswirkung und Ladungssicherung gesondert zu prüfen.
+Als Nächstes die lokale Radauflage und die Gitterübergänge mit dem bevorzugten Rollenkandidaten abgleichen. Die tragende Gitterkante und den Parkauflagerbereich bestätigen und die abgesenkte Aufnahme am Muster prüfen. Dazu Montageplatte, Schwenkhülle und Laufbreite mit den tatsächlichen Verhältnissen abgleichen. Die Querholzanschlüsse und Rollenbefestiger sind für die maßgebenden Einzelradlasten zu bemessen. Für die Fahrt bleiben Lastverteilung, Kippsicherheit, Bremswirkung und Ladungssicherung gesondert zu prüfen.
 
 Zeichnung neu erzeugen: `python3 Planung/KLT/klt_c3_grundrahmen.py`.

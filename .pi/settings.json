@@ -1,9 +1,16 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "openrouter",
-  "defaultModel": "mistralai/mistral-5-flash",
-  "enabledModels": ["openrouter/**"],
-  "defaultThinkingLevel": "max",
+  "defaultModel": "openai/gpt-6.2-sol",
+  "enabledModels": [
+    "openrouter/openai/gpt-6.2-sol:medium",
+    "openrouter/mistralai/mistral-5-flash:max"
+  ],
+  "defaultThinkingLevel": "medium",
+  "modelThinkingLevels": {
+    "openrouter/openai/gpt-6.2-sol": "medium",
+    "openrouter/mistralai/mistral-5-flash": "max"
+  },
   "externalEditor": "nano --softwrap --nowrap",
   "compaction": {
     "enabled": true,

@@ -33,7 +33,7 @@ Die [Anbieter-STEP-Datei](https://drive.google.com/uc?export=download&id=1cxHzcu
 | Montageplatte (13) | Die Befestigungsebene im STEP misst **105 × 85 mm**; die Blechstärke an den Öffnungen beträgt 4 mm. Die [Produktseite](https://www.inter-rollen.de/schwerlast-lenkrolle-mit-bremse-75-mm-600-kg.html) nennt 105 × 80 mm im Text und 105 × 85 mm in der Maßtabelle. Für die Aufnahme gilt der größere Umriss bis zur Musterprüfung. |
 | Lochbild (13) | Die Außenzentren der vier Langlöcher liegen bei `x = ±40 mm`, `y = ±30 mm` (Nennlochbild 80 × 60 mm). Die Innenzentren liegen bei `x = ±37 mm`. Damit sind die Öffnungen im CAD **12 × 9 mm** lang, mit dem Langloch parallel zur 105-mm-Kante. Der Anbieter nennt Ø 9 mm. Das Muster entscheidet über die tatsächlich gelieferte Ausführung. |
 
-Bei Ausrichtung der 105-mm-Kante parallel zum Querriegel ragt die angesetzte Platte beidseitig 2,5 mm über den 80-mm-Riegel. Die Lochmitten liegen nominal 10 mm von der Holzkante entfernt. Das belegt keinen ausreichenden Holzrandabstand. Der [Anschlussentwurf aus #4](KLT-C3-Grundrahmen-Anschluesse.md#a--rollenaufnahme) verlegt die Rollenbefestigung deshalb in eine Stahlsohle. Die Befestigerhülle am Drehkranz bleibt am Muster zu prüfen.
+Bei Ausrichtung der 105-mm-Kante parallel zum Querriegel ragt die angesetzte Platte beidseitig 2,5 mm über den 80-mm-Riegel. Die Lochmitten liegen nominal 10 mm von der Holzkante entfernt. Das belegt keinen ausreichenden Holzrandabstand. Der frühere Entwurf mit Stahlsohle ist wegen der Fertigungsvorgabe verworfen. Der [neue Holzabsatz aus #4](KLT-C3-Holzaufnahme.md) prüft eine gedrehte Rollenplatte auf verbreitertem Holz. Die Befestigerhülle am Drehkranz bleibt am Muster zu prüfen.
 
 Nachrechnen: `python3 Planung/M1-M3/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1 --halbbreite 24`. Hier werden nur Maße desselben Produkts übernommen, keine M1-Last- oder Fahrnachweise.
 
@@ -51,7 +51,7 @@ Die folgenden Abstände kombinieren das [Aufmaß zu Rohr und Kabelschacht](../..
 
 Der [Rampenvergleich](klt_c3_fahrwerk.py) prüft die Unterkanten umschließender Quader in beiden Längsausrichtungen der Rolle. Nachrechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py --inter-rollen`. Ein kleinerer Rasterabstand von 0,125 statt 0,25 mm ändert die Quaderabstände um weniger als 0,01 mm.
 
-Mit der [Einbauhülle des Anschlussentwurfs](KLT-C3-Grundrahmen-Anschluesse.md#freigang-auf-der-geraden-spur-und-an-d1) sinkt die seitliche Nennreserve zum Schacht von 26,5 auf 24,5 mm. Die übrigen Tabellenwerte beschreiben weiterhin den bisherigen Rollenvergleich.
+Für den [neuen Holzabsatz](KLT-C3-Holzaufnahme.md) sind die Nennreserven kleiner als für die Rolle allein: 12,5 mm zum Rohr und 17,5 mm zum Schacht. Die Tabellenwerte für D1 enthalten den Holzabsatz noch nicht.
 
 Für die Endauswahl in [#7](https://github.com/ChrisLasar/regalplanung/issues/7) die Abzüge je Prüfstelle getrennt erfassen: seitlich Spurabweichung und gemeinsamer Bauteilüberstand; vertikal Niveauversatz, Einbauabweichung und Verformung. Die genannten Nennabstände sind keine zulässigen Toleranzen. Ohne bestätigte Gitterauflage bleibt ein separates tragfähiges Parkauflager oder eine andere Parkposition als Alternative zu prüfen.
 

@@ -84,7 +84,7 @@ def zeichnung():
   </style>
   <rect width="1020" height="660" fill="white"/>
   <text x="28" y="39" class="titel">C3 · Grundrahmen auf vier Rollen</text>
-  <text x="28" y="66" class="note">Prüfentwurf · Nennmaße in mm · keine Bohrpunkte, keine Tragfähigkeitsfreigabe</text>
+  <text x="28" y="66" class="note">Verworfener Stahlvergleich · nicht bauen · aktuelle Holzvariante in eigener Skizze</text>
   <text x="28" y="110" class="kopf">Draufsicht · 1278 × 440 Außenhülle</text>
   {plan}
   <text x="470" y="135" text-anchor="middle" class="note">hinten</text>
@@ -118,10 +118,64 @@ def zeichnung():
 '''
 
 
+def holz_zeichnung():
+    """Holzabsätze und Kaufrollen: noch keine Darstellung eines Holzstoßes."""
+    laenge, tiefe = 220, 150
+    links = laenge // 2  # Abstand vom linken Außenrand
+    achsen = (STELLPLATZ_EINRUECKUNG[0], C3.breite - links)
+    x0, y0, s = 75, 204, .65
+    x = lambda u: x0 + s*u
+    y = lambda v: y0 + s*v
+    teile = []
+    for u in achsen:
+        for v in (RAND_Y, C3.tiefe - RAND_Y):
+            teile.append(f'<rect x="{x(u-laenge/2)}" y="{y(v-tiefe/2)}" width="{s*laenge}" height="{s*tiefe}" class="holz"/>')
+            teile.append(f'<rect x="{x(u-42.5)}" y="{y(v-52.5)}" width="{s*85}" height="{s*105}" class="stahl"/>')
+            for du in (-30, 30):
+                for dv in (-40, 40):
+                    teile.append(f'<circle cx="{x(u+du)}" cy="{y(v+dv)}" r="3" fill="white" stroke="#426779"/>')
+    band = (X_ACHSE[0] - laenge/2, X_ACHSE[0] + laenge/2)
+    seitlich = (band[0] - 797.5, 1047.5 - band[1])
+    assert min(seitlich) > 0 and achsen[1] + laenge/2 == C3.breite
+    print(f'Holzoption rechte Nennspur: seitlich {seitlich[0]:g} mm zum Rohr, {seitlich[1]:g} mm zum Schacht.')
+    plan = '\n  '.join(teile)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="990" height="740" viewBox="0 0 990 740" role="img" aria-labelledby="t">
+  <title id="t">C3: Holzabsätze und Kaufrollen als Prüfoption</title>
+  <style>
+    text {{font:15px system-ui,sans-serif;fill:#17212b}} .titel {{font:bold 26px system-ui,sans-serif}}
+    .kopf {{font:bold 18px system-ui,sans-serif}} .holz {{fill:#f5d9a8;stroke:#815728}}
+    .stahl {{fill:#c5d8e4;stroke:#426779}} .rahmen {{fill:none;stroke:#526777;stroke-dasharray:5 4}}
+  </style>
+  <rect width="990" height="740" fill="white"/>
+  <text x="32" y="43" class="titel">C3 · Rollenaufnahme aus Holz und Kaufteilen</text>
+  <text x="32" y="70">Prüfgeometrie · mm · keine Bohrpunkte oder Zuschnittmaße</text>
+  <text x="32" y="124" class="kopf">Draufsicht · nur Absätze und Montageplatten; Stöße noch offen</text>
+  <text x="75" y="182">Rechte Rahmenkante</text>
+  <text x="439" y="182">Bedienfront</text>
+  <text x="777" y="182">Linke Rahmenkante</text>
+  <rect x="{x0}" y="{y0}" width="{s*C3.breite}" height="{s*C3.tiefe}" class="rahmen"/>
+  {plan}
+  <text x="75" y="522">Rollenachsen: {achsen[0]} ab rechts / {links} ab links; je 100 ab Vorder- bzw. Hinterkante.</text>
+  <text x="75" y="547">Holzabsatz: {laenge} quer × {tiefe} tief; Kaufplatte: 85 quer × 105 tief, Lochachsen in der Zeichnung schematisch.</text>
+  <text x="32" y="593" class="kopf">Schnitt über dem Rohr, schematisch · rechte Radspur</text>
+  <path d="M75 616H416V668H328V640H75Z" class="holz"/>
+  <rect x="343" y="668" width="58" height="5" class="stahl"/>
+  <rect x="210" y="650" width="44" height="60" rx="7" fill="#fac299" stroke="#a24715"/>
+  <path d="M365 673H379L378 695H366Z" class="stahl"/>
+  <circle cx="372" cy="695" r="15" class="stahl"/>
+  <path d="M75 710H440" stroke="#526777"/>
+  <text x="470" y="624">z = 175 Holz im Rohrband · z = 150 Rohrkrone · 25 nominal</text>
+  <text x="470" y="654">z = 105 Rollenanlage · Höhe des örtlichen Absatzes: 70</text>
+  <text x="470" y="684">Seitlich am rechten Absatz: {seitlich[0]:g} zum Rohr / {seitlich[1]:g} zum Schacht</text>
+</svg>
+'''
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Prüft, ob die Zeichnung aktuell ist.')
     args = parser.parse_args()
+    print('Verworfener Stahlvergleich (nicht auf die Holzoption übertragen):')
     gitter_links = X_R + R_CAD
     gitter_rechts = X_R - R_CAD
     assert gitter_rechts > max(b for _, b in OEFFNUNGEN)
@@ -137,7 +191,8 @@ def main():
     print(f'Holm {C3.tiefe - RUECKPFOSTEN_VERSATZ} × {SPUR_HOLZ} × {RAHMEN_H}; '
           f'Querriegel {C3.breite - 2 * SPUR_HOLZ} × {QUER_HOLZ} × {RAHMEN_H} mm.')
     bericht()
-    for name, svg in (('Grundrahmen', zeichnung()), ('Grundrahmen-Anschluesse', detailzeichnung())):
+    for name, svg in (('Grundrahmen', zeichnung()), ('Grundrahmen-Anschluesse', detailzeichnung()),
+                      ('Holzaufnahme-Prinzip', holz_zeichnung())):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

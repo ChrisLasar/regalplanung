@@ -1,5 +1,7 @@
 # C3: Anschlüsse des rollenden Grundrahmens
 
+**Verworfener Vergleich – nicht bauen.** Die hier beschriebene Sonderanfertigung aus Stahl ist mit der Fertigungsvorgabe unvereinbar. Maßgebend für die Weiterplanung ist das [Holzprinzip mit fertigen Kaufteilen](KLT-C3-Holzaufnahme.md).
+
 Die [Anschlusszeichnung](KLT-C3-Grundrahmen-Anschluesse.svg) ergänzt die [Grundrahmenzeichnung](KLT-C3-Grundrahmen.svg). Der Entwurf verwendet eine geschweißte Stahlaufnahme je Rolle, Winkelpaare an den vier Querriegelstößen und zwei bündig eingelassene Laschen je Pfosten. Er gilt für C3 und die Inter-Rollen 510.231 als Prüfkandidat, nicht für den stehenden Sockel oder die C4-Rollenlage. **Die Vorbemessung ersetzt weder den Anschlussnachweis noch die Bohr-, Bau-, Park- oder Fahrfreigabe.**
 
 ## Lasten und Vorbemessung
@@ -47,7 +49,7 @@ Auf der bündigen D1-Nennrampe (60/250 mm, gerade Fahrt) bleiben für die Sohle 
 
 ## Auflagerbild für die unterste Ablage
 
-**Übergabe an [#5](https://github.com/ChrisLasar/regalplanung/issues/5):** 18-mm-Sperrholz, 1218 × 428 mm; Unterseite auf `z = 235 mm`, Oberkante `z = 253 mm`. Planmaße ab rechter Außenkante (`x` nach links) und ab Bedienfront (`y` nach hinten):
+**Frühere Übergabe an [#5](https://github.com/ChrisLasar/regalplanung/issues/5), für den neuen Holzaufbau überholt:** 18-mm-Sperrholz, 1218 × 428 mm; Unterseite auf `z = 235 mm`, Oberkante `z = 253 mm`. Planmaße ab rechter Außenkante (`x` nach links) und ab Bedienfront (`y` nach hinten):
 
 | Fläche | `x` in mm | `y` in mm |
 |---|---:|---:|

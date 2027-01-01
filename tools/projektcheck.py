@@ -112,7 +112,7 @@ def main():
         print('C3-Fahrwerkszeichnung entspricht dem Zeichenmodell.')
     grundrahmen = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_grundrahmen.py', '--check'], cwd=ROOT)
     if grundrahmen.returncode == 0:
-        print('C3-Grundrahmen- und Anschlusszeichnung entsprechen dem Zeichenmodell.')
+        print('C3-Grundrahmenzeichnungen einschließlich Holzvariante entsprechen dem Zeichenmodell.')
     return int(bool(fehler or masse.returncode or svg.returncode or c3.returncode
                     or fahrwerk.returncode or grundrahmen.returncode))
 

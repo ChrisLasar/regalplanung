@@ -1,5 +1,7 @@
 # C3: rollender Grundrahmen und Gitterquerung
 
+**Aktuell gilt: nur Holz bearbeiten und fertige Kaufteile montieren.** Die unten dokumentierten Maße und Zeichnungen der geschweißten Rollenaufnahme sind ein verworfener Vergleich. Weiterplanung: [Rollenaufnahme aus Holz](KLT-C3-Holzaufnahme.md). Das Auflagerbild muss mit dem neuen Holzstoß bestätigt werden.
+
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 
 ## Aufbau des Grundrahmens

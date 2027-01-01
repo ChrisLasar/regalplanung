@@ -78,7 +78,7 @@ def detailzeichnung():
         teile.append(f'<text x="{x}" y="{y}" class="{k}">{s}</text>')
 
     text(28, 42, 'C3 · Anschlüsse des rollenden Grundrahmens', 'titel')
-    text(28, 68, 'Prüfgeometrie in mm · keine Bohrschablone oder Fertigungsfreigabe')
+    text(28, 68, 'Verworfener Stahlvergleich · wegen Sonderanfertigung nicht für C3 verwenden')
     text(28, 113, 'A · Rollenaufnahme: Draufsicht (Holz ausgeblendet)', 'kopf')
     x, y = 170, 195
     bx, by, bd = SOHLE

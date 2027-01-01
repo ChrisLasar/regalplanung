@@ -220,14 +220,23 @@ Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzeln
 
 #### Stellplatz, Gitterspur und Fahrweg von C3
 
-Die [C3-Aufmaßskizze](C3-Stellplatz-Fahrweg-Aufmass.svg) zeigt die Nutzerangaben und die geplante Rollenspur ab P0. Für den C3-Bereich gelten folgende Angaben:
+**Laut Nutzerangabe passt C3 über die gesamte Tiefe zwischen Rohr und Wand; die Gitterübergänge sind höhengleich.** Die [C3-Aufmaßskizze](C3-Stellplatz-Fahrweg-Aufmass.svg) trennt diese Angaben von der [Prüfposition](../Planung/KLT/KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand). Die örtliche Parkauflage und die kleinsten Freigänge sind nicht nachgewiesen.
 
 | Bereich | Nutzerangabe |
 |---|---|
-| Gitterübergänge | Die Fugen sind höchstens 5 mm breit. Der allgemeine Befund zum Niveauversatz steht unter [G03](#b07-maschen-rahmen-und-übergänge); ein separates Höhenprofil der C3-Spur ist nicht dokumentiert. |
-| Parkpunkt der vorderen rechten Rolle | Maschen wie in G01, keine zusätzlichen Stege. Der tatsächliche Radaufstand steht erst mit der konkreten Rolle und ihrer Schwenkstellung fest. |
-| Rangierweg | C3 zunächst ohne Drehung parallel zur linken Wand aus dem Bereich zwischen Wand und P1 herausziehen. Danach ist der Weg zur Tür laut Nutzerangabe frei. |
-| D1 | Nur die Tür begrenzt den Durchgang. Für die Rampe stehen 250 mm waagerechter Lauf zur Verfügung; sie überbrückt den Höhenunterschied aus [A5](#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) von 60 mm. |
+| P1 und Wand | Das Rohr an der Engstelle verläuft parallel zur Wand. C3 passt über die gesamte Regaltiefe dazwischen. Ein bemaßter Konturverlauf und der kleinste Abstand sind nicht angegeben. |
+| Gitterübergänge | Die Fugen sind höchstens 5 mm breit und haben an der C3-Spur keinen Höhenversatz. Die Lage von Rahmen und Auflagern ist an der Spur nicht einzeln erfasst. |
+| Parkpunkt der vorderen rechten Rolle | Gleichartige Stege und Maschen wie in [G01](#b07-maschen-rahmen-und-übergänge), keine zusätzlichen Stege. Die Lage einzelner Stege wird auf Nutzervorgabe nicht weiter aufgemessen. Für die Planung zählt die Parkzone, nicht ein bestimmter Kontaktpunkt auf einem Steg. |
+| Weg bis zum Rampenfuß | C3 zum Gang herausziehen und ohne Drehung nach rechts zur Tür verschieben. Auf Nutzervorgabe gelten der Boden bis zum Rampenfuß als eben und der Weg als ausreichend breit. Der Abschnitt wird nicht weiter aufgemessen. |
+| D1 | Die Rampe geht laut Nutzerangabe über die gesamte Türbreite und überbrückt die Stufe aus [A5](#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) mit 250 mm waagerechtem Lauf. Beide Anschlüsse sind laut Nutzer ohne größeren Versatz und ohne Fuge. Lippen oder Befestiger stehen nicht hervor. Regal und Rollen passen laut Nutzerangabe an Türblatt, Griff und Rampenanschlüssen vorbei. Die [für D1 gemeldete lichte Höhe](../Planung/M1-M3/D1-und-Gitter-Pruefblatt.md#freigang-an-d1) hat keinen eindeutig angegebenen Bodenbezug. |
+
+##### Grundlage für den Abgleich an D1
+
+D1 ist laut Nutzerangabe 820 mm breit. Die Rampe läuft über die volle Türbreite; ein separates Breitenmaß ist nicht nötig. Für die lichte Höhe genügt im [Nennvergleich](../Planung/KLT/KLT-C3-Fahrwerk.md#prüfabmessungen-für-die-gerade-fahrt-durch-d1) der ungünstigere der beiden möglichen Bodenbezüge.
+
+Die Rampenanschlüsse können für den Nennvergleich als bündig angesetzt werden. Die Nutzerangabe schließt einen kleinen Restversatz nicht aus und beziffert dafür keine Toleranz.
+
+Die [Parkauflage und Gittertragfähigkeit](../Planung/KLT/KLT-C3-Grundrahmen.md#parkauflage-und-nächste-entscheidung) bleiben getrennte Prüfungen. Die Annahme zum ebenen Weg bis D1 bestätigt weder die Tragfähigkeit des Gitters noch das Parken darauf.
 
 ## Referenz zum Wasserspeicher
 

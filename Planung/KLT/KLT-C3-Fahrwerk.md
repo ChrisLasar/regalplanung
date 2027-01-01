@@ -30,7 +30,7 @@ Der erste Vergleich nutzt die [Nutzermaße für Rohr und Kabelschacht](../../Mes
 
 ## Prüfposition zwischen P1 und Wand
 
-Laut [Nutzerangabe](../../Messpunkte/Messpunkte.md#bodenhindernisse-an-c3-rohr-und-kabelschacht) verläuft die Wand gerade und das senkrechte Rohr ragt nicht über die Öffnung P1 hinaus. Von deren dem Regal zugewandter Kante bei `x = 540 mm` bis zur bei P4 gemessenen Wandposition `x = 1900 mm` liegen rechnerisch **1360 mm**. Bei einer Rahmenhülle von 1292 mm bleiben **68 mm Nennspiel zusammen**, ohne Toleranzabzug.
+Laut [Nutzerangabe](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) verläuft das Rohr an der Engstelle parallel zur Wand. Laut [Bestandsangabe](../../Messpunkte/Messpunkte.md#bodenhindernisse-an-c3-rohr-und-kabelschacht) ragt das senkrechte Rohr nicht über die Öffnung P1 hinaus. Von deren dem Regal zugewandter Kante bei `x = 540 mm` bis zur bei P4 gemessenen Wandposition `x = 1900 mm` liegen rechnerisch **1360 mm**. Bei einer Rahmenhülle von 1292 mm bleiben **68 mm Nennspiel zusammen**, ohne Toleranzabzug.
 
 Für die [gezeichnete Prüfposition](KLT-C3-Stellplatzvergleich.svg) liegt die vordere rechte Holzecke bei **`(580, 750)`**, also **200 mm rechts von P4**. Der Holzrahmen reicht bis `x = 1858 mm`. Einschließlich 7 mm Beschlagüberstand je Seite bleiben nominal 33 mm zu P1 und 35 mm zur Wand. Der Rahmen steht über dem bodennahen Rohr und dem Kabelschacht.
 
@@ -38,14 +38,30 @@ Für die [gezeichnete Prüfposition](KLT-C3-Stellplatzvergleich.svg) liegt die v
 - **Linke Rollen:** Drehachsen bei `x = 1758 mm`, weiterhin 100 mm vom linken Rahmenende. Beide Reihen liegen bei `y = 850` und `1090 mm`. Die Drehachsen liegen in Längsrichtung jetzt 838 statt 1078 mm auseinander. Der größere Rahmenüberhang rechts und die geringere Abstützlänge sind für Rampenfahrt, Kippsicherheit und Rahmenanschluss zu berücksichtigen.
 - **Bodenfreiheit:** Für die Vorplanung sind **175 mm freie Rahmenunterkante auf ebenem Boden** angesetzt, also 25 mm nomineller Abstand über dem 150-mm-Rohr. Maßgebend ist das tiefste Teil, das über das Rohr fährt. Die 25 mm sind noch nicht auf Bodentoleranzen oder Verformung bemessen. Mit einem geometrischen Vergleichsrad Ø 125 mm, 175 mm Rollenbauhöhe und der neuen Achslage ergibt das [Rampenmodell](klt_c3_fahrwerk.py) an D1 rund 115 mm Rahmenabstand bei 250 und 200 mm Lauf; die maximale Hüllhöhe über dem oberen Boden liegt bei rund 1735 mm. Die Rechnung vergleicht beide möglichen Orientierungen des asymmetrischen Fahrwerks. Sie enthält weder reale Rollengehäuse noch die Fahrt über das Rohr und wählt kein Produkt aus.
 
-Die [Grundrahmen- und Gitterprüfung](KLT-C3-Grundrahmen.md) zeigt die Querriegel unter den Rollen und die gerade Gitterspur. Die vordere rechte Rolle bleibt beim Parken auf dem Gitter. Für die Ausfahrt C3 zunächst ohne Drehung parallel zur linken Wand aus der Engstelle ziehen. Danach ist der Weg bis zur Tür laut [Nutzerangabe](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) frei. Die Angabe ersetzt keinen Hüllkurvenabgleich.
+Die [Grundrahmen- und Gitterprüfung](KLT-C3-Grundrahmen.md) zeigt die Querriegel unter den Rollen und die gerade Gitterspur. Die vordere rechte Rolle bleibt beim Parken auf dem Gitter.
+
+## Rangierweg ohne Drehung des Regals
+
+**C3 behält auf dem Weg bis durch D1 dieselbe Ausrichtung.** Laut [Nutzervorgabe](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) erst zum Gang herausziehen (kleineres `y`), dann nach rechts zur Tür verschieben (kleineres `x`). Bei der zweiten Bewegung zeigt das schmale Ende bereits in Fahrtrichtung. Beim Richtungswechsel schwenken nur die Lenkrollen.
+
+Für den Weg bis zum Rampenfuß gelten laut [Nutzervorgabe](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) ebener Boden und ausreichende Breite als Planungsannahmen. Der Fahrwerksabgleich setzt an D1 mit gerader Anfahrt an. Die [Aufmaßskizze](../../Messpunkte/C3-Stellplatz-Fahrweg-Aufmass.svg) zeigt den Weg dorthin nur schematisch. Die Annahmen ersetzen keinen Nachweis der Gittertragfähigkeit oder der Parkauflage.
+
+## Prüfabmessungen für die gerade Fahrt durch D1
+
+**Die Rampe reicht laut [Nutzerangabe](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) über die gesamte Breite von D1.** In gerader Fahrt mit dem schmalen Ende voraus ist die vorläufige [Hülle der Inter-Rollen-Variante](KLT-C3-Rollenvergleich.md#prüfaufnahme-für-die-inter-rollen-510231) quer 442 mm breit. Bei der [bestätigten Türbreite](../../Messpunkte/Messpunkte.md#grundlage-für-den-abgleich-an-d1) bleiben bei mittiger Fahrt rund 190 mm je Seite. Das ist ein Nennvergleich ohne Zuschläge für Seitenversatz, Toleranzen oder die noch nicht vollständig erfasste Rollenhülle. Für die lichte Höhe liefert das Rampenmodell rund 1735 mm über dem oberen Flurboden.
+
+Die beiden Radbahnen liegen bei gerade ausgerichteten Rädern nach der [Achsgeometrie](#prüfposition-zwischen-p1-und-wand) 240 mm auseinander. Mit je 50 mm [Laufbelagbreite](KLT-C3-Rollenvergleich.md#vergleich-der-kandidaten) liegen die äußeren Laufbelagkanten rechnerisch rund 290 mm auseinander. Das ist nur der belegte Streifen im Nennmodell. Für die nutzbare Fahrfläche kommen Abstände zu beiden Rampenrändern und eine Reserve für Seitenversatz hinzu. Beim Schrägfahren oder Einschwenken auf der Rampe gilt der Streifen nicht.
+
+Die [Nutzerangabe zu D1](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) spricht für die grundsätzliche Passung. Wenn sich die gemeldete lichte Türhöhe auf den unteren Waschküchenboden bezieht, ist die modellierte Hüllhöhe mit rund 1795 mm ab diesem Boden anzusetzen. Damit bleiben nominal rund 170 mm Höhenreserve im ungünstigeren der beiden Bezugsfälle. Dieser Vergleich gilt für die gemeldete Öffnung, ohne zusätzliche Einengung durch das Türblatt.
+
+Für die verfügbare CAD-Stellung weist der [Detailvergleich der 510.231](KLT-C3-Rollenvergleich.md#abgleich-mit-dem-vorhandenen-aufmaß) an der bündig modellierten 250-mm-Rampe rund 7 mm nominellen Gabelabstand aus. Das ist keine zulässige Höhe für eine Lippe. Die [Nutzerangabe zu den Rampenanschlüssen](../../Messpunkte/Messpunkte.md#stellplatz-gitterspur-und-fahrweg-von-c3) stützt den bündigen Nennansatz; ein möglicher kleiner Restversatz ist nicht bemaßt. Offen bleibt der Freigang mit der vollständigen Rollenhülle einschließlich zweiter Pedalstellung und endgültiger Befestiger.
 
 ## Entscheidung vor der Rollenauswahl
 
 Der [Rollenvergleich](KLT-C3-Rollenvergleich.md) dokumentiert den bevorzugten Prüfkandidaten mit eigener Rollenaufnahme. Er enthält den [Abgleich mit dem vorhandenen Aufmaß](KLT-C3-Rollenvergleich.md#abgleich-mit-dem-vorhandenen-aufmaß), einschließlich der Rampenrechnung mit Gabel und Bremse in einer CAD-Pedalstellung. Die Zeichnungen auf diesem Blatt zeigen den geometrischen Vergleich ohne Produktkonturen.
 
-1. Die fehlende Pedalstellung, den Bedienweg und die Einbaukontur der Aufnahme erfassen. Damit beide realen Rampenübergänge, die nutzbare Rampenbreite und den vollständigen Tür- und Kurvenweg prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
-2. Mit der tatsächlichen Schwenkhülle und dem Radaufstand die gerade Ausfahrt, den Übergang zum freien Fahrweg und den Parkpunkt gegen Gitterkanten und Bestandskonturen prüfen.
+1. Die fehlende Pedalstellung, den Bedienweg und die Einbaukontur der Aufnahme erfassen. Damit den Durchgang an D1 und beide Rampenübergänge prüfen. Weder der Grundrissvergleich noch die Seitenrechnung decken seitliches Anfahren ab.
+2. Die Parkauflage und die Gittertragfähigkeit getrennt vom Tür- und Rampenabgleich bewerten.
 3. Die [C3-Lastfälle für Rangieren und D1](KLT-C3-Lastfaelle.md#parken-rangieren-und-d1) mit dem tatsächlichen Profil, den Radaufständen und der Bremswirkung abgleichen. Der dortige Kipp- und Haltevergleich gilt für Leerfahrt ohne lose Zwischenböden.
 
 Rechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py`. Zeichnung neu erzeugen: denselben Befehl mit `--svg` ausführen.

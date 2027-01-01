@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="465" viewBox="0 0 760 465" role="img" aria-labelledby="title">
+  <title id="title">Detail C: Endgültiger Stellplatz nach dem Austausch</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a54800"/></marker>
+    <pattern id="mesh" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0H13 M0 0V13" stroke="#bccbd9" stroke-width="2"/></pattern>
+  </defs>
+  <style>
+    text { font: 16px system-ui,sans-serif; fill: #172435; }
+    .title { font-size: 25px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .number { font-weight: 750; fill: #8b3d00; paint-order: stroke; stroke: white; stroke-width: 6; stroke-linejoin: round; }
+    .measure { fill: none; stroke: #a54800; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip); }
+  </style>
+  <rect width="760" height="465" fill="white"/>
+  <text x="24" y="35" class="title">C · Endgültiger Stellplatz nach dem Austausch</text>
+  <text x="24" y="62">Draufsicht, nicht maßstäblich. Die Fläche des Altregals zählt mit.</text>
+  <path d="M68 355V105H696" fill="none" stroke="#263547" stroke-width="4"/>
+  <text x="71" y="96">Wand (Beispiel für eine feste Begrenzung)</text>
+  <rect x="239" y="125" width="206" height="151" fill="#edf2f7"/>
+  <rect x="239" y="125" width="206" height="151" fill="url(#mesh)" stroke="#8195a9" stroke-width="2"/>
+  <text x="334" y="145">Bodengitter</text>
+  <rect x="69" y="106" width="251" height="90" fill="#bfe5cb" fill-opacity=".78" stroke="#087b49" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="194" y="143" text-anchor="middle" class="label">C3 · Hintere Zusatzfläche</text>
+  <text x="194" y="167" text-anchor="middle">Links neben den Rohren</text>
+  <circle cx="342" cy="174" r="22" fill="#667a91"/>
+  <circle cx="390" cy="161" r="18" fill="#667a91"/>
+  <text x="414" y="156" class="label">Rohre</text>
+  <circle cx="520" cy="272" r="69" fill="#dce5ee" stroke="#668099" stroke-width="2"/>
+  <text x="520" y="277" text-anchor="middle" class="label">Speicher</text>
+  <rect x="69" y="196" width="390" height="159" fill="#d6ebdc" fill-opacity=".64" stroke="#087b49" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="94" y="207" width="132" height="139" rx="3" fill="none" stroke="#668099" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="160" y="293" text-anchor="middle">Bisheriger</text>
+  <text x="160" y="315" text-anchor="middle">Regalplatz</text>
+  <path d="M239 276H445" stroke="#516c82" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="252" y="269">Gitterkante</text>
+  <path class="measure" d="M69 239H458 M342 354V197"/>
+  <text x="365" y="231" class="number">C1</text>
+  <text x="354" y="303" class="number">C2</text>
+  <path d="M68 355H459" stroke="#087b49" stroke-width="4"/>
+  <text x="153" y="379">Vorderkante am zugänglichen Gang</text>
+  <rect x="598" y="164" width="122" height="191" fill="#e7effa" stroke="#14779c" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="659" y="189" text-anchor="middle" class="label">C4</text>
+  <path class="measure" d="M600 229H718 M630 352V166"/>
+  <text x="665" y="220" text-anchor="middle" class="number">Breite</text>
+  <text x="641" y="321" class="number">Tiefe</text>
+  <path d="M598 355H720" stroke="#14779c" stroke-width="4"/>
+  <text x="659" y="379" text-anchor="middle">Vorderkante</text>
+  <text x="24" y="415">C1: von der festen Begrenzung links bis zum ersten festen Hindernis rechts.</text>
+  <text x="24" y="439">C2: von der markierten Vorderkante bis zum ersten Hindernis hinten.</text>
+</svg>

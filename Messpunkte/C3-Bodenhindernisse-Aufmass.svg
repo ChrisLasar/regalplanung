@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="870" viewBox="0 0 1160 870" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Aufmaßblatt C3: bodennahes Rohr und Kabelschacht</title>
+  <desc id="beschreibung">Skizze zum Ausfüllen mit dem bekannten Gitter und dem Nullpunkt P0. Neben dem freien Platz zum Einzeichnen gibt es ein Beispiel für die Endpunkte, die Breiten- und Höhenmessung sowie leere Eingabefelder.</desc>
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#24394c"/>
+    </marker>
+    <pattern id="raster" width="30" height="30" patternUnits="userSpaceOnUse" x="190" y="280">
+      <path d="M30 0H0V30" fill="none" stroke="#cad7e1"/>
+    </pattern>
+    <style>
+      text {font:16px system-ui,sans-serif;fill:#182d3d}
+      .titel {font:bold 30px system-ui,sans-serif} .kopf {font:bold 20px system-ui,sans-serif}
+      .klein {font:14px system-ui,sans-serif} .marke {font:bold 16px system-ui,sans-serif}
+      .rohr {fill:#fff0e4;stroke:#a24715;stroke-width:2}
+      .mass {fill:none;stroke:#24394c;stroke-width:1.5;marker-start:url(#pfeil);marker-end:url(#pfeil)}
+      .achse {fill:none;stroke:#24394c;stroke-width:2;marker-end:url(#pfeil)}
+      .linie {fill:none;stroke:#607887} .hilfs {fill:none;stroke:#607887;stroke-dasharray:4 4}
+    </style>
+  </defs>
+  <rect width="1160" height="870" fill="white"/>
+  <text x="32" y="47" class="titel">C3 · Aufmaß für Rohr und Kabelschacht</text>
+  <text x="32" y="77">Vom Gang Richtung Rückwand schauen. Alle Maße in mm. Rückwand und Beispiel sind nicht maßstäblich.</text>
+
+  <text x="32" y="119" class="kopf">Hier Verlauf und Stellplatz einzeichnen</text>
+  <path d="M48 157H685" class="hilfs" stroke-width="2"/>
+  <text x="58" y="147" class="klein">Hintere Wand · Lage hier nur angedeutet</text>
+  <rect x="70" y="161" width="570" height="419" fill="url(#raster)" opacity=".56"/>
+  <rect x="190" y="280" width="450" height="300" fill="#edf4f9"/>
+  <rect x="190" y="280" width="450" height="300" fill="url(#raster)" stroke="#8196a6" stroke-width="2"/>
+  <text x="199" y="269" class="klein">Hintere Gitterkante · y = 1000</text>
+  <text x="206" y="543" class="kopf">Bodengitter · 1500 × 1000</text>
+  <text x="206" y="565" class="klein">Zeichenraster je 100 mm, Lage bitte vor Ort messen</text>
+  <text x="75" y="186" class="klein">Rohr und Schacht als Streifen skizzieren.</text>
+  <text x="75" y="208" class="klein">C3-Parkumriss oder Einschubrichtung nur falls schon bekannt.</text>
+  <path d="M640 580H75 M640 580V179" class="achse"/>
+  <circle cx="640" cy="580" r="5.5" fill="#24394c" stroke="white" stroke-width="1.5"/>
+  <text x="88" y="608" class="marke">+x nach links</text>
+  <text x="651" y="188" class="marke">+y</text>
+  <text x="648" y="608" class="marke">P0</text>
+  <text x="240" y="612" class="kopf">Gang / Zugangsseite</text>
+  <text x="32" y="641" class="klein">P0 = rechte Gitterecke am Gang. x und y getrennt messen, nicht diagonal von P0 zum Punkt.</text>
+
+  <rect x="725" y="104" width="401" height="518" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <text x="744" y="137" class="kopf">So misst du jeden Streifen</text>
+  <text x="744" y="166" class="klein">Miss die Mitte des Streifens an beiden Enden:</text>
+  <text x="744" y="186" class="klein">G am Gitter, W an der Wand.</text>
+  <path d="M770 219H1086" class="hilfs"/>
+  <path d="M770 339H1086" class="hilfs"/>
+  <text x="997" y="212" class="klein">Wandseite</text>
+  <text x="997" y="331" class="klein">Gitterseite</text>
+  <path d="M835 219H875L959 339H919Z" class="rohr"/>
+  <path d="M855 219L939 339" class="hilfs"/>
+  <circle cx="855" cy="219" r="4.5" fill="#a24715"/>
+  <circle cx="939" cy="339" r="4.5" fill="#a24715"/>
+  <text x="883" y="242" class="marke">W (x, y)</text>
+  <text x="856" y="364" class="marke">G (x, y)</text>
+  <path d="M877 279L906 259" class="mass"/>
+  <text x="922" y="264">Breite quer zum Verlauf</text>
+  <text x="744" y="386" class="klein">Bei einem Knick einen weiteren Mittelpunkt angeben.</text>
+
+  <text x="744" y="427" class="kopf">Höhe im Querschnitt</text>
+  <path d="M750 533H1094" class="linie"/>
+  <rect x="890" y="493" width="82" height="40" class="rohr"/>
+  <path d="M883 493H851" class="hilfs"/>
+  <path d="M855 533V493" class="mass"/>
+  <text x="782" y="515">Höhe</text>
+  <text x="751" y="556" class="klein">Fußboden auf der möglichen Radspur</text>
+  <text x="744" y="584" class="klein">Bis zur höchsten Stelle messen, auch Schellen,</text>
+  <text x="744" y="604" class="klein">Deckelkanten und Befestiger berücksichtigen.</text>
+
+  <path d="M32 660H1126" class="linie"/>
+  <text x="32" y="687" class="kopf">Maße eintragen</text>
+  <text x="32" y="723" class="marke">Hindernis</text>
+  <text x="210" y="723" class="marke">G · am Gitter (x, y)</text>
+  <text x="445" y="723" class="marke">W · an der Wand (x, y)</text>
+  <text x="715" y="723" class="marke">Größte Breite</text>
+  <text x="927" y="723" class="marke">Größte Höhe</text>
+  <text x="32" y="757">Rohr</text><text x="210" y="757">(________, ________)</text><text x="445" y="757">(________, ________)</text><text x="715" y="757">______ mm</text><text x="927" y="757">______ mm</text>
+  <text x="32" y="792">Kabelschacht</text><text x="210" y="792">(________, ________)</text><text x="445" y="792">(________, ________)</text><text x="715" y="792">______ mm</text><text x="927" y="792">______ mm</text>
+  <text x="32" y="836" class="klein">Falls G genau an der hinteren Gitterkante liegt: y = 1000 übernehmen. Liegt W nicht an der Wand, tatsächliches Ende eintragen.</text>
+</svg>

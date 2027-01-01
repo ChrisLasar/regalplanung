@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="440" viewBox="0 0 930 440" role="img" aria-labelledby="t d">
+  <title id="t">C4: Zwischenboden auf seitlichen Winkeln</title>
+  <desc id="d">Vorderansicht eines geteilten Hauptfachs und Querschnitt durch den linken Auflagewinkel. Die Platte liegt lose auf.</desc>
+  <style>
+    text { font: 15px sans-serif; fill: #17212b }
+    .title { font: bold 24px sans-serif }
+    .head { font: bold 18px sans-serif }
+    .note { font: 14px sans-serif; fill: #42505d }
+    .holz { fill: #edc890; stroke: #815728; stroke-width: 1.3 }
+    .platte { fill: #f3ddba; stroke: #815728; stroke-width: 1.3 }
+    .stahl { fill: #9cb4c5; stroke: #37516a; stroke-width: 1.3 }
+    .linie { fill: none; stroke: #617180; stroke-width: 1.3 }
+  </style>
+  <rect width="930" height="440" fill="white"/>
+  <text x="26" y="38" class="title">C4 · Zwischenboden auf seitlichen Winkeln</text>
+  <text x="26" y="65" class="note">Prüfentwurf · Maße in mm · Schnitt und Vorderansicht schematisch</text>
+  <text x="26" y="112" class="head">Kleinstes Hauptfach von vorn</text>
+  <rect x="93" y="142" width="16" height="224" class="holz"/>
+  <rect x="344" y="142" width="16" height="224" class="holz"/>
+  <rect x="109" y="142" width="235" height="10" class="holz"/>
+  <rect x="109" y="356" width="235" height="10" class="holz"/>
+  <path d="M109 241H113V258H132V262H109Z M344 241H340V258H321V262H344Z" class="stahl"/>
+  <rect x="116" y="244" width="221" height="14" class="platte"/>
+  <path d="M87 152H77V356H87 M365 152H377V244H365 M365 262H377V356H365" class="linie"/>
+  <text x="24" y="258">440 licht</text>
+  <text x="386" y="202">207 oben</text>
+  <text x="386" y="313">202 unten</text>
+  <text x="107" y="393" class="note">Lichte Höhen unbelastet · unten mit Beschlagbudget</text>
+  <text x="497" y="112" class="head">Linke Auflage im Schnitt</text>
+  <rect x="531" y="162" width="88" height="162" class="holz"/>
+  <path d="M619 218H628V272H681V281H619Z" class="stahl"/>
+  <rect x="631" y="202" width="186" height="70" class="platte"/>
+  <path d="M631 196V186H619V196 M655 272V248H708 M681 281V313H710 M817 202H827V272H817" class="linie"/>
+  <text x="644" y="192">4 zur Riegelflucht</text>
+  <text x="717" y="247">16 Auflage nominal</text>
+  <text x="720" y="318">3 Winkelstärke</text>
+  <text x="837" y="242">27 Platte</text>
+  <text x="497" y="364" class="note">Die Platte liegt auf dem Winkel. Der Schraubenkopf</text>
+  <text x="497" y="386" class="note">muss im senkrechten Schenkel bündig sitzen.</text>
+</svg>

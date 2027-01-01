@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="738" viewBox="0 0 1140 738" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">Gitteraufmaß: Rohröffnungen und Regalumrisse</title>
+  <desc id="beschreibung">Maßstäbliche Draufsicht mit Gang unten, x nach links und y nach oben. Sie zeigt das Bodengitter, beide Rohröffnungen und die Position von M1.</desc>
+  <defs>
+    <pattern id="raster" width="34" height="34" patternUnits="userSpaceOnUse" x="225" y="260"><path d="M34 0H0V34" fill="none" stroke="#c7d3df"/></pattern>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#24394c"/></marker>
+    <style>
+      text { font-family: DejaVu Sans, sans-serif; font-size: 17px; fill: #182d3d; }
+      .titel { font-weight: 700; font-size: 31px; }
+      .kopf { font-weight: 700; font-size: 20px; }
+      .klein { font-size: 15px; }
+      .punkt { font-weight: 700; paint-order: stroke; stroke: white; stroke-width: 5px; }
+      .regal { fill: #c5e8de; fill-opacity: .55; stroke: #006654; stroke-width: 2; stroke-dasharray: 8 5; }
+      .rohr { fill: #ffe5d3; stroke: #a24715; stroke-width: 2; }
+      .rohrtext { fill: #a24715; }
+      .achse { stroke: #24394c; stroke-width: 2.5; fill: none; marker-end: url(#pfeil); }
+    </style>
+  </defs>
+  <rect width="1140" height="738" fill="white"/>
+  <text x="32" y="49" class="titel">Bodengitter: Rohröffnungen und Regalpositionen</text>
+  <text x="33" y="80">Draufsicht mit gemeinsamem Maßstab · P0 am Gang unten rechts · Maße in mm</text>
+
+  <!-- Einheitlicher Maßstab: 0,34 SVG-Einheiten je mm. X = 735 − 0,34x; Y = 600 − 0,34y. -->
+  <rect x="225" y="260" width="510" height="340" fill="#eff4f8"/>
+  <rect x="225" y="260" width="510" height="340" fill="url(#raster)" stroke="#768e9e" stroke-width="2"/>
+  <text x="496" y="239" class="klein">Hintere Gitterkante</text>
+  <text x="248" y="576" class="kopf">Gitter 1500 × 1000</text>
+  <text x="248" y="596" class="klein">Zeichenraster: 100 mm</text>
+
+  <rect x="123" y="188.6" width="346.8" height="156.4" class="regal"/>
+  <text x="144" y="222" class="kopf">M1 · breites Behälterregal</text>
+  <text x="144" y="249">1020 breit × 460 tief</text>
+  <circle cx="469.8" cy="345" r="5.5" fill="#006654" stroke="white" stroke-width="2"/>
+  <text x="478" y="353" class="punkt">P4</text>
+
+  <rect x="551.4" y="260" width="51" height="68" class="rohr"/>
+  <circle cx="602.4" cy="260" r="5.5" fill="#a24715" stroke="white" stroke-width="2"/>
+  <text x="613" y="280" class="punkt rohrtext">P1</text>
+  <rect x="609.2" y="328" width="34" height="44.2" class="rohr"/>
+  <circle cx="643.2" cy="328" r="5.5" fill="#a24715" stroke="white" stroke-width="2"/>
+  <text x="650" y="348" class="punkt rohrtext">P2</text>
+
+  <path class="achse" d="M765 600H64"/>
+  <path class="achse" d="M735 626V214"/>
+  <text x="47" y="629" class="punkt">+x</text>
+  <text x="744" y="219" class="punkt">+y</text>
+  <circle cx="735" cy="600" r="6" fill="#24394c" stroke="white" stroke-width="2"/>
+  <text x="741" y="628" class="punkt">P0</text>
+  <text x="346" y="653" class="kopf">Gang / Zugangsseite</text>
+
+  <rect x="800" y="117" width="313" height="549" rx="8" fill="#f4f7fa" stroke="#bdccd6"/>
+  <text x="819" y="155" class="kopf">Aufmaß und Zuordnung</text>
+  <text x="819" y="188">(x, y) ab P0, in mm</text>
+  <path d="M819 205H1094" stroke="#bdccd6"/>
+  <text x="819" y="238" class="punkt rohrtext">P1  (390, 1000)</text>
+  <text x="819" y="263" class="klein">150 breit × 200 tief</text>
+  <text x="819" y="290" class="punkt rohrtext">P2  (270, 800)</text>
+  <text x="819" y="315" class="klein">100 breit × 130 tief</text>
+  <text x="819" y="346" class="klein">P1 und P2 markieren je die hintere</text>
+  <text x="819" y="367" class="klein">rechte Ecke der Öffnung.</text>
+  <path d="M819 385H1094" stroke="#bdccd6"/>
+  <text x="819" y="416" class="punkt">P4  (780, 750) · M1</text>
+  <text x="819" y="446" class="klein">Vordere rechte Ecke des Regals.</text>
+  <text x="819" y="476" class="klein">Der Bereich davor bleibt frei.</text>
+  <path d="M819 519H1094" stroke="#bdccd6"/>
+  <text x="819" y="583" class="klein">M1: Platz und ebener Boden an den</text>
+  <text x="819" y="604" class="klein">Radstellen vor Ort bestätigt.</text>
+  <text x="819" y="625" class="klein">Rollen und Rohrverlauf oberhalb</text>
+  <text x="819" y="646" class="klein">des Gitters sind nicht eingezeichnet.</text>
+  <text x="32" y="710" class="klein">Prüfzeichnung: Vergleich des M1-Regalumrisses mit den Öffnungen, keine Fertigungs- oder Fahrfreigabe.</text>
+</svg>

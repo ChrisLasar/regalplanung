@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="530" viewBox="0 0 1060 530" role="img" aria-labelledby="titel">
+  <title id="titel">Zwei Rollenanschlüsse mit bündiger Oberseite</title>
+  <style>
+    text {font: 17px system-ui,sans-serif;fill:#172435}
+    .title {font-size:30px;font-weight:700}
+    .label {font-size:21px;font-weight:700}
+    .wood {fill:#f4d9ad;stroke:#8d6638;stroke-width:2}
+    .metal {fill:#c1cedc;stroke:#3e5268;stroke-width:2}
+    .washer {fill:#93cebb;stroke:#286b54;stroke-width:2}
+    .bolt {fill:#576b82;stroke:#263547;stroke-width:2}
+    .callout {fill:none;stroke:#14779c;stroke-width:2}
+  </style>
+  <rect width="1060" height="530" fill="white"/>
+  <text x="32" y="44" class="title">Rollenanschluss · Oberseite bleibt plan</text>
+  <text x="32" y="73">Schnitt durch eine Schraube. Schematisch, keine Bohr- oder Senkmaße.</text>
+  <text x="38" y="126" class="label">A · Senkkopf direkt in der Platte</text>
+  <text x="548" y="126" class="label">B · Bündig eingelassene Senkscheibe</text>
+  <path class="wood" d="M54 198H230L248 216V327H54Z M286 198H466V327H268V216Z"/>
+  <path class="wood" d="M564 198H728V221H758V327H564Z M818 198H976V327H778V221H818Z"/>
+  <path class="washer" d="M728 198H740L758 216V221H728Z M796 198H818V221H778V216Z"/>
+  <rect x="103" y="327" width="310" height="17" class="metal"/>
+  <rect x="613" y="327" width="310" height="17" class="metal"/>
+  <path class="bolt" d="M230 198H286L268 216V373H248V216Z"/>
+  <path class="bolt" d="M740 198H796L778 216V373H758V216Z"/>
+  <rect x="237" y="345" width="42" height="24" rx="3" class="metal"/>
+  <rect x="747" y="345" width="42" height="24" rx="3" class="metal"/>
+  <path class="callout" d="M257 198L305 165H396 M728 199L681 165H569"/>
+  <text x="315" y="156">Kopf bündig</text>
+  <text x="569" y="156">Scheibe und Kopf bündig</text>
+  <text x="66" y="273">Multiplex</text>
+  <text x="577" y="273">Multiplex</text>
+  <path class="callout" d="M112 334L86 376H37 M748 357L714 393H572"/>
+  <text x="38" y="397">Rollenplatte unten</text>
+  <text x="574" y="414">Sicherung unten</text>
+  <text x="38" y="460">Wenig Bearbeitung, kleine Kopfauflage.</text>
+  <text x="548" y="460">Größere Auflage, zusätzliche flache Ausnehmung.</text>
+  <text x="38" y="499">Muttern und Schraubenenden müssen außerhalb der Schwenkhülle von Rad und Feststeller bleiben.</text>
+</svg>

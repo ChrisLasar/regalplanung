@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="670" viewBox="0 0 1140 670" role="img" aria-labelledby="titel">
+  <title id="titel">Fahrwerk: Modellierte Radaufstandspunkte, keine Bohrmaße</title>
+  <defs>
+    <marker id="mass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a54800"/></marker>
+    <marker id="fahrt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087b49"/></marker>
+    <style>
+      text { font: 19px system-ui,sans-serif; fill: #172435; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .modul { font-weight: 700; }
+      .box { fill: #f3f7fa; stroke: #263547; stroke-width: 3; }
+      .spur { fill: none; stroke: #52738c; stroke-width: 2; stroke-dasharray: 7 4; }
+      .wheel { fill: #14779c; stroke: white; stroke-width: 2; }
+      .measure { fill: none; stroke: #a54800; stroke-width: 2; marker-start: url(#mass); marker-end: url(#mass); }
+      .guide { fill: none; stroke: #a54800; stroke-width: 1.3; stroke-dasharray: 4 4; }
+      .measureText { fill: #8b3d00; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="1140" height="670" fill="white"/>
+  <text x="34" y="47" class="heading">Fahrwerk · Radaufstandspunkte</text>
+  <text x="34" y="77">Draufsicht. Blaue Punkte zeigen den Kontakt am Boden, nicht die Bohrposition. Maße in mm.</text>
+
+  <text x="80" y="116" class="modul">M1 · Behälterregal</text>
+  <rect x="80" y="130" width="510" height="230" class="box"/>
+  <rect x="210" y="160" width="350" height="170" class="spur"/>
+  <g class="wheel"><circle cx="210" cy="160" r="8"/><circle cx="560" cy="160" r="8"/><circle cx="210" cy="330" r="8"/><circle cx="560" cy="330" r="8"/></g>
+  <text x="94" y="242">Hinten</text>
+  <text x="94" y="269">Überhang</text>
+  <text x="277" y="200">Radstand × Spurweite: 700 × 340</text>
+  <path d="M281 246H520" stroke="#087b49" stroke-width="4" marker-end="url(#fahrt)"/>
+  <text x="280" y="276">Fahrtrichtung bergauf</text>
+  <path d="M80 361V411 M210 339V411 M560 339V411 M590 361V411" class="guide"/>
+  <path d="M81 395H209 M212 395H558 M561 395H589" class="measure"/>
+  <text x="145" y="423" text-anchor="middle" class="measureText">260</text>
+  <text x="385" y="423" text-anchor="middle" class="measureText">700</text>
+  <text x="575" y="423" text-anchor="middle" class="measureText">60</text>
+  <text x="80" y="476">M1: hintere Rollenreihe auf einem</text>
+  <text x="80" y="503">lastabtragenden Querträger vorsehen.</text>
+  <text x="80" y="551">Alle Module: 60 mm von jeder Seitenkante</text>
+  <text x="80" y="578">bis zum modellierten Aufstandspunkt.</text>
+
+  <text x="735" y="315" class="modul">M3 · rechts vom Speicher</text>
+  <rect x="735" y="325" width="325" height="275" class="box"/>
+  <rect x="765" y="355" width="265" height="215" class="spur"/>
+  <g class="wheel"><circle cx="765" cy="355" r="8"/><circle cx="1030" cy="355" r="8"/><circle cx="765" cy="570" r="8"/><circle cx="1030" cy="570" r="8"/></g>
+  <text x="898" y="454" text-anchor="middle">530 × 430</text>
+  <text x="898" y="485" text-anchor="middle">Vorn / hinten: je 60</text>
+  <text x="34" y="638">Prüfmaße. Die Befestigungsposition hängt von der tatsächlichen Schwenkgeometrie der Rolle ab.</text>
+</svg>

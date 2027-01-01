@@ -2,9 +2,9 @@
 """Vorrechnung für C3: Masse, Schwerpunkt und vertikale Rollenlast auf Ebene."""
 
 from dataclasses import dataclass
-from math import asin, degrees, hypot, tan
+from math import asin, atan, ceil, cos, degrees, hypot, sin
 
-from klt_c3_fahrwerk import AUSLADUNG, STELLPLATZ_VARIANTE, STUFE
+from klt_c3_fahrwerk import INTER_AUSLADUNG, INTER_RAD_B, INTER_RAD_D, LAUF, STELLPLATZ_VARIANTE, STUFE
 from klt_c3_grundrahmen import C3, STELL_X, STELL_Y, X_L, X_R, Y_H, Y_V, QUER_HOLZ, SPUR_HOLZ
 from klt_uebersicht import ABLAGEN, GESAMTHOEHE, RUECKPFOSTEN_VERSATZ
 
@@ -13,6 +13,7 @@ B, T = C3.breite, C3.tiefe
 XR, XL = X_R - STELL_X, X_L - STELL_X
 YV, YH = Y_V - STELL_Y, Y_H - STELL_Y
 HOLZ, PLATTE = 470, 700  # kg/m³, Vorrechenwerte
+KONTAKTRADIUS = hypot(INTER_AUSLADUNG, INTER_RAD_B / 2)
 
 
 @dataclass(frozen=True)
@@ -78,16 +79,18 @@ def beladen(zwischenboeden, x=B / 2, y=T / 2, nur_oben=False):
     return bilanz(teile)
 
 
-def rechte_vordere_anteile(last):
-    return (XL - last.x) / (XL - XR), (YH - last.y) / (YH - YV)
-
-
-def rad_max(last):
-    """Größte statisch mögliche Einzelreaktion auf dem nominalen Rechteck."""
-    r, v = rechte_vordere_anteile(last)
-    if not (0 <= r <= 1 and 0 <= v <= 1):
-        return None  # kein statisches Gleichgewicht auf dem Rechteck
-    return last.gewicht * min(max(r, 1 - r), max(v, 1 - v))
+def rad_max(last, radius=0):
+    """Obere Schranke auf Ebene für vertikale Kontakte im Radius um jede Achse."""
+    dx = max(XR - last.x, 0, last.x - XL)
+    dy = max(YV - last.y, 0, last.y - YH)
+    if hypot(dx, dy) > radius:
+        return None  # selbst im aufgeweiteten Rechteck kein Gleichgewicht
+    # Die gewichtete mittlere Abweichung aller Kontakte beträgt höchstens radius.
+    rechts = (XL - last.x + radius) / (XL - XR)
+    links = (last.x - XR + radius) / (XL - XR)
+    vorne = (YH - last.y + radius) / (YH - YV)
+    hinten = (last.y - YV + radius) / (YH - YV)
+    return last.gewicht * min(1, max(rechts, links), max(vorne, hinten))
 
 
 def parkabstand(last):
@@ -96,13 +99,26 @@ def parkabstand(last):
     return ((last.x - XR) * dy + (last.y - YH) * dx) / hypot(dx, dy)
 
 
-def fahrvergleich(last):
-    q = min(last.y - YV, YH - last.y) - AUSLADUNG
-    l = min(last.x - XR, XL - last.x) - AUSLADUNG
-    # D1-Vergleich: Höhendifferenz gleicher Radmittelpunkte höchstens STUFE.
-    # Um 2 × Ausladung verkürzter Längsabstand als Sensitivität.
-    winkel = asin(STUFE / (XL - XR - 2 * AUSLADUNG))
-    return q - 0.1 * last.z, l - last.z * tan(winkel), degrees(winkel)
+def park_min_vr(last, radius):
+    """Untere Schranke für die vordere rechte Vertikallast im ebenen Modell."""
+    tiefe_vr = (YH - YV) * (XL - XR) / hypot(XL - XR, YH - YV)
+    return last.gewicht * max(0, -parkabstand(last) - radius) / tiefe_vr
+
+
+def rangiervergleich(last, radius, querbeschleunigung=0.10):
+    q = min(last.y - YV, YH - last.y) - radius
+    return q, q - querbeschleunigung * last.z
+
+
+def d1_vergleich(last):
+    # Gerade Längsfahrt: Kontakte am Rampenknick höchstens einen Radradius
+    # in x von der Achse entfernt. Für beide Enden nach innen abziehen.
+    abstand = XL - XR - 2 * INTER_AUSLADUNG
+    winkel = asin(STUFE / abstand)
+    l = min(last.x - XR, XL - last.x) - INTER_AUSLADUNG
+    reserve = l * cos(winkel) - (last.z - INTER_RAD_D / 2) * sin(winkel) - INTER_RAD_D / 2
+    hangkraft = last.gewicht * sin(atan(STUFE / LAUF))
+    return reserve, degrees(winkel), hangkraft
 
 
 def main():
@@ -119,13 +135,21 @@ def main():
     for name, last in faelle:
         rad = rad_max(last)
         rad_text = 'kein Gleichgewicht' if rad is None else f'{rad:.0f} N'
+        inter = rad_max(last, KONTAKTRADIUS)
+        inter_text = 'kein Gleichgewicht' if inter is None else f'≤ {ceil(inter)} N'
         print(f'{name}: {last.m:.1f} kg; S ({last.x:.0f}, {last.y:.0f}, {last.z:.0f}) mm; '
-              f'Rad max. nominal {rad_text}; ohne VR {parkabstand(last):+.0f} mm; '
-              f'Gesamtgewicht {last.gewicht:.0f} N')
-    for name, last in faelle[:2]:
-        quer, laengs, winkel = fahrvergleich(last)
-        print(f'{name}: Rangieren {quer:.0f} mm bei 0,10 g quer; D1 längs {laengs:.0f} mm '
-              f'bei {winkel:.2f}°; 30 % vom Gewicht = {0.30 * last.gewicht:.0f} N')
+              f'Rad max. nominal {rad_text}; 510.231 {inter_text}; '
+              f'ohne VR {parkabstand(last):+.1f} mm; Gesamtgewicht {last.gewicht:.0f} N')
+        if inter is not None:
+            print(f'  VR Mindestreaktion (Radmitte / Kontaktbereich): '
+                  f'{park_min_vr(last, INTER_AUSLADUNG):.1f} / {park_min_vr(last, KONTAKTRADIUS):.1f} N')
+    leer = faelle[0][1]
+    for radius in (INTER_AUSLADUNG, KONTAKTRADIUS):
+        statisch, quer = rangiervergleich(leer, radius)
+        print(f'Rangieren R {radius:.2f} mm: {statisch:.1f} mm statisch; {quer:.1f} mm bei 0,10 g quer')
+    laengs, winkel, hangkraft = d1_vergleich(leer)
+    print(f'D1 längs: horizontale Reserve rund {laengs:.1f} mm bei maximal {winkel:.2f}° Rahmenneigung; '
+          f'{hangkraft:.1f} N Hangabtrieb auf {STUFE / LAUF:.0%} Referenzneigung')
 
 
 if __name__ == '__main__':

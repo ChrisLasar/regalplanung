@@ -116,6 +116,11 @@ def vergleich(variante, lauf=LAUF, schritt=1, einrueckung=(RAND_X, RAND_X), ausl
     return min_unten, max_oben, engste_lage, engster_punkt
 
 
+# Anbieter-CAD 510.231, siehe KLT-C3-Rollenvergleich.md.
+INTER_RAD_D = 75
+INTER_RAD_B = 50
+INTER_AUSLADUNG = 17.5
+
 # Umschließende CAD-Quader für 510.231, auf ganze mm nach außen gerundet.
 # (x_min, x_max, z_min) ab Lenkachse und Radaufstand auf ebener Fläche.
 # Nur eine Pedalstellung; Zuordnung der STEP-Körper im Rollenvergleich.
@@ -130,7 +135,7 @@ INTER_ROLLEN_KONTUREN = {
 
 def inter_rollen_unterkanten(lauf, schritt=.25):
     """Untere Abstandsschranken der CAD-Quader für gerade Fahrt in beiden Richtungen."""
-    r, ausladung = 37.5, 17.5
+    r, ausladung = INTER_RAD_D / 2, INTER_AUSLADUNG
     radstand = C3.breite - sum(STELLPLATZ_EINRUECKUNG)
     start, ende = -lauf - radstand - 150, 150
     minimum = dict.fromkeys(INTER_ROLLEN_KONTUREN, float('inf'))

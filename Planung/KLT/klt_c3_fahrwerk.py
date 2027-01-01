@@ -98,14 +98,14 @@ def grenzen(lage, einrueckung=RAND_X):
     return links, links + C3.breite
 
 
-def vergleich(variante, lauf=LAUF, schritt=1, einrueckung=(RAND_X, RAND_X)):
+def vergleich(variante, lauf=LAUF, schritt=1, einrueckung=(RAND_X, RAND_X), ausladung=AUSLADUNG):
     r = variante.durchmesser / 2
     radstand = C3.breite - sum(einrueckung)
-    start = -lauf - radstand - max(einrueckung) - AUSLADUNG - r
-    ende = max(einrueckung) + AUSLADUNG + r
+    start = -lauf - radstand - max(einrueckung) - ausladung - r
+    ende = max(einrueckung) + ausladung + r
     min_unten, max_oben = float('inf'), 0
     for tal in sorted(set(einrueckung)):
-        for versatz in (-AUSLADUNG, AUSLADUNG):
+        for versatz in (-ausladung, ausladung):
             for i in range(ceil((ende - start) / schritt) + 1):
                 lage = pose(start + i * schritt, r, lauf, versatz, radstand)
                 u0, u1 = grenzen(lage, tal)
@@ -186,9 +186,33 @@ def zeichnung(ergebnis):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     ausgabe = parser.add_mutually_exclusive_group()
+    ausgabe.add_argument('--delta', action='store_true', help='Rechnet den TENTE-Vergleich ohne Gabel und Bremse.')
+    ausgabe.add_argument('--inter-rollen', action='store_true',
+                         help='Rechnet die Inter-Rollen 510.231 mit abgesenkter Aufnahme.')
     ausgabe.add_argument('--svg', action='store_true', help='Erzeugt die Zeichnung.')
     ausgabe.add_argument('--check', action='store_true', help='Prüft, ob die Zeichnung aktuell ist.')
     args = parser.parse_args()
+    if args.delta:
+        # TENTE 3642ITP125P63 f.d-lock, Datenblatt im C3-Rollenvergleich.
+        v = Variante(125, 178)
+        for lauf in (LAUF, 200):
+            frei, oben, *_ = vergleich(v, lauf=lauf, schritt=.25,
+                                       einrueckung=STELLPLATZ_EINRUECKUNG, ausladung=55)
+            print(f'Lauf {lauf} mm: Rahmenfreiheit {frei:.1f} mm; '
+                  f'Hüllhöhe über oberem Boden {oben:.1f} mm')
+        return
+    if args.inter_rollen:
+        # 105 mm Produktbauhöhe plus 70 mm Absenkung der Montagefläche.
+        for lauf in (LAUF, 200):
+            frei, oben, *_ = vergleich(Variante(75, 175), lauf=lauf, schritt=.25,
+                                       einrueckung=STELLPLATZ_EINRUECKUNG, ausladung=17.5)
+            # Konservative Unterkante über die ganze Rahmenlänge auf Höhe der Rollenplatte.
+            aufnahme, *_ = vergleich(Variante(75, 105), lauf=lauf, schritt=.25,
+                                     einrueckung=STELLPLATZ_EINRUECKUNG, ausladung=17.5)
+            print(f'Lauf {lauf} mm: Rahmenfreiheit {frei:.1f} mm; '
+                  f'Vergleichsbene Aufnahme {aufnahme:.1f} mm; '
+                  f'Hüllhöhe über oberem Boden {oben:.1f} mm')
+        return
     for i, v in enumerate(VARIANTEN):
         nominal = vergleich(v)
         kuerzer = vergleich(v, lauf=200)

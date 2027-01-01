@@ -214,9 +214,20 @@ Verwende den [bekannten Nullpunkt P0](Gitter-Aufmass.svg) an der rechten Gittere
 | Bodennahes Rohr | (750, 920) mm | (750, 1230) mm | 95 mm | 150 mm |
 | Kabelschacht | (1090, 920) mm | (1090, 1230) mm | 85 mm | 40 mm |
 
-**Nutzeraufmaß:** Die bisherigen Hindernisse und Gitteröffnungen bleiben bestehen. C3 soll ungefähr am für M1 vorgesehenen Ort stehen. Der Punkt P4 aus G04 dient nur als Bezug für die [C3-Stellplatzprüfung](../Planung/KLT/KLT-C3-Fahrwerk.md#stellplatzvergleich-am-bisherigen-m1-bezugspunkt), nicht als festgelegte C3-Position. Von P4 bis zur linken Wand sind es laut Nutzeraufmaß 1120 mm nach links. Damit liegt die Wand auf dieser Messlinie bei `x = 1900 mm` ab P0. Der Wandverlauf über die gesamte Regaltiefe ist damit noch nicht vermessen. Laut Nutzerangabe ist P1 das erste feste Hindernis rechts von P4; dort verläuft ein senkrechtes Rohr. Für den Grundrissvergleich dient die bekannte Öffnung P1 als Hindernisumriss; ein Überstand des Rohrs über die Öffnung ist damit nicht geprüft. Die Lage der jeweils höchsten und breitesten Einzelstelle ist nicht angegeben. Für den ersten Vergleich gilt deshalb die maximale Breite und Höhe über den ganzen gemeldeten Verlauf.
+**Nutzeraufmaß:** Die bisherigen Hindernisse und Gitteröffnungen bleiben bestehen. C3 soll ungefähr am für M1 vorgesehenen Ort stehen. Der Punkt P4 aus G04 dient nur als Bezug für die [C3-Stellplatzprüfung](../Planung/KLT/KLT-C3-Fahrwerk.md#stellplatzvergleich-am-bisherigen-m1-bezugspunkt), nicht als festgelegte C3-Position. Von P4 bis zur linken Wand sind es laut Nutzeraufmaß 1120 mm nach links. Damit liegt die Wand auf dieser Messlinie bei `x = 1900 mm` ab P0. Laut Nutzerangabe verläuft die linke Wand im Stellbereich gerade. P1 ist das erste feste Hindernis rechts von P4. Das senkrechte Rohr ragt laut Nutzerangabe nicht über die Öffnung P1 hinaus. Die Lage der jeweils höchsten und breitesten Einzelstelle ist nicht angegeben. Für den ersten Vergleich gilt deshalb die maximale Breite und Höhe über den ganzen gemeldeten Verlauf.
 
 Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzelnen breiteren oder höheren Stelle deren Lage dazuschreiben; bei Höhensprüngen an der möglichen Radspur den Bodenbezug angeben. Falls die Parkposition oder Einschubrichtung von C3 schon feststeht, in derselben Skizze markieren. Die Radspuren müssen dafür noch nicht festgelegt sein.
+
+#### Stellplatz, Gitterspur und Fahrweg von C3
+
+Die [C3-Aufmaßskizze](C3-Stellplatz-Fahrweg-Aufmass.svg) zeigt die Nutzerangaben und die geplante Rollenspur ab P0. Für den C3-Bereich gelten folgende Angaben:
+
+| Bereich | Nutzerangabe |
+|---|---|
+| Gitterübergänge | Die Fugen sind höchstens 5 mm breit. Der allgemeine Befund zum Niveauversatz steht unter [G03](#b07-maschen-rahmen-und-übergänge); ein separates Höhenprofil der C3-Spur ist nicht dokumentiert. |
+| Parkpunkt der vorderen rechten Rolle | Maschen wie in G01, keine zusätzlichen Stege. Der tatsächliche Radaufstand steht erst mit der konkreten Rolle und ihrer Schwenkstellung fest. |
+| Rangierweg | C3 zunächst ohne Drehung parallel zur linken Wand aus dem Bereich zwischen Wand und P1 herausziehen. Danach ist der Weg zur Tür laut Nutzerangabe frei. |
+| D1 | Nur die Tür begrenzt den Durchgang. Für die Rampe stehen 250 mm waagerechter Lauf zur Verfügung; sie überbrückt den Höhenunterschied aus [A5](#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) von 60 mm. |
 
 ## Referenz zum Wasserspeicher
 

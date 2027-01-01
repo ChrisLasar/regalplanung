@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940" role="img" aria-labelledby="titel beschreibung">
+  <title id="titel">C3: Aufmaßskizze für Stellplatz, Gitter und Fahrweg</title>
+  <desc id="beschreibung">Maßstäbliche Draufsicht mit vorhandenen Maßen, geplanter Rollenspur und fünf nummerierten Prüfpunkten. D1 ist als separates, unmaßstäbliches Seitenprofil dargestellt.</desc>
+  <defs>
+    <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#344e61"/>
+    </marker>
+    <style>
+      text {font:16px system-ui,sans-serif;fill:#172c3d}
+      .titel {font:bold 30px system-ui,sans-serif} .kopf {font:bold 19px system-ui,sans-serif}
+      .klein {font:14px system-ui,sans-serif} .fett {font:bold 15px system-ui,sans-serif}
+      .halo {paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}
+      .achse {fill:none;stroke:#344e61;stroke-width:1.6;marker-end:url(#pfeil)}
+      .plan {fill:none;stroke:#235c94;stroke-width:2;stroke-dasharray:6 4}
+      .frage {fill:none;stroke:#982c24;stroke-width:1.5}
+      .marke circle {fill:white;stroke:#982c24;stroke-width:2}
+      .marke text {fill:#982c24;font:bold 15px system-ui,sans-serif;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1240" height="940" fill="white"/>
+  <text x="30" y="46" class="titel">C3: Stellplatz, Gitter und Fahrweg aufmessen</text>
+  <text x="30" y="76">Draufsicht ab P0 · Maße in mm · Seitenprofil D1 separat und nicht maßstäblich</text>
+  <path d="M30 102H62" stroke="#607987" stroke-width="2"/>
+  <text x="70" y="107" class="klein">vorhandenes Aufmaß</text>
+  <path d="M245 102H277" class="plan"/>
+  <text x="285" y="107" class="klein">Planungsgeometrie</text>
+  <g class="marke" transform="translate(475 102)"><circle r="9"/><text y="5">?</text></g>
+  <text x="492" y="107" class="klein">nummerierter Prüfpunkt</text>
+
+  <!-- P0 bei (760, 570); Maßstab 0,35 SVG-Einheiten je mm. -->
+  <g transform="translate(760 570) scale(-.35 -.35)" stroke-width="5">
+    <rect width="1500" height="1000" fill="#edf3f7" stroke="#607987"/>
+    <rect x="390" y="800" width="150" height="200" fill="#dddcea" stroke="#625774"/>
+    <rect x="270" y="670" width="100" height="130" fill="#dddcea" stroke="#625774"/>
+    <rect x="580" y="750" width="1278" height="440" fill="#dceafb" fill-opacity=".48" stroke="#235c94" stroke-dasharray="17 11"/>
+    <rect x="702.5" y="920" width="95" height="310" fill="#f6c099" stroke="#924617"/>
+    <rect x="1047.5" y="920" width="85" height="310" fill="#b8ead9" stroke="#247b68"/>
+    <g fill="none" stroke="#235c94" stroke-dasharray="15 10">
+      <circle cx="920" cy="850" r="90"/><circle cx="920" cy="1090" r="90"/>
+      <circle cx="1758" cy="850" r="90"/><circle cx="1758" cy="1090" r="90"/>
+    </g>
+    <circle cx="780" cy="750" r="10" fill="#344e61"/>
+    <circle cx="920" cy="850" r="10" fill="#235c94"/>
+    <circle cx="1900" cy="750" r="10" fill="#344e61"/>
+  </g>
+  <path d="M760 570H177 M760 570V144" class="achse"/>
+  <circle cx="760" cy="570" r="5" fill="#344e61"/>
+  <text x="180" y="593" class="fett">+x nach links</text>
+  <text x="769" y="152" class="fett">+y</text>
+  <text x="771" y="575" class="fett">P0</text>
+  <text x="249" y="551" class="kopf">Gitter 1500 × 1000</text>
+  <text x="244" y="213" class="klein halo">Hintere Gitterkante: y = 1000</text>
+  <text x="112" y="251" class="fett halo">C3: 1278 × 440</text>
+  <text x="112" y="274" class="klein halo">Prüfposition</text>
+  <text x="540" y="315" class="klein halo">C3-Ecke (580, 750)</text>
+  <text x="594" y="243" class="fett halo">P1-Öffnung</text>
+  <text x="594" y="264" class="klein halo">150 × 200</text>
+  <text x="674" y="322" class="klein halo">P2</text>
+  <text x="501" y="147" class="klein halo">Rohr: 95 breit, 150 hoch</text>
+  <path d="M496 151L485 162" stroke="#924617" fill="none"/>
+  <text x="167" y="144" class="klein halo">Kabelschacht: 85 breit, 40 hoch</text>
+  <path d="M378 147L383 161" stroke="#247b68" fill="none"/>
+
+  <path d="M95 307.5V365 M487 307.5V365 M95 357H487" fill="none" stroke="#607987"/>
+  <text x="290" y="349" text-anchor="middle" class="klein halo">1120 von P4 zur Wand, nur auf y = 750 gemessen</text>
+  <text x="93" y="385" class="klein halo">Wandpunkt x = 1900</text>
+  <text x="481" y="329" class="klein halo">P4</text>
+  <path d="M95 153.5V300 M87 153.5H103 M87 230.5H103" class="frage" stroke-dasharray="4 4"/>
+  <path d="M590 187L570 219" class="frage"/>
+  <g class="marke" transform="translate(95 230.5)"><circle r="12"/><text y="5">1</text></g>
+  <g class="marke" transform="translate(590 187)"><circle r="12"/><text y="5">1</text></g>
+
+  <path d="M438 188V628" class="plan" marker-end="url(#pfeil)"/>
+  <text x="451" y="519" class="fett halo">Spur der rechten Drehachsen: x = 920</text>
+  <text x="451" y="286" class="klein halo">Drehachse (920, 850)</text>
+  <path d="M410 220H432 M410 570H432 M405 287L429 274" class="frage"/>
+  <g class="marke" transform="translate(398 220)"><circle r="12"/><text y="5">2</text></g>
+  <g class="marke" transform="translate(398 570)"><circle r="12"/><text y="5">2</text></g>
+  <g class="marke" transform="translate(393 287)"><circle r="12"/><text y="5">3</text></g>
+  <g class="marke" transform="translate(464 625)"><circle r="12"/><text y="5">4</text></g>
+  <text x="484" y="630" class="fett">Gang: Weg zur Tür laut Angabe frei</text>
+
+  <rect x="810" y="124" width="400" height="517" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <text x="829" y="155" class="kopf">Aufmaß und offene Abgleiche</text>
+  <g class="marke" transform="translate(837 185)"><circle r="12"/><text y="5">1</text></g>
+  <text x="857" y="190" class="fett">P1 und Wand über 440 mm Tiefe</text>
+  <text x="829" y="215" class="klein">Rohr ragt nicht über die Öffnung P1 hinaus.</text>
+  <text x="829" y="236" class="klein">Linke Wand verläuft gerade laut Nutzerangabe.</text>
+  <text x="829" y="257" class="klein">Wandkoordinate aus der Messung bei P4: x = 1900.</text>
+  <g class="marke" transform="translate(837 286)"><circle r="12"/><text y="5">2</text></g>
+  <text x="857" y="291" class="fett">Vordere und hintere Gitterkante</text>
+  <text x="829" y="316" class="klein">Fugen im C3-Bereich höchstens 5 mm breit.</text>
+  <text x="829" y="337" class="klein">G03: allgemein kein Höhenversatz gemeldet.</text>
+  <text x="829" y="358" class="klein">Ein lokales Höhenprofil liegt nicht vor.</text>
+  <text x="829" y="379" class="klein">Übergänge mit der konkreten Rolle abgleichen.</text>
+  <g class="marke" transform="translate(837 408)"><circle r="12"/><text y="5">3</text></g>
+  <text x="857" y="413" class="fett">Lokale Auflage der vorderen rechten Rolle</text>
+  <text x="829" y="438" class="klein">Maschen wie in G01, keine zusätzlichen Stege.</text>
+  <text x="829" y="459" class="klein">Radaufstand zur Masche mit der konkreten Rolle</text>
+  <text x="829" y="480" class="klein">aus #2 abgleichen.</text>
+  <g class="marke" transform="translate(837 509)"><circle r="12"/><text y="5">4</text></g>
+  <text x="857" y="514" class="fett">Rangieren und Übergang zur geraden Spur</text>
+  <text x="829" y="539" class="klein">Zuerst gerade zwischen Wand und P1 herausziehen.</text>
+  <text x="829" y="560" class="klein">Danach ist der Weg zu D1 laut Nutzerangabe frei.</text>
+  <text x="829" y="581" class="klein">Schwenkhülle am Übergang noch abgleichen.</text>
+  <text x="829" y="618" class="klein">Koordinaten x und y getrennt ab P0 messen.</text>
+
+  <rect x="30" y="659" width="1180" height="173" rx="7" fill="#f5f8fa" stroke="#bdccd6"/>
+  <g class="marke" transform="translate(54 684)"><circle r="12"/><text y="5">5</text></g>
+  <text x="75" y="689" class="kopf">D1: Engstelle und Rampenübergänge</text>
+  <text x="50" y="720" class="klein">Ist-Profil laut A5/A6, unmaßstäblich</text>
+  <path d="M50 756H221V792H446" stroke="#607987" stroke-width="2.5" fill="none"/>
+  <text x="59" y="747" class="klein">Flur</text>
+  <text x="233" y="777" class="fett">60</text>
+  <text x="309" y="782" class="klein">Waschküche</text>
+  <text x="50" y="814" class="klein">Einzelne Stufenkante, waagerechte Schwellentiefe 0</text>
+  <text x="530" y="726">Nur die Tür begrenzt den Durchgang laut Nutzerangabe.</text>
+  <text x="530" y="752">Rampe: 60 mm Höhe auf 250 mm waagerechtem Lauf (24 %).</text>
+  <text x="530" y="778">Türdurchgang und Rampenübergänge mit realer Rollenhülle prüfen.</text>
+  <text x="530" y="804">Die Rampe ist hier nicht eingezeichnet.</text>
+
+  <text x="30" y="864" class="fett">Tragfähigkeit: Maßgebende Einzelradlast am Parkpunkt und beim Befahren beachten.</text>
+  <text x="30" y="887" class="klein">Dieses Aufmaß erbringt keinen Tragfähigkeitsnachweis und gibt Parken oder Befahren nicht frei.</text>
+  <text x="30" y="918" class="klein">Grundlagen: Messpunkte.md (G01 bis G04, A5/A6, Bodenhindernisse) und KLT-C3-Fahrwerk.md (Prüfposition).</text>
+</svg>

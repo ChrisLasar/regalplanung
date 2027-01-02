@@ -7,11 +7,13 @@ from klt_c3_anschluesse import H_ROHR, X_ROHR, X_SCHACHT, querreaktion
 from klt_c3_fahrwerk import (C3, INTER_ROLLEN_KONTUREN, LAUF, RAND_Y,
                              Variante, inter_rollen_unterkanten, vergleich)
 
-HOLM, RIEGEL, HOEHE, FUGE = 70, 160, 60, 12  # offene Fuge angenommen; Produktmaß bestätigen
+HOLM, RIEGEL, HOEHE, FUGE = 70, 160, 60, 10  # sichtbarer K378 HT/NT, Nennmaß laut Montageblatt
 X_RECHTS = (X_ROHR[1]+X_SCHACHT[0])/2
 LINKS = 220
 BLOCK_B, BLOCK_T, BLOCK_H = 130, 160, 80
 VERBINDER_ABSTAND = 100  # paarweise je Stoß; Prüfannahme, kein Herstellerlayout
+K378_B, K378_RASTER, K378_ABSTAND_OBEN = 40, 23, 18.5
+K378_RIEGELSCHRAUBE, K378_HOLMSCHRAUBE = 80, 50
 Y_HINDERNIS = (920, 1230)  # ab P0, Nutzeraufmaß für beide bodennahen Hindernisse
 P1_KANTE, WAND_P4, SEITENBESCHLAG = 540, 1900, 7  # Nennkorridor, keine vermessene Hülle
 
@@ -91,6 +93,14 @@ def getrennt_freigang(stell_x, schritt=.25):
     })
 
 
+def stossschrauben(stell_x, fuge=FUGE):
+    """u ab Riegelstirn zur Rolle; y quer zum Riegel ab Achse; z ab Riegelunterkante."""
+    rollen = tuple(einr - HOLM - fuge for einr in einrueckung(stell_x))
+    y = tuple(sorted(s*VERBINDER_ABSTAND/2+i*K378_RASTER/2 for s in (-1, 1) for i in (-1, 1)))
+    z = HOEHE-K378_ABSTAND_OBEN-K378_RASTER, HOEHE-K378_ABSTAND_OBEN
+    return rollen, y, z
+
+
 def pruefen(stell_x, stell_y):
     for aufbau in (DELTA, BLOCK):
         rohr, schacht, oben, radstand, _ = spur(aufbau, stell_x)
@@ -113,6 +123,17 @@ def pruefen(stell_x, stell_y):
     assert kopfradius > BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B/2  # bis zum inneren Langlochende
     print(f'Zuschnitt · CAD-Prüfhülle Kopf Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} mm '
           f'auf Lochradius {hypot(BLOCK.loch_x, BLOCK.loch_y):g} mm.')
+    (rechts, links), sto_y, sto_z = stossschrauben(stell_x)
+    assert links < rechts and min(sto_z) == HOEHE-max(sto_z) == RIEGEL/2-max(sto_y)
+    assert RIEGEL/2-(VERBINDER_ABSTAND+K378_B)/2 == (HOEHE-K378_B)/2 == 10
+    for x, y, durchmesser, name in ((GETRENNT_X, GETRENNT_Y, 6, 'getrennt'),
+                                    (BLOCK.loch_x, BLOCK.loch_y, 8, 'durchgehend Ø8')):
+        achse = links-x
+        reserve = achse-durchmesser/2-K378_RIEGELSCHRAUBE
+        quer = min(abs(yy-y) for yy in sto_y)
+        assert reserve > 0
+        print(f'Zuschnitt · K378 {name}: linke Rollen-Schraubenachse {achse:g} mm ab Stirn, '
+              f'Achsabstand zur nächsten K378-Reihe in y {quer:g} mm; konservative Lücke in u {reserve:g} mm.')
     assert GETRENNT_X-GETRENNT_KOPF_D/2 > BLOCK.platte_x/2
     assert GETRENNT_B/2 < BLOCK.radius and BLOCK_T/2 < BLOCK.radius
     for name, (x, y, z) in (
@@ -191,6 +212,61 @@ def spurzeichnung(stell_x, stell_y):
   <text x="32" y="73">Draufsicht · mm ab P0 · gestrichelt: rechnerische Grenzlage ohne Freigang</text>
   {inhalt}
   <text x="32" y="576">Die seitlichen Linien beziehen sich nur auf P1 und die Wand bei P4; kein bemaßter Korridorverlauf.</text>
+</svg>
+'''
+
+
+def stosszeichnung(stell_x):
+    """Linker Stoß, Schrauben als konservative Durchmesserhüllen ohne Spitzen."""
+    (_, links), reihen, hohen = stossschrauben(stell_x)
+    achsen = (links-GETRENNT_X, links+GETRENNT_X)
+    s, hu, hy, sz = 2.6, 240, 330, 594
+
+    def rect(u, v, b, h, null, klasse):
+        return (f'<rect x="{hu+s*u:g}" y="{null-s*(v+h):g}" width="{s*b:g}" '
+                f'height="{s*h:g}" class="{klasse}"/>')
+
+    plan = [rect(-FUGE-HOLM, -80, HOLM, 160, hy, 'holm'), rect(0, -80, 198, 160, hy, 'riegel')]
+    seite = [rect(-FUGE-HOLM, 0, HOLM, HOEHE, sz, 'holm'), rect(0, 0, 198, HOEHE, sz, 'riegel'),
+             rect(links-GETRENNT_B/2, -22, GETRENNT_B/2+198-links, 22, sz, 'block')]
+    for mitte in (-VERBINDER_ABSTAND/2, VERBINDER_ABSTAND/2):
+        plan.append(rect(-FUGE, mitte-K378_B/2, FUGE, K378_B, hy, 'beschlag'))
+    for y in reihen:
+        plan += [rect(0, y-2.5, K378_RIEGELSCHRAUBE, 5, hy, 'ricon'),
+                 rect(-FUGE-K378_HOLMSCHRAUBE, y-2.5, K378_HOLMSCHRAUBE, 5, hy, 'ricon')]
+    for z in hohen:
+        seite += [rect(0, z-2.5, K378_RIEGELSCHRAUBE, 5, sz, 'ricon'),
+                  rect(-FUGE-K378_HOLMSCHRAUBE, z-2.5, K378_HOLMSCHRAUBE, 5, sz, 'ricon')]
+    for u in achsen:
+        for y in (-GETRENNT_Y, GETRENNT_Y):
+            plan.append(f'<circle cx="{hu+s*u:g}" cy="{hy-s*y:g}" r="{s*3:g}" class="holzschr"/>')
+        seite.append(rect(u-3, -22, 6, 62, sz, 'holzschr'))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" role="img" aria-labelledby="t">
+  <title id="t">C3 · Schraubenwege am linken Querriegelstoß</title>
+  <style>
+    text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 25px system-ui,sans-serif}}
+    .holm {{fill:#edc796;stroke:#815728}} .riegel,.block {{fill:#f8dfb6;stroke:#815728}}
+    .ricon,.beschlag {{fill:#acd5e9;stroke:#176380}} .holzschr {{fill:#f2deeb;stroke:#8c3765}}
+    .hinweis {{font:bold 17px system-ui,sans-serif}}
+  </style>
+  <rect width="1000" height="740" fill="white"/>
+  <text class="h" x="28" y="42">C3 · Schraubenwege am linken Querriegelstoß</text>
+  <text x="28" y="72">Getrennte Rollenbefestigung · Nenngeometrie · Maße in mm, keine Bohrvorgabe</text>
+  <text x="32" y="105">Draufsicht · links Holm, rechts Querriegel zur Rahmenmitte</text>
+  {''.join(plan)}
+  <text x="770" y="160" class="hinweis">Blau: K378</text>
+  <text x="770" y="188">{K378_HOLMSCHRAUBE} in den Holm ab Fuge</text><text x="770" y="215">{K378_RIEGELSCHRAUBE} in den Riegel ab u = 0</text>
+  <text x="770" y="260" class="hinweis">Violett: Block → Riegel</text>
+  <text x="770" y="288">Nächste Achse u = {achsen[0]:g}</text><text x="770" y="316">Ø6 beginnt bei u = {achsen[0]-3:g}</text>
+  <text x="770" y="356">Stoßfuge {FUGE} laut Montageblatt</text>
+  <text x="32" y="403">Seitenprojektion · Schraubenreihen überlagert · Distanzholz unten abgeschnitten</text>
+  {''.join(seite)}
+  <text x="770" y="460">K378-Achsen z = {hohen[0]:g} / {hohen[1]:g}</text>
+  <text x="770" y="491">Blockschraube bis z = 40</text>
+  <text x="770" y="536" class="hinweis">Mind. {achsen[0]-3-K378_RIEGELSCHRAUBE:g} mm in u</text>
+  <text x="770" y="564">zwischen den Nennhüllen</text>
+  <text x="32" y="666">Reihen quer zur Riegelmitte: K378 bei ±{max(reihen):g} / ±{min(abs(y) for y in reihen):g}, Blockschrauben bei ±{GETRENNT_Y}.</text>
+  <text x="32" y="702">Volle Schraubenlänge ab Holzfläche konservativ angesetzt; ohne Zuschläge für Bohr- und Einbautoleranzen.</text>
 </svg>
 '''
 
@@ -294,7 +370,7 @@ def zeichnung(stell_x):
   <text x="40" y="467">Rechts orange: Rohr. Daneben grün: Kabelschacht. Achseinrückungen rechts {rechte:g}, links {LINKS}.</text>
   <text x="40" y="499">Blau: Delta direkt · Unterkante Holz z={DELTA.z}. Grün gestrichelt: Inter-Rollen mit {BLOCK_H}-mm-Distanzholz · z={BLOCK.z}.</text>
   <text x="40" y="531">Holme {HOLM} × {HOEHE}, Querriegel {RIEGEL} × {HOEHE}. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
-  <text x="40" y="563">Stoßfuge {FUGE} angenommen. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
+  <text x="40" y="563">Stoßfuge {FUGE} nominal nach K378-Montageblatt. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
   <text x="40" y="595">Kleine grüne Kreise: Kopf-Prüfhülle Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} bei ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g} zur Lenkachse; keine Bohrvorgabe.</text>
   <text x="40" y="627">Gerade Spur auf ebener Fläche. Endgültige Befestiger, Parkauflage und Pfostenfuß offen.</text>
 </svg>

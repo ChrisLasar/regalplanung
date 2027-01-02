@@ -143,7 +143,7 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](Ansic
 
 | ID | Benötigte Grundlage | Wert |
 |---|---|---|
-| S01 | Skizze von Stellbereich und Transportweg mit den beiden Kurven. | [Handskizze](Originalfotos/Skizze.jpeg), [digitale Übersicht](Ansichten/Aufmassskizze.svg) und Details A bis C unten. Alle Skizzen sind unmaßstäblich. |
+| S01 | Skizze von Stellbereich und Transportweg mit den beiden Kurven. | [Handskizze](Originalfotos/S01_Handskizze_Stellbereich-und-Transportweg.jpeg), [digitale Übersicht](Ansichten/Aufmassskizze.svg) und Details A bis C unten. Alle Skizzen sind unmaßstäblich. |
 | S02 | Fotos jeder Tür von beiden Seiten und für beide Fahrtrichtungen. Türblattstellung, Rahmen und Bodenübergang müssen deutlich sichtbar sein. | Siehe [Türfotos im Bildindex](#türfotos) |
 | S03 | Seitenaufnahme des Gitterrahmens und Foto von Speicherkopf, Decke und installierter Anode. | offen |
 | S04 | Skizze zu Aufbau und Zwischenlagerung im Zielraum. | Entfällt. Die Flächen gelten als ausreichend. |
@@ -236,27 +236,47 @@ Die [Parkauflage und Gittertragfähigkeit](../Planung/KLT/C3/KLT-C3-Grundrahmen.
 
 ## Referenz zum Wasserspeicher
 
-Das [fotografierte Typenschild](Originalfotos/DB5ADF4E-92B9-480F-9972-1AE1AA54C44B.heic) nennt „WAS 300 LE/Eco/A#2“. Die Weishaupt-Anleitung 83301001 1/2019-05 betrifft die Baureihe WAS 200 bis 500 LE/Eco/A. Für WAS 300 LE nennt sie eine Höhe von 1344 mm und einen Deckendurchmesser von 748 mm. Der genannte Deckenabstand beträgt 760 mm bei Stabanode oder 200 mm bei Kettenanode. Quelle: [Montage- und Betriebsanleitung, Kapitel 3.4.8 und 4.2](https://www.loebbeshop.de/media/52179/file/static/pdf/weishaupt/manual-was-le.pdf).
+Das [fotografierte Typenschild](Originalfotos/B14_Typenschild_Weishaupt-WAS-300-LE-Eco-A2.jpeg) nennt „WAS 300 LE/Eco/A#2“. Die Weishaupt-Anleitung 83301001 1/2019-05 betrifft die Baureihe WAS 200 bis 500 LE/Eco/A. Für WAS 300 LE nennt sie eine Höhe von 1344 mm und einen Deckendurchmesser von 748 mm. Der genannte Deckenabstand beträgt 760 mm bei Stabanode oder 200 mm bei Kettenanode. Quelle: [Montage- und Betriebsanleitung, Kapitel 3.4.8 und 4.2](https://www.loebbeshop.de/media/52179/file/static/pdf/weishaupt/manual-was-le.pdf).
 
 Die Zuordnung dieser Werte zur installierten Ausführung A#2 ist noch zu bestätigen. Die Messungen R03 und R09 sowie die Angabe der tatsächlich eingebauten Anode haben Vorrang vor den allgemeinen Baureihenwerten.
 
 ## Bildindex
 
-| Kürzel | Originaldatei |
+Die früheren HEIC-Aufnahmen B03, B06, B07, B09, B11, B13 und B14 wurden am 2027-01-02 in voller Auflösung mit JPEG-Qualität 98 konvertiert. Die in den HEICs hinterlegte Ausrichtung ist in den JPEGs eingerechnet; die HEIC-Originale bleiben in der Git-Historie erhalten.
+
+| Kürzel | Dargestellter Inhalt | Originaldatei |
+|---|---|---|
+| B03 | D3: Tür zum Wohnzimmer UG und Zielraum vom Flur UG | [JPEG](Originalfotos/B03_D3_Tuer-Wohnzimmer-UG_und-Zielraum.jpeg) |
+| B05 | Wartungsfront mit Wandklappen, Rohrzügen und Armaturen | [JPEG](Originalfotos/B05_Wartungsfront_Wandklappen-und-Rohrzuege.jpeg) |
+| B06 | Stellbereich mit Bestandregal, Gitter, Rohren und Wasserspeicher | [JPEG](Originalfotos/B06_Stellbereich_Bestandregal-Gitter-und-Wasserspeicher.jpeg) |
+| B07 | Gitterboden mit Maschen und Rohrdurchführungen | [JPEG](Originalfotos/B07_Gitterboden_und-Rohrdurchfuehrungen.jpeg) |
+| B09 | Gegenansicht mit Wasserspeicher, Gitter und Bestandregal | [JPEG](Originalfotos/B09_Gegenansicht_Wasserspeicher-und-Gitter.jpeg) |
+| B11 | Flurkurve im Treppenhaus mit angrenzenden Türen | [JPEG](Originalfotos/B11_Flurkurve_und-angrenzende-Tueren.jpeg) |
+| B13 | Flur mit Sicherungskasten und Heizkörper | [JPEG](Originalfotos/B13_Flur_Sicherungskasten-und-Heizkoerper.jpeg) |
+| B14 | Typenschild des Weishaupt-Wasserspeichers WAS 300 LE/Eco/A#2 | [JPEG](Originalfotos/B14_Typenschild_Weishaupt-WAS-300-LE-Eco-A2.jpeg) |
+| S01 | Handskizze von Stellbereich und Transportweg | [JPEG](Originalfotos/S01_Handskizze_Stellbereich-und-Transportweg.jpeg) |
+
+### Weitere Heizungsverteiler-Aufnahmen
+
+Diese Zusatzaufnahmen haben kein eigenes Messpunkt-Kürzel.
+
+| Dargestellter Inhalt | Originaldatei |
 |---|---|
-| B03 | [Originalaufnahme](Originalfotos/265BD27D-0624-4225-A283-8AD0CACAECA3.heic) |
-| B05 | [Originalaufnahme](Originalfotos/39093B8B-59D9-4C4F-A470-F9D1E34DE16C_1_105_c.jpeg) |
-| B06 | [Originalaufnahme](Originalfotos/64DE7799-8496-43FB-ADBB-CAADAD129A65.heic) |
-| B07 | [Originalaufnahme](Originalfotos/7819C9BE-9032-4706-A09F-D81BFA5C31DF.heic) |
-| B09 | [Originalaufnahme](Originalfotos/7CF5C180-4880-427B-981E-68BC70D3EC46.heic) |
-| B11 | [Originalaufnahme](Originalfotos/A27CF22E-889D-49BC-9F5E-78526434D1A5.heic) |
-| B13 | [Originalaufnahme](Originalfotos/BB550E5C-0892-4015-9497-21DA00515E99.heic) |
-| B14 | [Originalaufnahme](Originalfotos/DB5ADF4E-92B9-480F-9972-1AE1AA54C44B.heic) |
+| Gesamtansicht mit Wasserspeicher links | [JPEG](Originalfotos/Heizungsverteiler_Gesamtansicht_mit-Wasserspeicher.jpeg) |
+| Frontale Ansicht des Verteilerfelds | [JPEG](Originalfotos/Heizungsverteiler_frontal.jpeg) |
+| Frontale Ansicht mit Wasserspeicher links | [JPEG](Originalfotos/Heizungsverteiler_frontal_mit-Wasserspeicher.jpeg) |
+| Oberer Verteilerbereich mit Wasserspeicher | [JPEG](Originalfotos/Heizungsverteiler_oberer-Bereich_mit-Wasserspeicher.jpeg) |
+| Schräge Ansicht des Verteilerfelds | [JPEG](Originalfotos/Heizungsverteiler_schraeg.jpeg) |
+| Seitliche Ansicht mit Wasserspeicher im Vordergrund | [JPEG](Originalfotos/Heizungsverteiler_seitlich_mit-Wasserspeicher.jpeg) |
+| Untere Rohrzüge, schwarze Rohrleitung und Absperrventile | [JPEG](Originalfotos/Heizungsverteiler_untere-Rohrzuege_und-Armaturen.jpeg) |
 
 ### Türfotos
 
-| Tür | Originalfotos |
-|---|---|
-| Waschküche (D1) | [Außen](Originalfotos/Tu%CC%88r%20Waschku%CC%88che%20au%C3%9Fen.jpeg) · [Innen](Originalfotos/Tu%CC%88r%20Waschku%CC%88che%20innen.jpeg) |
-| Untergeschoss (D2) | [Außen](Originalfotos/Tu%CC%88r%20UG%20au%C3%9Fen.jpeg) · [Innen](Originalfotos/Tu%CC%88r%20UG%20innen.jpeg) |
-| Wohnzimmer im Untergeschoss (D3) | [Außen](Originalfotos/Tu%CC%88r%20UG%20Wohnzimmer%20au%C3%9Fen.jpeg) · [Innen](Originalfotos/Tu%CC%88r%20UG%20Wohnzimmer%20innen.jpeg) |
+| Tür | Blickrichtung | Originaldatei |
+|---|---|---|
+| Waschküche (D1) | vom Treppenhaus in die Waschküche | [JPEG](Originalfotos/D1_Tuer-Waschkueche_vom-Treppenhaus.jpeg) |
+| Waschküche (D1) | aus der Waschküche zum Treppenhaus | [JPEG](Originalfotos/D1_Tuer-Waschkueche_aus-der-Waschkueche.jpeg) |
+| Untergeschoss (D2) | vom Treppenhaus in den Flur UG | [JPEG](Originalfotos/D2_Tuer-UG_vom-Treppenhaus.jpeg) |
+| Untergeschoss (D2) | aus dem Flur UG zum Treppenhaus | [JPEG](Originalfotos/D2_Tuer-UG_aus-dem-Flur-UG.jpeg) |
+| Wohnzimmer im Untergeschoss (D3) | vom Flur UG ins Wohnzimmer | [JPEG](Originalfotos/D3_Tuer-Wohnzimmer-UG_vom-Flur-UG.jpeg) |
+| Wohnzimmer im Untergeschoss (D3) | aus dem Wohnzimmer in den Flur UG | [JPEG](Originalfotos/D3_Tuer-Wohnzimmer-UG_aus-dem-Wohnzimmer.jpeg) |

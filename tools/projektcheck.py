@@ -100,21 +100,21 @@ def main():
     for meldung in fehler:
         print(meldung, file=sys.stderr)
     print(f'{anzahl} lokale Markdown-Verweise geprüft, {len(fehler)} Fehler.', flush=True)
-    masse = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_masscheck.py'], cwd=ROOT)
-    svg = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_uebersicht.py', '--check'], cwd=ROOT)
-    if svg.returncode == 0:
-        print('KLT-Übersichtszeichnung entspricht dem Zeichenmodell.')
-    c3 = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_rahmen.py', '--check'], cwd=ROOT)
-    if c3.returncode == 0:
-        print('C3-Rahmenzeichnung entspricht dem Zeichenmodell.')
-    fahrwerk = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_fahrwerk.py', '--check'], cwd=ROOT)
-    if fahrwerk.returncode == 0:
-        print('C3-Fahrwerkszeichnung entspricht dem Zeichenmodell.')
-    grundrahmen = subprocess.run([sys.executable, '-B', 'Planung/KLT/klt_c3_grundrahmen.py', '--check'], cwd=ROOT)
-    if grundrahmen.returncode == 0:
-        print('C3-Grundrahmenzeichnungen einschließlich Holzvariante entsprechen dem Zeichenmodell.')
-    return int(bool(fehler or masse.returncode or svg.returncode or c3.returncode
-                    or fahrwerk.returncode or grundrahmen.returncode))
+    modelle = (
+        ('Planung.KLT.klt_masscheck', (), None),
+        ('Planung.KLT.klt_uebersicht', ('--check',), 'KLT-Übersichtszeichnung'),
+        ('Planung.KLT.C3.klt_c3_rahmen', ('--check',), 'C3-Rahmenzeichnung'),
+        ('Planung.KLT.C3.klt_c3_fahrwerk', ('--check',), 'C3-Fahrwerkszeichnung'),
+        ('Planung.KLT.C3.klt_c3_grundrahmen', ('--check',), 'C3-Zuschnittzeichnungen'),
+    )
+    fehlgeschlagen = bool(fehler)
+    for modul, argumente, zeichnung in modelle:
+        result = subprocess.run([sys.executable, '-B', '-m', modul, *argumente], cwd=ROOT)
+        if result.returncode:
+            fehlgeschlagen = True
+        elif zeichnung:
+            print(f'{zeichnung}: Zeichenmodell und SVG stimmen überein.', flush=True)
+    return int(fehlgeschlagen)
 
 
 if __name__ == '__main__':

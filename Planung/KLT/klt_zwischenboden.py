@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Biegevergleich der Sperrholzplatte auf den C4-Winkelauflagen."""
 
-from klt_uebersicht import REGALE, ZWISCHENBODEN_UNTERKANTE
+from Planung.KLT.klt_uebersicht import REGALE, ZWISCHENBODEN_UNTERKANTE
 
 G = 9.81  # m/s²
 ZULADUNG_FESTE_ABLAGE = 30.0  # kg, beide KLTs zusammen

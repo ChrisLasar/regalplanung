@@ -38,7 +38,7 @@ Das [Rastermodell](../transportmodell.py) findet für beide Grundrisse mit dem g
 
 **Beide Regale sollen auf Rollen stehen und auf ebenem Boden oben bündig abschließen.** Für beide ist derselbe Grundaufbau vorgesehen: zwei Längsholme unter den Pfosten, zwei Querriegel für die Rollen und die unterste Ablage direkt auf dem Grundrahmen. In der Übersicht ergeben 175 mm Rollenbauhöhe, 60 mm Grundrahmen und 18 mm Ablageplatte zusammen 253 mm bis zur ersten Ablage. Darüber bleiben die lichten Fachhöhen unverändert. So ergeben sich im gemeinsamen Höhenvergleich 1713 mm bis zur Kopfplatte. Diese Höhen sind noch keine Fertigungsmaße.
 
-Die Rollenlage und die Anschlüsse werden [zuerst für C3](KLT-C3-Grundrahmen.md) ausgearbeitet. Breite und Tiefe des Grundrahmens passen zum jeweiligen Regal. Die C3-Rolleneinrückung sowie die Gitter- und Rohrprüfung gelten nicht für C4. Rollenmodell, Rollenposition und Freigang von C4 bleiben offen. Bei abweichender Rollenbauhöhe ist der Unterbau so abzustimmen, dass die Oberkanten auf gleicher Höhe bleiben.
+Die Rollenlage und die Anschlüsse werden [zuerst für C3](KLT-C3-Grundrahmen.md) ausgearbeitet. Breite und Tiefe des Grundrahmens passen zum jeweiligen Regal. Die C3-Rolleneinrückung sowie die Gitter- und Rohrprüfung gelten nicht für C4. Rollenmodell, Rollenposition und Freigang von C4 bleiben offen. Bei abweichender Rollenbauhöhe ist der Unterbau so abzustimmen, dass die Oberkanten auf gleicher Höhe bleiben. Für C3 gilt die [Fertigungsvorgabe aus Issue #4](KLT-C3-Grundrahmen.md#fertigungsvorgabe): nur Holzarbeiten und fertig kaufbare Teile, keine Schweißarbeiten oder Metallsonderanfertigungen.
 
 | Ebene von unten | Ablageoberkante über Boden | Lichte Fachhöhe |
 |---:|---:|---:|

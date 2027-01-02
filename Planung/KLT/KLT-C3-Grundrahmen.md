@@ -2,6 +2,10 @@
 
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 
+## Fertigungsvorgabe
+
+Für C3 gilt laut Nutzerangabe vom 2027-01-01 in [#4](https://github.com/ChrisLasar/regalplanung/issues/4): Es sind nur Holzarbeiten und das Verbauen fertig kaufbarer Teile vorgesehen. Schweißen – auch als Auftragsarbeit – und Metallsonderanfertigungen sind ausgeschlossen. Die offenen Anschluss- und Freigangnachweise bleiben bestehen.
+
 ## Aufbau des Grundrahmens
 
 Zwei seitliche Längsholme tragen die vier Pfosten direkt. Zwei Querriegel zwischen den Holmen liegen auf den vorderen und hinteren Rollenachsen. Sie tragen die Rollen und die unterste Sperrholzablage. Die Rollen sitzen **unter den Querriegeln**, nicht unter den vier Pfosten. Es braucht weder einen zusätzlichen Sockel noch einen zweiten Satz Riegel unter der Ablage. Die Ablage liegt auch auf den über die Pfostenflucht nach innen reichenden Holmen.

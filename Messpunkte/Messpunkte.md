@@ -228,11 +228,11 @@ Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzeln
 | Gitterübergänge | Die Fugen sind höchstens 5 mm breit und haben an der C3-Spur keinen Höhenversatz. Die Lage von Rahmen und Auflagern ist an der Spur nicht einzeln erfasst. |
 | Parkpunkt der vorderen rechten Rolle | Gleichartige Stege und Maschen wie in [G01](#b07-maschen-rahmen-und-übergänge), keine zusätzlichen Stege. Die Lage einzelner Stege wird auf Nutzervorgabe nicht weiter aufgemessen. Für die Planung zählt die Parkzone, nicht ein bestimmter Kontaktpunkt auf einem Steg. |
 | Weg bis zum Rampenfuß | C3 zum Gang herausziehen und ohne Drehung nach rechts zur Tür verschieben. Auf Nutzervorgabe gelten der Boden bis zum Rampenfuß als eben und der Weg als ausreichend breit. Der Abschnitt wird nicht weiter aufgemessen. |
-| D1 | Die Rampe geht laut Nutzerangabe über die gesamte Türbreite und überbrückt die Stufe aus [A5](#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) mit 250 mm waagerechtem Lauf. Beide Anschlüsse sind laut Nutzer ohne größeren Versatz und ohne Fuge. Lippen oder Befestiger stehen nicht hervor. Regal und Rollen passen laut Nutzerangabe an Türblatt, Griff und Rampenanschlüssen vorbei. Die [für D1 gemeldete lichte Höhe](../Planung/M1-M3/D1-und-Gitter-Pruefblatt.md#freigang-an-d1) hat keinen eindeutig angegebenen Bodenbezug. |
+| D1 | Die Rampe geht laut Nutzerangabe über die gesamte Türbreite und überbrückt die Stufe aus [A5](#a-kurve-im-flur-treppenhaus-und-übergang-an-d1) mit 250 mm waagerechtem Lauf. Beide Anschlüsse sind laut Nutzer ohne größeren Versatz und ohne Fuge. Lippen oder Befestiger stehen nicht hervor. Regal und Rollen passen laut Nutzerangabe an Türblatt, Griff und Rampenanschlüssen vorbei. |
 
 ##### Grundlage für den Abgleich an D1
 
-D1 ist laut Nutzerangabe 820 mm breit. Die Rampe läuft über die volle Türbreite; ein separates Breitenmaß ist nicht nötig. Für die lichte Höhe genügt im [Nennvergleich](../Planung/KLT/KLT-C3-Fahrwerk.md#prüfabmessungen-für-die-gerade-fahrt-durch-d1) der ungünstigere der beiden möglichen Bodenbezüge.
+D1 ist laut Nutzerangabe 820 mm breit. D1 hat laut Nutzerangabe wie D3 **1965 mm lichte Höhe**; der Bodenbezug ist nicht eindeutig angegeben. Dies ist eine Nutzerangabe, kein eindeutig zugeordnetes Aufmaß. Die Rampe läuft über die volle Türbreite; ein separates Breitenmaß ist nicht nötig. Für die lichte Höhe genügt im [Nennvergleich](../Planung/KLT/KLT-C3-Fahrwerk.md#prüfabmessungen-für-die-gerade-fahrt-durch-d1) der ungünstigere der beiden möglichen Bodenbezüge.
 
 Die Rampenanschlüsse können für den Nennvergleich als bündig angesetzt werden. Die Nutzerangabe schließt einen kleinen Restversatz nicht aus und beziffert dafür keine Toleranz.
 

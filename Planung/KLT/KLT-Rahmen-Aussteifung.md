@@ -17,7 +17,7 @@ Die Längen gelten zwischen den Modellknoten. Die tatsächlichen Bandlängen hä
 
 ## Lastweg und Anschlussprüfung
 
-Für den rollenden C3 ist ein [separater Seitenbandanschluss direkt am Holm](Archiv/C3/KLT-C3-Kaufanschluesse.md#seitenband-direkt-am-holm-aufkantung-statt-überlappung-mit-der-fußlasche) als historischer Vergleich dokumentiert. Die untersuchte Aufkantung entspricht nicht der Fertigungsvorgabe. Die Variante hat eine andere Diagonale und andere Knotenkräfte; die Tabellenwerte oben gelten dafür nicht.
+Für den rollenden C3 prüft der [aktuelle Zuschnittentwurf ein separates unteres Seitenbandlochpaar am geraden Holm](C3/KLT-C3-Zuschnitt.md#unteres-seitenband-direkt-am-geraden-holm), ohne Aufkantung. Dafür gelten die Knotenkräfte im örtlichen Fachblatt, nicht die Tabellenwerte oben. Ein montagefertiges Band mit Endanschlüssen und der Weiterweg über Holm, Stöße und oberen Knoten sind offen. Der [Aufkantungsvergleich](Archiv/C3/KLT-C3-Kaufanschluesse.md#seitenband-direkt-am-holm-aufkantung-statt-überlappung-mit-der-fußlasche) ist verworfen.
 
 Das [Rechenmodell](klt_rahmen.py) setzt 160 N als horizontale Vergleichskraft an, nicht als nachgewiesene Gebrauchslast. Es setzt die Kraft jeweils am oberen Knoten einer Rahmenebene an. Ein Band trägt den Zug, das andere wird nicht angesetzt. In Tiefenrichtung wird die ganze Vergleichskraft einer Seite zugewiesen. Die Ergebnisse sind getrennte Lastfälle, keine gleichzeitigen Kräfte. Das Modell berücksichtigt weder Verformung der Knoten noch Stöße, Kipplasten oder Lasten beim Verfahren.
 

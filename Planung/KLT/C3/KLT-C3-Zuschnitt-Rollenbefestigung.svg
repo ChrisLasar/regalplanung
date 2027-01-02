@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="866" height="690" viewBox="0 0 866 690" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="866" height="720" viewBox="0 0 866 720" role="img" aria-labelledby="t">
   <title id="t">C3 · Getrennte Verschraubung der Rollenaufnahme</title>
   <style>
     text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 26px system-ui,sans-serif}
@@ -9,12 +9,12 @@
     .langloch {stroke:white;stroke-width:13.5;stroke-linecap:round}
     .richtung {fill:none;stroke:#273643;stroke-width:2} .zugang {fill:#237c56}
   </style>
-  <rect width="866" height="690" fill="white"/>
+  <rect width="866" height="720" fill="white"/>
   <text class="h" x="28" y="42">C3 · Getrennte Verschraubung der Rollenaufnahme</text>
   <text x="28" y="72">Geometrievergleich in mm · keine Bohr- oder Teilevorgabe</text>
   <text x="64" y="124">Ansicht auf Schraubenköpfe</text>
   <text x="470" y="97">Schnitt entlang Querriegel</text>
-  <text x="470" y="120">Schraubenreihen aus zwei Ebenen projiziert</text>
+  <text x="470" y="112">Schraubenreihen aus zwei Ebenen projiziert</text>
   <rect class="block" x="64.0" y="150.0" width="300.0" height="240.0"/>
   <rect class="platte" x="150.25" y="191.25" width="127.5" height="157.5" rx="13.5"/>
   <path class="achse" d="M184,270h60m-30,-30v60"/>
@@ -33,4 +33,5 @@
   <text x="64" y="533">Engere Block-Prüfoption ±54/±30 nicht eingezeichnet. Tragende Kopfauflage offen.</text>
   <text x="64" y="570">Werkzeugtest im CAD · zwei Radstellungen für die schlanke Prüfhülle · siehe Fachblatt</text>
   <rect class="platte" x="480" y="591" width="60" height="74" rx="6"/><rect class="platte" x="82" y="591" width="60" height="74" rx="6"/><circle class="zugang" cx="91" cy="656" r="6"/><circle class="zugang" cx="133" cy="656" r="6"/><path class="richtung" d="M112,628v-33m-5,6l5,-6l5,6"/><text x="157" y="623">A · Rad zum oberen Plattenende</text><text x="157" y="647">Grün: Werkzeug am Lochpaar</text><circle class="zugang" cx="489" cy="600" r="6"/><circle class="zugang" cx="531" cy="600" r="6"/><path class="richtung" d="M510,628v33m-5,-6l5,6l5,-6"/><text x="555" y="623">B · Rad zum unteren Plattenende</text><text x="555" y="647">Grün: Werkzeug am Lochpaar</text>
+  <text x="64" y="696">Zubehörsatz Ø8: gleiche Achsen im Vergleich, Kopf und Scheibe nicht gezeichnet (siehe Fachblatt).</text>
 </svg>

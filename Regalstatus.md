@@ -4,7 +4,7 @@
 
 ## Was du jetzt tun musst
 
-**Keine Rückmeldung nötig.** Dieses Blatt enthält derzeit keinen konkreten Mess- oder Entscheidungsauftrag. Die offenen technischen Prüfungen stehen unten. Wenn wir etwas von dir brauchen, steht hier, **wo** du schauen sollst, **was** du prüfen oder entscheiden sollst und **welche Rückmeldung** gebraucht wird. Dazu gibt es eine passende beschriftete Ansicht.
+**Antwort nötig – nur für das breite Regal C3.** Bitte die [zwei vorbereiteten Herstelleranfragen](Planung/KLT/C3/KLT-C3-Herstelleranfragen.md) zur Rollenbefestigung und zum Querriegelstoß weiterleiten oder bereits vorhandene schriftliche Angaben teilen. Beide Anbaustellen sind dort in beschrifteten Zeichnungen verlinkt. Benötigt werden die Antworten oder Datenblätter, keine Messung oder Probefahrt. **Dafür nichts bestellen.**
 
 ## So sind die Regale geplant
 

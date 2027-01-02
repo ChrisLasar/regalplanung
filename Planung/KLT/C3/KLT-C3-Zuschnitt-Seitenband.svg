@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="436" viewBox="0 0 850 436" role="img" aria-labelledby="t">
+  <title id="t">C3 · Seitenband am geraden Längsholm – Lochbildvergleich</title>
+  <style>
+    text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 25px system-ui,sans-serif}
+    .holz {fill:#f5dfc1;stroke:#6c5142} .band {stroke:#aec4d8;stroke-width:63}
+    .loch {fill:#136b4d} .stoss {stroke:#555;stroke-width:4;stroke-dasharray:4 4}
+  </style>
+  <rect width="850" height="436" fill="white"/>
+  <text class="h" x="30" y="42">C3 · Untere Seitenbandknoten am Längsholm</text>
+  <text x="30" y="72">Blick auf die linke Außenseite, Bedienfront links · Lochbildreferenz, kein Band ausgewählt</text>
+  <rect class="holz" x="72" y="225" width="692.8" height="96"/>
+  <rect class="holz" x="72.0" y="151" width="72.0" height="74"/><rect class="holz" x="692.8000000000001" y="151" width="72.0" height="74"/>
+  <path class="stoss" d="M133.6,254v38"/><path class="stoss" d="M170.4,254v38"/><path class="stoss" d="M293.6,254v38"/><path class="stoss" d="M330.40000000000003,254v38"/><path class="stoss" d="M517.6,254v38"/><path class="stoss" d="M554.4000000000001,254v38"/><path class="stoss" d="M677.6,254v38"/><path class="stoss" d="M714.4000000000001,254v38"/>
+  <path class="band" d="M228.0,295.8L260.0,152.8"/><circle class="loch" cx="208.36776828601825" cy="274.3892329835676" r="4"/><circle class="loch" cx="239.63223171398178" cy="281.2107670164324" r="4"/><path class="band" d="M608.8000000000001,295.8L576.8000000000001,152.8"/><circle class="loch" cx="628.4322317139818" cy="274.3892329835676" r="4"/><circle class="loch" cx="597.1677682860183" cy="281.2107670164324" r="4"/>
+  <text x="30" y="356">Grün: Lochpaare, Mitte 95 mm ab Holmende, 33 mm unter Holmoberseite.</text>
+  <text x="30" y="384">Grau gestrichelt: Lage der K378-Schrauben von der gegenüberliegenden Holmseite.</text>
+  <text x="30" y="412">Andere Bandenden und Pfostenfüße offen. Keine Bohr- oder Einbauvorgabe.</text>
+</svg>

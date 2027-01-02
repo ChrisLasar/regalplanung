@@ -4,15 +4,22 @@
 from dataclasses import dataclass
 from math import asin, atan, ceil, cos, degrees, hypot, sin
 
-from Planung.KLT.C3.klt_c3_fahrwerk import INTER_AUSLADUNG, INTER_RAD_B, INTER_RAD_D, LAUF, STELLPLATZ_VARIANTE, STUFE
-from Planung.KLT.C3.klt_c3_grundrahmen import C3, STELL_X, STELL_Y, X_L, X_R, Y_H, Y_V, QUER_HOLZ, SPUR_HOLZ
+from Planung.KLT.C3.klt_c3_fahrwerk import INTER_AUSLADUNG, INTER_RAD_B, INTER_RAD_D, LAUF, RAND_Y, STUFE
+from Planung.KLT.C3.klt_c3_grundrahmen import STELL_X
+from Planung.KLT.C3.klt_c3_zuschnitt import (BLOCK, BLOCK_H, BLOCK_T, C3, FUGE, GETRENNT_B, GETRENNT_X,
+                                          GETRENNT_Y_PROBE, HOEHE, HOLM, RIEGEL, ROLLE_Z, einrueckung,
+                                          schraubengruppe, stoss_vertikal)
 from Planung.KLT.klt_uebersicht import ABLAGEN, GESAMTHOEHE, RUECKPFOSTEN_VERSATZ
 
 G = 9.81
 B, T = C3.breite, C3.tiefe
-XR, XL = X_R - STELL_X, X_L - STELL_X
-YV, YH = Y_V - STELL_Y, Y_H - STELL_Y
+XR, EINRUECKUNG_LINKS = einrueckung(STELL_X)
+XL, YV, YH = B - EINRUECKUNG_LINKS, RAND_Y, T - RAND_Y
 HOLZ, PLATTE = 470, 700  # kg/m³, Vorrechenwerte
+HOEHENOFFSET = BLOCK.z + HOEHE + 18 - ABLAGEN[0]  # aktuelle Prüfvariante, nicht die gemeinsame Übersicht
+Z_ABLAGEN = tuple(z + HOEHENOFFSET for z in ABLAGEN)
+Z_OBEN = GESAMTHOEHE + HOEHENOFFSET
+Z_HOLM_OBEN = BLOCK.z + HOEHE
 KONTAKTRADIUS = hypot(INTER_AUSLADUNG, INTER_RAD_B / 2)
 
 
@@ -35,27 +42,29 @@ def bilanz(teile):
 
 def holzteil(abmessungen_mm, dichte, x, y, z, n=1):
     l, b, h = abmessungen_mm
+    if min(l, b, h, dichte, n) <= 0:
+        raise ValueError('Massenbilanz benötigt positive Bauteilmaße, Dichte und Anzahl.')
     return Last(n * l * b * h * dichte / 1e9, x, y, z)
 
 
 def eigenlast(zwischenboeden):
     # Je Bauteilgruppe zählt der Massenschwerpunkt, nicht der Auflagerpunkt.
-    h = STELLPLATZ_VARIANTE.bauhoehe
-    grundrahmen_h = ABLAGEN[0] - h - 18
-    pfosten_h = GESAMTHOEHE - h - grundrahmen_h - 18
+    pfosten_h = Z_OBEN - Z_HOLM_OBEN - 18
     tiefe_holz = T - RUECKPFOSTEN_VERSATZ
     teile = [
-        holzteil((tiefe_holz, SPUR_HOLZ, grundrahmen_h), HOLZ, B / 2, tiefe_holz / 2, h + grundrahmen_h / 2, 2),
-        holzteil((B - 2 * SPUR_HOLZ, QUER_HOLZ, grundrahmen_h), HOLZ, B / 2, T / 2, h + grundrahmen_h / 2, 2),
-        holzteil((pfosten_h, 30, 45), HOLZ, B / 2, tiefe_holz / 2, h + grundrahmen_h + pfosten_h / 2, 4),
-        holzteil((B, T, 18), PLATTE, B / 2, T / 2, GESAMTHOEHE - 9),
-        holzteil((343, 30, 45), HOLZ, B / 2, tiefe_holz / 2, GESAMTHOEHE - 18 - 22.5, 2),
-        Last(10, (XR + XL) / 2, T / 2, h / 2),  # 4 Rollen à 2,5 kg
+        holzteil((tiefe_holz, HOLM, HOEHE), HOLZ, B / 2, tiefe_holz / 2, BLOCK.z + HOEHE / 2, 2),
+        holzteil((B - 2 * (HOLM + FUGE), RIEGEL, HOEHE), HOLZ, B / 2, (YV + YH) / 2, BLOCK.z + HOEHE / 2, 2),
+        holzteil((GETRENNT_B, BLOCK_T, BLOCK_H), HOLZ, (XR + XL) / 2, (YV + YH) / 2, ROLLE_Z + BLOCK_H / 2, 4),
+        holzteil((pfosten_h, 30, 45), HOLZ, B / 2, tiefe_holz / 2, Z_HOLM_OBEN + pfosten_h / 2, 4),
+        holzteil((B, T, 18), PLATTE, B / 2, T / 2, Z_OBEN - 9),
+        holzteil((343, 30, 45), HOLZ, B / 2, tiefe_holz / 2, Z_OBEN - 18 - 22.5, 2),
+        Last(10, (XR + XL) / 2, (YV + YH) / 2, ROLLE_Z / 2),  # 4 Rollen à 2,5 kg (Annahme)
         Last(5, B / 2, T / 2, 1000),  # Beschläge, Bänder, Sicherungen und Restbudget
     ]
-    for i, z in enumerate(ABLAGEN):
+    for i, z in enumerate(Z_ABLAGEN):
+        ablage_y = (T if i else C3.lichte_tiefe) - C3.lichte_tiefe / 2
         teile.extend([
-            holzteil((C3.lichte_breite, C3.lichte_tiefe, 18), PLATTE, B / 2, T - C3.lichte_tiefe / 2, z - 9),
+            holzteil((C3.lichte_breite, C3.lichte_tiefe, 18), PLATTE, B / 2, ablage_y, z - 9),
             holzteil((343, 30, 45), HOLZ, B / 2, tiefe_holz / 2, z + 204 - 22.5, 2),
         ])
         if i:
@@ -72,7 +81,7 @@ def eigenlast(zwischenboeden):
 def beladen(zwischenboeden, x=B / 2, y=T / 2, nur_oben=False):
     # z an der KLT-Oberkante als Höhenhülle.
     teile = [eigenlast(zwischenboeden)]
-    for z in ABLAGEN[-1:] if nur_oben else ABLAGEN:
+    for z in Z_ABLAGEN[-1:] if nur_oben else Z_ABLAGEN:
         teile.append(Last(30, x, y, z + (147 if zwischenboeden else 280)))
         if zwischenboeden:
             teile.append(Last(20, x, y, z + 240 + 147))
@@ -121,7 +130,14 @@ def d1_vergleich(last):
     return reserve, degrees(winkel), hangkraft
 
 
+def prueflast(last):
+    """Gesamtgewicht auf eine Radstelle, auf nächste 100 N aufgerundet."""
+    return 100 * ceil(last.gewicht / 100)
+
+
 def main():
+    print(f'Getrennter Zuschnittaufbau: Radachsen x = {XR:g}/{XL:g}, y = {YV:g}/{YH:g} mm; '
+          f'Ablagen {Z_ABLAGEN}, Oberkante {Z_OBEN} mm (Modell).')
     faelle = (
         ('Leer ohne Zwischenböden', eigenlast(False)),
         ('Leer mit Zwischenböden', eigenlast(True)),
@@ -144,6 +160,15 @@ def main():
             print(f'  VR Mindestreaktion (Radmitte / Kontaktbereich): '
                   f'{park_min_vr(last, INTER_AUSLADUNG):.1f} / {park_min_vr(last, KONTAKTRADIUS):.1f} N')
     leer = faelle[0][1]
+    for last in (faelle[2][1], faelle[4][1], leer):
+        f = prueflast(last)
+        unten, _ = schraubengruppe(BLOCK.loch_x, BLOCK.loch_y, ROLLE_Z, f=f, h=0)
+        oben, _ = schraubengruppe(GETRENNT_X, GETRENNT_Y_PROBE, BLOCK.z, f=f, h=0)
+        v_stoss, q_verbinder = stoss_vertikal(f, STELL_X)
+        print(f'Prüfwert {f} N je Radstelle: Nur Fz, Moment {f*BLOCK.e/1000:.1f} Nm, '
+              f'Platte/Block Momentenzug {unten:.0f}/{oben:.0f} N je Schraube; '
+              f'Stoß max. {v_stoss:.0f} N, K378 einzeln aufwärts {q_verbinder:.0f} N; '
+              f'Holm-Torsionsanteil bei b/2 {v_stoss*HOLM/2000:.1f} Nm.')
     for radius in (INTER_AUSLADUNG, KONTAKTRADIUS):
         statisch, quer = rangiervergleich(leer, radius)
         print(f'Rangieren R {radius:.2f} mm: {statisch:.1f} mm statisch; {quer:.1f} mm bei 0,10 g quer')

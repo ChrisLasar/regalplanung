@@ -6,7 +6,7 @@ from math import hypot, sqrt
 from pathlib import Path
 
 from Planung.KLT.C3.klt_c3_fahrwerk import RAND_Y, STELLPLATZ_EINRUECKUNG
-from Planung.KLT.C3.klt_c3_zuschnitt import (befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
+from Planung.KLT.C3.klt_c3_zuschnitt import (bandzeichnung, befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
                               stosszeichnung as zuschnittstosszeichnung, unterwinkelzeichnung,
                               zeichnung as zuschnittzeichnung)
 from Planung.KLT.klt_uebersicht import REGALE
@@ -50,7 +50,8 @@ def main():
                       ('Zuschnitt-Spur', spurzeichnung(STELL_X, STELL_Y)),
                       ('Zuschnitt-Rollenbefestigung', befestigerzeichnung()),
                       ('Zuschnitt-Stoss', zuschnittstosszeichnung(STELL_X)),
-                      ('Zuschnitt-Unterwinkel', unterwinkelzeichnung(STELL_X))):
+                      ('Zuschnitt-Unterwinkel', unterwinkelzeichnung(STELL_X)),
+                      ('Zuschnitt-Seitenband', bandzeichnung())):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

@@ -4,18 +4,20 @@
     text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 25px system-ui,sans-serif}
     .holm {fill:#edc796;stroke:#815728} .riegel,.block {fill:#f8dfb6;stroke:#815728}
     .ricon,.beschlag {fill:#acd5e9;stroke:#176380} .holzschr {fill:#f2deeb;stroke:#8c3765}
+    .proberaster {fill:none;stroke:#8c3765;stroke-width:1.5;stroke-dasharray:3 2}
     .hinweis {font:bold 17px system-ui,sans-serif}
   </style>
   <rect width="1000" height="740" fill="white"/>
   <text class="h" x="28" y="42">C3 · Schraubenwege am linken Querriegelstoß</text>
   <text x="28" y="72">Getrennte Rollenbefestigung · Nenngeometrie · Maße in mm, keine Bohrvorgabe</text>
   <text x="32" y="105">Draufsicht · links Holm, rechts Querriegel zur Rahmenmitte</text>
-  <rect x="32" y="122" width="182" height="416" class="holm"/><rect x="240" y="122" width="514.8" height="416" class="riegel"/><rect x="214" y="408" width="26" height="104" class="beschlag"/><rect x="214" y="148" width="26" height="104" class="beschlag"/><rect x="240" y="483.4" width="208" height="13" class="ricon"/><rect x="84" y="483.4" width="130" height="13" class="ricon"/><rect x="240" y="423.6" width="208" height="13" class="ricon"/><rect x="84" y="423.6" width="130" height="13" class="ricon"/><rect x="240" y="223.4" width="208" height="13" class="ricon"/><rect x="84" y="223.4" width="130" height="13" class="ricon"/><rect x="240" y="163.6" width="208" height="13" class="ricon"/><rect x="84" y="163.6" width="130" height="13" class="ricon"/><circle cx="463.6" cy="423.6" r="7.8" class="holzschr"/><circle cx="463.6" cy="236.4" r="7.8" class="holzschr"/><circle cx="744.4" cy="423.6" r="7.8" class="holzschr"/><circle cx="744.4" cy="236.4" r="7.8" class="holzschr"/>
+  <rect x="32" y="122" width="182" height="416" class="holm"/><rect x="240" y="122" width="514.8" height="416" class="riegel"/><rect x="214" y="408" width="26" height="104" class="beschlag"/><rect x="214" y="148" width="26" height="104" class="beschlag"/><rect x="240" y="483.4" width="208" height="13" class="ricon"/><rect x="84" y="483.4" width="130" height="13" class="ricon"/><rect x="240" y="423.6" width="208" height="13" class="ricon"/><rect x="84" y="423.6" width="130" height="13" class="ricon"/><rect x="240" y="223.4" width="208" height="13" class="ricon"/><rect x="84" y="223.4" width="130" height="13" class="ricon"/><rect x="240" y="163.6" width="208" height="13" class="ricon"/><rect x="84" y="163.6" width="130" height="13" class="ricon"/><circle cx="463.6" cy="423.6" r="7.8" class="holzschr"/><circle cx="463.6" cy="236.4" r="7.8" class="holzschr"/><circle cx="463.6" cy="408" r="7.8" class="proberaster"/><circle cx="463.6" cy="252" r="7.8" class="proberaster"/><circle cx="744.4" cy="423.6" r="7.8" class="holzschr"/><circle cx="744.4" cy="236.4" r="7.8" class="holzschr"/><circle cx="744.4" cy="408" r="7.8" class="proberaster"/><circle cx="744.4" cy="252" r="7.8" class="proberaster"/>
   <text x="770" y="160" class="hinweis">Blau: K378</text>
   <text x="770" y="188">50 in den Holm ab Fuge</text><text x="770" y="215">80 in den Riegel ab u = 0</text>
   <text x="770" y="260" class="hinweis">Violett: Block → Riegel</text>
   <text x="770" y="288">Nächste Achse u = 86</text><text x="770" y="316">Ø6 beginnt bei u = 83</text>
-  <text x="770" y="356">Stoßfuge 10 laut Montageblatt</text>
+  <text x="770" y="351">Gestrichelt: Prüfoption ±30 in y</text>
+  <text x="770" y="377">Stoßfuge 10 laut Montageblatt</text>
   <text x="32" y="403">Seitenprojektion · Schraubenreihen überlagert · Distanzholz unten abgeschnitten</text>
   <rect x="32" y="438" width="182" height="156" class="holm"/><rect x="240" y="438" width="514.8" height="156" class="riegel"/><rect x="344" y="594" width="410.8" height="57.2" class="block"/><rect x="240" y="539.4" width="208" height="13" class="ricon"/><rect x="84" y="539.4" width="130" height="13" class="ricon"/><rect x="240" y="479.6" width="208" height="13" class="ricon"/><rect x="84" y="479.6" width="130" height="13" class="ricon"/><rect x="455.8" y="490" width="15.6" height="161.2" class="holzschr"/><rect x="736.6" y="490" width="15.6" height="161.2" class="holzschr"/>
   <text x="770" y="460">K378-Achsen z = 18.5 / 41.5</text>
@@ -23,5 +25,5 @@
   <text x="770" y="536" class="hinweis">Mind. 3 mm in u</text>
   <text x="770" y="564">zwischen den Nennhüllen</text>
   <text x="32" y="666">Reihen quer zur Riegelmitte: K378 bei ±61.5 / ±38.5, Blockschrauben bei ±36.</text>
-  <text x="32" y="702">Volle Schraubenlänge ab Holzfläche konservativ angesetzt; ohne Zuschläge für Bohr- und Einbautoleranzen.</text>
+  <text x="32" y="702">Gezeigt: Ausgangsraster ±54/±36. Rastervergleich mit engeren Reihen siehe Fachblatt. Keine Bohrtoleranz abgeleitet.</text>
 </svg>

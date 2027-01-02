@@ -37,6 +37,8 @@ BLOCK_LANGLOCH_B, BLOCK_LANGLOCH_T = 9, 12
 BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # zylindrische CAD-Prüfhülle, kein ausgewählter Befestiger
 GETRENNT_B = 200
 GETRENNT_X, GETRENNT_Y = 54, 36
+GETRENNT_Y_PROBE = 30  # engere Prüfoption, nicht als Änderungsmaß übernommen
+GETRENNT_Y_VERGLEICHE = (GETRENNT_Y, GETRENNT_Y_PROBE, 28)  # keine Bohrfreigabe
 GETRENNT_KOPF_D, GETRENNT_KOPF_H = 14, 3  # Maßbeispiel ASSY 4 WH 6 × 120, keine Auswahl
 ROLLE_Z = 105
 # Unterwinkel: Produktmaße (Schenkel zum Holz, Breite quer zum Riegel, Blechdicke).
@@ -117,6 +119,16 @@ def unterwinkelwerte(stell_x, waagerecht, senkrecht, dicke):
             X_ROHR[0]-(stell_x+reichweite), LINKS-GETRENNT_B/2-reichweite)
 
 
+def blockrastervergleich(stell_x, y):
+    """Minimale Projektionslücken der Block- und K378-Schraubenhüllen am linken Stoß."""
+    (_, links), sto_y, _ = stossschrauben(stell_x)
+    u_luecke = links-GETRENNT_X-3-K378_RIEGELSCHRAUBE  # Ø6-Hülle zum vollen 80-mm-Weg ab Stirn
+    y_luecke = min(abs(yy-y) for yy in sto_y)-3-2.5
+    achsabstand = hypot(GETRENNT_X-BLOCK.loch_x, BLOCK.loch_y-y)
+    zug, _ = schraubengruppe(GETRENNT_X, y, BLOCK.z)
+    return u_luecke, y_luecke, achsabstand, zug
+
+
 def pruefen(stell_x, stell_y):
     for aufbau in (DELTA, BLOCK):
         rohr, schacht, oben, radstand, _ = spur(aufbau, stell_x)
@@ -150,6 +162,11 @@ def pruefen(stell_x, stell_y):
         assert reserve > 0
         print(f'Zuschnitt · K378 {name}: linke Rollen-Schraubenachse {achse:g} mm ab Stirn, '
               f'Achsabstand zur nächsten K378-Reihe in y {quer:g} mm; konservative Lücke in u {reserve:g} mm.')
+    for y in GETRENNT_Y_VERGLEICHE:
+        u_luecke, y_luecke, abstand, zug = blockrastervergleich(stell_x, y)
+        print(f'Zuschnitt · Blockraster ±{GETRENNT_X}/±{y}: Lücke zu K378 in u/y '
+              f'{u_luecke:g}/{y_luecke:g} mm, Achsabstand zur Rollenschraube {abstand:.1f} mm, '
+              f'Momentenzug {zug:.0f} N je Schraube (Nennvergleich).')
     assert GETRENNT_X-GETRENNT_KOPF_D/2 > BLOCK.platte_x/2
     assert GETRENNT_B/2 < BLOCK.radius and BLOCK_T/2 < BLOCK.radius
     for name, (x, y, z) in (
@@ -304,6 +321,8 @@ def stosszeichnung(stell_x):
     for u in achsen:
         for y in (-GETRENNT_Y, GETRENNT_Y):
             plan.append(f'<circle cx="{hu+s*u:g}" cy="{hy-s*y:g}" r="{s*3:g}" class="holzschr"/>')
+        for y in (-GETRENNT_Y_PROBE, GETRENNT_Y_PROBE):
+            plan.append(f'<circle cx="{hu+s*u:g}" cy="{hy-s*y:g}" r="{s*3:g}" class="proberaster"/>')
         seite.append(rect(u-3, -22, 6, 62, sz, 'holzschr'))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740" role="img" aria-labelledby="t">
   <title id="t">C3 · Schraubenwege am linken Querriegelstoß</title>
@@ -311,6 +330,7 @@ def stosszeichnung(stell_x):
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 25px system-ui,sans-serif}}
     .holm {{fill:#edc796;stroke:#815728}} .riegel,.block {{fill:#f8dfb6;stroke:#815728}}
     .ricon,.beschlag {{fill:#acd5e9;stroke:#176380}} .holzschr {{fill:#f2deeb;stroke:#8c3765}}
+    .proberaster {{fill:none;stroke:#8c3765;stroke-width:1.5;stroke-dasharray:3 2}}
     .hinweis {{font:bold 17px system-ui,sans-serif}}
   </style>
   <rect width="1000" height="740" fill="white"/>
@@ -322,7 +342,8 @@ def stosszeichnung(stell_x):
   <text x="770" y="188">{K378_HOLMSCHRAUBE} in den Holm ab Fuge</text><text x="770" y="215">{K378_RIEGELSCHRAUBE} in den Riegel ab u = 0</text>
   <text x="770" y="260" class="hinweis">Violett: Block → Riegel</text>
   <text x="770" y="288">Nächste Achse u = {achsen[0]:g}</text><text x="770" y="316">Ø6 beginnt bei u = {achsen[0]-3:g}</text>
-  <text x="770" y="356">Stoßfuge {FUGE} laut Montageblatt</text>
+  <text x="770" y="351">Gestrichelt: Prüfoption ±{GETRENNT_Y_PROBE} in y</text>
+  <text x="770" y="377">Stoßfuge {FUGE} laut Montageblatt</text>
   <text x="32" y="403">Seitenprojektion · Schraubenreihen überlagert · Distanzholz unten abgeschnitten</text>
   {''.join(seite)}
   <text x="770" y="460">K378-Achsen z = {hohen[0]:g} / {hohen[1]:g}</text>
@@ -330,7 +351,7 @@ def stosszeichnung(stell_x):
   <text x="770" y="536" class="hinweis">Mind. {achsen[0]-3-K378_RIEGELSCHRAUBE:g} mm in u</text>
   <text x="770" y="564">zwischen den Nennhüllen</text>
   <text x="32" y="666">Reihen quer zur Riegelmitte: K378 bei ±{max(reihen):g} / ±{min(abs(y) for y in reihen):g}, Blockschrauben bei ±{GETRENNT_Y}.</text>
-  <text x="32" y="702">Volle Schraubenlänge ab Holzfläche konservativ angesetzt; ohne Zuschläge für Bohr- und Einbautoleranzen.</text>
+  <text x="32" y="702">Gezeigt: Ausgangsraster ±{GETRENNT_X}/±{GETRENNT_Y}. Rastervergleich mit engeren Reihen siehe Fachblatt. Keine Bohrtoleranz abgeleitet.</text>
 </svg>
 '''
 

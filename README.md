@@ -6,6 +6,8 @@ Starte mit dem Vorentwurf für das Regal, an dem du arbeitest. Die KLT-Regale un
 
 Diese Vorgabe gilt für **alle Entwürfe im Projekt**: Holz aus geraden Lagerquerschnitten nur auf Länge oder Breite sägen. Einfache Befestigungsbohrungen im Holz, einschließlich Durchgangsbohrungen für Bolzen, und Verschraubungen mit fertigen Kaufteilen sind erlaubt. Keine gefrästen Taschen, Überblattungen, Holznasen oder aus dem Holz herausgearbeiteten Absätze und Aufkantungen. Metallteile unverändert montieren: kein individueller Metallzuschnitt, Bohren, Biegen oder Schweißen, auch nicht als Auftragsarbeit.
 
+**Unkomplizierte Montage ist ein Planungsziel.** Bei gleichwertig nachgewiesenen Varianten die bevorzugen, bei der sich die Hölzer trocken ausrichten und fixieren lassen und die Befestigungslöcher von einer gemeinsamen Bezugskante oder direkt am angesetzten Beschlag übertragen werden können. Lösungen mit mehreren exakt fluchtenden Lochbildern, gleichzeitig einzuschiebenden Verbindern oder schwer zugänglichen Schrauben nur wählen, wenn einfachere Varianten nicht passen oder nicht ausreichend tragen. Wo Präzision nötig ist, Anschlag oder einfache Schablone und eine Probemontage vorsehen.
+
 Ältere Entwürfe mit abweichender Fertigung bleiben als Vergleich erhalten. Vor der Übernahme eines Details prüfen, ob es diese Vorgabe erfüllt.
 
 ## Einstieg nach Aufgabe

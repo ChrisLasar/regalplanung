@@ -41,8 +41,9 @@ kits:
   - ${{ env.fileDir }}/sandbox/python
   - ${{ env.fileDir }}/sandbox/openrouter
   - ${{ env.fileDir }}/sandbox/pi-web-access
-#  - ${{ env.fileDir }}/sandbox/jekyll
-#  - ${{ env.fileDir }}/sandbox/headless-browser
+# Optionale Vorschau-Werkzeuge; für die Regalplanung nicht erforderlich.
+#  - ${{ env.fileDir }}/sandbox/optional/jekyll
+#  - ${{ env.fileDir }}/sandbox/optional/headless-browser
 #  - ./sandbox/projekt-spezifisches-kit
 
 # sandboxOptions:

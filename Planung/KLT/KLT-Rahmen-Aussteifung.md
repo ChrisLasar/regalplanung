@@ -17,7 +17,7 @@ Die Längen gelten zwischen den Modellknoten. Die tatsächlichen Bandlängen hä
 
 ## Lastweg und Anschlussprüfung
 
-Für den rollenden C3 ist ein [separater Seitenbandanschluss direkt am Holm](KLT-C3-Kaufanschluesse.md#seitenband-direkt-am-holm-aufkantung-statt-überlappung-mit-der-fußlasche) als historischer Vergleich dokumentiert. Die untersuchte Aufkantung entspricht nicht der Fertigungsvorgabe. Die Variante hat eine andere Diagonale und andere Knotenkräfte; die Tabellenwerte oben gelten dafür nicht.
+Für den rollenden C3 ist ein [separater Seitenbandanschluss direkt am Holm](Archiv/C3/KLT-C3-Kaufanschluesse.md#seitenband-direkt-am-holm-aufkantung-statt-überlappung-mit-der-fußlasche) als historischer Vergleich dokumentiert. Die untersuchte Aufkantung entspricht nicht der Fertigungsvorgabe. Die Variante hat eine andere Diagonale und andere Knotenkräfte; die Tabellenwerte oben gelten dafür nicht.
 
 Das [Rechenmodell](klt_rahmen.py) setzt 160 N als horizontale Vergleichskraft an, nicht als nachgewiesene Gebrauchslast. Es setzt die Kraft jeweils am oberen Knoten einer Rahmenebene an. Ein Band trägt den Zug, das andere wird nicht angesetzt. In Tiefenrichtung wird die ganze Vergleichskraft einer Seite zugewiesen. Die Ergebnisse sind getrennte Lastfälle, keine gleichzeitigen Kräfte. Das Modell berücksichtigt weder Verformung der Knoten noch Stöße, Kipplasten oder Lasten beim Verfahren.
 
@@ -36,7 +36,7 @@ Für die hintere Ecke des breiten Regals sind zwei Kaufteile für die **Trockenp
 | Anschluss | Musterkandidat | Anordnung und offene Prüfung |
 |---|---|---|
 | Band am Pfosten | [Simpson BAN202510](https://www.strongtie.de/de-DE/produkte/windrispenband-ban/pdf-sheet/pdf), 25 × 2 mm, Löcher Ø 5 mm; [CSA5.0X25](https://www.strongtie.de/de-DE/produkte/verbinderschraube-csa/pdf-sheet/pdf) für die Platzprobe | Vorgelochtes Band flach an die Pfostenaußenseite legen. Die Montageart mit CSA 5 ist im Banddatenblatt genannt. Schraubenlänge, Anzahl und nutzbare Löcher für den schrägen Zug am 30 × 45 mm Pfosten sind für diesen Anschluss noch nicht nachgewiesen. |
-| Pfosten zur Sockelschwelle | [Simpson NP20/40/120](https://pim.strongtie.eu/api/v1/public/download/de/de/product/127/NP.pdf), Lochblech 40 × 120 × 2 mm, Löcher Ø 5 mm | Das [untere C3-Eckdetail](KLT-C3-Fussknoten.md) zeigt das Blech senkrecht über dem Pfostenstoß auf der äußeren Seitenfläche. |
+| Pfosten zur Sockelschwelle | [Simpson NP20/40/120](https://pim.strongtie.eu/api/v1/public/download/de/de/product/127/NP.pdf), Lochblech 40 × 120 × 2 mm, Löcher Ø 5 mm | Das [untere C3-Eckdetail](C3/KLT-C3-Fussknoten.md) zeigt das Blech senkrecht über dem Pfostenstoß auf der äußeren Seitenfläche. |
 
 Die **20 mm Höhenversatz** bleiben die Ausgangslage. Für je eine mittig angenommene CSA5.0X25 ergibt sich bei 2 mm Blech eine nominelle Einschraubtiefe von 23 mm. In der Draufsicht reichen die Wege damit bis zur möglichen Kreuzungsstelle: seitlich 15 mm und von hinten 22,5 mm. Bei gleicher Schraubenhöhe können sie kollidieren. Die [Eckskizze](KLT-Rahmen-Eckdetail.svg) zeigt diese Projektion. Für mehrere Schrauben zählen die wirklichen Lochhöhen. Oben ist zusätzlich der Kopfriegel zu berücksichtigen. Die 45 mm zwischen oberer Rückbandachse und Regaloberkante sind kein Holzrandabstand.
 
@@ -52,9 +52,9 @@ Die [Seitenskizze](KLT-Anschlag-Detail.svg) zeigt die [Auflageprüfung für den 
 
 ## Seitenrahmen des breiten Regals als Muster
 
-Der [C3-Rahmenplan](KLT-C3-Rahmen.md#hinteren-pfosten-auf-anschlüsse-prüfen) ordnet Grund- und Kopfriegel, Bandknoten und Dübel über die gesamte Pfostenhöhe ein.
+Der [C3-Rahmenplan](C3/KLT-C3-Rahmen.md#hinteren-pfosten-auf-anschlüsse-prüfen) ordnet Grund- und Kopfriegel, Bandknoten und Dübel über die gesamte Pfostenhöhe ein.
 
-**Das Band liegt außen. Die Auflageriegel schließen innen bündig mit den Pfosten ab.** Die Pfosten stehen auf den Seitenschwellen des Sockels. Das seitliche Lochblech soll den Bandzug am [unteren Knoten](KLT-C3-Fussknoten.md) in die Schwelle leiten. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
+**Das Band liegt außen. Die Auflageriegel schließen innen bündig mit den Pfosten ab.** Die Pfosten stehen auf den Seitenschwellen des Sockels. Das seitliche Lochblech soll den Bandzug am [unteren Knoten](C3/KLT-C3-Fussknoten.md) in die Schwelle leiten. Oben hält ein seitlicher Kopfriegel die Pfosten auf Abstand und verbindet die oberen Knoten. Er bleibt außerhalb des lichten Fachs. Das Band nicht an der 18-mm-Kopfplatte oder am Fachboden befestigen.
 
 ### Was das Muster klären muss
 
@@ -62,4 +62,4 @@ Der [C3-Rahmenplan](KLT-C3-Rahmen.md#hinteren-pfosten-auf-anschlüsse-prüfen) o
 2. Die Dübel der C3-Auflageriegel mit den übrigen Pfostenanschlüssen abgleichen. Den seitlichen Überstand der Bandbeschläge am Rahmen messen und die Stellplatzprüfung bei Abweichungen nachführen.
 3. Nach der Anschlussbemessung den Seitenrahmen für beide Lastrichtungen am vorgesehenen Unterbau prüfen. Spiel, bleibenden Verzug und gelockerte Anschlüsse kontrollieren. Die Modellkräfte sind keine freigegebenen Prüflasten, und ein einzelner Seitenrahmen ersetzt keine Prüfung des ganzen Regals.
 
-Nachrechnen: `python3 Planung/KLT/klt_rahmen.py`.
+Nachrechnen: `python3 -m Planung.KLT.klt_rahmen`.

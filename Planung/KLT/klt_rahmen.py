@@ -3,7 +3,7 @@
 
 from math import hypot
 
-from klt_uebersicht import (
+from Planung.KLT.klt_uebersicht import (
     ABLAGEN,
     KNOTEN_OBEN,
     KNOTEN_UNTEN,

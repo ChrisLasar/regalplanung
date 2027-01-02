@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import sys
 
-from klt_uebersicht import FESTER_AUFBAU, KOPFPLATTE, MOBILE_ABLAGEN, MOBILE_GESAMTHOEHE, REGALE
+from Planung.KLT.klt_uebersicht import FESTER_AUFBAU, KOPFPLATTE, MOBILE_ABLAGEN, MOBILE_GESAMTHOEHE, REGALE
 
 VORENTWURF = Path(__file__).with_name('KLT-Regal.md')
 

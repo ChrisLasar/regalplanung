@@ -3,7 +3,7 @@
 
 from math import cos, radians, sin
 
-from klt_uebersicht import (
+from Planung.KLT.klt_uebersicht import (
     C3_HOLZAUFLAGE, C3_HOLZAUFLAGE_BREITE, C3_HOLZAUFLAGE_DICKE, C3_RIEGEL_HOEHE,
     PFOSTEN_BREITE, PFOSTEN_TIEFE, PLATTENABSTAND_TIEFE, REGALE,
     RUECKPFOSTEN_VERSATZ, ZWISCHENBODEN_HINTEN,
@@ -76,7 +76,7 @@ def main():
           f'zu Seitenebenen {luft_aussen:.1f} mm; Enden zu Pfosten {luft_pfosten:.1f} mm')
     print(f'Lichte Höhen unbelastet im Modell ohne vorstehende Sicherung: {AUFLAGE} / '
           f'{FACHHOEHE - AUFLAGE - DICKE} mm')
-    from klt_zwischenboden import G, RHO_PLATTE, ZULADUNG_ZWISCHENBODEN
+    from Planung.KLT.klt_zwischenboden import G, RHO_PLATTE, ZULADUNG_ZWISCHENBODEN
 
     l = LICHT + C3_HOLZAUFLAGE_BREITE  # Auflagerresultierende in Streifenmitte
     masse = BREIT * (VORN - HINTEN) * DICKE * RHO_PLATTE / 1e9  # volles Rechteck

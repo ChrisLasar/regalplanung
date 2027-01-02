@@ -14,6 +14,7 @@ from klt_c3_holzaufnahme import (
     ABSATZ, EINLASS, EINRUECKUNG, HOLM, SCHRAUBEN_X, SCHRAUBEN_Y, STOSS_Y, STOSS_Z,
     auflager, bericht as holzbericht, geometrie,
 )
+from klt_c3_kaufanschluesse import pruefen as kaufbericht, zeichnung as kaufzeichnung
 from klt_uebersicht import REGALE, RUECKPFOSTEN_VERSATZ
 
 C3 = REGALE[0]
@@ -184,8 +185,8 @@ def holz_zeichnung():
   <text x="470" y="684">Seitlich am rechten Absatz: {rohr:g} zum Rohr / {schacht:g} zum Schacht</text>
   <text x="32" y="763" class="kopf">Anschlussbezüge · Erläuterungen und offene Nachweise im Fachblatt</text>
   <text x="32" y="793">Rolle: M8 × 130 von unten; oben Unterlegscheibe Ø40 und Mutter in Holztasche Ø44, 20 tief.</text>
-  <text x="32" y="820">Stoß: {EINLASS} tiefe Tasche, Zunge 30 hoch; 3 × Ø6 × 160, y = ±{STOSS_Y}/0, z = {STOSS_Z} über Holm-Unterkante.</text>
-  <text x="32" y="847">Fuß: zentrale Schraube wegen zu geringer Einbindung und Randabstände verworfen.</text>
+  <text x="32" y="820">Nicht übernommener Stoßvergleich: {EINLASS} tiefe Tasche, Zunge 30 hoch; y = ±{STOSS_Y}/0, z = {STOSS_Z}.</text>
+  <text x="32" y="847">Weiterplanung von Stoß und Fuß auf separater Zeichnung „Kaufanschlüsse“.</text>
 </svg>
 '''
 
@@ -211,8 +212,9 @@ def main():
           f'Querriegel {C3.breite - 2 * SPUR_HOLZ} × {QUER_HOLZ} × {RAHMEN_H} mm.')
     bericht()
     holzbericht(STELL_X)
+    kaufbericht(STELL_X)
     for name, svg in (('Grundrahmen', zeichnung()), ('Grundrahmen-Anschluesse', detailzeichnung()),
-                      ('Holzaufnahme-Prinzip', holz_zeichnung())):
+                      ('Holzaufnahme-Prinzip', holz_zeichnung()), ('Kaufanschluesse-Prinzip', kaufzeichnung())):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

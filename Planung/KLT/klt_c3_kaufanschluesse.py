@@ -1,0 +1,127 @@
+"""Geometrischer und statischer Vergleich der Kaufanschlüsse für #4."""
+
+from math import hypot, pi
+
+from klt_c3_anschluesse import H_ROHR, X_ROHR
+from klt_c3_fahrwerk import LAUF, inter_rollen_unterkanten
+from klt_c3_holzaufnahme import EINRUECKUNG, HOLM, RIEGEL_TIEFE, schnittgroessen
+
+SITZ_Z, UNTERLAPP_Z, ENDE_Z = 205, 145, 175
+KOERPER_Z = 235
+AUSLAUF = 108  # ab Rahmenaußenkante bis zum Ende der tieferen Stoßkontur
+BOLZEN_Y = 50  # je Seite ab Riegelmitte
+SCHEIBE = (40, 8.4)
+ROHR_AB_AUSSENKANTE = 122.5  # x = 702,5 ab P0, nominale Rahmenkante x = 580
+# Simpson NP20/40/120, Mittelpunkte aus Hersteller-IFC, quer und längs der Platte.
+NP_LOECHER = [(q, z) for q in (-10, 10) for z in (-50, -10, 30)] + [(0, z) for z in (-30, 10, 50)]
+NP_MITTE_Z = 5  # Prüfposition der Platte relativ zum Fußstoß
+CSA_D_EFF = 1.1 * 3.15  # EC5 8.7.1, Schraubenkern aus ETA-04/0013 A2
+
+
+def ueberblattung(f, h):
+    """Zwei vertikale Reaktionslinien; V/M-Hüllen konservativ an einem Stoß."""
+    _, v, _, _, _, _, _, m = schnittgroessen(f, h)
+    q_max = v/2 + m/(2*BOLZEN_Y)
+    # Ein maximaler Momentenanteil liegt auch bei kleinerem positiven V vor.
+    # Dies ist keine allgemeine Auftriebslastkombination; Bandlasten separat.
+    zug_ohne_bandsystem = m/(2*BOLZEN_Y)
+    druck = q_max / (HOLM * RIEGEL_TIEFE/2)
+    flaeche = pi*(SCHEIBE[0]**2-SCHEIBE[1]**2)/4
+    return q_max, zug_ohne_bandsystem, druck, zug_ohne_bandsystem/flaeche
+
+
+def np_achsen():
+    """Zwei mittige Schraubenachsen im Pfosten und eine im Holm sind geometrisch prüfbar."""
+    return sorted(z+NP_MITTE_Z for q, z in NP_LOECHER if q == 0)
+
+
+def fussvergleich():
+    # Anforderungen aus den getrennten Bandfällen, nicht Einwirkungen auf denselben Beschlag.
+    laengs = hypot(567 + 160*38/11.25, 160)
+    quer = hypot(176 + 160*58/7.5, 160)
+    eine = 1490 * .60 / 1.30  # Produktvergleich CSA5.0X25, C24, Platte 2 mm
+    return laengs, quer, eine
+
+
+def zeichnung():
+    loecher = []
+    for q, z in NP_LOECHER:
+        farbe = 'auswahl' if q == 0 else 'loch'
+        loecher.append(f'<circle cx="{118+2*q}" cy="{573-2*(z+NP_MITTE_Z)}" r="5" class="{farbe}"/>')
+    muster = '\n  '.join(loecher)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760" role="img" aria-labelledby="t">
+  <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
+  <style>
+    text {{font:15px system-ui,sans-serif;fill:#17212b}} .titel {{font:bold 26px system-ui,sans-serif}}
+    .kopf {{font:bold 18px system-ui,sans-serif}} .holm {{fill:#edc796;stroke:#815728}}
+    .quer {{fill:#f8dfb6;stroke:#815728}} .stahl {{fill:#c5d8e4;stroke:#426779}}
+    .loch {{fill:white;stroke:#426779}} .auswahl {{fill:#fff4c6;stroke:#8c5f16}}
+    .linie {{fill:none;stroke:#526777;stroke-dasharray:4 3}}
+  </style>
+  <rect width="1060" height="760" fill="white"/>
+  <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
+  <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
+  <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
+  <path d="M70 175H210V235H70Z" class="holm"/>
+  <path d="M70 235H210V175H375V295H{70+2*AUSLAUF}L210 355H70Z" class="quer"/>
+  <rect x="132" y="198" width="16" height="134" class="stahl"/>
+  <rect x="{140-SCHEIBE[0]}" y="202" width="{2*SCHEIBE[0]}" height="6" class="stahl"/>
+  <rect x="{140-SCHEIBE[0]}" y="323" width="{2*SCHEIBE[0]}" height="6" class="stahl"/>
+  <path d="M315 165V365" class="linie"/>
+  <text x="416" y="173">Holzoberkante und Ablageauflage: z = {KOERPER_Z}</text>
+  <text x="416" y="204">Überblattung {HOLM} breit × {RIEGEL_TIEFE} tief; Druckfläche bei z = {SITZ_Z}</text>
+  <text x="416" y="235">2 × M8 vertikal, mittig in der Holm-Breite, y = ±{BOLZEN_Y} ab Riegelachse</text>
+  <text x="416" y="266">Sondertiefe bis z = {UNTERLAPP_Z}; rechts nur bis x = {AUSLAUF} ab Rahmenaußenkante</text>
+  <text x="416" y="297">Rohrband beginnt bei x = {ROHR_AB_AUSSENKANTE:g}; dort kein Stoßteil unter z = {ENDE_Z}</text>
+  <text x="416" y="328">Querkraft in x nicht über Reibung; Sicherung mit Kaufteil nachweisen</text>
+  <text x="29" y="407" class="kopf">C · Fuß: seitliches NP-Lochbild und 35-mm-Platte an der Stirnseite</text>
+  <rect x="73" y="425" width="90" height="148" class="holm"/>
+  <rect x="47" y="573" width="142" height="123" class="holm"/>
+  <rect x="78" y="443" width="80" height="240" class="stahl"/>
+  {muster}
+  <path d="M47 573H189" class="linie"/>
+  <rect x="252" y="425" width="60" height="148" class="holm"/>
+  <rect x="252" y="573" width="142" height="123" class="holm"/>
+  <rect x="242" y="483" width="70" height="192" class="stahl"/>
+  <path d="M242 573H394" class="linie"/>
+  <text x="445" y="462">NP20/40/120: Ø5 gemäß Hersteller-IFC; mittige Achsen markiert</text>
+  <text x="445" y="493">Prüflage: Plattenmitte +5 zum Fuß, mittige Löcher bei −25/+15/+55</text>
+  <text x="445" y="524">Seitenband bei +38 liegt im Beschlagbereich: neu abstimmen</text>
+  <text x="445" y="555">Stirnplatte: 35 breit auf 30-mm-Pfosten, 5 nach außen versetzt</text>
+  <text x="445" y="586">Kein Überstand zur KLT-Seite; Bewegungsraum und Lochbild am Muster</text>
+  <text x="445" y="617">Ohne bestätigte Schraubengruppen keine Tragwirkung ansetzen</text>
+</svg>
+'''
+
+
+def pruefen(stell_x):
+    frei = X_ROHR[0]  # nicht die Kante zur rechten Rollenspur, sondern zur äußeren Stoßzone
+    abstand = frei - stell_x - AUSLAUF
+    assert frei - stell_x == ROHR_AB_AUSSENKANTE
+    assert abstand > 0 and ENDE_Z - H_ROHR == 25
+    assert HOLM / 2 + SCHEIBE[0] / 2 < HOLM
+    assert BOLZEN_Y + SCHEIBE[0] / 2 < RIEGEL_TIEFE / 2
+    print(f'Überblattungsoption: tieferer Stoß endet rechts bei x={stell_x+AUSLAUF} mm, '
+          f'{abstand:g} mm vor dem Rohrband.')
+    for h in (0, 160):
+        d, z, p, s = ueberblattung(2500, h)
+        print(f'Stoß H={h} N: Drucklinie bis {d:.0f} N, Zug aus Torsion bis {z:.0f} N, '
+              f'Holzpressung gemittelt {p:.2f} N/mm², Ø40-Scheibe im Zugvergleich {s:.2f} N/mm².')
+    d1 = inter_rollen_unterkanten(LAUF, konturen={
+        f'Stoß {achse}': (-achse, AUSLAUF-achse, UNTERLAPP_Z) for achse in EINRUECKUNG
+    }, einrueckung=EINRUECKUNG)
+    # Jede der beiden Konturen an beiden Achsen geprüft: konservative Oberhülle.
+    assert min(d1.values()) > 0
+    print(f'Überblattung D1: mindestens {min(d1.values()):.1f} mm für beide konservativen Stoßquader.')
+    laengs, quer, eine = fussvergleich()
+    print(f'Fuß Anforderungen: Seite {laengs:.0f} N, quer {quer:.0f} N. '
+          f'CSA5.0X25 Einzelvergleich {eine:.0f} N; mittige NP-Achsen z={np_achsen()} ab Fuß.')
+    assert np_achsen() == [-25, 15, 55]
+    # EC5 Tabelle 8.2: Rand und Hirnholzende, nicht der reduzierte Loch-zu-Loch-Abstand.
+    a4c, a3c = 5*CSA_D_EFF, 10*CSA_D_EFF
+    print(f'CSA ungebohrt in C24: selbst unbelastet Rand ≥ {a4c:.1f} mm, '
+          f'Hirnholzende ≥ {a3c:.1f} mm. NP-Außenreihen (12,5 mm) und +15-Loch scheiden aus.')
+    assert 45/2-10 < a4c < 45/2 and 30/2 < a4c
+    assert 15 < a3c < 55
+    assert eine < laengs < 2*eine  # eine Schraube allein reicht rechnerisch nicht
+    assert quer > 2*eine  # keine Produkttragfähigkeit, nur Vergleichsmaßstab

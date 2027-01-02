@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760" role="img" aria-labelledby="t">
+  <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
+  <style>
+    text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
+    .kopf {font:bold 18px system-ui,sans-serif} .holm {fill:#edc796;stroke:#815728}
+    .quer {fill:#f8dfb6;stroke:#815728} .stahl {fill:#c5d8e4;stroke:#426779}
+    .loch {fill:white;stroke:#426779} .auswahl {fill:#fff4c6;stroke:#8c5f16}
+    .linie {fill:none;stroke:#526777;stroke-dasharray:4 3}
+  </style>
+  <rect width="1060" height="760" fill="white"/>
+  <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
+  <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
+  <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
+  <path d="M70 175H210V235H70Z" class="holm"/>
+  <path d="M70 235H210V175H375V295H286L210 355H70Z" class="quer"/>
+  <rect x="132" y="198" width="16" height="134" class="stahl"/>
+  <rect x="100" y="202" width="80" height="6" class="stahl"/>
+  <rect x="100" y="323" width="80" height="6" class="stahl"/>
+  <path d="M315 165V365" class="linie"/>
+  <text x="416" y="173">Holzoberkante und Ablageauflage: z = 235</text>
+  <text x="416" y="204">Überblattung 70 breit × 150 tief; Druckfläche bei z = 205</text>
+  <text x="416" y="235">2 × M8 vertikal, mittig in der Holm-Breite, y = ±50 ab Riegelachse</text>
+  <text x="416" y="266">Sondertiefe bis z = 145; rechts nur bis x = 108 ab Rahmenaußenkante</text>
+  <text x="416" y="297">Rohrband beginnt bei x = 122.5; dort kein Stoßteil unter z = 175</text>
+  <text x="416" y="328">Querkraft in x nicht über Reibung; Sicherung mit Kaufteil nachweisen</text>
+  <text x="29" y="407" class="kopf">C · Fuß: seitliches NP-Lochbild und 35-mm-Platte an der Stirnseite</text>
+  <rect x="73" y="425" width="90" height="148" class="holm"/>
+  <rect x="47" y="573" width="142" height="123" class="holm"/>
+  <rect x="78" y="443" width="80" height="240" class="stahl"/>
+  <circle cx="98" cy="663" r="5" class="loch"/>
+  <circle cx="98" cy="583" r="5" class="loch"/>
+  <circle cx="98" cy="503" r="5" class="loch"/>
+  <circle cx="138" cy="663" r="5" class="loch"/>
+  <circle cx="138" cy="583" r="5" class="loch"/>
+  <circle cx="138" cy="503" r="5" class="loch"/>
+  <circle cx="118" cy="623" r="5" class="auswahl"/>
+  <circle cx="118" cy="543" r="5" class="auswahl"/>
+  <circle cx="118" cy="463" r="5" class="auswahl"/>
+  <path d="M47 573H189" class="linie"/>
+  <rect x="252" y="425" width="60" height="148" class="holm"/>
+  <rect x="252" y="573" width="142" height="123" class="holm"/>
+  <rect x="242" y="483" width="70" height="192" class="stahl"/>
+  <path d="M242 573H394" class="linie"/>
+  <text x="445" y="462">NP20/40/120: Ø5 gemäß Hersteller-IFC; mittige Achsen markiert</text>
+  <text x="445" y="493">Prüflage: Plattenmitte +5 zum Fuß, mittige Löcher bei −25/+15/+55</text>
+  <text x="445" y="524">Seitenband bei +38 liegt im Beschlagbereich: neu abstimmen</text>
+  <text x="445" y="555">Stirnplatte: 35 breit auf 30-mm-Pfosten, 5 nach außen versetzt</text>
+  <text x="445" y="586">Kein Überstand zur KLT-Seite; Bewegungsraum und Lochbild am Muster</text>
+  <text x="445" y="617">Ohne bestätigte Schraubengruppen keine Tragwirkung ansetzen</text>
+</svg>

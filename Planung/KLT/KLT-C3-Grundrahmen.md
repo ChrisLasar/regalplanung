@@ -1,6 +1,10 @@
 # C3: rollender Grundrahmen und Gitterquerung
 
-**Aktuell gilt: Holz nur auf Länge oder Breite sägen und fertige Kaufteile montieren.** Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Für die reine Zuschnittlösung ist noch kein Anschluss ausgelegt. Das [bisherige Auflagerbild](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) ist für #5 nur Vergleich; nach dem neuen Entwurf erneut abstimmen.
+## Fertigungsvorgabe
+
+**Zulässig:** Holz aus geraden Lagerquerschnitten auf Länge oder Breite sägen, einfache Befestigungsbohrungen setzen (auch Durchgangsbohrungen für Bolzen) und mit fertigen Kaufteilen verschrauben. **Nicht zulässig:** Fräsungen, Taschen, Überblattungen, herausgearbeitete Holznasen, Absätze oder Aufkantungen. Metallteile werden unverändert montiert; kein individueller Metallzuschnitt, Bohren, Biegen oder Schweißen, auch nicht als Auftragsarbeit.
+
+Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Für die Zuschnittlösung ist noch kein Anschluss ausgelegt. Das [bisherige Auflagerbild](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) ist für #5 nur Vergleich; nach dem neuen Entwurf erneut abstimmen.
 
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 

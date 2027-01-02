@@ -6,3 +6,4 @@
 4. Führe bei Planungsänderungen die passende Regalzeichnung mit. Für die KLT-Regale das [Zeichenmodell](Planung/KLT/klt_uebersicht.py) und die [SVG](Planung/KLT/KLT-Regale-Uebersicht.svg) gemeinsam pflegen. Erzeuge die SVG mit `python3 Planung/KLT/klt_uebersicht.py` neu und prüfe sie mit `python3 Planung/KLT/klt_uebersicht.py --check`. Wenn eine Änderung ein Detailblatt oder eine Detailzeichnung betrifft, aktualisiere auch diese.
 5. Prüfe Änderungen an Dokumenten und Zeichnungen mit `python3 tools/projektcheck.py`.
 6. Nutze für technische Dokumentation den Skill `technical-writing`, sofern er verfügbar ist.
+7. Beim rollenden Grundrahmen von C3 gilt die [Fertigungsvorgabe für Zuschnitt und Befestigung](Planung/KLT/KLT-C3-Grundrahmen.md#fertigungsvorgabe): gerade Zuschnitte, einfache Befestigungsbohrungen und Verschraubungen mit fertigen Kaufteilen. Keine Fräsarbeiten oder Metallbearbeitung einplanen.

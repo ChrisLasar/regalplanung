@@ -2,6 +2,13 @@
 
 **Prüfentwurf für [#4](https://github.com/ChrisLasar/regalplanung/issues/4), nicht zur Ausführung.** Nutzervorgabe: ohne Herstelleranfragen umplanen. Die Inter-Rollen 510.231 mit Distanzblock und das K378-Paar bleiben als [Vergleich](KLT-C3-Zuschnitt.md) dokumentiert, sind aber keine Planungsbasis mehr. [Plan und Vorderansicht](KLT-C3-Quertraeger-unter-Holmen.svg) · [Modell](klt_c3_quertraeger.py).
 
+## Zwei unabhängige Teilnachweise
+
+- [#22 – Rollenbefestigung](https://github.com/ChrisLasar/regalplanung/issues/22) liefert Lochbild, Befestiger, benötigten Holz- und Werkzeugraum und den nachgewiesenen Kraft-/Momentenbereich.
+- [#21 – Holzrahmen und Anschlüsse](https://github.com/ChrisLasar/regalplanung/issues/21) liefert Holzquerschnitte, Anschlussdetails, das Ablageauflager und die zulässigen Bedingungen an den modellierten Radauflagerstellen.
+
+Beide Teil-Issues sind unabhängig abschließbar. Bezug sind dieselben nominalen Achsen (x = 342,5 / 1058 mm ab rechter Rahmenkante, y = 100 / 340 mm ab Bedienfront); Holzbedarf, Anschlussräume und Lastgrenzen werden je Teilnachweis angegeben. Erst [#4](https://github.com/ChrisLasar/regalplanung/issues/4) prüft die gemeinsame Ausführung und den Rohrfreigang, gleicht das Auflagerbild mit #5 ab und synchronisiert Modell, Zeichnung und Fachblatt. Die reale Park- und Fahrprüfung bleibt in #7.
+
 ## Neuer bevorzugter Prüfentwurf: Längsholme außen unten
 
 **Die Druckauflager lassen sich umkehren, ohne den ganzen Unterbau anzuheben:** Rollen unmittelbar unter durchlaufende Querträger; die Querträger tragen die Pfostenfüße und die Ablage unmittelbar. Die beiden seitlichen Längsholme sitzen **unter** den Querträgerenden, nur außerhalb des Rohrkorridors. Sie verbinden die Querträger längs und leiten die Seitenkräfte weiter; sie tragen die Pfosten nicht mehr im direkten Vertikallastpfad. [Beschrifteter Rohr- und Höhenquerschnitt](KLT-C3-Quertraeger-Seitenholme-unten.svg). Mit TENTE Kappa (170 mm) oder Delta (178 mm), jeweils 60 mm Querträger und 18 mm Ablage, ergibt das wieder **248 oder 256 mm** Ablagehöhe statt 308 oder 316 mm. Die 70-mm-Holme schmälern die lichte Ablage **nicht**, weil sie darunter liegen. Gemeinsam mit C4 ist noch keine Höhe festgelegt.

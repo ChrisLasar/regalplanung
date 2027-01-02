@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rastermodell für den Vorentwurf. Keine Prüfung des realen Fahrwegs."""
+"""Rastermodell für die KLT-Regale C3 und C4. Keine Prüfung des realen Fahrwegs."""
 
 from functools import lru_cache
 from heapq import heappop, heappush
@@ -121,7 +121,8 @@ def tests():
 if __name__ == '__main__':
     for name, wand, start, ziel in tests():
         print(name, flush=True)
-        for modul in [(1020, 460), (650, 550)]:
-            schritte = weg(wand, start, ziel, modul)
+        # Vorläufige Grundrisse einschließlich Beschlagüberstand, siehe KLT-Regal.md.
+        for regal, grundriss in (('C3', (1292, 440)), ('C4', (892, 640))):
+            schritte = weg(wand, start, ziel, grundriss)
             ergebnis = 'kein Rasterweg gefunden' if schritte is None else f'Rasterweg gefunden ({schritte} Schritte)'
-            print(f'  {modul[0]} × {modul[1]} mm: {ergebnis}', flush=True)
+            print(f'  {regal}, {grundriss[0]} × {grundriss[1]} mm: {ergebnis}', flush=True)

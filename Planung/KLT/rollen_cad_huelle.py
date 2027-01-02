@@ -17,7 +17,7 @@ def huelle(datei, platte):
         koerper = gmsh.model.getEntities(3)
         if (3, platte) not in koerper:
             raise ValueError('Befestigungsplatte ist kein Körper in dieser Datei.')
-        # Bei diesen beiden Modellen liegt die Lenkachse in der Mitte der symmetrischen Platte.
+        # Voraussetzung: Die Lenkachse liegt in der Mitte der symmetrischen Platte.
         x0, y0, _ = gmsh.model.occ.getCenterOfMass(3, platte)
         untergrenze = obergrenze = 0.0
         for dim, tag in koerper:

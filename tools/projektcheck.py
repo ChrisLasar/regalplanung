@@ -106,6 +106,7 @@ def main():
         ('Planung.KLT.C3.klt_c3_rahmen', ('--check',), 'C3-Rahmenzeichnung'),
         ('Planung.KLT.C3.klt_c3_fahrwerk', ('--check',), 'C3-Fahrwerkszeichnung'),
         ('Planung.KLT.C3.klt_c3_grundrahmen', ('--check',), 'C3-Zuschnittzeichnungen'),
+        ('Planung.KLT.C3.klt_c3_rollenbefestigung', ('--check',), 'C3-Rollenbefestigung'),
     )
     fehlgeschlagen = bool(fehler)
     for modul, argumente, zeichnung in modelle:

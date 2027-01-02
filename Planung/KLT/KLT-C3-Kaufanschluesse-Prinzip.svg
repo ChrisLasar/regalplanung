@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1120" viewBox="0 0 1060 1120" role="img" aria-labelledby="t">
   <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
   <style>
     text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
@@ -7,7 +7,7 @@
     .loch {fill:white;stroke:#426779} .auswahl {fill:#fff4c6;stroke:#8c5f16}
     .linie {fill:none;stroke:#526777;stroke-dasharray:4 3}
   </style>
-  <rect width="1060" height="760" fill="white"/>
+  <rect width="1060" height="1120" fill="white"/>
   <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
   <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
   <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
@@ -22,7 +22,7 @@
   <text x="416" y="235">2 × M8 vertikal, mittig in der Holm-Breite, y = ±50 ab Riegelachse</text>
   <text x="416" y="266">Sondertiefe bis z = 145; rechts nur bis x = 108 ab Rahmenaußenkante</text>
   <text x="416" y="297">Rohrband beginnt bei x = 122.5; dort kein Stoßteil unter z = 175</text>
-  <text x="416" y="328">Querkraft in x nicht über Reibung; Sicherung mit Kaufteil nachweisen</text>
+  <text x="416" y="328">M8 nur als Zughalter prüfen; seitlichen Formschluss siehe D</text>
   <text x="29" y="407" class="kopf">C · Fuß: seitliches NP-Lochbild und 35-mm-Platte an der Stirnseite</text>
   <rect x="73" y="425" width="90" height="148" class="holm"/>
   <rect x="47" y="573" width="142" height="123" class="holm"/>
@@ -47,4 +47,24 @@
   <text x="445" y="555">Stirnplatte: 35 breit auf 30-mm-Pfosten, 5 nach außen versetzt</text>
   <text x="445" y="586">Kein Überstand zur KLT-Seite; Bewegungsraum und Lochbild am Muster</text>
   <text x="445" y="617">Ohne bestätigte Schraubengruppen keine Tragwirkung ansetzen</text>
+  <text x="29" y="728" class="kopf">D · Prüfvarianten für formschlüssigen Stoß und einteilig verbreiterten Seitenfuß</text>
+  <rect x="40" y="765" width="140" height="300" class="quer"/>
+  <rect x="90" y="855" width="40" height="120" class="holm"/>
+  <circle cx="110" cy="815" r="8" class="loch"/>
+  <circle cx="110" cy="1015" r="8" class="loch"/>
+  <text x="202" y="818">Draufsicht in der Druckfuge</text>
+  <text x="202" y="849">Holmnase: 20 × 60 × 12</text>
+  <text x="202" y="880">beide Achsen ±50, außerhalb der Tasche</text>
+  <text x="202" y="911">Nase in x und y formschlüssig;</text>
+  <text x="202" y="942">13 tief; Taschenboden nicht als Auflage ansetzen</text>
+  <rect x="524" y="765" width="160" height="180" class="holm"/>
+  <rect x="524" y="945" width="246" height="120" class="holm"/>
+  <rect x="584" y="775" width="80" height="240" class="stahl"/>
+  <path d="M524 945H770" class="linie"/>
+  <circle cx="604" cy="835" r="5" class="auswahl"/><circle cx="644" cy="835" r="5" class="auswahl"/>
+  <circle cx="604" cy="995" r="5" class="auswahl"/><circle cx="644" cy="995" r="5" class="auswahl"/>
+  <text x="757" y="813">Seitenfuß: 80 mm tief, x unverändert</text>
+  <text x="757" y="844">ab Holmende 40 / 60, am Fuß +55 / −25</text>
+  <text x="757" y="875">Nur betrachtete Lochachsen gezeigt</text>
+  <text x="757" y="906">Band und Queranschluss offen</text>
 </svg>

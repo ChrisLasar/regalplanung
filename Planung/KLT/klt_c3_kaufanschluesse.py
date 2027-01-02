@@ -10,6 +10,9 @@ SITZ_Z, UNTERLAPP_Z, ENDE_Z = 205, 145, 175
 KOERPER_Z = 235
 AUSLAUF = 108  # ab Rahmenaußenkante bis zum Ende der tieferen Stoßkontur
 BOLZEN_Y = 50  # je Seite ab Riegelmitte
+BOLZEN_D = 8
+NASE_B, NASE_L, NASE_T, TASCHE_T = 20, 60, 12, 13  # zentrisch im verdeckten Stoß
+FUSS_TIEFE, NP_AB_ENDE, NP_NEU_Z = 80, 50, 25  # einteiliger Prüf-Fuß, seitliches NP-Blech
 SCHEIBE = (40, 8.4)
 ROHR_AB_AUSSENKANTE = 122.5  # x = 702,5 ab P0, nominale Rahmenkante x = 580
 # Simpson NP20/40/120, Mittelpunkte aus Hersteller-IFC, quer und längs der Platte.
@@ -43,13 +46,37 @@ def fussvergleich():
     return laengs, quer, eine
 
 
+def formschluss(h):
+    """Pressungen je Richtung, jeweils auf nur eine unbeschädigte Nasenflanke."""
+    ax, ay = NASE_L*NASE_T, NASE_B*NASE_T
+    return h/ax, h/ay, h/(NASE_B*NASE_L)
+
+
+def fussrandabstaende():
+    """Neue Prüflage: zwei Achsen bei +55 und zwei bei −25, getrennt von Bandlöchern."""
+    seite, _, _ = fussvergleich()
+    cos_holm = 160/seite
+    cos_pfosten = (1-cos_holm**2)**.5
+    ecken = [NP_AB_ENDE+q for q, z in NP_LOECHER if z == 30 and q]
+    assert sorted(ecken) == [40, 60]
+    # Beide Vorzeichen der horizontalen Sensitivität, Stahllasche nach außen.
+    return (
+        ('Pfosten Rand', min(ecken[0], FUSS_TIEFE-ecken[-1]), (5+2*cos_holm)*CSA_D_EFF),
+        ('Pfosten Ende', 30+NP_NEU_Z, (10+5*cos_pfosten)*CSA_D_EFF),
+        ('Holm Rand', min(50-NP_NEU_Z, KOERPER_Z-ENDE_Z-50+NP_NEU_Z), (5+2*cos_pfosten)*CSA_D_EFF),
+        ('Holm Ende', ecken[0], (10+5*cos_holm)*CSA_D_EFF),
+        ('Holm Schraubenabstand', ecken[-1]-ecken[0], .7*(5+5*cos_holm)*CSA_D_EFF),
+        ('Pfosten Schraubenabstand', ecken[-1]-ecken[0], .7*5*CSA_D_EFF),
+    )
+
+
 def zeichnung():
     loecher = []
     for q, z in NP_LOECHER:
         farbe = 'auswahl' if q == 0 else 'loch'
         loecher.append(f'<circle cx="{118+2*q}" cy="{573-2*(z+NP_MITTE_Z)}" r="5" class="{farbe}"/>')
     muster = '\n  '.join(loecher)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760" role="img" aria-labelledby="t">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1120" viewBox="0 0 1060 1120" role="img" aria-labelledby="t">
   <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
   <style>
     text {{font:15px system-ui,sans-serif;fill:#17212b}} .titel {{font:bold 26px system-ui,sans-serif}}
@@ -58,7 +85,7 @@ def zeichnung():
     .loch {{fill:white;stroke:#426779}} .auswahl {{fill:#fff4c6;stroke:#8c5f16}}
     .linie {{fill:none;stroke:#526777;stroke-dasharray:4 3}}
   </style>
-  <rect width="1060" height="760" fill="white"/>
+  <rect width="1060" height="1120" fill="white"/>
   <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
   <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
   <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
@@ -73,7 +100,7 @@ def zeichnung():
   <text x="416" y="235">2 × M8 vertikal, mittig in der Holm-Breite, y = ±{BOLZEN_Y} ab Riegelachse</text>
   <text x="416" y="266">Sondertiefe bis z = {UNTERLAPP_Z}; rechts nur bis x = {AUSLAUF} ab Rahmenaußenkante</text>
   <text x="416" y="297">Rohrband beginnt bei x = {ROHR_AB_AUSSENKANTE:g}; dort kein Stoßteil unter z = {ENDE_Z}</text>
-  <text x="416" y="328">Querkraft in x nicht über Reibung; Sicherung mit Kaufteil nachweisen</text>
+  <text x="416" y="328">M8 nur als Zughalter prüfen; seitlichen Formschluss siehe D</text>
   <text x="29" y="407" class="kopf">C · Fuß: seitliches NP-Lochbild und 35-mm-Platte an der Stirnseite</text>
   <rect x="73" y="425" width="90" height="148" class="holm"/>
   <rect x="47" y="573" width="142" height="123" class="holm"/>
@@ -90,6 +117,26 @@ def zeichnung():
   <text x="445" y="555">Stirnplatte: 35 breit auf 30-mm-Pfosten, 5 nach außen versetzt</text>
   <text x="445" y="586">Kein Überstand zur KLT-Seite; Bewegungsraum und Lochbild am Muster</text>
   <text x="445" y="617">Ohne bestätigte Schraubengruppen keine Tragwirkung ansetzen</text>
+  <text x="29" y="728" class="kopf">D · Prüfvarianten für formschlüssigen Stoß und einteilig verbreiterten Seitenfuß</text>
+  <rect x="40" y="765" width="140" height="300" class="quer"/>
+  <rect x="{110-NASE_B}" y="{915-NASE_L}" width="{2*NASE_B}" height="{2*NASE_L}" class="holm"/>
+  <circle cx="110" cy="{915-2*BOLZEN_Y}" r="{BOLZEN_D}" class="loch"/>
+  <circle cx="110" cy="{915+2*BOLZEN_Y}" r="{BOLZEN_D}" class="loch"/>
+  <text x="202" y="818">Draufsicht in der Druckfuge</text>
+  <text x="202" y="849">Holmnase: {NASE_B} × {NASE_L} × {NASE_T}</text>
+  <text x="202" y="880">beide Achsen ±{BOLZEN_Y}, außerhalb der Tasche</text>
+  <text x="202" y="911">Nase in x und y formschlüssig;</text>
+  <text x="202" y="942">{TASCHE_T} tief; Taschenboden nicht als Auflage ansetzen</text>
+  <rect x="524" y="765" width="{FUSS_TIEFE*2}" height="180" class="holm"/>
+  <rect x="524" y="945" width="246" height="120" class="holm"/>
+  <rect x="{524+2*NP_AB_ENDE-40}" y="{945-2*(NP_NEU_Z+60)}" width="80" height="240" class="stahl"/>
+  <path d="M524 945H770" class="linie"/>
+  <circle cx="604" cy="835" r="5" class="auswahl"/><circle cx="644" cy="835" r="5" class="auswahl"/>
+  <circle cx="604" cy="995" r="5" class="auswahl"/><circle cx="644" cy="995" r="5" class="auswahl"/>
+  <text x="757" y="813">Seitenfuß: {FUSS_TIEFE} mm tief, x unverändert</text>
+  <text x="757" y="844">ab Holmende 40 / 60, am Fuß +55 / −25</text>
+  <text x="757" y="875">Nur betrachtete Lochachsen gezeigt</text>
+  <text x="757" y="906">Band und Queranschluss offen</text>
 </svg>
 '''
 
@@ -123,5 +170,19 @@ def pruefen(stell_x):
           f'Hirnholzende ≥ {a3c:.1f} mm. NP-Außenreihen (12,5 mm) und +15-Loch scheiden aus.')
     assert 45/2-10 < a4c < 45/2 and 30/2 < a4c
     assert 15 < a3c < 55
+    a3_bolzen = max(7*BOLZEN_D, 80)
+    assert HOLM/2 < a3_bolzen
+    assert BOLZEN_Y - NASE_L/2 > BOLZEN_D/2
+    assert SITZ_Z - UNTERLAPP_Z - TASCHE_T == 47
+    assert TASCHE_T > NASE_T
+    print(f'M8 im Lastwechsel längs des Riegels: {HOLM/2:g} mm statt {a3_bolzen:g} mm zum beanspruchten Ende.')
+    px, py, wurzel = formschluss(160)
+    auflage_min = HOLM*RIEGEL_TIEFE/2 - NASE_B*NASE_L/2
+    p_auflage = ueberblattung(2500, 160)[0]/auflage_min
+    print(f'Holznase H=160 N: Pressung x/y {px:.2f}/{py:.2f}, '
+          f'Wurzelschub gemittelt {wurzel:.2f}, Restauflage {p_auflage:.2f} N/mm².')
+    for name, ist, soll in fussrandabstaende():
+        print(f'80-mm-Seitenfuß – {name}: {ist:g} / ≥{soll:.1f} mm.')
+        assert ist >= soll
     assert eine < laengs < 2*eine  # eine Schraube allein reicht rechnerisch nicht
     assert quer > 2*eine  # keine Produkttragfähigkeit, nur Vergleichsmaßstab

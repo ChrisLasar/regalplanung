@@ -2,7 +2,7 @@
 
 ## Fertigungsvorgabe
 
-**Zulässig:** Holz aus geraden Lagerquerschnitten auf Länge oder Breite sägen, einfache Befestigungsbohrungen setzen (auch Durchgangsbohrungen für Bolzen) und mit fertigen Kaufteilen verschrauben. **Nicht zulässig:** Fräsungen, Taschen, Überblattungen, herausgearbeitete Holznasen, Absätze oder Aufkantungen. Metallteile werden unverändert montiert; kein individueller Metallzuschnitt, Bohren, Biegen oder Schweißen, auch nicht als Auftragsarbeit.
+Für C3 gilt die [projektweite Fertigungsvorgabe](../../README.md#fertigungsvorgabe): gerade Zuschnitte, einfache Befestigungsbohrungen im Holz und Verschraubungen mit unveränderten Kaufteilen.
 
 Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Für die Zuschnittlösung ist noch kein Anschluss ausgelegt. Das [bisherige Auflagerbild](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) ist für #5 nur Vergleich; nach dem neuen Entwurf erneut abstimmen.
 

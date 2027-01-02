@@ -2,6 +2,12 @@
 
 Starte mit dem Vorentwurf für das Regal, an dem du arbeitest. Die KLT-Regale und die ursprünglichen Module M1/M3 sind getrennte Planungsstände. Sie betrachten teilweise dieselben Stellplätze. Maße, Lastannahmen und Prüfungen gelten für den jeweils beschriebenen Entwurf und sind keine Baufreigaben.
 
+## Fertigungsvorgabe
+
+Diese Vorgabe gilt für **alle Entwürfe im Projekt**: Holz aus geraden Lagerquerschnitten nur auf Länge oder Breite sägen. Einfache Befestigungsbohrungen im Holz, einschließlich Durchgangsbohrungen für Bolzen, und Verschraubungen mit fertigen Kaufteilen sind erlaubt. Keine gefrästen Taschen, Überblattungen, Holznasen oder aus dem Holz herausgearbeiteten Absätze und Aufkantungen. Metallteile unverändert montieren: kein individueller Metallzuschnitt, Bohren, Biegen oder Schweißen, auch nicht als Auftragsarbeit.
+
+Ältere Entwürfe mit abweichender Fertigung bleiben als Vergleich erhalten. Vor der Übernahme eines Details prüfen, ob es diese Vorgabe erfüllt.
+
 ## Einstieg nach Aufgabe
 
 | Aufgabe | Zuerst lesen | Bei Bedarf vertiefen |

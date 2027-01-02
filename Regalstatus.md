@@ -4,7 +4,7 @@
 
 ## Was du jetzt tun musst
 
-**Antwort nötig – nur für das breite Regal C3.** Bitte die [zwei vorbereiteten Herstelleranfragen](Planung/KLT/C3/KLT-C3-Herstelleranfragen.md) zur Rollenbefestigung und zum Querriegelstoß weiterleiten oder bereits vorhandene schriftliche Angaben teilen. Beide Anbaustellen sind dort in beschrifteten Zeichnungen verlinkt. Benötigt werden die Antworten oder Datenblätter, keine Messung oder Probefahrt. **Dafür nichts bestellen.**
+**Keine Rückmeldung nötig.** Beim breiten Regal C3 wird ohne Herstelleranfragen umgeplant. Im [neuen Prüfentwurf](Planung/KLT/C3/KLT-C3-Quertraeger-Seitenholme-unten.svg) liegen die tieferen Längsholme seitlich neben dem Rohr. Rollenbefestigung und Parkauflage sind offen. Nichts bestellen, bohren oder erproben.
 
 ## So sind die Regale geplant
 

@@ -1,6 +1,6 @@
 # C3: Herstellerdaten für Rolle und Querriegelstoß
 
-**Antwort nötig, keine Bestellung.** Die folgenden Anfragen können unverändert weitergeleitet werden. Es werden technische Angaben zu den konkreten Artikeln benötigt, keine pauschale Aussage zur Eignung des Regals. Rückmeldung: Herstellerantwort, Datenblatt oder Zeichnung hier im Projekt bzw. in [#4](https://github.com/ChrisLasar/regalplanung/issues/4) ablegen oder verlinken. Keine Rolle oder Beschläge allein für die Anfrage bestellen.
+**Nicht versenden.** Diese Entwürfe dokumentieren nur die fehlenden Grundlagen des früheren Prüfaufbaus. Nutzervorgabe für [#4](https://github.com/ChrisLasar/regalplanung/issues/4): ohne Herstelleranfragen umplanen und die unbelegten Kaufanschlüsse nicht als Grundlage verwenden. Keine Bestellung.
 
 ## Inter-Rollen: 510.231 und Montagesatz 980.632
 

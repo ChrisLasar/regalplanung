@@ -47,21 +47,40 @@ def holzteil(abmessungen_mm, dichte, x, y, z, n=1):
     return Last(n * l * b * h * dichte / 1e9, x, y, z)
 
 
-def eigenlast(zwischenboeden):
+def eigenlast(zwischenboeden, *, quertraeger_unten=False):
     # Je Bauteilgruppe zählt der Massenschwerpunkt, nicht der Auflagerpunkt.
-    pfosten_h = Z_OBEN - Z_HOLM_OBEN - 18
     tiefe_holz = T - RUECKPFOSTEN_VERSATZ
-    teile = [
-        holzteil((tiefe_holz, HOLM, HOEHE), HOLZ, B / 2, tiefe_holz / 2, BLOCK.z + HOEHE / 2, 2),
-        holzteil((B - 2 * (HOLM + FUGE), RIEGEL, HOEHE), HOLZ, B / 2, (YV + YH) / 2, BLOCK.z + HOEHE / 2, 2),
-        holzteil((GETRENNT_B, BLOCK_T, BLOCK_H), HOLZ, (XR + XL) / 2, (YV + YH) / 2, ROLLE_Z + BLOCK_H / 2, 4),
-        holzteil((pfosten_h, 30, 45), HOLZ, B / 2, tiefe_holz / 2, Z_HOLM_OBEN + pfosten_h / 2, 4),
-        holzteil((B, T, 18), PLATTE, B / 2, T / 2, Z_OBEN - 9),
-        holzteil((343, 30, 45), HOLZ, B / 2, tiefe_holz / 2, Z_OBEN - 18 - 22.5, 2),
-        Last(10, (XR + XL) / 2, (YV + YH) / 2, ROLLE_Z / 2),  # 4 Rollen à 2,5 kg (Annahme)
-        Last(5, B / 2, T / 2, 1000),  # Beschläge, Bänder, Sicherungen und Restbudget
+    if quertraeger_unten:
+        from Planung.KLT.C3.klt_c3_quertraeger import (HOLM_H, QUER_B, QUER_H, ROLLEN_H,
+                                                       Z_ABLAGE, Z_QUER_OBEN, auflagerstreifen)
+        delta = Z_ABLAGE - Z_ABLAGEN[0]
+        holm_oben = Z_QUER_OBEN + HOLM_H
+        teile = [
+            holzteil((tiefe_holz, HOLM, HOLM_H), HOLZ, B/2, tiefe_holz/2, Z_QUER_OBEN+HOLM_H/2, 2),
+            holzteil((B, QUER_B, QUER_H), HOLZ, B/2, T/2, ROLLEN_H+QUER_H/2, 2),
+            Last(4.4, (XR+XL)/2, T/2, ROLLEN_H/2),  # Stückgewicht LK-SPO 80K-FI 1,1 kg
+        ]
+        teile += [holzteil((B-2*HOLM, r-l, HOLM_H), HOLZ, B/2, y+(r+l)/2, Z_QUER_OBEN+HOLM_H/2)
+                  for y in (YV, YH) for l, r in auflagerstreifen()]
+    else:
+        delta = 0
+        holm_oben = Z_HOLM_OBEN
+        teile = [
+            holzteil((tiefe_holz, HOLM, HOEHE), HOLZ, B/2, tiefe_holz/2, BLOCK.z+HOEHE/2, 2),
+            holzteil((B-2*(HOLM+FUGE), RIEGEL, HOEHE), HOLZ, B/2, T/2, BLOCK.z+HOEHE/2, 2),
+            holzteil((GETRENNT_B, BLOCK_T, BLOCK_H), HOLZ, (XR+XL)/2, T/2, ROLLE_Z+BLOCK_H/2, 4),
+            Last(10, (XR+XL)/2, T/2, ROLLE_Z/2),  # 4 Rollen à 2,5 kg (Annahme)
+        ]
+    oben = Z_OBEN + delta
+    pfosten_h = oben - holm_oben - 18
+    teile += [
+        holzteil((pfosten_h, 30, 45), HOLZ, B/2, tiefe_holz/2, holm_oben+pfosten_h/2, 4),
+        holzteil((B, T, 18), PLATTE, B/2, T/2, oben-9),
+        holzteil((343, 30, 45), HOLZ, B/2, tiefe_holz/2, oben-18-22.5, 2),
+        Last(5, B/2, T/2, 1000),  # Beschläge, Bänder, Sicherungen und Restbudget (Annahme)
     ]
-    for i, z in enumerate(Z_ABLAGEN):
+    for i, ablagenhoehe in enumerate(Z_ABLAGEN):
+        z = ablagenhoehe + delta
         ablage_y = (T if i else C3.lichte_tiefe) - C3.lichte_tiefe / 2
         teile.extend([
             holzteil((C3.lichte_breite, C3.lichte_tiefe, 18), PLATTE, B / 2, ablage_y, z - 9),
@@ -128,6 +147,16 @@ def d1_vergleich(last):
     reserve = l * cos(winkel) - (last.z - INTER_RAD_D / 2) * sin(winkel) - INTER_RAD_D / 2
     hangkraft = last.gewicht * sin(atan(STUFE / LAUF))
     return reserve, degrees(winkel), hangkraft
+
+
+def quertraegervergleich():
+    from Planung.KLT.C3.klt_c3_quertraeger import NACHLAUF, RAD_B
+    leer = eigenlast(False, quertraeger_unten=True)
+    mit_boeden = eigenlast(True, quertraeger_unten=True)
+    radius = hypot(NACHLAUF, RAD_B/2)
+    lasten = prueflast(Last(leer.m+90, leer.x, leer.y, leer.z)), prueflast(
+        Last(mit_boeden.m+150, mit_boeden.x, mit_boeden.y, mit_boeden.z)), prueflast(leer)
+    return leer, mit_boeden, radius, rangiervergleich(leer, radius)[1], lasten
 
 
 def prueflast(last):

@@ -191,7 +191,7 @@ def zeichne_regal(blatt, regal):
     blatt.line(x - 13, FUSSBODEN, x + w + 13, FUSSBODEN, 'boden')
     blatt.hoehe(x - 19, z(MOBILE_GESAMTHOEHE), FUSSBODEN, MOBILE_GESAMTHOEHE)
     blatt.text(x + w / 2, FUSSBODEN + 21,
-               'C3 · Grundrahmen im Detailblatt' if c3 else 'C4 · Rollenlage noch offen', 'klein', 'middle')
+               'C3 · Unterbau separat in Prüfung' if c3 else 'C4 · Rollenlage noch offen', 'klein', 'middle')
 
     y = DRAUFSICHT_Y
     tiefe_pfosten = abstand(PFOSTEN_TIEFE)

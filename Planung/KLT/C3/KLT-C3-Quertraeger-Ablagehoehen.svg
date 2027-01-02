@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="454" viewBox="0 0 910 454" role="img" aria-labelledby="title">
+ <title id="title">C3 · Zwei Ablagehöhen bei direkter Rollenmontage</title>
+ <style>text {font:16px system-ui,sans-serif;fill:#182630} .h {font:bold 25px system-ui,sans-serif}</style>
+ <rect width="910" height="454" fill="white"/>
+ <text class="h" x="30" y="37">C3 · Hohe Rolle, zwei mögliche Ablagehöhen</text>
+ <text x="30" y="66">Blick vom Gang · Vergleich mit TENTE Delta (178 mm) und durchlaufendem Querträger (60 mm)</text>
+ <rect x="35" y="209.58" width="383.4" height="35.4" fill="#efd6ab" stroke="#51606a"/><rect x="44" y="163.56" width="365.4" height="10.62" fill="#cbe1c9" stroke="#51606a"/><rect x="35" y="174.18" width="21" height="35.4" fill="#d3a462" stroke="#51606a"/><rect x="397.4" y="174.18" width="21" height="35.4" fill="#d3a462" stroke="#51606a"/><rect x="126.35" y="244.98" width="22.8" height="105.02" fill="#b6d2db" stroke="#51606a"/><rect x="341" y="244.98" width="22.8" height="105.02" fill="#b6d2db" stroke="#51606a"/><text x="35" y="113">Ablage auf breiten Holmen</text><text x="127" y="153.56">Ablage oben 316 mm</text><path d="M29,350h396" stroke="#51606a"/><rect x="475" y="209.58" width="383.4" height="35.4" fill="#efd6ab" stroke="#51606a"/><rect x="484" y="198.96" width="365.4" height="10.62" fill="#cbe1c9" stroke="#51606a"/><rect x="475" y="174.18" width="9" height="35.4" fill="#d3a462" stroke="#51606a"/><rect x="849.4" y="174.18" width="9" height="35.4" fill="#d3a462" stroke="#51606a"/><rect x="566.35" y="244.98" width="22.8" height="105.02" fill="#b6d2db" stroke="#51606a"/><rect x="781" y="244.98" width="22.8" height="105.02" fill="#b6d2db" stroke="#51606a"/><text x="475" y="113">Ablage zwischen schmalen Holmen</text><text x="567" y="188.96">Ablage oben 256 mm</text><path d="M469,350h396" stroke="#51606a"/>
+ <text x="35" y="383">70-mm-Holme: Ablage darüber, freie Breite 1218 mm.</text>
+ <text x="475" y="383">30-mm-Holme: 1218 mm lichte Breite an der Ablage.</text>
+ <text x="35" y="409">Querauflagen und Befestigung noch offen.</text>
+ <text x="475" y="409">Keine seitliche Holzauflage für die Ablage.</text>
+ <text x="35" y="436">Höhen ab ebenem Radaufstand. Vergleich ohne Festigkeits-, Freigang- oder Montagefreigabe.</text>
+</svg>

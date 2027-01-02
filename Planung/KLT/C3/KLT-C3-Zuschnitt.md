@@ -1,6 +1,8 @@
 # C3: Grundrahmen aus geraden Zuschnitten
 
-**Aktueller Prüfentwurf für #4.** Maßgebend ist die [projektweite Fertigungsvorgabe](../../../README.md#fertigungsvorgabe): gerade Zuschnitte und einfache Befestigungsbohrungen im Holz, keine Taschen oder Fräsungen, nur unveränderte Kaufteile. [Draufsicht](KLT-C3-Zuschnitt-Prinzip.svg) und [Rechenmodell](klt_c3_zuschnitt.py) vergleichen zwei Aufbauten. **Weiter zu prüfen ist zuerst die Inter-Rollen 510.231 auf einem einzelnen geraden Distanzholz je Rolle.** Die direkte Montage mit einer höheren Rolle ist einfacher, lässt an der vorläufigen Spur aber weniger seitlichen Platz und überfordert den betrachteten Stoßverbinder im Lastvergleich. Beide Aufbauten bleiben ohne Zuschnitt-, Bau-, Park- oder Fahrfreigabe.
+**Nicht weiterverfolgter Vergleich für #4.** Auf Nutzervorgabe wird [ohne Herstelleranfragen umgeplant](KLT-C3-Quertraeger-unter-Holmen.md). Inter-Rollen 510.231 mit Distanzholz und K378-Paar sind keine Planungsbasis mehr. Die folgenden Prüfstände bleiben als Vergleich erhalten.
+
+**Grenzen des bisherigen Prüfentwurfs:** Maßgebend ist die [projektweite Fertigungsvorgabe](../../../README.md#fertigungsvorgabe): gerade Zuschnitte und einfache Befestigungsbohrungen im Holz, keine Taschen oder Fräsungen, nur unveränderte Kaufteile. [Draufsicht](KLT-C3-Zuschnitt-Prinzip.svg) und [Rechenmodell](klt_c3_zuschnitt.py) vergleichen zwei Aufbauten. Im engeren früheren Vergleich lag die Inter-Rollen 510.231 auf einem einzelnen geraden Distanzholz je Rolle. Die direkte Montage mit einer höheren Rolle ist einfacher, lässt an der vorläufigen Spur aber weniger seitlichen Platz und überfordert den betrachteten Stoßverbinder im Lastvergleich. Beide Aufbauten bleiben ohne Zuschnitt-, Bau-, Park- oder Fahrfreigabe.
 
 ## Gerader Rahmen und mögliche Rollenaufnahmen
 

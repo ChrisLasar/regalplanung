@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="724" viewBox="0 0 910 724" role="img" aria-labelledby="title">
+ <title id="title">C3 · Durchlaufende Querträger unter den Längsholmen</title>
+ <style>text {font:16px system-ui,sans-serif;fill:#182630} .h {font:bold 25px system-ui,sans-serif} .quer {fill:#efd6ab;stroke:#694b2d} .holm {fill:#d3a462;stroke:#694b2d} .auflage {fill:#cbe1c9;stroke:#487757} .platte {fill:#91bcc64c;stroke:#28586c;stroke-dasharray:5 3}</style>
+ <rect width="910" height="724" fill="white"/>
+ <text class="h" x="30" y="35">C3 · Querträger unter den Längsholmen</text>
+ <text x="30" y="62">Draufsicht: Bedienfront unten, ab rechter Rahmenkante in +x nach links wie am Stellplatz.</text>
+ <g transform="translate(884 0) scale(-1 1)"><rect class="quer" x="78" y="458.2" width="728.46" height="91.2"/><rect class="auflage" x="117.9" y="528.88" width="648.66" height="20.52"/><rect class="auflage" x="117.9" y="494.68" width="648.66" height="18.24"/><rect class="auflage" x="117.9" y="458.2" width="648.66" height="20.52"/><rect class="platte" x="244.725" y="479.575" width="57" height="48.45"/><rect class="platte" x="652.56" y="479.575" width="57" height="48.45"/><rect class="quer" x="78" y="321.4" width="728.46" height="91.2"/><rect class="auflage" x="117.9" y="392.08" width="648.66" height="20.52"/><rect class="auflage" x="117.9" y="357.88" width="648.66" height="18.24"/><rect class="auflage" x="117.9" y="321.4" width="648.66" height="20.52"/><rect class="platte" x="244.725" y="342.775" width="57" height="48.45"/><rect class="platte" x="652.56" y="342.775" width="57" height="48.45"/><rect class="holm" x="78" y="313.99" width="39.9" height="246.81"/><rect class="holm" x="766.56" y="313.99" width="39.9" height="246.81"/></g>
+ <text x="30" y="339">Grün: drei Auflagerstreifen je Querträger. Zwei 28-mm-Kanäle für Durchgangsbolzen als Vergleich.</text>
+ <text x="30" y="366">Blau: Plattenlage und Rollenhöhe, keine vollständige Schwenk- oder Pedalhülle.</text>
+ <text x="30" y="393">Die seitlichen Auflagerstreifen auf den Holmen bleiben. Die Querauflage ändert sich gegenüber #5.</text>
+ <text x="30" y="453">Vorderansicht vom Gang · 60 mm hohe Holme liegen auf den 80 mm hohen Querträgern.</text>
+ <g transform="translate(884 0) scale(-1 1)"><rect class="quer" x="78" y="535.3" width="728.46" height="50.4"/><rect class="holm" x="78" y="497.5" width="39.9" height="37.8"/><rect class="holm" x="766.56" y="497.5" width="39.9" height="37.8"/><rect class="auflage" x="95.1" y="486.16" width="694.26" height="11.34"/><rect class="platte" x="250.425" y="585.7" width="45.6" height="69.3"/><rect class="platte" x="658.26" y="585.7" width="45.6" height="69.3"/></g>
+ <path d="M58,655h768" stroke="#506273"/>
+ <text x="30" y="690">Querträger unten 110 mm · Holm unten 190 mm · Ablage oben 268 mm jeweils ab ebenem Boden.</text>
+ <text x="30" y="713">Prüfentwurf für C3, keine Änderung für C4 und kein Bohr-, Park- oder Fahrnachweis.</text>
+</svg>

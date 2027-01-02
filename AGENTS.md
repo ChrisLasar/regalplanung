@@ -7,3 +7,4 @@
 5. Prüfe Änderungen an Dokumenten und Zeichnungen mit `python3 tools/projektcheck.py`.
 6. Nutze für technische Dokumentation den Skill `technical-writing`, sofern er verfügbar ist.
 7. Für alle Entwürfe in diesem Projekt gilt die [allgemeine Fertigungsvorgabe](README.md#fertigungsvorgabe): Holz nur gerade zusägen und einfache Befestigungsbohrungen setzen; Verbindungen mit unveränderten Kaufteilen verschrauben. Keine Fräsarbeiten oder Metallbearbeitung einplanen, auch nicht als Auftragsarbeit. Ältere Detailblätter, die darüber hinausgehen, nicht ungeprüft übernehmen.
+8. C3-Stellplatz-Draufsichten wie in der [Aufmaßskizze](Messpunkte/C3-Stellplatz-Fahrweg-Aufmass.svg) orientieren: Gang unten, Rückwand oben, ab P0 `+x` nach links und `+y` nach oben. Rohr und Kabelschacht erscheinen dadurch rechts. Andere Blickrichtungen ausdrücklich kennzeichnen.

@@ -110,16 +110,17 @@ def spurzeichnung(stell_x, stell_y):
     _, ueber, querschub, auszug = spurablauf(BLOCK, stell_y)
     s, x0, y0 = .53, 32, 112
     def px(x):
-        return x0+s*(x-470)
+        return x0+s*(WAND_P4-x)
     def py(y):
-        return y0+s*(y-420)
+        return y0+s*(1260-y)
     def rect(a, b, c, d, klasse):
-        return (f'<rect x="{px(a):.2f}" y="{py(b):.2f}" width="{s*c:.2f}" '
+        return (f'<rect x="{px(a+c):.2f}" y="{py(b+d):.2f}" width="{s*c:.2f}" '
                 f'height="{s*d:.2f}" class="{klasse}"/>')
     def text(x, y, inhalt):
         return f'<text x="{x}" y="{y}">{inhalt}</text>'
     h = Y_HINDERNIS[1]-Y_HINDERNIS[0]
-    teile = [rect(a, Y_HINDERNIS[0], b-a, h, 'hindernis') for a, b in (X_ROHR, X_SCHACHT)]
+    teile = [rect(a, Y_HINDERNIS[0], b-a, h, klasse)
+             for (a, b), klasse in ((X_ROHR, 'rohr'), (X_SCHACHT, 'schacht'))]
     teile += [rect(stell_x, stell_y, C3.breite, C3.tiefe, 'park'),
               rect(stell_x, querschub, C3.breite, C3.tiefe, 'auszug')]
     for start in (stell_y, querschub):
@@ -129,12 +130,13 @@ def spurzeichnung(stell_x, stell_y):
                              f'r="{s*BLOCK.radius:.2f}" class="rolle"/>')
     teile.append(f'<path d="M{px(P1_KANTE)} {py(420)}V{py(1250)} '
                  f'M{px(WAND_P4)} {py(420)}V{py(1250)}" class="grenze"/>')
-    mx = px(WAND_P4)+25
-    teile += [text(mx, 157, 'Zum Gang (kleineres y)'), text(mx, 190, f'Auszug bis Grenzlage: {auszug:g} mm'),
-              text(mx, 220, f'Vorderkante y={querschub:g} mm'), text(mx, 250, 'Noch ohne Abstandszuschlag'),
-              text(mx, 308, f'Park-Prüfposition y={stell_y:g} mm'), text(mx, 338, f'Überdeckung in y: {ueber:g} mm'),
-              text(mx, 393, 'Rot: Rohr und Kabelschacht'), text(mx, 423, 'Kreise: bekannte Inter-Rollen-Hülle'),
-              text(mx, 453, 'Keine Drehung des Regals')]
+    mx = px(470)+20
+    teile += [text(mx, 157, 'Rückwand oben · Gang unten'), text(mx, 190, '+x nach links · +y nach oben'),
+              text(mx, 227, f'Park-Prüfposition y={stell_y:g} mm'), text(mx, 257, f'Überdeckung in y: {ueber:g} mm'),
+              text(mx, 303, 'Orange: bodennahes Rohr'), text(mx, 333, 'Grün: Kabelschacht'),
+              text(mx, 363, 'Kreise: bekannte Inter-Rollen-Hülle'),
+              text(mx, 423, f'Auszug bis Grenzlage: {auszug:g} mm'), text(mx, 453, f'Vorderkante y={querschub:g} mm'),
+              text(mx, 483, 'Ohne Abstandszuschlag'), text(mx, 513, 'Keine Drehung des Regals')]
     inhalt = '\n  '.join(teile)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600" role="img" aria-labelledby="t">
   <title id="t">C3 · Prüfspur zwischen Parkpunkt und Querschub</title>
@@ -143,7 +145,8 @@ def spurzeichnung(stell_x, stell_y):
     .park {{fill:#6088a8;fill-opacity:.14;stroke:#255979;stroke-width:2}}
     .auszug {{fill:none;stroke:#255979;stroke-width:2;stroke-dasharray:6 4}}
     .rolle {{fill:none;stroke:#466d42;stroke-dasharray:5 4}}
-    .hindernis {{fill:#a8343d;fill-opacity:.25;stroke:#a8343d}}
+    .rohr {{fill:#f6c099;fill-opacity:.67;stroke:#924617}}
+    .schacht {{fill:#b8ead9;fill-opacity:.67;stroke:#247b68}}
     .grenze {{fill:none;stroke:#777;stroke-dasharray:5 5}}
   </style>
   <rect width="1110" height="600" fill="white"/>
@@ -161,22 +164,26 @@ def zeichnung(stell_x):
     rechte, linke = einrueckung(stell_x)
     bereich = (RAND_Y, C3.tiefe-RAND_Y)
     teile = []
+    def px(x):
+        return hx+s*(C3.breite-x)
+    def py(y):
+        return hy+s*(C3.tiefe-y)
     def rect(x, y, b, t, klasse):
-        teile.append(f'<rect x="{hx+s*x:.2f}" y="{hy+s*y:.2f}" width="{s*b:.2f}" height="{s*t:.2f}" class="{klasse}"/>')
+        teile.append(f'<rect x="{px(x+b):.2f}" y="{py(y+t):.2f}" width="{s*b:.2f}" height="{s*t:.2f}" class="{klasse}"/>')
     for x in (0, C3.breite-HOLM):
         rect(x, 0, HOLM, C3.tiefe-7, 'holm')
     for y in bereich:
         rect(HOLM+FUGE, y-RIEGEL/2, C3.breite-2*(HOLM+FUGE), RIEGEL, 'holz')
         for x in (rechte, C3.breite-linke):
             for r, k in ((DELTA.radius, 'delta'), (BLOCK.radius, 'block')):
-                teile.append(f'<circle cx="{hx+s*x:.2f}" cy="{hy+s*y:.2f}" r="{s*r:.2f}" class="{k}"/>')
+                teile.append(f'<circle cx="{px(x):.2f}" cy="{py(y):.2f}" r="{s*r:.2f}" class="{k}"/>')
             rect(x-DELTA.platte_x/2, y-DELTA.platte_y/2, DELTA.platte_x, DELTA.platte_y, 'platte')
             rect(x-BLOCK_B/2, y-BLOCK_T/2, BLOCK_B, BLOCK_T, 'block')
         for x in (HOLM, C3.breite-HOLM-FUGE):
             for yy in (y-VERBINDER_ABSTAND/2, y+VERBINDER_ABSTAND/2):
                 rect(x, yy-20, FUGE, 40, 'abgelehnt')
-    for band in (X_ROHR, X_SCHACHT):
-        rect(band[0]-stell_x, 0, band[1]-band[0], C3.tiefe, 'band')
+    for band, klasse in ((X_ROHR, 'rohr'), (X_SCHACHT, 'schacht')):
+        rect(band[0]-stell_x, 0, band[1]-band[0], C3.tiefe, klasse)
     inhalt = '\n  '.join(teile)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="970" height="630" viewBox="0 0 970 630" role="img" aria-labelledby="t">
   <title id="t">C3 · Grundrahmen aus geraden Zuschnitten</title>
@@ -184,18 +191,21 @@ def zeichnung(stell_x):
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 27px system-ui,sans-serif}}
     .holm {{fill:#edc796;stroke:#815728}} .holz {{fill:#f8dfb6;stroke:#815728}}
     .delta {{fill:none;stroke:#176380;stroke-width:2}} .block {{fill:none;stroke:#466d42;stroke-dasharray:6 4;stroke-width:2}}
-    .platte {{fill:#acd5e9;fill-opacity:.5;stroke:#176380}} .band {{fill:#a8343d;fill-opacity:.16;stroke:#a8343d}}
+    .platte {{fill:#acd5e9;fill-opacity:.5;stroke:#176380}}
+    .rohr {{fill:#f6c099;fill-opacity:.57;stroke:#924617}}
+    .schacht {{fill:#b8ead9;fill-opacity:.57;stroke:#247b68}}
     .abgelehnt {{fill:#fbddd1;stroke:#a8343d}}
   </style>
   <rect width="970" height="630" fill="white"/>
   <text x="29" y="40" class="h">C3 · Grundrahmen aus geraden Zuschnitten</text>
   <text x="29" y="70">Draufsicht, mm · Prüfvarianten überlagert · keine Bohr- oder Zuschnittzeichnung</text>
-  <text x="40" y="109">Bedienfront</text>
+  <text x="40" y="109">Rückwandseite · +x nach links · +y nach oben</text>
   {inhalt}
-  <text x="40" y="438">Rot transparent: Rohr (links im Bild) und Kabelschacht. Radachsen x={rechte:g} / {LINKS} ab jeweiliger Außenkante.</text>
-  <text x="40" y="470">Blau: Delta direkt · Unterkante Holz z={DELTA.z}. Grün gestrichelt: Inter-Rollen mit {BLOCK_H}-mm-Distanzholz · z={BLOCK.z}.</text>
-  <text x="40" y="502">Holme {HOLM} × {HOEHE}, Querriegel {RIEGEL} × {HOEHE}. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
-  <text x="40" y="534">Stoßfuge {FUGE} als Annahme. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
-  <text x="40" y="576">Gerade Spur auf ebener Fläche. Schwenken, Parkauflage, Befestiger und Pfostenfuß offen.</text>
+  <text x="40" y="433">Bedienfront / Gang</text>
+  <text x="40" y="467">Rechts orange: Rohr. Daneben grün: Kabelschacht. Achseinrückungen rechts {rechte:g}, links {LINKS}.</text>
+  <text x="40" y="499">Blau: Delta direkt · Unterkante Holz z={DELTA.z}. Grün gestrichelt: Inter-Rollen mit {BLOCK_H}-mm-Distanzholz · z={BLOCK.z}.</text>
+  <text x="40" y="531">Holme {HOLM} × {HOEHE}, Querriegel {RIEGEL} × {HOEHE}. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
+  <text x="40" y="563">Stoßfuge {FUGE} angenommen. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
+  <text x="40" y="598">Gerade Spur auf ebener Fläche. Schwenken, Parkauflage, Befestiger und Pfostenfuß offen.</text>
 </svg>
 '''

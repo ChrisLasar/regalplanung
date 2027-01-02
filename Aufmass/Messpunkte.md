@@ -101,7 +101,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 
 ### B09: Gegenansicht und Speicherkopf
 
-Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](Ansichten/R06-R09_B09_Gegenansicht-und-Speicher.jpg)
+Das Originalfoto B09 wurde am 2027-01-02 ohne erneute JPEG-Kompression um 90° nach links (gegen den Uhrzeigersinn) gedreht. Es hat jetzt dieselbe Ausrichtung wie das [annotierte Bild R06 bis R09](Ansichten/R06-R09_B09_Gegenansicht-und-Speicher.jpg).
 
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
@@ -242,7 +242,7 @@ Die Zuordnung dieser Werte zur installierten Ausführung A#2 ist noch zu bestät
 
 ## Bildindex
 
-Die früheren HEIC-Aufnahmen B03, B06, B07, B09, B11, B13 und B14 wurden am 2027-01-02 in voller Auflösung mit JPEG-Qualität 98 konvertiert. Die in den HEICs hinterlegte Ausrichtung ist in den JPEGs eingerechnet; die HEIC-Originale bleiben in der Git-Historie erhalten.
+Die früheren HEIC-Aufnahmen B03, B06, B07, B09, B11, B13 und B14 wurden am 2027-01-02 in voller Auflösung mit JPEG-Qualität 98 konvertiert. Die in den HEICs hinterlegte Ausrichtung ist in den JPEGs eingerechnet. Bei B09 kommt die oben beschriebene zusätzliche Drehung hinzu; die HEIC-Originale bleiben in der Git-Historie erhalten.
 
 | Kürzel | Dargestellter Inhalt | Originaldatei |
 |---|---|---|

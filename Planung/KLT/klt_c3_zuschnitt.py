@@ -33,6 +33,10 @@ DELTA = Aufbau('TENTE Delta direkt', 178, 117.5, 61, 52.5, 40, 137, 105)
 BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 40, 85, 105)
 BLOCK_LANGLOCH_B, BLOCK_LANGLOCH_T = 9, 12
 BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # zylindrische CAD-Prüfhülle, kein ausgewählter Befestiger
+GETRENNT_B = 200
+GETRENNT_X, GETRENNT_Y = 54, 36
+GETRENNT_KOPF_D, GETRENNT_KOPF_H = 14, 3  # Maßbeispiel ASSY 4 WH 6 × 120, keine Auswahl
+ROLLE_Z = 105
 
 
 def einrueckung(stell_x):
@@ -71,6 +75,22 @@ def lastvergleich(aufbau, stell_x, f=2500, h=160):
     return v, m, biegung, auf, ab
 
 
+def schraubengruppe(x, y, z, f=2500, h=160):
+    """Symmetrische Vierergruppe: Momentenzug ohne Druckentlastung, Schub ohne Reibung."""
+    m_bieg = f*BLOCK.e+h*z
+    m_torsion = h*BLOCK.e
+    return (m_bieg*hypot(1/(4*x), 1/(4*y)), h/4+m_torsion/(4*hypot(x, y)))
+
+
+def getrennt_freigang(stell_x, schritt=.25):
+    """Nur Quader von Distanzholz und den vier zusätzlichen Holzköpfen an D1."""
+    kopf_x = GETRENNT_X+GETRENNT_KOPF_D/2
+    return inter_rollen_unterkanten(LAUF, schritt, einrueckung=einrueckung(stell_x), konturen={
+        'Block': (-GETRENNT_B/2, GETRENNT_B/2, ROLLE_Z),
+        'Holzköpfe': (-kopf_x, kopf_x, ROLLE_Z-GETRENNT_KOPF_H),
+    })
+
+
 def pruefen(stell_x, stell_y):
     for aufbau in (DELTA, BLOCK):
         rohr, schacht, oben, radstand, _ = spur(aufbau, stell_x)
@@ -93,9 +113,18 @@ def pruefen(stell_x, stell_y):
     assert kopfradius > BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B/2  # bis zum inneren Langlochende
     print(f'Zuschnitt · CAD-Prüfhülle Kopf Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} mm '
           f'auf Lochradius {hypot(BLOCK.loch_x, BLOCK.loch_y):g} mm.')
-    hebel = hypot(1/(4*BLOCK.loch_x), 1/(4*BLOCK.loch_y))
-    print(f'Zuschnitt · Block-Befestigerzug unten/oben: {(2500*BLOCK.e+160*105)*hebel:.0f}/'
-          f'{(2500*BLOCK.e+160*BLOCK.z)*hebel:.0f} N je Schraube im Gruppenvergleich.')
+    assert GETRENNT_X-GETRENNT_KOPF_D/2 > BLOCK.platte_x/2
+    assert GETRENNT_B/2 < BLOCK.radius and BLOCK_T/2 < BLOCK.radius
+    for name, (x, y, z) in (
+        ('Platte–Block (beide)', (BLOCK.loch_x, BLOCK.loch_y, ROLLE_Z)),
+        ('Block–Riegel (durchgehend)', (BLOCK.loch_x, BLOCK.loch_y, BLOCK.z)),
+        ('Block–Riegel (getrennt)', (GETRENNT_X, GETRENNT_Y, BLOCK.z)),
+    ):
+        zug, schub = schraubengruppe(x, y, z)
+        print(f'Zuschnitt · {name}: {zug:.0f} N Momentenzug / {schub:.0f} N Schubhülle je Schraube.')
+    getrennt = getrennt_freigang(stell_x)
+    print(f'Zuschnitt · D1 getrennt: Holz {getrennt["Block"]:.1f} mm, '
+          f'zusätzliche Holzköpfe {getrennt["Holzköpfe"]:.1f} mm; kein Fahrnachweis.')
     r2, r3 = (rk*.60/1.30 for rk in (4000, 5400))  # F3,k mit zwei Sperrbügeln
     assert lastvergleich(DELTA, stell_x)[3] > r3
     assert lastvergleich(BLOCK, stell_x)[3] < r3 and lastvergleich(BLOCK, stell_x)[4] < r2
@@ -162,6 +191,53 @@ def spurzeichnung(stell_x, stell_y):
   <text x="32" y="73">Draufsicht · mm ab P0 · gestrichelt: rechnerische Grenzlage ohne Freigang</text>
   {inhalt}
   <text x="32" y="576">Die seitlichen Linien beziehen sich nur auf P1 und die Wand bei P4; kein bemaßter Korridorverlauf.</text>
+</svg>
+'''
+
+
+def befestigerzeichnung():
+    """Maßskizze der getrennten Lösung; im Schnitt Schraubenreihen projiziert."""
+    cx, cy, s = 214, 270, 1.5
+    sx, sz = 633, 329                 # Blockunterseite im Schnitt
+    kreise, schnitt = [], []
+    for x, y, d, klasse in ((BLOCK.loch_x, BLOCK.loch_y, BLOCK_KOPF_D, 'rolle'),
+                             (GETRENNT_X, GETRENNT_Y, GETRENNT_KOPF_D, 'holzschr')):
+        for i in (-1, 1):
+            xx = cx+i*x*s
+            for j in (-1, 1):
+                kreise.append(f'<circle class="{klasse}" cx="{xx}" cy="{cy+j*y*s}" r="{s*d/2}"/>')
+            pos = sx+i*x*s
+            start, laenge, h = (sz+4*s, 60, BLOCK_KOPF_H) if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H)
+            schnitt.append(f'<path class="{klasse}" d="M{pos},{start}v{-laenge*s}"/>'
+                           f'<rect class="{klasse}" x="{pos-s*d/2}" y="{start}" width="{s*d}" height="{s*h}"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="512" viewBox="0 0 866 512" role="img" aria-labelledby="t">
+  <title id="t">C3 · Getrennte Verschraubung der Rollenaufnahme</title>
+  <style>
+    text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 26px system-ui,sans-serif}}
+    .block {{fill:#f8dfb6;stroke:#815728}} .riegel {{fill:#edc796;stroke:#815728}}
+    .platte {{fill:#acd5e9;stroke:#176380}} .rolle {{fill:#d9eef8;stroke:#176380;stroke-width:2}}
+    .holzschr {{fill:#f2deeb;stroke:#8c3765;stroke-width:2}}
+    .achse {{stroke:#576069;stroke-dasharray:5 5}}
+  </style>
+  <rect width="866" height="512" fill="white"/>
+  <text class="h" x="28" y="42">C3 · Getrennte Verschraubung der Rollenaufnahme</text>
+  <text x="28" y="72">Geometrievergleich in mm · keine Bohr- oder Teilevorgabe</text>
+  <text x="64" y="124">Ansicht auf Schraubenköpfe</text>
+  <text x="470" y="97">Schnitt entlang Querriegel</text>
+  <text x="470" y="120">Schraubenreihen aus zwei Ebenen projiziert</text>
+  <rect class="block" x="{cx-GETRENNT_B*s/2}" y="{cy-BLOCK_T*s/2}" width="{GETRENNT_B*s}" height="{BLOCK_T*s}"/>
+  <rect class="platte" x="{cx-BLOCK.platte_x*s/2}" y="{cy-BLOCK.platte_y*s/2}" width="{BLOCK.platte_x*s}" height="{BLOCK.platte_y*s}" rx="13.5"/>
+  <path class="achse" d="M{cx-30},{cy}h60m-30,-30v60"/>
+  {''.join(kreise)}
+  <rect class="riegel" x="462" y="{sz-(BLOCK_H+HOEHE)*s}" width="342" height="{HOEHE*s}"/>
+  <rect class="block" x="{sx-GETRENNT_B*s/2}" y="{sz-BLOCK_H*s}" width="{GETRENNT_B*s}" height="{BLOCK_H*s}"/>
+  <rect class="platte" x="{sx-BLOCK.platte_x*s/2}" y="{sz}" width="{BLOCK.platte_x*s}" height="{4*s}"/>
+  {''.join(schnitt)}
+  <text x="472" y="154">Querriegel 60</text>
+  <text x="493" y="237">Block 80</text>
+  <text x="64" y="418">Distanzholz {GETRENNT_B} × {BLOCK_T} × {BLOCK_H}; Rollenplatte {BLOCK.platte_x} × {BLOCK.platte_y} × 4. Faserrichtung jeweils waagerecht.</text>
+  <text x="64" y="449">Blau: Platte an Block, ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}, Hülle Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H}, Länge 60 als Maßbeispiel.</text>
+  <text x="64" y="480">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
 </svg>
 '''
 

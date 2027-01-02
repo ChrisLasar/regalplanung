@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="738" viewBox="0 0 1140 738" role="img" aria-labelledby="titel beschreibung">
-  <title id="titel">Gitteraufmaß: Rohröffnungen und Regalumrisse</title>
-  <desc id="beschreibung">Maßstäbliche Draufsicht mit Gang unten, x nach links und y nach oben. Sie zeigt das Bodengitter, beide Rohröffnungen und die Position von M1.</desc>
+  <title id="titel">Gitteraufmaß: Rohröffnungen und Bezugspunkte</title>
+  <desc id="beschreibung">Maßstäbliche Draufsicht mit Gang unten, x nach links und y nach oben. Sie zeigt das Bodengitter, beide Rohröffnungen und den Bezugspunkt P4.</desc>
   <defs>
     <pattern id="raster" width="34" height="34" patternUnits="userSpaceOnUse" x="225" y="260"><path d="M34 0H0V34" fill="none" stroke="#c7d3df"/></pattern>
     <marker id="pfeil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#24394c"/></marker>
@@ -10,14 +10,13 @@
       .kopf { font-weight: 700; font-size: 20px; }
       .klein { font-size: 15px; }
       .punkt { font-weight: 700; paint-order: stroke; stroke: white; stroke-width: 5px; }
-      .regal { fill: #c5e8de; fill-opacity: .55; stroke: #006654; stroke-width: 2; stroke-dasharray: 8 5; }
       .rohr { fill: #ffe5d3; stroke: #a24715; stroke-width: 2; }
       .rohrtext { fill: #a24715; }
       .achse { stroke: #24394c; stroke-width: 2.5; fill: none; marker-end: url(#pfeil); }
     </style>
   </defs>
   <rect width="1140" height="738" fill="white"/>
-  <text x="32" y="49" class="titel">Bodengitter: Rohröffnungen und Regalpositionen</text>
+  <text x="32" y="49" class="titel">Bodengitter: Rohröffnungen und Bezugspunkte</text>
   <text x="33" y="80">Draufsicht mit gemeinsamem Maßstab · P0 am Gang unten rechts · Maße in mm</text>
 
   <!-- Einheitlicher Maßstab: 0,34 SVG-Einheiten je mm. X = 735 − 0,34x; Y = 600 − 0,34y. -->
@@ -27,9 +26,6 @@
   <text x="248" y="576" class="kopf">Gitter 1500 × 1000</text>
   <text x="248" y="596" class="klein">Zeichenraster: 100 mm</text>
 
-  <rect x="123" y="188.6" width="346.8" height="156.4" class="regal"/>
-  <text x="144" y="222" class="kopf">M1 · breites Behälterregal</text>
-  <text x="144" y="249">1020 breit × 460 tief</text>
   <circle cx="469.8" cy="345" r="5.5" fill="#006654" stroke="white" stroke-width="2"/>
   <text x="478" y="353" class="punkt">P4</text>
 
@@ -59,13 +55,10 @@
   <text x="819" y="346" class="klein">P1 und P2 markieren je die hintere</text>
   <text x="819" y="367" class="klein">rechte Ecke der Öffnung.</text>
   <path d="M819 385H1094" stroke="#bdccd6"/>
-  <text x="819" y="416" class="punkt">P4  (780, 750) · M1</text>
-  <text x="819" y="446" class="klein">Vordere rechte Ecke des Regals.</text>
-  <text x="819" y="476" class="klein">Der Bereich davor bleibt frei.</text>
-  <path d="M819 519H1094" stroke="#bdccd6"/>
-  <text x="819" y="583" class="klein">M1: Platz und ebener Boden an den</text>
-  <text x="819" y="604" class="klein">Radstellen vor Ort bestätigt.</text>
-  <text x="819" y="625" class="klein">Rollen und Rohrverlauf oberhalb</text>
-  <text x="819" y="646" class="klein">des Gitters sind nicht eingezeichnet.</text>
-  <text x="32" y="710" class="klein">Prüfzeichnung: Vergleich des M1-Regalumrisses mit den Öffnungen, keine Fertigungs- oder Fahrfreigabe.</text>
+  <text x="819" y="416" class="punkt">P4  (780, 750)</text>
+  <text x="819" y="446" class="klein">Bezug für die Stellplatzprüfung C3,</text>
+  <text x="819" y="467" class="klein">keine festgelegte Parkposition.</text>
+  <text x="819" y="625" class="klein">Der Rohrverlauf oberhalb des</text>
+  <text x="819" y="646" class="klein">Gitters ist nicht eingezeichnet.</text>
+  <text x="32" y="710" class="klein">Aufmaßskizze, keine Aussage zur Tragfähigkeit oder Befahrbarkeit des Gitters.</text>
 </svg>

@@ -6,7 +6,7 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 
 | Thema | Festlegung |
 |---|---|
-| Bestandregal | Durch mobile Module ersetzen. Der Inhalt wird vor dem Aufmaß ausgeräumt. Das Regal bleibt bis zur Fertigstellung stehen. |
+| Bestandregal | Durch die mobilen KLT-Regale C3 und C4 ersetzen. Der Inhalt wird vor dem Aufmaß ausgeräumt. Das Regal bleibt bis zur Fertigstellung stehen. |
 | Bisheriger sichtbarer Inhalt | Nicht in die neue Beladung einplanen. Beim finalen Umräumen vorübergehend im Zielraum zwischenlagern. |
 | Bauort und Transport | Aufbau im Wohnzimmer UG. Die Flächen für Aufbau und Zwischenlagerung gelten als ausreichend. Denselben Transportweg in beiden Richtungen prüfen. |
 | Austausch | Neue Module zunächst neben dem Bestandsregal positionieren, sofern dort vor dem Abbau genug Platz bleibt. R06 beschreibt den endgültigen Stellplatz. |
@@ -15,14 +15,13 @@ Trage alle Längen in Millimetern und alle Gewichte in Kilogramm ein. Miss an de
 | Gurte und Turnringe | Auf ausdrückliche Nutzervorgabe nicht weiter berücksichtigen. |
 | Klimmzugstange | Nach Nutzerangabe oberhalb der Tür und ohne Reduzierung der Durchfahrtshöhe. |
 | Absatz in B13 | Der Weg führt rechts durch die nächste Tür und nicht über die Stufe. |
-| Lastreserve | Brutto bedeutet Regal einschließlich Beladung. Für M1 werden 80 kg als bisheriger Ansatz und 120 kg als neuer Auslegungsfall verglichen. Für M3 bleiben 80 kg der vorläufige Ansatz. Die zulässige Last beim Verfahren ist gesondert zu prüfen. |
-| Fachausführung | Offene Fächer mit festen Fachhöhen, ohne Schlösser und ohne Auffangwannen. |
+| Fachausführung | Offene Fächer ohne Schlösser oder Auffangwannen. Fachhöhen und herausnehmbare Zwischenböden stehen im [KLT-Vorentwurf](../Planung/KLT/KLT-Regal.md#fachhöhe-und-zwischenboden). |
 | Modulabmessungen | Die mobilen Regale dürfen unterschiedlich breit und tief sein. |
-| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell an allen Regalen. M1 hat Gitterkontakt, M3 bleibt auf festem Boden. Bei unterschiedlichen Anforderungen sind unterschiedliche Rollen möglich. Die Oberseite der Multiplex-Bodenplatte bleibt plan, ohne aufstehende Schraubenköpfe oder Gegenplatten. Zielpreis rund 15 € je Rolle, einschließlich Mehrwertsteuer und vor Versand. Ein moderater Aufpreis für eine passende Rolle ist möglich. |
+| Einheitliches Fahrwerk | Möglichst derselbe Aufbau und dasselbe Rollenmodell für beide Regale. Bei unterschiedlichen Anforderungen sind unterschiedliche Rollen möglich. Zielpreis rund 15 € je Rolle, einschließlich Mehrwertsteuer und vor Versand. Ein moderater Aufpreis für eine passende Rolle ist möglich. |
 | Bedienung und Verfahren | Die Regale werden von vorne bedient. Module dürfen in einer festgelegten Reihenfolge herausgefahren werden. |
 | Prüfung und Termin | Rechnerische Transportprüfung ohne praktische Testfahrt und ohne externe Gegenprüfung. Kein Fertigstellungstermin. |
 | Planformat | PDF plus DXF in einer alten kompatiblen Version. LibreCAD als kostenloser macOS-Viewer. |
-| Bauweise und Budget | Einfacher und schneller Aufbau mit Standardwerkzeugen. Möglichst rechteckige Standardzuschnitte und identische Beschläge verwenden. Die zwei ausgepreisten Varianten sollen dasselbe Fahrwerk nutzen. |
+| Bauweise und Budget | Einfacher und schneller Aufbau mit Standardwerkzeugen. Möglichst rechteckige Standardzuschnitte und identische Beschläge verwenden. |
 | Werkzeuge | Akkuschrauber, Säge, Zwingen und Wasserwaage. |
 | Altmaterial | Das alte Regal wird nach dem finalen Umräumen demontiert und entsorgt. Der alte Inhalt bleibt außerhalb des Waschraums. |
 | Oberflächen | Die Holzteile bleiben nach Nutzervorgabe unbehandelt. |
@@ -36,7 +35,6 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | Keine praktische Testfahrt und keine externe Gegenprüfung | Rollkraft, Kippsicherheit und Türpassagen bleiben bis zur rechnerischen Prüfung unbestätigt. |
 | Notfallzugang erst nach dem Verfahren | Der Zugriff auf sicherheitsrelevante Komponenten kann im geparkten Zustand zeitverzögert sein. |
 | Unbehandeltes Holz und keine Auffangwannen | Für Feuchte und auslaufende Flüssigkeiten ist keine bauliche Schutzmaßnahme festgelegt. |
-| Höherer Auslegungsfall für M1 | Vor dem Bau sind Eigengewicht, Lastverteilung und Tragfähigkeit zu prüfen. Eine Auslegung auf 120 kg im Stand erlaubt nicht automatisch das Verfahren mit 120 kg über die Rampe oder das Gitter. |
 
 ## Bereits genannte Werte
 
@@ -94,7 +92,7 @@ Viewer-Angaben zu LibreCAD abgerufen am 2026-12-29: [Projektseite](https://www.l
 | ID | Erforderliche Messung oder Angabe | Wert |
 |---|---|---|
 | R01 | Außenmaße des vorhandenen Metallregals mit Breite, Tiefe, Höhe und Fachhöhen. Miss seine Abstände zu Wänden, Gitter und Speicher. | Lass ruhig. Tiefe 500 mm. Breite 900 mm. Höhe 1900 mm; Der Abstand zu den Wänden beträgt jeweils 100 mm. Der Abstand zum Speicher beträgt 1.370 mm. |
-| R02 | Maße und Gewicht des größten und schwersten neuen einzulagernden Behälters. Liste Waschmittel, Wäschekörbe und Vorräte mit Anzahl und Gewicht. Der bisherige sichtbare Bestand ist ausgenommen. | Der große Behälter (950 × 400 × 430 mm) muss wieder ins Regal passen. Bei Querlagerung braucht er mindestens 950 mm lichte Fachbreite, 400 mm lichte Fachtiefe und 430 mm lichte Fachhöhe, jeweils zuzüglich Platz zum Einsetzen und Herausnehmen. Die Fachaufteilung wird separat geplant. Ein Regalboden soll bis zu 30 kg tragen können. |
+| R02 | Zuladung je festem Regalboden laut Nutzerangabe. | 30 kg. Für die herausnehmbaren Zwischenböden gilt der separate Ansatz im [KLT-Vorentwurf](../Planung/KLT/KLT-Regal.md#offener-rahmen-und-last). |
 | R03 | Tatsächliche Außenmaße des Speichers einschließlich Isolierung und Anschlüsse. Miss Abstände zu Wänden, Gitter und Bestandregal. | Der Speicher ist rund mit einem Durchmesser von ca. 750 mm. Sein Abstand zur Wand beträgt 350 mm. |
 | R04 | Außendurchmesser, Achsabstände und vorderster Vorsprung der schwarzen und roten Rohre. Miss die freien Zwischenräume. | Das vordere Rohr hat einen Durchmesser von 90 mm und ragt bis zu 660 mm in den Raum rein. Das hintere Rohr hat einen Durchmesser von 130 mm und ragt 420 mm in den Raum rein. Der Abstand zwischen den Rohren beträgt 170 mm. |
 | R05 | Länge, Breite und Lage der Gitterfläche. Miss den Höhenunterschied zum angrenzenden festen Boden und die Lage der Rohrdurchdringungen. | Die Gitterfläche liegt vollständig links vom Wasserspeicher und reicht nicht unter ihn. Sie ist 1500 mm breit und 1000 mm tief. Die links zu sehende Rohrdurchdringung ist mittig. Zum angrenzenden Boden gibt es keinen Höhenunterschied. |
@@ -137,7 +135,7 @@ Das Bild wurde für die Markierung gedreht. [Annotiertes Bild R06 bis R09](R06-R
 | G01 | Lichte Maschenöffnung in beiden Richtungen sowie Stegbreite und Stegdicke. Lege ein Lineal für eine zusätzliche Nahaufnahme daneben. | Die lichte Maschenöffnung beträgt 33 mm, die Stegbreite und Dicke beträgt 1 mm. |
 | G02 | Länge und Breite des Gitters sowie Höhe und Breite des Rahmens. Miss die Abstände zwischen sichtbaren Auflagern. | Länge und Breite wurden bereits oben genannt. Es gibt zusätzlich keine Auflager. |
 | G03 | Höhenunterschied und Fugenbreite zwischen Gitter und festem Boden. | Kein Höhenunterschied. Die Fuge ist etwa 2 bis 3 mm breit. |
-| G04 | Rohröffnungen und Regalpositionen relativ zu P0 an der rechten Gitterecke am Gang. x zeigt nach links, y vom Gang weg. | [Bemaßte Draufsicht](Gitter-Aufmass.svg). P1: x = 390 mm an der hinteren Gitterkante, Öffnung 150 mm breit und 200 mm tief. P2: x = 270 mm, y = 800 mm, Öffnung 100 mm breit und 130 mm tief, vollständig im Gitter. P4: x = 780 mm, y = 750 mm (vordere rechte Ecke von M1). P1 und P2 bezeichnen die hinteren rechten Ecken der Öffnungen. Am Stellplatz von M1 sind laut Kontrolle vor Ort genügend Platz und ebener Boden an den Radstellen vorhanden. |
+| G04 | Rohröffnungen und Bezugspunkt P4 relativ zu P0 an der rechten Gitterecke am Gang. x zeigt nach links, y vom Gang weg. | [Bemaßte Draufsicht](Gitter-Aufmass.svg). P1: x = 390 mm an der hinteren Gitterkante, Öffnung 150 mm breit und 200 mm tief. P2: x = 270 mm, y = 800 mm, Öffnung 100 mm breit und 130 mm tief, vollständig im Gitter. P4: x = 780 mm, y = 750 mm. P1 und P2 bezeichnen die hinteren rechten Ecken der Öffnungen. |
 | G05 | Ebenheit, lose Teile und Verschmutzung im Roll- und Stellbereich. | Der Boden gilt vorläufig als eben, frei von losen Teilen und sauber. |
 | G06 | Auflager für eine zusätzliche Gitterbrücke. | Entfällt. Eine Gitterbrücke ist nicht geplant. |
 
@@ -201,8 +199,6 @@ Falls C4 ganz oder teilweise in der Wartungsfläche **H05** liegt, markiere die 
 
 Falls über C3 ein Rohr in die Stellfläche ragt, markiere es auf einem Foto und beschrifte die Höhe seiner Unterkante über dem Boden. Die Fachhöhen brauchst du dafür noch nicht festzulegen.
 
-**Zum Gitter:** Nach Nutzerangabe hat nur M1 Gitterkontakt. M3 berührt das Gitter weder am Stellplatz noch auf seinem Fahrweg. Die Tragfähigkeit des Gitters gilt als Planungsannahme. Für M1 sind [geeignete Rollen und Radbahnen um die Rohröffnungen](../Planung/M1-M3/Gitterpruefung.md#rollenauswahl-für-direkten-gitterkontakt) zu prüfen. Eine zusätzliche Gitterbrücke ist nicht geplant.
-
 #### Bodenhindernisse an C3: Rohr und Kabelschacht
 
 [Hilfsskizze zum Ausfüllen](C3-Bodenhindernisse-Aufmass.svg). Laut Nutzerangabe verlaufen Rohr und Kabelschacht vom Gitter zur hinteren Wand über den Boden. Die senkrecht aufsteigenden Störkonturen und die vorhandenen Rohröffnungen bleiben davon getrennt.
@@ -214,7 +210,7 @@ Verwende den [bekannten Nullpunkt P0](Gitter-Aufmass.svg) an der rechten Gittere
 | Bodennahes Rohr | (750, 920) mm | (750, 1230) mm | 95 mm | 150 mm |
 | Kabelschacht | (1090, 920) mm | (1090, 1230) mm | 85 mm | 40 mm |
 
-**Nutzeraufmaß:** Die bisherigen Hindernisse und Gitteröffnungen bleiben bestehen. C3 soll ungefähr am für M1 vorgesehenen Ort stehen. Der Punkt P4 aus G04 dient nur als Bezug für die [C3-Stellplatzprüfung](../Planung/KLT/KLT-C3-Fahrwerk.md#stellplatzvergleich-am-bisherigen-m1-bezugspunkt), nicht als festgelegte C3-Position. Von P4 bis zur linken Wand sind es laut Nutzeraufmaß 1120 mm nach links. Damit liegt die Wand auf dieser Messlinie bei `x = 1900 mm` ab P0. Laut Nutzerangabe verläuft die linke Wand im Stellbereich gerade. P1 ist das erste feste Hindernis rechts von P4. Das senkrechte Rohr ragt laut Nutzerangabe nicht über die Öffnung P1 hinaus. Die Lage der jeweils höchsten und breitesten Einzelstelle ist nicht angegeben. Für den ersten Vergleich gilt deshalb die maximale Breite und Höhe über den ganzen gemeldeten Verlauf.
+**Nutzeraufmaß:** Die Hindernisse und Gitteröffnungen bleiben bestehen. Der Punkt P4 aus G04 dient nur als Bezug für die [C3-Stellplatzprüfung](../Planung/KLT/KLT-C3-Fahrwerk.md#stellplatzvergleich-am-bezugspunkt-p4), nicht als festgelegte C3-Position. Von P4 bis zur linken Wand sind es laut Nutzeraufmaß 1120 mm nach links. Damit liegt die Wand auf dieser Messlinie bei `x = 1900 mm` ab P0. Laut Nutzerangabe verläuft die linke Wand im Stellbereich gerade. P1 ist das erste feste Hindernis rechts von P4. Das senkrechte Rohr ragt laut Nutzerangabe nicht über die Öffnung P1 hinaus. Die Lage der jeweils höchsten und breitesten Einzelstelle ist nicht angegeben. Für den ersten Vergleich gilt deshalb die maximale Breite und Höhe über den ganzen gemeldeten Verlauf.
 
 Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzelnen breiteren oder höheren Stelle deren Lage dazuschreiben; bei Höhensprüngen an der möglichen Radspur den Bodenbezug angeben. Falls die Parkposition oder Einschubrichtung von C3 schon feststeht, in derselben Skizze markieren. Die Radspuren müssen dafür noch nicht festgelegt sein.
 
@@ -234,7 +230,7 @@ Schellen, Befestiger und vorstehende Deckelkanten einbeziehen. Bei einer einzeln
 
 D1 ist laut Nutzerangabe 820 mm breit. D1 hat laut Nutzerangabe wie D3 **1965 mm lichte Höhe**; der Bodenbezug ist nicht eindeutig angegeben. Dies ist eine Nutzerangabe, kein eindeutig zugeordnetes Aufmaß. Die Rampe läuft über die volle Türbreite; ein separates Breitenmaß ist nicht nötig. Für die lichte Höhe genügt im [Nennvergleich](../Planung/KLT/KLT-C3-Fahrwerk.md#prüfabmessungen-für-die-gerade-fahrt-durch-d1) der ungünstigere der beiden möglichen Bodenbezüge.
 
-Die Rampenanschlüsse können für den Nennvergleich als bündig angesetzt werden. Die Nutzerangabe schließt einen kleinen Restversatz nicht aus und beziffert dafür keine Toleranz.
+Die Rampe ist laut Nutzerangabe mit dem Untergrund verschraubt. Die [D1-Fotos](../raw-Bilder/) zeigen, dass das Türblatt zur Waschküche und damit zur Rampenseite öffnet. Die Anschlüsse können für den Nennvergleich als bündig angesetzt werden. Die Nutzerangabe schließt einen kleinen Restversatz nicht aus und beziffert dafür keine Toleranz. Daraus folgt kein Tragfähigkeitsnachweis für Rampe, Kanten oder Befestigung.
 
 Die [Parkauflage und Gittertragfähigkeit](../Planung/KLT/KLT-C3-Grundrahmen.md#parkauflage-und-nächste-entscheidung) bleiben getrennte Prüfungen. Die Annahme zum ebenen Weg bis D1 bestätigt weder die Tragfähigkeit des Gitters noch das Parken darauf.
 

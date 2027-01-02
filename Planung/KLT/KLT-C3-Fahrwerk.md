@@ -19,9 +19,9 @@ Das [C3-Rechenmodell](klt_c3_fahrwerk.py) bewegt zwei Radkreise mit festem Läng
 
 Der höhere Vergleich gewinnt rund **25 mm Freiraum am Rampenknick** und erhöht dabei das gesamte Regal um **25 mm**. Nur aus der idealen Rahmenfreiheit an D1 ergibt sich deshalb noch kein Grund, die höhere Ausführung festzulegen.
 
-## Stellplatzvergleich am bisherigen M1-Bezugspunkt
+## Stellplatzvergleich am Bezugspunkt P4
 
-Der erste Vergleich nutzt die [Nutzermaße für Rohr und Kabelschacht](../../Messpunkte/Messpunkte.md#bodenhindernisse-an-c3-rohr-und-kabelschacht) und setzt die vordere rechte Ecke von C3 bei P4, dem bisherigen M1-Bezugspunkt `(780, 750)`, an. Die [Draufsicht](KLT-C3-Stellplatzvergleich.svg) zeigt P4 und die weiter unten beschriebene versetzte Prüfposition. C3 reicht damit in der Draufsicht von `x = 780` bis `2058 mm` und von `y = 750` bis `1190 mm`. Das ist keine festgelegte Parkposition. Die bekannten Gitteröffnungen und sonstigen Bestandskonturen bleiben erhalten.
+Der erste Vergleich nutzt die [Nutzermaße für Rohr und Kabelschacht](../../Messpunkte/Messpunkte.md#bodenhindernisse-an-c3-rohr-und-kabelschacht) und setzt die vordere rechte Ecke von C3 am Bezugspunkt P4 `(780, 750)` an. Die [Draufsicht](KLT-C3-Stellplatzvergleich.svg) zeigt P4 und die weiter unten beschriebene versetzte Prüfposition. C3 reicht damit in der Draufsicht von `x = 780` bis `2058 mm` und von `y = 750` bis `1190 mm`. Das ist keine festgelegte Parkposition. Die bekannten Gitteröffnungen und sonstigen Bestandskonturen bleiben erhalten.
 
 - **Rohr:** Der Streifen reicht von `x = 702,5` bis `797,5 mm` und ragt in dieser Lage **17,5 mm unter den Rahmen**. Die hintere rechte Schwenkhülle mit Drehachse bei `(880, 1090)` reicht bis `x = 790 mm`: eine Überlappung von **7,5 mm**. Das ist eine Überschneidung der Hüllen in der Draufsicht, kein Nachweis eines Radkontakts in jeder Schwenkstellung. Bei 150 mm Rohrhöhe reichen 125 mm Bodenfreiheit nicht. 150 mm ergeben auf ebenem Boden rechnerisch null Abstand, noch ohne Toleranzen und vorstehende Beschläge.
 - **Kabelschacht:** Er reicht von `x = 1047,5` bis `1132,5 mm`. Am Vergleichsstellplatz liegt er unter dem Rahmen, aber zwischen den seitlichen Rollenhüllen. Beide Rahmenvarianten liegen auf ebenem Boden nominell über den gemessenen 40 mm. Das deckt weder eine geschwenkte Anfahrt noch vorstehende Teile ab.

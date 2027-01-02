@@ -4,7 +4,7 @@
 
 ## Was du jetzt tun musst
 
-**Keine Rückmeldung nötig.** Beim breiten Regal C3 wird ohne Herstelleranfragen umgeplant. Im [neuen Prüfentwurf](Planung/KLT/C3/KLT-C3-Quertraeger-Seitenholme-unten.svg) liegen die tieferen Längsholme seitlich neben dem Rohr. Rollenbefestigung und Parkauflage sind offen. Nichts bestellen, bohren oder erproben.
+**Keine Rückmeldung nötig.** Beim breiten Regal C3 wird ohne Herstelleranfragen umgeplant. Im [neuen Prüfentwurf](Planung/KLT/C3/KLT-C3-Quertraeger-Seitenholme-unten.svg) liegen die tieferen Längsholme seitlich neben dem Rohr. Rollenbefestigung und Parkauflage sind offen. Der [Anschlussprüfstand](Planung/KLT/C3/KLT-C3-Rollenbefestigung.md) zeigt offene Punkte an Langloch, Scheibenauflage und oberem Aufbau; eine Standard-Durchschraubung ist nicht freigegeben. Nichts bestellen, bohren oder erproben.
 
 ## So sind die Regale geplant
 

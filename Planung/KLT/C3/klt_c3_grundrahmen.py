@@ -8,6 +8,8 @@ from pathlib import Path
 from Planung.KLT.C3.klt_c3_fahrwerk import RAND_Y, STELLPLATZ_EINRUECKUNG
 from Planung.KLT.C3.klt_c3_quertraeger import (bericht as quertraegerbericht, hoehenzeichnung,
                                               seitenholmezeichnung, zeichnung as quertraegerzeichnung)
+from Planung.KLT.C3.klt_c3_rollenbefestigung import (bericht as rollenbefestigungbericht,
+                                                    zeichnung as rollenbefestigungzeichnung)
 from Planung.KLT.C3.klt_c3_zuschnitt import (bandzeichnung, befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
                               stosszeichnung as zuschnittstosszeichnung, unterwinkelzeichnung,
                               zeichnung as zuschnittzeichnung)
@@ -49,6 +51,7 @@ def main():
             f'{spaltabsenkung(s, 125):.2f}' for s in SPALTE) + ' mm.')
         zuschnittbericht(STELL_X, STELL_Y)
         quertraegerbericht(STELL_X)
+        rollenbefestigungbericht()
     for name, svg in (('Zuschnitt-Prinzip', zuschnittzeichnung(STELL_X)),
                       ('Zuschnitt-Spur', spurzeichnung(STELL_X, STELL_Y)),
                       ('Zuschnitt-Rollenbefestigung', befestigerzeichnung()),
@@ -57,7 +60,8 @@ def main():
                       ('Zuschnitt-Seitenband', bandzeichnung()),
                       ('Quertraeger-unter-Holmen', quertraegerzeichnung(STELL_X)),
                       ('Quertraeger-Ablagehoehen', hoehenzeichnung()),
-                      ('Quertraeger-Seitenholme-unten', seitenholmezeichnung(STELL_X))):
+                      ('Quertraeger-Seitenholme-unten', seitenholmezeichnung(STELL_X)),
+                      ('Rollenbefestigung', rollenbefestigungzeichnung())):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

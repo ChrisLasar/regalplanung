@@ -14,7 +14,7 @@ Die gemeinsame Bauweise wird hier gepflegt: offene Holzrahmen, gleiche Fachteilu
 
 | Regal | Wo die örtlichen Prüfungen stehen |
 |---|---|
-| Breit und flach (C3) | [Rahmen](C3/KLT-C3-Rahmen.md) · [Rollender Unterbau](C3/KLT-C3-Grundrahmen.md) · [Stellplatz und Waschküchentür](C3/KLT-C3-Fahrwerk.md) |
+| Breit und flach (C3) | [Rahmen](C3/KLT-C3-Rahmen.md) · [Rollender Unterbau](C3/KLT-C3-Grundrahmen.md) · [Rollen-Direktverschraubung](C3/KLT-C3-Rollenbefestigung.md) · [Stellplatz und Waschküchentür](C3/KLT-C3-Fahrwerk.md) |
 | Schmal und tief (C4) | [C4-Auflagewinkel](C4/KLT-Auflager-Befestigung.md) · [Stellplatz und noch offene Maße](#außenmaße-und-mögliche-stellplätze) |
 
 Die Prüfschritte wiederverwenden, aber die Ergebnisse nicht ungeprüft übertragen: Kistenpassung und Zugriff, Rahmen und Lastweg, Aufstände und Kippsicherheit sowie Park- und Fahrumriss sind für das jeweilige Regal zu bestätigen. Unterschiedliche Auflagen für den Zwischenboden sind derzeit Prüfentwürfe, keine fertigungstechnische Festlegung.
@@ -78,4 +78,4 @@ Für die festen Ablagen bleiben **30 kg Zuladung** aus dem [Aufmaß R02](../../A
 | Anschluss der Längsriegel und Befestigung der C4-Winkel | [Direkte Holzauflage für C3](KLT-Zwischenboden.md#c3-direkte-holzauflage) · [Winkelauflage als Prüfoption für C4](C4/KLT-Auflager-Befestigung.md) |
 | Steifigkeit der festen Ablagen und Anschlusshöhen in C3 | [C3-Rahmenplan](C3/KLT-C3-Rahmen.md#entscheidung-vor-der-fertigung) |
 | Rahmenknoten, Zugbänder und Lastweg in den Unterbau | [Unterer C3-Eckanschluss](C3/KLT-C3-Fussknoten.md) · [Anschlussprüfung der Aussteifung](KLT-Rahmen-Aussteifung.md#lastweg-und-anschlussprüfung) |
-| Fahrwerk, Kippsicherheit und Ladungssicherung | [C3-Grundrahmen und Gitterquerung](C3/KLT-C3-Grundrahmen.md) · [C3-Fahrwerksvergleich an D1](C3/KLT-C3-Fahrwerk.md) · [Rohr und Kabelschacht](C3/KLT-C3-Rahmen.md#anforderungen-an-den-rollenden-unterbau) · [C3-Lastfälle und Sperren](C3/KLT-C3-Lastfaelle.md) |
+| Fahrwerk, Kippsicherheit und Ladungssicherung | [C3-Grundrahmen und Gitterquerung](C3/KLT-C3-Grundrahmen.md) · [C3-Rollen-Direktverschraubung](C3/KLT-C3-Rollenbefestigung.md) · [C3-Fahrwerksvergleich an D1](C3/KLT-C3-Fahrwerk.md) · [Rohr und Kabelschacht](C3/KLT-C3-Rahmen.md#anforderungen-an-den-rollenden-unterbau) · [C3-Lastfälle und Sperren](C3/KLT-C3-Lastfaelle.md) |

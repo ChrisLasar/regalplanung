@@ -39,6 +39,7 @@ kits:
         npm:@juicesharp/rpiv-ask-user-question
   - ${{ env.fileDir }}/sandbox/pi-prompts
   - ${{ env.fileDir }}/sandbox/python
+  - ${{ env.fileDir }}/sandbox/regal-tools
   - ${{ env.fileDir }}/sandbox/openrouter
   - ${{ env.fileDir }}/sandbox/pi-web-access
 # Optionale Vorschau-Werkzeuge; für die Regalplanung nicht erforderlich.

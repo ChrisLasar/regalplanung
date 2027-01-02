@@ -3,7 +3,8 @@
 from math import hypot, pi
 
 from klt_c3_anschluesse import H_ROHR, X_ROHR
-from klt_c3_fahrwerk import LAUF, inter_rollen_unterkanten
+from klt_c3_fahrwerk import C3, LAUF, inter_rollen_unterkanten
+from klt_uebersicht import KNOTEN_OBEN, KNOTEN_UNTEN, PFOSTEN_TIEFE, RUECKPFOSTEN_VERSATZ
 from klt_c3_holzaufnahme import EINRUECKUNG, HOLM, RIEGEL_TIEFE, schnittgroessen
 
 SITZ_Z, UNTERLAPP_Z, ENDE_Z = 205, 145, 175
@@ -18,6 +19,10 @@ ROHR_AB_AUSSENKANTE = 122.5  # x = 702,5 ab P0, nominale Rahmenkante x = 580
 # Simpson NP20/40/120, Mittelpunkte aus Hersteller-IFC, quer und längs der Platte.
 NP_LOECHER = [(q, z) for q in (-10, 10) for z in (-50, -10, 30)] + [(0, z) for z in (-30, 10, 50)]
 NP_MITTE_Z = 5  # Prüfposition der Platte relativ zum Fußstoß
+BAND_TASCHENZ = -1  # Mittelpunkt des Lochpaars relativ zur Holmoberkante
+BAND_Y = 135  # ab jeweiligem Holmende, zur Seitenmitte
+BAND_AUFSATZ = (82, 185, 30, 35)  # y von/bis, x-Breite, zusätzliche Höhe; integral
+BAND_B = 25  # BAN202510, Lochbild S. 3: 20 längs, 10 quer versetzt
 CSA_D_EFF = 1.1 * 3.15  # EC5 8.7.1, Schraubenkern aus ETA-04/0013 A2
 
 
@@ -70,13 +75,43 @@ def fussrandabstaende():
     )
 
 
+def bandanschluss(h=160):
+    """Direkter Seitenbandanschluss am Holm; vorne und hinten spiegelgleich."""
+    lauf = C3.tiefe - RUECKPFOSTEN_VERSATZ - PFOSTEN_TIEFE/2 - BAND_Y
+    hub = KNOTEN_OBEN - KNOTEN_UNTEN + 38 - BAND_TASCHENZ
+    laenge = hypot(lauf, hub)
+    vert = h*hub/lauf
+    cos, sin = lauf/laenge, hub/laenge
+    dy, dz = (20*cos+10*sin)/2, (20*sin-10*cos)/2
+    loecher = [(BAND_Y-dy, BAND_TASCHENZ-dz), (BAND_Y+dy, BAND_TASCHENZ+dz)]
+    a4t, a4c = (5+2*sin)*CSA_D_EFF, 5*CSA_D_EFF
+    a3t = (10+5*cos)*CSA_D_EFF
+    y0, y1, _, hoehe = BAND_AUFSATZ
+    abstaende = (
+        ('oben, belastet', hoehe-loecher[1][1], a4t),
+        ('unten, unbelastet', loecher[0][1]+KOERPER_Z-SITZ_Z, a4c),
+        ('Reihenabstand quer zur Faser', 2*dz, .7*5*CSA_D_EFF),
+        ('Stufenende y, beidseitig konservativ', min(loecher[0][0]-y0, y1-loecher[1][0]), a3t),
+    )
+    # 25-mm-Band: kleinste mögliche z-Projektion zweier aufeinanderfolgender Löcher.
+    dz_25 = 20*sin - 10*cos
+    return laenge, vert, hypot(h, vert), loecher, abstaende, (a4t+a4c+dz_25, a4t+a4c+20*cos)
+
+
 def zeichnung():
     loecher = []
     for q, z in NP_LOECHER:
         farbe = 'auswahl' if q == 0 else 'loch'
         loecher.append(f'<circle cx="{118+2*q}" cy="{573-2*(z+NP_MITTE_Z)}" r="5" class="{farbe}"/>')
     muster = '\n  '.join(loecher)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1120" viewBox="0 0 1060 1120" role="img" aria-labelledby="t">
+    bandl, _, _, bandloecher, _, _ = bandanschluss()
+    dy = (C3.tiefe-RUECKPFOSTEN_VERSATZ-PFOSTEN_TIEFE/2-BAND_Y)/bandl
+    dz = (1-dy**2)**.5
+    bandumriss = ' '.join(f'{36+2*(BAND_Y+s*dy+q*dz):.1f},{1300-2*(BAND_TASCHENZ+s*dz-q*dy):.1f}'
+                          for s, q in ((-20, -BAND_B/2), (80, -BAND_B/2), (80, BAND_B/2), (-20, BAND_B/2)))
+    band_svg = '\n  '.join(f'<circle cx="{36+2*y:.1f}" cy="{1300-2*z:.1f}" r="5" class="auswahl"/>'
+                            for y, z in bandloecher)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1450" viewBox="0 0 1060 1450" role="img" aria-labelledby="t">
   <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
   <style>
     text {{font:15px system-ui,sans-serif;fill:#17212b}} .titel {{font:bold 26px system-ui,sans-serif}}
@@ -85,7 +120,7 @@ def zeichnung():
     .loch {{fill:white;stroke:#426779}} .auswahl {{fill:#fff4c6;stroke:#8c5f16}}
     .linie {{fill:none;stroke:#526777;stroke-dasharray:4 3}}
   </style>
-  <rect width="1060" height="1120" fill="white"/>
+  <rect width="1060" height="1450" fill="white"/>
   <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
   <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
   <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
@@ -137,6 +172,18 @@ def zeichnung():
   <text x="757" y="844">ab Holmende 40 / 60, am Fuß +55 / −25</text>
   <text x="757" y="875">Nur betrachtete Lochachsen gezeigt</text>
   <text x="757" y="906">Band und Queranschluss offen</text>
+  <text x="29" y="1125" class="kopf">E · Seitenband direkt am Holm; vom vorderen Holmende gesehen</text>
+  <path d="M36 1300H{36+2*BAND_AUFSATZ[0]}V{1300-2*BAND_AUFSATZ[3]}H{36+2*BAND_AUFSATZ[1]}V1300H455V1360H36Z" class="holm"/>
+  <path d="M36 1300V1150H196V1300Z" class="holm"/>
+  <rect x="96" y="1130" width="80" height="240" class="stahl"/>
+  <path d="M36 1300H455" class="linie"/>
+  <polygon points="{bandumriss}" class="stahl"/>
+  {band_svg}
+  <text x="486" y="1181">Alt: NP-Lasche bei y = 30…70; nur als separater Fußanschluss</text>
+  <text x="486" y="1212">Neu: BAN202510, Lochpaar-Mitte y = {BAND_Y}, z = {BAND_TASCHENZ} ab Holmoberkante</text>
+  <text x="486" y="1243">Holmaufkantung y = {BAND_AUFSATZ[0]}…{BAND_AUFSATZ[1]}; {BAND_AUFSATZ[2]} breit, +{BAND_AUFSATZ[3]} hoch</text>
+  <text x="486" y="1274">Band symbolisch abgeschnitten; kein Bohr- oder Zuschnittplan</text>
+  <text x="486" y="1305">Oberen Anschluss, Bandkreuzung und KLT-Hülle neu prüfen</text>
 </svg>
 '''
 
@@ -184,5 +231,17 @@ def pruefen(stell_x):
     for name, ist, soll in fussrandabstaende():
         print(f'80-mm-Seitenfuß – {name}: {ist:g} / ≥{soll:.1f} mm.')
         assert ist >= soll
+    l_band, v_band, t_band, bandloecher, bandr, tiefen = bandanschluss()
+    assert SITZ_Z-ENDE_Z < min(tiefen)
+    assert abs(bandloecher[1][0]-bandloecher[0][0]) > 10
+    assert min(y for y, _ in bandloecher) > NP_AB_ENDE+20
+    assert eine < t_band < 2*eine
+    print(f'Direktes Seitenband: Länge {l_band:.0f} mm, vertikal {v_band:.0f} N, Zug {t_band:.0f} N. '
+          f'Minimale Holzhöhe mit 25-/40-mm-Band {tiefen[0]:.1f}/{tiefen[1]:.1f} mm; verfügbar im Stoß 30 mm.')
+    for y, z in bandloecher:
+        print(f'  BAN-Loch: y={y:.1f}, z={z:.1f} mm ab Holmende/-oberkante.')
+    for name, ist, soll in bandr:
+        print(f'  {name}: {ist:.1f} / ≥{soll:.1f} mm.')
+        assert ist > soll
     assert eine < laengs < 2*eine  # eine Schraube allein reicht rechnerisch nicht
     assert quer > 2*eine  # keine Produkttragfähigkeit, nur Vergleichsmaßstab

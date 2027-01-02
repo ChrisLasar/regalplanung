@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1120" viewBox="0 0 1060 1120" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1450" viewBox="0 0 1060 1450" role="img" aria-labelledby="t">
   <title id="t">C3: Überblattung und gekaufte Pfostenlaschen</title>
   <style>
     text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
@@ -7,7 +7,7 @@
     .loch {fill:white;stroke:#426779} .auswahl {fill:#fff4c6;stroke:#8c5f16}
     .linie {fill:none;stroke:#526777;stroke-dasharray:4 3}
   </style>
-  <rect width="1060" height="1120" fill="white"/>
+  <rect width="1060" height="1450" fill="white"/>
   <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
   <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
   <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
@@ -67,4 +67,17 @@
   <text x="757" y="844">ab Holmende 40 / 60, am Fuß +55 / −25</text>
   <text x="757" y="875">Nur betrachtete Lochachsen gezeigt</text>
   <text x="757" y="906">Band und Queranschluss offen</text>
+  <text x="29" y="1125" class="kopf">E · Seitenband direkt am Holm; vom vorderen Holmende gesehen</text>
+  <path d="M36 1300H200V1230H406V1300H455V1360H36Z" class="holm"/>
+  <path d="M36 1300V1150H196V1300Z" class="holm"/>
+  <rect x="96" y="1130" width="80" height="240" class="stahl"/>
+  <path d="M36 1300H455" class="linie"/>
+  <polygon points="273.8,1336.5 312.1,1140.2 361.1,1149.7 322.9,1346.0" class="stahl"/>
+  <circle cx="292.4" cy="1319.7" r="5" class="auswahl"/>
+  <circle cx="319.6" cy="1284.3" r="5" class="auswahl"/>
+  <text x="486" y="1181">Alt: NP-Lasche bei y = 30…70; nur als separater Fußanschluss</text>
+  <text x="486" y="1212">Neu: BAN202510, Lochpaar-Mitte y = 135, z = -1 ab Holmoberkante</text>
+  <text x="486" y="1243">Holmaufkantung y = 82…185; 30 breit, +35 hoch</text>
+  <text x="486" y="1274">Band symbolisch abgeschnitten; kein Bohr- oder Zuschnittplan</text>
+  <text x="486" y="1305">Oberen Anschluss, Bandkreuzung und KLT-Hülle neu prüfen</text>
 </svg>

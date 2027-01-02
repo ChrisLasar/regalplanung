@@ -27,7 +27,7 @@
   <text x="30.00" y="744.00" class="kopf" text-anchor="start">Draufsicht</text>
   <text x="1050.00" y="744.00" class="klein" text-anchor="end">Rückkreuz als Anschlag vorgesehen · KLT-Endlage noch zu prüfen</text>
   <text x="30.00" y="1037.00" class="kopf" text-anchor="start">Seitenansicht</text>
-  <text x="135.00" y="101.00" class="kopf" text-anchor="start">Breit und flach · C3 / M1</text>
+  <text x="135.00" y="101.00" class="kopf" text-anchor="start">Breit und flach · C3</text>
   <line x1="135.00" y1="151.00" x2="518.40" y2="151.00" class="masslinie"/>
   <line x1="135.00" y1="146.00" x2="135.00" y2="156.00" class="masslinie"/>
   <line x1="518.40" y1="146.00" x2="518.40" y2="156.00" class="masslinie"/>
@@ -95,7 +95,7 @@
   <rect x="132.90" y="788.00" width="2.10" height="112.00" class="lage"/>
   <rect x="518.40" y="788.00" width="2.10" height="112.00" class="lage"/>
   <text x="326.70" y="950.00" class="klein" text-anchor="middle">≈ 1292 mit Musterbeschlägen</text>
-  <text x="135.00" y="1056.00" class="klein" text-anchor="start">Breit und flach · C3 / M1</text>
+  <text x="135.00" y="1056.00" class="klein" text-anchor="start">Breit und flach · C3</text>
   <rect x="137.10" y="1077.50" width="13.50" height="438.00" class="holz"/>
   <rect x="253.50" y="1077.50" width="13.50" height="438.00" class="holz"/>
   <rect x="135.00" y="1072.10" width="132.00" height="5.40" class="holz"/>
@@ -126,7 +126,7 @@
   <line x1="125.00" y1="1586.00" x2="277.00" y2="1586.00" class="boden"/>
   <text x="135.00" y="1605.00" class="klein" text-anchor="start">hinten</text>
   <text x="267.00" y="1605.00" class="klein" text-anchor="end">vorn</text>
-  <text x="682.00" y="101.00" class="kopf" text-anchor="start">Schmal und tief · C4 / M3</text>
+  <text x="682.00" y="101.00" class="kopf" text-anchor="start">Schmal und tief · C4</text>
   <line x1="682.00" y1="151.00" x2="945.40" y2="151.00" class="masslinie"/>
   <line x1="682.00" y1="146.00" x2="682.00" y2="156.00" class="masslinie"/>
   <line x1="945.40" y1="146.00" x2="945.40" y2="156.00" class="masslinie"/>
@@ -194,7 +194,7 @@
   <rect x="679.90" y="788.00" width="2.10" height="172.00" class="lage"/>
   <rect x="945.40" y="788.00" width="2.10" height="172.00" class="lage"/>
   <text x="813.70" y="1010.00" class="klein" text-anchor="middle">≈ 892 mit Musterbeschlägen</text>
-  <text x="682.00" y="1056.00" class="klein" text-anchor="start">Schmal und tief · C4 / M3</text>
+  <text x="682.00" y="1056.00" class="klein" text-anchor="start">Schmal und tief · C4</text>
   <rect x="684.10" y="1072.10" width="13.50" height="443.40" class="holz"/>
   <rect x="860.50" y="1072.10" width="13.50" height="443.40" class="holz"/>
   <rect x="697.60" y="1072.10" width="162.90" height="5.40" class="holz"/>

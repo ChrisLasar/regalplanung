@@ -6,7 +6,7 @@
 
 Für die unterste Ablage ist keine Höhe über dem Fußboden vorgegeben. Der [rollende Grundrahmen](KLT-C3-Grundrahmen.md) zeigt zwei Holme unmittelbar unter den Pfosten und zwei Querriegel zwischen den Holmen für die Rollen. Die unterste Ablage trägt direkt auf diesem Rahmen. Fachabstände bleiben für diese Auslegung zunächst unverändert. Die Gesamthöhe ergibt sich erst mit dem Fahrwerk und ist am Fahrweg zu prüfen.
 
-- **Rampe:** Das Regal muss D1 befahren können. Der [C3-Fahrwerksvergleich](KLT-C3-Fahrwerk.md) zeigt eine mögliche Rollenlage und die rechnerische Rahmenfreiheit. Der Nachweis mit den tatsächlichen Rollen, Bremsen und dem vollständigen Fahrweg bleibt offen. Fahrwerksrechnungen für M1 gelten nicht für C3.
+- **Rampe:** Das Regal muss D1 befahren können. Der [C3-Fahrwerksvergleich](KLT-C3-Fahrwerk.md) zeigt eine mögliche Rollenlage und die rechnerische Rahmenfreiheit. Der Nachweis mit den tatsächlichen Rollen, Bremsen und dem vollständigen Fahrweg bleibt offen.
 - **Rohr und Kabelschacht:** Der Grundrahmen soll beide Hindernisse überfahren können, ohne sie zu berühren. Bei der späteren Stellplatzplanung die Höhe der höchsten Stelle über der jeweiligen Radaufstandsfläche und die Lage der Hindernisse zu den Radspuren und zur Parkposition bestimmen. Die Räder dürfen weder auf dem Rohr noch auf einem nicht als tragfähig bestätigten Schachtdeckel laufen. Maßgebend ist der jeweils tiefste Punkt des Regals, der über das Hindernis fährt, nicht die Oberkante der Ablage. Eine Mindestbodenfreiheit ist noch nicht festgelegt.
 
 ## Aufbau und Lastweg

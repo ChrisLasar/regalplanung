@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1160" height="745" viewBox="0 0 1160 745" role="img" aria-labelledby="titel beschreibung">
-  <title id="titel">C3 am bisherigen M1-Bezugspunkt: Rohr und Kabelschacht</title>
+  <title id="titel">C3 am Bezugspunkt P4: Rohr und Kabelschacht</title>
   <desc id="beschreibung">Maßstäbliche Draufsicht einer möglichen C3-Stellposition zwischen P1 und linker Wand. Die rechten Rollen-Schwenkhüllen liegen zwischen bodennahem Rohr und Kabelschacht.</desc>
   <defs>
     <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#314a5d"/></marker>
@@ -11,7 +11,7 @@
     </style>
   </defs>
   <rect width="1160" height="745" fill="white"/>
-  <text x="30" y="44" class="titel">C3 · Stellplatzvergleich am bisherigen M1-Bezugspunkt</text>
+  <text x="30" y="44" class="titel">C3 · Stellplatzvergleich am Bezugspunkt P4</text>
   <text x="30" y="75">Maßstäbliche Draufsicht · Maße in mm · Regalposition und Rollen nur zum Vergleich</text>
 
   <!-- P0 bei (834, 645), Maßstab 0,37 px/mm. -->

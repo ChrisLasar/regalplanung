@@ -73,8 +73,8 @@ class Regal:
 
 
 REGALE = (
-    Regal('Breit und flach · C3 / M1', 'C3', 135, 1278, 440, 600, 400, 40),
-    Regal('Schmal und tief · C4 / M3', 'C4', 682, 878, 640, 400, 600, 31),
+    Regal('Breit und flach · C3', 'C3', 135, 1278, 440, 600, 400, 40),
+    Regal('Schmal und tief · C4', 'C4', 682, 878, 640, 400, 600, 31),
 )
 
 

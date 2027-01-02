@@ -40,7 +40,10 @@ GETRENNT_X, GETRENNT_Y = 54, 36
 GETRENNT_KOPF_D, GETRENNT_KOPF_H = 14, 3  # Maßbeispiel ASSY 4 WH 6 × 120, keine Auswahl
 ROLLE_Z = 105
 # Unterwinkel: Produktmaße (Schenkel zum Holz, Breite quer zum Riegel, Blechdicke).
-UNTERWINKEL = (('AC35350', 50, 50, 35, 2), ('ANP254440', 42.5, 42.5, 40, 2.5),
+UNTERWINKEL = (('WHO4060 (WHO4040 im gleichen Schnitt)', 40, 40, 60, 2), ('GH 10522', 40, 40, 60, 2.5),
+               ('GH 10514 · kurzer Schenkel unten', 40, 60, 60, 2.5),
+               ('GH 10514 · langer Schenkel unten', 60, 40, 60, 2.5),
+               ('AC35350', 50, 50, 35, 2), ('ANP254440', 42.5, 42.5, 40, 2.5),
                ('ANP254660 · kurzer Schenkel unten', 42.5, 62.5, 60, 2.5),
                ('ANP254660 · langer Schenkel unten', 62.5, 42.5, 60, 2.5),
                ('AE48 · kurzer Schenkel unten', 48, 90, 48, 3),
@@ -68,9 +71,9 @@ def spurablauf(aufbau, stell_y):
     return stirn, y_ueber, querschub, max(0, stell_y-querschub)
 
 
-def lastvergleich(aufbau, stell_x, f=2500, h=160):
+def lastvergleich(aufbau, stell_x, f=2500, h=160, *, fuge=FUGE):
     a, b = einrueckung(stell_x)
-    ende = HOLM+FUGE
+    ende = HOLM+fuge
     l = C3.breite-2*ende
     # Das gleiche Randmoment wird getrennt um beide Achsen als Hülle angesetzt.
     m = f*aufbau.e+h*aufbau.z
@@ -160,6 +163,12 @@ def pruefen(stell_x, stell_y):
         rohr_z, oben, rohr_x, block_x = unterwinkelwerte(stell_x, waagerecht, senkrecht, dicke)
         print(f'Zuschnitt · Unterwinkel {name}: Rohrabstand z {rohr_z:g}, Luft zur Auflage {oben:g}, '
               f'Rohrabstand in x {rohr_x:g}, Abstand zum linken Block in x {block_x:g} mm (Nennhülle).')
+    # F1-Holzwert aus ETA-13/0900, B.32: Standard-Pfettenanschluss, kein C3-Nachweis.
+    pfette_gh10522 = 3860*.60/1.30
+    v_unter, _, _, auf_unter, _ = lastvergleich(BLOCK, stell_x, fuge=2.5)
+    print(f'Zuschnitt · Unterwinkel: C3-Vergleich {v_unter:.0f} N Stoßquerkraft / '
+          f'{auf_unter:.0f} N aufwärts je Linie bei 2,5-mm-Modellfuge; '
+          f'GH 10522: {pfette_gh10522:.0f} N Holz-Vergleichswiderstand im ETA-Referenzaufbau (Paar).')
     getrennt = getrennt_freigang(stell_x)
     print(f'Zuschnitt · D1 getrennt: Holz {getrennt["Block"]:.1f} mm, '
           f'zusätzliche Holzköpfe {getrennt["Holzköpfe"]:.1f} mm; kein Fahrnachweis.')

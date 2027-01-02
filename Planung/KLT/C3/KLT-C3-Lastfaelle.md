@@ -39,7 +39,7 @@ Für [Gitter und Fahrweg (#1)](https://github.com/ChrisLasar/regalplanung/issues
 
 Für die Vorbemessung bleiben die Prüfwerte aus der Übergabetabelle maßgebend. Die engeren Modellschranken ersetzen sie nicht: Die örtlichen Aufstände und die zulässige Schwerpunktlage sind offen. Für das Gitter zählt die Kraft am tatsächlichen Radkontakt in der Parkzone und an beiden Querungen der rechten Spur. Die Leerfahrt enthält über den statischen Anteil hinaus noch keine Übergangs- oder Stoßlast.
 
-Für #4 greift dieselbe Kraft versetzt zur Lenkachse an. Bei 2,4 kN und dem angesetzten Kontaktradius entstehen allein aus der Vertikallast bis zu rund **74 Nm** als Biegemoment um eine horizontale Achse der Aufnahme. Horizontalkräfte am Boden haben nominal 105 mm vertikalen Hebel zur Rollenplatte und 175 mm zur Rahmenunterkante. Wirksame Hebelarme, Lastkombinationen und das Lochbild am Muster sind für die Anschlussbemessung zu bestätigen. Die Rollenlasten ersetzen die Lasten aus Pfosten und Zugbändern nicht.
+Für #4 greift dieselbe Kraft versetzt zur Lenkachse an. Bei 2,4 kN und dem angesetzten Kontaktradius entstehen allein aus der Vertikallast bis zu rund **74 Nm** als Biegemoment um eine horizontale Achse der Aufnahme. Horizontalkräfte am Boden haben nominal 105 mm vertikalen Hebel zur Rollenplatte. Zur Rahmenunterkante galten im damaligen 70-mm-Aufbau 175 mm; im [aktuellen Zuschnittvergleich für #4](KLT-C3-Zuschnitt.md#vorbemessung-und-prüfung-beider-fugen) mit 80-mm-Distanzholz sind es 185 mm. Wirksame Hebelarme, Lastkombinationen und das Lochbild am Muster sind für die Anschlussbemessung zu bestätigen. Die Rollenlasten ersetzen die Lasten aus Pfosten und Zugbändern nicht.
 
 ## Parken, Rangieren und D1
 

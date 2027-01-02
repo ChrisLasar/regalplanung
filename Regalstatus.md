@@ -14,7 +14,7 @@ Beide Regale sollen auf Rollen stehen, gleich hoch abschließen und von vorne be
 
 | Regal | Was vor dem Bau noch geklärt werden muss |
 |---|---|
-| Breit und flach (C3) | Unterbau und Anschlüsse, sichere Abstützung beim Parken sowie Freigang an Rohr, Gitter und Rampe an der Waschküchentür. |
+| Breit und flach (C3) | [Unterbau und Anschlüsse](Planung/KLT/C3/KLT-C3-Grundrahmen.md), sichere Abstützung beim Parken sowie Freigang an Rohr, Gitter und Rampe an der Waschküchentür. |
 | Schmal und tief (C4) | Platz am Speicher, Zugänglichkeit für Wartung und zum Herausziehen der Kisten, Rollenlage und Fahrweg am eigenen Stellplatz. |
 | Beide | Kistenpassung und Griffraum, Tragfähigkeit, Kippsicherheit und Sicherung beim Verfahren. |
 

@@ -34,7 +34,10 @@ DELTA = Aufbau('TENTE Delta direkt', 178, 117.5, 61, 52.5, 40, 137, 105)
 # Gedrehte Platte: Außenzentren der 12 × 9 mm Langlöcher laut Anbieter-STEP.
 BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 40, 85, 105)
 BLOCK_LANGLOCH_B, BLOCK_LANGLOCH_T = 9, 12
-BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # zylindrische CAD-Prüfhülle, kein ausgewählter Befestiger
+BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # früherer zylindrischer CAD-Prüfkörper
+PLATTE_DICKE = 4  # STEP 510.231
+ROLLENSCHRAUBE_D, ROLLENSCHRAUBE_L, ROLLENSCHRAUBE_LG = 6, 50, 45  # ASSY 4 WH 017730650, Prüfteil
+ROLLENSCHRAUBE_KOPF_D, ROLLENSCHRAUBE_KOPF_H = 14, 3
 GETRENNT_B = 200
 GETRENNT_X, GETRENNT_Y = 54, 36
 GETRENNT_Y_PROBE = 30  # engere Prüfoption, nicht als Änderungsmaß übernommen
@@ -151,6 +154,17 @@ def pruefen(stell_x, stell_y):
     assert kopfradius > BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B/2  # bis zum inneren Langlochende
     print(f'Zuschnitt · CAD-Prüfhülle Kopf Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} mm '
           f'auf Lochradius {hypot(BLOCK.loch_x, BLOCK.loch_y):g} mm.')
+    radialspiel = (BLOCK_LANGLOCH_B-ROLLENSCHRAUBE_D)/2
+    deckung = ROLLENSCHRAUBE_KOPF_D/2-BLOCK_LANGLOCH_B/2
+    holzweg = ROLLENSCHRAUBE_L-PLATTE_DICKE
+    print(f'Zuschnitt · Plattenschraube: Holzweg {holzweg} mm inkl. Spitze, '
+          f'Gewinde höchstens {min(holzweg, ROLLENSCHRAUBE_LG)} mm nominal; '
+          f'Querüberdeckung mittig / bei Spiel {deckung:g}/{deckung-radialspiel:g} mm (nur Kopfumriss).')
+    for f in (1400, 2400, 500):  # statische Übergabewerte aus #3, in N
+        unten, _ = schraubengruppe(BLOCK.loch_x, BLOCK.loch_y, ROLLE_Z, f=f, h=0)
+        oben, _ = schraubengruppe(GETRENNT_X, GETRENNT_Y_PROBE, BLOCK.z, f=f, h=0)
+        print(f'Zuschnitt · Nur Vertikallast {f} N: Moment {f*BLOCK.e/1000:.1f} Nm, '
+              f'Gruppenvergleich Momentenzug Platte/Block {unten:.0f}/{oben:.0f} N je Schraube.')
     (rechts, links), sto_y, sto_z = stossschrauben(stell_x)
     assert links < rechts and min(sto_z) == HOEHE-max(sto_z) == RIEGEL/2-max(sto_y)
     assert RIEGEL/2-(VERBINDER_ABSTAND+K378_B)/2 == (HOEHE-K378_B)/2 == 10
@@ -360,18 +374,25 @@ def befestigerzeichnung():
     """Maßskizze der getrennten Lösung; im Schnitt Schraubenreihen projiziert."""
     cx, cy, s = 214, 270, 1.5
     sx, sz = 633, 329                 # Blockunterseite im Schnitt
-    kreise, schnitt = [], []
-    for x, y, d, klasse in ((BLOCK.loch_x, BLOCK.loch_y, BLOCK_KOPF_D, 'rolle'),
+    kreise, schnitt, langloecher = [], [], []
+    for i in (-1, 1):
+        for j in (-1, 1):
+            xa = cx+i*BLOCK.loch_x*s
+            aussen = cy+j*BLOCK.loch_y*s
+            innen = aussen-j*(BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B)*s
+            langloecher.append(f'<path class="langloch" d="M{xa},{innen}V{aussen}"/>')
+    for x, y, d, klasse in ((BLOCK.loch_x, BLOCK.loch_y, ROLLENSCHRAUBE_KOPF_D, 'rolle'),
                              (GETRENNT_X, GETRENNT_Y, GETRENNT_KOPF_D, 'holzschr')):
         for i in (-1, 1):
             xx = cx+i*x*s
             for j in (-1, 1):
                 kreise.append(f'<circle class="{klasse}" cx="{xx}" cy="{cy+j*y*s}" r="{s*d/2}"/>')
             pos = sx+i*x*s
-            start, laenge, h = (sz+4*s, 60, BLOCK_KOPF_H) if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H)
+            start, laenge, h = ((sz+PLATTE_DICKE*s, ROLLENSCHRAUBE_L, ROLLENSCHRAUBE_KOPF_H)
+                                if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H))
             schnitt.append(f'<path class="{klasse}" d="M{pos},{start}v{-laenge*s}"/>'
                            f'<rect class="{klasse}" x="{pos-s*d/2}" y="{start}" width="{s*d}" height="{s*h}"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="512" viewBox="0 0 866 512" role="img" aria-labelledby="t">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="560" viewBox="0 0 866 560" role="img" aria-labelledby="t">
   <title id="t">C3 · Getrennte Verschraubung der Rollenaufnahme</title>
   <style>
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 26px system-ui,sans-serif}}
@@ -379,8 +400,9 @@ def befestigerzeichnung():
     .platte {{fill:#acd5e9;stroke:#176380}} .rolle {{fill:#d9eef8;stroke:#176380;stroke-width:2}}
     .holzschr {{fill:#f2deeb;stroke:#8c3765;stroke-width:2}}
     .achse {{stroke:#576069;stroke-dasharray:5 5}}
+    .langloch {{stroke:white;stroke-width:{BLOCK_LANGLOCH_B*s:g};stroke-linecap:round}}
   </style>
-  <rect width="866" height="512" fill="white"/>
+  <rect width="866" height="560" fill="white"/>
   <text class="h" x="28" y="42">C3 · Getrennte Verschraubung der Rollenaufnahme</text>
   <text x="28" y="72">Geometrievergleich in mm · keine Bohr- oder Teilevorgabe</text>
   <text x="64" y="124">Ansicht auf Schraubenköpfe</text>
@@ -389,16 +411,19 @@ def befestigerzeichnung():
   <rect class="block" x="{cx-GETRENNT_B*s/2}" y="{cy-BLOCK_T*s/2}" width="{GETRENNT_B*s}" height="{BLOCK_T*s}"/>
   <rect class="platte" x="{cx-BLOCK.platte_x*s/2}" y="{cy-BLOCK.platte_y*s/2}" width="{BLOCK.platte_x*s}" height="{BLOCK.platte_y*s}" rx="13.5"/>
   <path class="achse" d="M{cx-30},{cy}h60m-30,-30v60"/>
+  {''.join(langloecher)}
   {''.join(kreise)}
   <rect class="riegel" x="462" y="{sz-(BLOCK_H+HOEHE)*s}" width="342" height="{HOEHE*s}"/>
   <rect class="block" x="{sx-GETRENNT_B*s/2}" y="{sz-BLOCK_H*s}" width="{GETRENNT_B*s}" height="{BLOCK_H*s}"/>
-  <rect class="platte" x="{sx-BLOCK.platte_x*s/2}" y="{sz}" width="{BLOCK.platte_x*s}" height="{4*s}"/>
+  <rect class="platte" x="{sx-BLOCK.platte_x*s/2}" y="{sz}" width="{BLOCK.platte_x*s}" height="{PLATTE_DICKE*s}"/>
   {''.join(schnitt)}
   <text x="472" y="154">Querriegel 60</text>
   <text x="493" y="237">Block 80</text>
   <text x="64" y="418">Distanzholz {GETRENNT_B} × {BLOCK_T} × {BLOCK_H}; Rollenplatte {BLOCK.platte_x} × {BLOCK.platte_y} × 4. Faserrichtung jeweils waagerecht.</text>
-  <text x="64" y="449">Blau: Platte an Block, ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}, Hülle Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H}, Länge 60 als Maßbeispiel.</text>
-  <text x="64" y="480">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
+  <text x="64" y="449">Blau: 6 × 50 als Prüfteil, Kopf Ø{ROLLENSCHRAUBE_KOPF_D} × {ROLLENSCHRAUBE_KOPF_H}, Achsen an den Langloch-Außenzentren ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}.</text>
+  <text x="64" y="476">Platte: Langlöcher {BLOCK_LANGLOCH_T} × {BLOCK_LANGLOCH_B}; Blockrand ab Achse 70 längs zur Faser / 40 quer.</text>
+  <text x="64" y="506">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
+  <text x="64" y="533">Engere Prüfoption ±{GETRENNT_X}/±{GETRENNT_Y_PROBE} nicht eingezeichnet; Kopfauflage und Werkzeugzugang offen.</text>
 </svg>
 '''
 

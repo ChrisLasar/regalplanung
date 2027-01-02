@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="1525" viewBox="0 0 1010 1525" role="img" aria-labelledby="t">
+  <title id="t">C3 · Unterwinkel am linken Querriegelstoß</title>
+  <style>
+    text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 25px system-ui,sans-serif}
+    .kopftitel {font:bold 17px system-ui,sans-serif} .holz {fill:#f8dfb6;stroke:#815728}
+    .block {fill:#edc796;stroke:#815728} .winkel {fill:#acd5e9;stroke:#176380}
+    .auflage {stroke:#a8343d;stroke-dasharray:5 4}
+  </style>
+  <rect width="1010" height="1525" fill="white"/>
+  <text class="h" x="30" y="42">C3 · Kaufwinkel unter dem Querriegel</text>
+  <text x="30" y="72">Linker Stoß · Maße in mm · Blechhüllen ohne Schrauben oder Rippen · keine Montagezeichnung</text>
+  <g>
+      <text x="30" y="103" class="kopftitel">WHO4060 (WHO4040 im gleichen Schnitt)</text>
+      <rect class="holz" x="30" y="180" width="140" height="120"/>
+      <rect class="holz" x="174" y="180" width="224" height="120"/>
+      <rect class="block" x="270.0" y="300" width="128" height="40"/>
+      <path class="winkel" d="M170,304v-84h4v80h76v4Z"/>
+      <path class="auflage" d="M30,180h368"/>
+      <text x="38" y="284">Holm</text><text x="283.0" y="284">Riegel</text>
+      <text x="282.0" y="325">Distanzholz</text>
+      <text x="30" y="362">Schenkel unten/stehend: 40/40 · Abstand zum Block: 10</text>
+    </g><g>
+      <text x="525" y="103" class="kopftitel">GH 10522</text>
+      <rect class="holz" x="525" y="180" width="140" height="120"/>
+      <rect class="holz" x="670.0" y="180" width="223.0" height="120"/>
+      <rect class="block" x="765.0" y="300" width="128" height="40"/>
+      <path class="winkel" d="M665,305.0v-85.0h5.0v80h75.0v5.0Z"/>
+      <path class="auflage" d="M525,180h368"/>
+      <text x="533" y="284">Holm</text><text x="778.0" y="284">Riegel</text>
+      <text x="777.0" y="325">Distanzholz</text>
+      <text x="525" y="362">Schenkel unten/stehend: 40/40 · Abstand zum Block: 10</text>
+    </g><g>
+      <text x="30" y="378" class="kopftitel">GH 10514 · kurzer Schenkel unten</text>
+      <rect class="holz" x="30" y="455" width="140" height="120"/>
+      <rect class="holz" x="175.0" y="455" width="223.0" height="120"/>
+      <rect class="block" x="270.0" y="575" width="128" height="40"/>
+      <path class="winkel" d="M170,580.0v-125.0h5.0v120h75.0v5.0Z"/>
+      <path class="auflage" d="M30,455h368"/>
+      <text x="38" y="559">Holm</text><text x="283.0" y="559">Riegel</text>
+      <text x="282.0" y="600">Distanzholz</text>
+      <text x="30" y="637">Schenkel unten/stehend: 40/60 · Abstand zum Block: 10</text>
+    </g><g>
+      <text x="525" y="378" class="kopftitel">GH 10514 · langer Schenkel unten</text>
+      <rect class="holz" x="525" y="455" width="140" height="120"/>
+      <rect class="holz" x="670.0" y="455" width="223.0" height="120"/>
+      <rect class="block" x="765.0" y="575" width="128" height="40"/>
+      <path class="winkel" d="M665,580.0v-85.0h5.0v80h115.0v5.0Z"/>
+      <path class="auflage" d="M525,455h368"/>
+      <text x="533" y="559">Holm</text><text x="778.0" y="559">Riegel</text>
+      <text x="777.0" y="600">Distanzholz</text>
+      <text x="525" y="637">Schenkel unten/stehend: 60/40 · Abstand zum Block: -10</text>
+    </g><g>
+      <text x="30" y="653" class="kopftitel">AC35350</text>
+      <rect class="holz" x="30" y="730" width="140" height="120"/>
+      <rect class="holz" x="174" y="730" width="224" height="120"/>
+      <rect class="block" x="270.0" y="850" width="128" height="40"/>
+      <path class="winkel" d="M170,854v-104h4v100h96v4Z"/>
+      <path class="auflage" d="M30,730h368"/>
+      <text x="38" y="834">Holm</text><text x="283.0" y="834">Riegel</text>
+      <text x="282.0" y="875">Distanzholz</text>
+      <text x="30" y="912">Schenkel unten/stehend: 50/50 · Abstand zum Block: 0</text>
+    </g><g>
+      <text x="525" y="653" class="kopftitel">ANP254440</text>
+      <rect class="holz" x="525" y="730" width="140" height="120"/>
+      <rect class="holz" x="670.0" y="730" width="223.0" height="120"/>
+      <rect class="block" x="765.0" y="850" width="128" height="40"/>
+      <path class="winkel" d="M665,855.0v-90.0h5.0v85.0h80.0v5.0Z"/>
+      <path class="auflage" d="M525,730h368"/>
+      <text x="533" y="834">Holm</text><text x="778.0" y="834">Riegel</text>
+      <text x="777.0" y="875">Distanzholz</text>
+      <text x="525" y="912">Schenkel unten/stehend: 42.5/42.5 · Abstand zum Block: 7.5</text>
+    </g><g>
+      <text x="30" y="928" class="kopftitel">ANP254660 · kurzer Schenkel unten</text>
+      <rect class="holz" x="30" y="1005" width="140" height="120"/>
+      <rect class="holz" x="175.0" y="1005" width="223.0" height="120"/>
+      <rect class="block" x="270.0" y="1125" width="128" height="40"/>
+      <path class="winkel" d="M170,1130.0v-130.0h5.0v125.0h80.0v5.0Z"/>
+      <path class="auflage" d="M30,1005h368"/>
+      <text x="38" y="1109">Holm</text><text x="283.0" y="1109">Riegel</text>
+      <text x="282.0" y="1150">Distanzholz</text>
+      <text x="30" y="1187">Schenkel unten/stehend: 42.5/62.5 · Abstand zum Block: 7.5</text>
+    </g><g>
+      <text x="525" y="928" class="kopftitel">ANP254660 · langer Schenkel unten</text>
+      <rect class="holz" x="525" y="1005" width="140" height="120"/>
+      <rect class="holz" x="670.0" y="1005" width="223.0" height="120"/>
+      <rect class="block" x="765.0" y="1125" width="128" height="40"/>
+      <path class="winkel" d="M665,1130.0v-90.0h5.0v85.0h120.0v5.0Z"/>
+      <path class="auflage" d="M525,1005h368"/>
+      <text x="533" y="1109">Holm</text><text x="778.0" y="1109">Riegel</text>
+      <text x="777.0" y="1150">Distanzholz</text>
+      <text x="525" y="1187">Schenkel unten/stehend: 62.5/42.5 · Abstand zum Block: -12.5</text>
+    </g><g>
+      <text x="30" y="1203" class="kopftitel">AE48 · kurzer Schenkel unten</text>
+      <rect class="holz" x="30" y="1280" width="140" height="120"/>
+      <rect class="holz" x="176" y="1280" width="222" height="120"/>
+      <rect class="block" x="270.0" y="1400" width="128" height="40"/>
+      <path class="winkel" d="M170,1406v-186h6v180h90v6Z"/>
+      <path class="auflage" d="M30,1280h368"/>
+      <text x="38" y="1384">Holm</text><text x="283.0" y="1384">Riegel</text>
+      <text x="282.0" y="1425">Distanzholz</text>
+      <text x="30" y="1462">Schenkel unten/stehend: 48/90 · Abstand zum Block: 2</text>
+    </g><g>
+      <text x="525" y="1203" class="kopftitel">AE48 · langer Schenkel unten</text>
+      <rect class="holz" x="525" y="1280" width="140" height="120"/>
+      <rect class="holz" x="671" y="1280" width="222" height="120"/>
+      <rect class="block" x="765.0" y="1400" width="128" height="40"/>
+      <path class="winkel" d="M665,1406v-102h6v96h174v6Z"/>
+      <path class="auflage" d="M525,1280h368"/>
+      <text x="533" y="1384">Holm</text><text x="778.0" y="1384">Riegel</text>
+      <text x="777.0" y="1425">Distanzholz</text>
+      <text x="525" y="1462">Schenkel unten/stehend: 90/48 · Abstand zum Block: -40</text>
+    </g>
+  <text x="30" y="1500">Gestrichelt: Ablageauflage. Gezeichnet ist nur der Abstand durch das Blech, keine festgelegte Stoßfuge.</text>
+</svg>

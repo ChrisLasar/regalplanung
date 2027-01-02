@@ -133,15 +133,18 @@ INTER_ROLLEN_KONTUREN = {
 }
 
 
-def inter_rollen_unterkanten(lauf, schritt=.25):
-    """Untere Abstandsschranken der CAD-Quader für gerade Fahrt in beiden Richtungen."""
+def inter_rollen_unterkanten(lauf, schritt=.25, *, konturen=INTER_ROLLEN_KONTUREN,
+                             einrueckung=STELLPLATZ_EINRUECKUNG):
+    """Untere Abstandsschranken der Quader für gerade Fahrt in beiden Richtungen."""
     r, ausladung = INTER_RAD_D / 2, INTER_AUSLADUNG
-    radstand = C3.breite - sum(STELLPLATZ_EINRUECKUNG)
-    start, ende = -lauf - radstand - 150, 150
-    minimum = dict.fromkeys(INTER_ROLLEN_KONTUREN, float('inf'))
+    radstand = C3.breite - sum(einrueckung)
+    rand = max(abs(u) for u0, u1, _ in konturen.values() for u in (u0, u1))
+    puffer = max(150, rand + INTER_AUSLADUNG + r)
+    start, ende = -lauf - radstand - puffer, puffer
+    minimum = dict.fromkeys(konturen, float('inf'))
     for i in range(ceil((ende - start) / schritt) + 1):
         lage = pose(start + i * schritt, r, lauf, 0, radstand)
-        for name, (u0, u1, z) in INTER_ROLLEN_KONTUREN.items():
+        for name, (u0, u1, z) in konturen.items():
             for a, b in ((u0 - ausladung, u1 - ausladung), (ausladung - u1, ausladung - u0)):
                 for offset in (0, radstand):
                     frei, _ = min(abstand(lage, lauf, offset + a, offset + b, z - r))

@@ -1,6 +1,6 @@
 # C3: Rollenvergleich und Montagehülle
 
-**Die Inter-Rollen 510.231 mit lokal abgesenkter Aufnahme bleibt der bevorzugte Prüfkandidat für C3.** Die gerade Prüfspur hat in der verfügbaren CAD-Pedalstellung nominell Platz zwischen Rohr und Kabelschacht. Die Endauswahl bleibt offen: Es fehlen die vollständige Pedalhülle, der örtliche Gitter- und Fahrwegabgleich sowie die Kontur der bemessenen Aufnahme. Die Radbremse sperrt den Lenkkranz nicht. Kauf, Bohrung, Parken und Fahrt sind nicht freigegeben.
+**Für die aktuelle [Zuschnittvariante](KLT-C3-Zuschnitt.md) wird die Inter-Rollen 510.231 mit einzelnem geradem Distanzholz weiter geprüft.** Die nachfolgenden Maße zur früheren abgesenkten Aufnahme sind Vergleichswerte; die Produktdaten bleiben relevant. Die Endauswahl braucht beide Pedalstellungen, den örtlichen Gitter- und Fahrwegabgleich sowie die bemessene Aufnahme. Die Radbremse sperrt den Lenkkranz nicht. Kauf, Bohrung, Parken und Fahrt sind nicht freigegeben.
 
 ## Vergleich der Kandidaten
 
@@ -33,7 +33,7 @@ Die [Anbieter-STEP-Datei](https://drive.google.com/uc?export=download&id=1cxHzcu
 | Montageplatte (13) | Die Befestigungsebene im STEP misst **105 × 85 mm**; die Blechstärke an den Öffnungen beträgt 4 mm. Die [Produktseite](https://www.inter-rollen.de/schwerlast-lenkrolle-mit-bremse-75-mm-600-kg.html) nennt 105 × 80 mm im Text und 105 × 85 mm in der Maßtabelle. Für die Aufnahme gilt der größere Umriss bis zur Musterprüfung. |
 | Lochbild (13) | Die Außenzentren der vier Langlöcher liegen bei `x = ±40 mm`, `y = ±30 mm` (Nennlochbild 80 × 60 mm). Die Innenzentren liegen bei `x = ±37 mm`. Damit sind die Öffnungen im CAD **12 × 9 mm** lang, mit dem Langloch parallel zur 105-mm-Kante. Der Anbieter nennt Ø 9 mm. Das Muster entscheidet über die tatsächlich gelieferte Ausführung. |
 
-Bei Ausrichtung der 105-mm-Kante parallel zum Querriegel ragt die angesetzte Platte beidseitig 2,5 mm über den 80-mm-Riegel. Die Lochmitten liegen nominal 10 mm von der Holzkante entfernt. Das belegt keinen ausreichenden Holzrandabstand. Bemessung der Aufnahme und Kollisionsprüfung der Befestiger am Drehkranz gehören zu [#4](https://github.com/ChrisLasar/regalplanung/issues/4).
+Bei Ausrichtung der 105-mm-Kante parallel zum Querriegel ragt die angesetzte Platte beidseitig 2,5 mm über den 80-mm-Riegel. Die Lochmitten liegen nominal 10 mm von der Holzkante entfernt. Das belegt keinen ausreichenden Holzrandabstand. Der frühere Entwurf mit Stahlsohle ist wegen der Fertigungsvorgabe verworfen. Der [neue Holzabsatz aus #4](KLT-C3-Holzaufnahme.md) prüft eine gedrehte Rollenplatte auf verbreitertem Holz. Die Befestigerhülle am Drehkranz bleibt am Muster zu prüfen.
 
 Mit [CAD-Auswertung](rollen_cad_huelle.py) und Gmsh nachrechnen: `python3 Planung/KLT/rollen_cad_huelle.py 510.231.step --platte 13 --rad 1 --halbbreite 24`.
 
@@ -50,6 +50,8 @@ Die folgenden Abstände kombinieren das [Aufmaß zu Rohr und Kabelschacht](../..
 | D1, Durchgang und Kurven | Die Hüllhöhe über dem oberen Boden beträgt im Modell 1734,3 mm. Zur [für D1 berichteten lichten Höhe von 1965 mm](../../Messpunkte/Messpunkte.md#grundlage-für-den-abgleich-an-d1) bleiben rund 231 mm bei oberem oder 171 mm bei unterem Bodenbezug. Die Querhülle bei gerader Fahrt ist 442 mm breit. Mit 1292 × 442 mm findet das [Rastermodell](../transportmodell.py) Wege in allen vier Modellkurven. | Für den [D1-Abgleich](KLT-C3-Fahrwerk.md#prüfabmessungen-für-die-gerade-fahrt-durch-d1) gilt die bestätigte Türbreite; der Weg bis zur Rampe gilt auf Nutzervorgabe als frei. Der Schlussabgleich berücksichtigt Tür und Griff in Fahrstellung. Das Rastermodell enthält weder Stellplatz noch Rampe oder geöffnetes Türblatt. |
 
 Der [Rampenvergleich](klt_c3_fahrwerk.py) prüft die Unterkanten umschließender Quader in beiden Längsausrichtungen der Rolle. Nachrechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py --inter-rollen`. Ein kleinerer Rasterabstand von 0,125 statt 0,25 mm ändert die Quaderabstände um weniger als 0,01 mm.
+
+Für den [neuen Holzabsatz](KLT-C3-Holzaufnahme.md) sind die Nennreserven kleiner als für die Rolle allein: 12,5 mm zum Rohr und 17,5 mm zum Schacht. Die Tabellenwerte für D1 enthalten den Holzabsatz noch nicht; dessen separater [Rampen- und Freigangvergleich](KLT-C3-Holzaufnahme.md#rohrfreigang-und-d1) verwendet die neue linke Rollenlage.
 
 Für die Endauswahl in [#7](https://github.com/ChrisLasar/regalplanung/issues/7) die Abzüge je Prüfstelle getrennt erfassen: seitlich Spurabweichung und gemeinsamer Bauteilüberstand; vertikal Niveauversatz, Einbauabweichung und Verformung. Die genannten Nennabstände sind keine zulässigen Toleranzen. Ohne bestätigte Gitterauflage bleibt ein separates tragfähiges Parkauflager oder eine andere Parkposition als Alternative zu prüfen.
 

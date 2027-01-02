@@ -2,6 +2,14 @@
 
 Geplant werden zwei mobile KLT-Regale für die Stellplätze C3 und C4. Entwurfsmaße, Lastannahmen und Modellrechnungen sind keine Baufreigaben.
 
+## Fertigungsvorgabe
+
+Diese Vorgabe gilt für **alle Entwürfe im Projekt**: Holz aus geraden Lagerquerschnitten nur auf Länge oder Breite sägen. Einfache Befestigungsbohrungen im Holz, einschließlich Durchgangsbohrungen für Bolzen, und Verschraubungen mit fertigen Kaufteilen sind erlaubt. Keine gefrästen Taschen, Überblattungen, Holznasen oder aus dem Holz herausgearbeiteten Absätze und Aufkantungen. Metallteile unverändert montieren: kein individueller Metallzuschnitt, Bohren, Biegen oder Schweißen, auch nicht als Auftragsarbeit.
+
+**Unkomplizierte Montage ist ein Planungsziel.** Bei gleichwertig nachgewiesenen Varianten die bevorzugen, bei der sich die Hölzer trocken ausrichten und fixieren lassen und die Befestigungslöcher von einer gemeinsamen Bezugskante oder direkt am angesetzten Beschlag übertragen werden können. Lösungen mit mehreren exakt fluchtenden Lochbildern, gleichzeitig einzuschiebenden Verbindern oder schwer zugänglichen Schrauben nur wählen, wenn einfachere Varianten nicht passen oder nicht ausreichend tragen. Wo Präzision nötig ist, Anschlag oder einfache Schablone und eine Probemontage vorsehen.
+
+Ältere Entwürfe mit abweichender Fertigung bleiben als Vergleich erhalten. Vor der Übernahme eines Details prüfen, ob es diese Vorgabe erfüllt.
+
 ## Einstieg nach Aufgabe
 
 | Aufgabe | Zuerst lesen | Bei Bedarf vertiefen |
@@ -9,6 +17,7 @@ Geplant werden zwei mobile KLT-Regale für die Stellplätze C3 und C4. Entwurfsm
 | Offene KLT-Regale planen oder ändern | [KLT-Vorentwurf](Planung/KLT/KLT-Regal.md) · [Übersichtszeichnung](Planung/KLT/KLT-Regale-Uebersicht.svg) | [Zwischenboden](Planung/KLT/KLT-Zwischenboden.md) · [C4-Auflagewinkel](Planung/KLT/KLT-Auflager-Befestigung.md) · [Rahmenaussteifung](Planung/KLT/KLT-Rahmen-Aussteifung.md) |
 | Stellplatz, Wartungszugang oder Transportweg prüfen | [Aufmaß](Messpunkte/Messpunkte.md) | [Stellflächen C1 bis C4](Messpunkte/Messpunkte.md#c-endgültiger-stellplatz-nach-dem-austausch-r06) · [Transportweg und Türen](Messpunkte/Messpunkte.md#transportweg) · [Stellplätze und Transportprüfung im KLT-Vorentwurf](Planung/KLT/KLT-Regal.md#außenmaße-und-mögliche-stellplätze) |
 | Rollenlage und Rampenfreiheit für das KLT-Regal C3 prüfen | [C3-Fahrwerksvergleich](Planung/KLT/KLT-C3-Fahrwerk.md) | [Rollenvergleich und Montagehülle](Planung/KLT/KLT-C3-Rollenvergleich.md) · [Rollen- und Rampenzeichnung](Planung/KLT/KLT-C3-Fahrwerk.svg) · [C3-Lastfälle](Planung/KLT/KLT-C3-Lastfaelle.md) · [Aufmaßskizze für Stellplatz und Fahrweg](Messpunkte/C3-Stellplatz-Fahrweg-Aufmass.svg) |
+| Rollenden Grundrahmen und unterste Ablage von C3 prüfen | [C3-Grundrahmen](Planung/KLT/KLT-C3-Grundrahmen.md) | [Aktuelle Zuschnittvariante](Planung/KLT/KLT-C3-Zuschnitt.md) · [Nicht weiterverfolgte Holzanschlüsse](Planung/KLT/KLT-C3-Kaufanschluesse.md) · [Verworfener Stahlvergleich](Planung/KLT/KLT-C3-Grundrahmen-Anschluesse.md) |
 | Offene Prüfungen vor dem Bau finden | [KLT-Regale](Planung/KLT/KLT-Regal.md#was-vor-dem-bau-zu-prüfen-bleibt) | Von dort zu den jeweils zuständigen Prüfblättern und Rechenmodellen. |
 | Einen Messpunkt im Bild nachvollziehen | [Bildindex und Zuordnung](Messpunkte/Messpunkte.md#bildindex) | [Aufbereitete Aufmaßbilder und Skizzen](Messpunkte/) · [Originalaufnahmen](raw-Bilder/) |
 

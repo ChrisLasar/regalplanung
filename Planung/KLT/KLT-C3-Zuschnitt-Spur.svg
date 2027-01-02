@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600" role="img" aria-labelledby="t">
+  <title id="t">C3 · Prüfspur zwischen Parkpunkt und Querschub</title>
+  <style>
+    text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 27px system-ui,sans-serif}
+    .park {fill:#6088a8;fill-opacity:.14;stroke:#255979;stroke-width:2}
+    .auszug {fill:none;stroke:#255979;stroke-width:2;stroke-dasharray:6 4}
+    .rolle {fill:none;stroke:#466d42;stroke-dasharray:5 4}
+    .rohr {fill:#f6c099;fill-opacity:.67;stroke:#924617}
+    .schacht {fill:#b8ead9;fill-opacity:.67;stroke:#247b68}
+    .grenze {fill:none;stroke:#777;stroke-dasharray:5 5}
+  </style>
+  <rect width="1110" height="600" fill="white"/>
+  <text x="32" y="41" class="h">C3 · Prüfspur zwischen Parkpunkt und Querschub</text>
+  <text x="32" y="73">Draufsicht · mm ab P0 · gestrichelt: rechnerische Grenzlage ohne Freigang</text>
+  <rect x="616.33" y="127.90" width="50.35" height="164.30" class="rohr"/>
+  <rect x="438.78" y="127.90" width="45.05" height="164.30" class="schacht"/>
+  <rect x="54.26" y="149.10" width="677.34" height="233.20" class="park"/>
+  <rect x="54.26" y="292.73" width="677.34" height="233.20" class="auszug"/>
+  <circle cx="550.08" cy="329.30" r="53.53" class="rolle"/>
+  <circle cx="550.08" cy="202.10" r="53.53" class="rolle"/>
+  <circle cx="170.86" cy="329.30" r="53.53" class="rolle"/>
+  <circle cx="170.86" cy="202.10" r="53.53" class="rolle"/>
+  <circle cx="550.08" cy="472.93" r="53.53" class="rolle"/>
+  <circle cx="550.08" cy="345.73" r="53.53" class="rolle"/>
+  <circle cx="170.86" cy="472.93" r="53.53" class="rolle"/>
+  <circle cx="170.86" cy="345.73" r="53.53" class="rolle"/>
+  <path d="M752.8000000000001 557.2V117.3 M32.0 557.2V117.3" class="grenze"/>
+  <text x="809.9000000000001" y="157">Rückwand oben · Gang unten</text>
+  <text x="809.9000000000001" y="190">+x nach links · +y nach oben</text>
+  <text x="809.9000000000001" y="227">Park-Prüfposition y=750 mm</text>
+  <text x="809.9000000000001" y="257">Überdeckung in y: 270 mm</text>
+  <text x="809.9000000000001" y="303">Orange: bodennahes Rohr</text>
+  <text x="809.9000000000001" y="333">Grün: Kabelschacht</text>
+  <text x="809.9000000000001" y="363">Kreise: bekannte Inter-Rollen-Hülle</text>
+  <text x="809.9000000000001" y="423">Auszug bis Grenzlage: 271 mm</text>
+  <text x="809.9000000000001" y="453">Vorderkante y=479 mm</text>
+  <text x="809.9000000000001" y="483">Ohne Abstandszuschlag</text>
+  <text x="809.9000000000001" y="513">Keine Drehung des Regals</text>
+  <text x="32" y="576">Die seitlichen Linien beziehen sich nur auf P1 und die Wand bei P4; kein bemaßter Korridorverlauf.</text>
+</svg>

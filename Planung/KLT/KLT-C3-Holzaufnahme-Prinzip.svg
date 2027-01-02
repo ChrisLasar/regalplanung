@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="895" viewBox="0 0 990 895" role="img" aria-labelledby="t">
+  <title id="t">C3: Holzabsätze und Kaufrollen als Prüfoption</title>
+  <style>
+    text {font:15px system-ui,sans-serif;fill:#17212b} .titel {font:bold 26px system-ui,sans-serif}
+    .kopf {font:bold 18px system-ui,sans-serif} .holz {fill:#f5d9a8;stroke:#815728}
+    .stahl {fill:#c5d8e4;stroke:#426779} .rahmen {fill:none;stroke:#526777;stroke-dasharray:5 4}
+    .holm {fill:#f9ecd4;stroke:#815728} .stoss {fill:none;stroke:#6e4f84;stroke-dasharray:3 2}
+  </style>
+  <rect width="990" height="895" fill="white"/>
+  <text x="32" y="43" class="titel">C3 · Rollenaufnahme aus Holz und Kaufteilen</text>
+  <text x="32" y="70">Nicht weiterverfolgt · ausgearbeitete Holzabsätze widersprechen der Zuschnittvorgabe · Maße in mm</text>
+  <text x="32" y="124" class="kopf">Draufsicht · Grundrahmen, Montageplatten und Stoßschrauben</text>
+  <text x="75" y="182">Rechte Rahmenkante</text>
+  <text x="439" y="182">Bedienfront</text>
+  <text x="777" y="182">Linke Rahmenkante</text>
+  <rect x="75" y="204" width="830.7" height="286.0" class="rahmen"/>
+  <rect x="75.0" y="204.0" width="45.5" height="281.45" class="holm"/>
+  <rect x="860.2" y="204.0" width="45.5" height="281.45" class="holm"/>
+  <rect x="120.5" y="220.25" width="739.7" height="97.5" class="holm"/>
+  <rect x="120.5" y="376.25" width="739.7" height="97.5" class="holm"/>
+  <rect x="224.5" y="220.25" width="143.0" height="97.5" class="holz"/>
+  <rect x="268.375" y="234.875" width="55.25" height="68.25" class="stahl"/>
+  <circle cx="276.5" cy="243.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="276.5" cy="294.025" r="3" fill="white" stroke="#426779"/>
+  <circle cx="315.5" cy="243.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="315.5" cy="294.025" r="3" fill="white" stroke="#426779"/>
+  <rect x="224.5" y="376.25" width="143.0" height="97.5" class="holz"/>
+  <rect x="268.375" y="390.875" width="55.25" height="68.25" class="stahl"/>
+  <circle cx="276.5" cy="399.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="276.5" cy="450.025" r="3" fill="white" stroke="#426779"/>
+  <circle cx="315.5" cy="399.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="315.5" cy="450.025" r="3" fill="white" stroke="#426779"/>
+  <rect x="717.2" y="220.25" width="143.0" height="97.5" class="holz"/>
+  <rect x="761.075" y="234.875" width="55.25" height="68.25" class="stahl"/>
+  <circle cx="769.2" cy="243.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="769.2" cy="294.025" r="3" fill="white" stroke="#426779"/>
+  <circle cx="808.2" cy="243.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="808.2" cy="294.025" r="3" fill="white" stroke="#426779"/>
+  <rect x="717.2" y="376.25" width="143.0" height="97.5" class="holz"/>
+  <rect x="761.075" y="390.875" width="55.25" height="68.25" class="stahl"/>
+  <circle cx="769.2" cy="399.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="769.2" cy="450.025" r="3" fill="white" stroke="#426779"/>
+  <circle cx="808.2" cy="399.975" r="3" fill="white" stroke="#426779"/>
+  <circle cx="808.2" cy="450.025" r="3" fill="white" stroke="#426779"/>
+  <rect x="94.5" y="220.25" width="26.0" height="97.5" class="rahmen"/>
+  <rect x="860.2" y="220.25" width="26.0" height="97.5" class="rahmen"/>
+  <path d="M75.0 236.5H179.0 M905.7 236.5H801.7" class="stoss"/>
+  <path d="M75.0 269.0H179.0 M905.7 269.0H801.7" class="stoss"/>
+  <path d="M75.0 301.5H179.0 M905.7 301.5H801.7" class="stoss"/>
+  <rect x="94.5" y="376.25" width="26.0" height="97.5" class="rahmen"/>
+  <rect x="860.2" y="376.25" width="26.0" height="97.5" class="rahmen"/>
+  <path d="M75.0 392.5H179.0 M905.7 392.5H801.7" class="stoss"/>
+  <path d="M75.0 425.0H179.0 M905.7 425.0H801.7" class="stoss"/>
+  <path d="M75.0 457.5H179.0 M905.7 457.5H801.7" class="stoss"/>
+  <text x="75" y="522">Rollenachsen: 340 ab rechts / 180 ab links; je 100 ab Vorder- bzw. Hinterkante.</text>
+  <text x="75" y="547">Holzabsatz: 220 quer × 150 tief; Kaufplatte: 85 quer × 105 tief; 4 × M8, Achsen ±30 / ±38,5.</text>
+  <text x="32" y="593" class="kopf">Schnitt über dem Rohr, schematisch · rechte Radspur</text>
+  <path d="M75 616H416V668H328V640H75Z" class="holz"/>
+  <rect x="343" y="668" width="58" height="5" class="stahl"/>
+  <rect x="210" y="650" width="44" height="60" rx="7" fill="#fac299" stroke="#a24715"/>
+  <path d="M365 673H379L378 695H366Z" class="stahl"/>
+  <circle cx="372" cy="695" r="15" class="stahl"/>
+  <path d="M75 710H440" stroke="#526777"/>
+  <text x="470" y="624">z = 175 Holz im Rohrband · z = 150 Rohrkrone · 25 nominal</text>
+  <text x="470" y="654">z = 105 Rollenanlage · Höhe des örtlichen Absatzes: 70</text>
+  <text x="470" y="684">Seitlich am rechten Absatz: 12.5 zum Rohr / 17.5 zum Schacht</text>
+  <text x="32" y="763" class="kopf">Anschlussbezüge · Erläuterungen und offene Nachweise im Fachblatt</text>
+  <text x="32" y="793">Rolle: M8 × 130 von unten; oben Unterlegscheibe Ø40 und Mutter in Holztasche Ø44, 20 tief.</text>
+  <text x="32" y="820">Nicht übernommener Stoßvergleich: 40 tiefe Tasche, Zunge 30 hoch; y = ±50/0, z = 30.</text>
+  <text x="32" y="847">Weiterplanung von Stoß und Fuß auf separater Zeichnung „Kaufanschlüsse“.</text>
+</svg>

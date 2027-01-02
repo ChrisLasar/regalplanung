@@ -29,7 +29,10 @@ class Aufbau:
 
 
 DELTA = Aufbau('TENTE Delta direkt', 178, 117.5, 61, 52.5, 40, 137, 105)
-BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 38.5, 85, 105)
+# Gedrehte Platte: Außenzentren der 12 × 9 mm Langlöcher laut Anbieter-STEP.
+BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 40, 85, 105)
+BLOCK_LANGLOCH_B, BLOCK_LANGLOCH_T = 9, 12
+BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # zylindrische CAD-Prüfhülle, kein ausgewählter Befestiger
 
 
 def einrueckung(stell_x):
@@ -85,6 +88,11 @@ def pruefen(stell_x, stell_y):
         assert LINKS-HOLM-FUGE-aufbau.loch_x > 0
     assert (BLOCK_B-BLOCK.platte_x)/2 > 0 and (BLOCK_T-BLOCK.platte_y)/2 > 0
     assert max(abs(BLOCK_B/2), BLOCK.platte_x/2) < BLOCK.radius
+    kopfradius = BLOCK_KOPF_D/2
+    assert kopfradius < min(BLOCK.platte_x/2-BLOCK.loch_x, BLOCK.platte_y/2-BLOCK.loch_y)
+    assert kopfradius > BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B/2  # bis zum inneren Langlochende
+    print(f'Zuschnitt · CAD-Prüfhülle Kopf Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} mm '
+          f'auf Lochradius {hypot(BLOCK.loch_x, BLOCK.loch_y):g} mm.')
     hebel = hypot(1/(4*BLOCK.loch_x), 1/(4*BLOCK.loch_y))
     print(f'Zuschnitt · Block-Befestigerzug unten/oben: {(2500*BLOCK.e+160*105)*hebel:.0f}/'
           f'{(2500*BLOCK.e+160*BLOCK.z)*hebel:.0f} N je Schraube im Gruppenvergleich.')
@@ -179,24 +187,29 @@ def zeichnung(stell_x):
                 teile.append(f'<circle cx="{px(x):.2f}" cy="{py(y):.2f}" r="{s*r:.2f}" class="{k}"/>')
             rect(x-DELTA.platte_x/2, y-DELTA.platte_y/2, DELTA.platte_x, DELTA.platte_y, 'platte')
             rect(x-BLOCK_B/2, y-BLOCK_T/2, BLOCK_B, BLOCK_T, 'block')
+            for dx in (-BLOCK.loch_x, BLOCK.loch_x):
+                for dy in (-BLOCK.loch_y, BLOCK.loch_y):
+                    teile.append(f'<circle cx="{px(x+dx):.2f}" cy="{py(y+dy):.2f}" '
+                                 f'r="{s*BLOCK_KOPF_D/2:.2f}" class="kopf"/>')
         for x in (HOLM, C3.breite-HOLM-FUGE):
             for yy in (y-VERBINDER_ABSTAND/2, y+VERBINDER_ABSTAND/2):
                 rect(x, yy-20, FUGE, 40, 'abgelehnt')
     for band, klasse in ((X_ROHR, 'rohr'), (X_SCHACHT, 'schacht')):
         rect(band[0]-stell_x, 0, band[1]-band[0], C3.tiefe, klasse)
     inhalt = '\n  '.join(teile)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="970" height="630" viewBox="0 0 970 630" role="img" aria-labelledby="t">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="970" height="656" viewBox="0 0 970 656" role="img" aria-labelledby="t">
   <title id="t">C3 · Grundrahmen aus geraden Zuschnitten</title>
   <style>
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 27px system-ui,sans-serif}}
     .holm {{fill:#edc796;stroke:#815728}} .holz {{fill:#f8dfb6;stroke:#815728}}
     .delta {{fill:none;stroke:#176380;stroke-width:2}} .block {{fill:none;stroke:#466d42;stroke-dasharray:6 4;stroke-width:2}}
     .platte {{fill:#acd5e9;fill-opacity:.5;stroke:#176380}}
+    .kopf {{fill:none;stroke:#466d42;stroke-width:1.5}}
     .rohr {{fill:#f6c099;fill-opacity:.57;stroke:#924617}}
     .schacht {{fill:#b8ead9;fill-opacity:.57;stroke:#247b68}}
     .abgelehnt {{fill:#fbddd1;stroke:#a8343d}}
   </style>
-  <rect width="970" height="630" fill="white"/>
+  <rect width="970" height="656" fill="white"/>
   <text x="29" y="40" class="h">C3 · Grundrahmen aus geraden Zuschnitten</text>
   <text x="29" y="70">Draufsicht, mm · Prüfvarianten überlagert · keine Bohr- oder Zuschnittzeichnung</text>
   <text x="40" y="109">Rückwandseite · +x nach links · +y nach oben</text>
@@ -206,6 +219,7 @@ def zeichnung(stell_x):
   <text x="40" y="499">Blau: Delta direkt · Unterkante Holz z={DELTA.z}. Grün gestrichelt: Inter-Rollen mit {BLOCK_H}-mm-Distanzholz · z={BLOCK.z}.</text>
   <text x="40" y="531">Holme {HOLM} × {HOEHE}, Querriegel {RIEGEL} × {HOEHE}. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
   <text x="40" y="563">Stoßfuge {FUGE} angenommen. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
-  <text x="40" y="598">Gerade Spur auf ebener Fläche. Schwenken, Parkauflage, Befestiger und Pfostenfuß offen.</text>
+  <text x="40" y="595">Kleine grüne Kreise: Kopf-Prüfhülle Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} bei ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g} zur Lenkachse; keine Bohrvorgabe.</text>
+  <text x="40" y="627">Gerade Spur auf ebener Fläche. Endgültige Befestiger, Parkauflage und Pfostenfuß offen.</text>
 </svg>
 '''

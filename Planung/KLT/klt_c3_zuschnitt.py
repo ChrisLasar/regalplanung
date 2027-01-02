@@ -39,6 +39,12 @@ GETRENNT_B = 200
 GETRENNT_X, GETRENNT_Y = 54, 36
 GETRENNT_KOPF_D, GETRENNT_KOPF_H = 14, 3  # Maßbeispiel ASSY 4 WH 6 × 120, keine Auswahl
 ROLLE_Z = 105
+# Unterwinkel: Produktmaße (Schenkel zum Holz, Breite quer zum Riegel, Blechdicke).
+UNTERWINKEL = (('AC35350', 50, 50, 35, 2), ('ANP254440', 42.5, 42.5, 40, 2.5),
+               ('ANP254660 · kurzer Schenkel unten', 42.5, 62.5, 60, 2.5),
+               ('ANP254660 · langer Schenkel unten', 62.5, 42.5, 60, 2.5),
+               ('AE48 · kurzer Schenkel unten', 48, 90, 48, 3),
+               ('AE48 · langer Schenkel unten', 90, 48, 48, 3))
 
 
 def einrueckung(stell_x):
@@ -101,6 +107,13 @@ def stossschrauben(stell_x, fuge=FUGE):
     return rollen, y, z
 
 
+def unterwinkelwerte(stell_x, waagerecht, senkrecht, dicke):
+    """Nur Blechhülle: stehender Schenkel zwischen Holm und Riegel, liegender unter Riegel."""
+    reichweite = HOLM+waagerecht
+    return (BLOCK.z-dicke-H_ROHR, HOEHE-senkrecht,
+            X_ROHR[0]-(stell_x+reichweite), LINKS-GETRENNT_B/2-reichweite)
+
+
 def pruefen(stell_x, stell_y):
     for aufbau in (DELTA, BLOCK):
         rohr, schacht, oben, radstand, _ = spur(aufbau, stell_x)
@@ -143,6 +156,10 @@ def pruefen(stell_x, stell_y):
     ):
         zug, schub = schraubengruppe(x, y, z)
         print(f'Zuschnitt · {name}: {zug:.0f} N Momentenzug / {schub:.0f} N Schubhülle je Schraube.')
+    for name, waagerecht, senkrecht, _, dicke in UNTERWINKEL:
+        rohr_z, oben, rohr_x, block_x = unterwinkelwerte(stell_x, waagerecht, senkrecht, dicke)
+        print(f'Zuschnitt · Unterwinkel {name}: Rohrabstand z {rohr_z:g}, Luft zur Auflage {oben:g}, '
+              f'Rohrabstand in x {rohr_x:g}, Abstand zum linken Block in x {block_x:g} mm (Nennhülle).')
     getrennt = getrennt_freigang(stell_x)
     print(f'Zuschnitt · D1 getrennt: Holz {getrennt["Block"]:.1f} mm, '
           f'zusätzliche Holzköpfe {getrennt["Holzköpfe"]:.1f} mm; kein Fahrnachweis.')
@@ -212,6 +229,44 @@ def spurzeichnung(stell_x, stell_y):
   <text x="32" y="73">Draufsicht · mm ab P0 · gestrichelt: rechnerische Grenzlage ohne Freigang</text>
   {inhalt}
   <text x="32" y="576">Die seitlichen Linien beziehen sich nur auf P1 und die Wand bei P4; kein bemaßter Korridorverlauf.</text>
+</svg>
+'''
+
+
+def unterwinkelzeichnung(stell_x):
+    """Vergleich ohne Maßfestlegung der Holzfuge; je ein Schenkelpaar sichtbar."""
+    kacheln = []
+    for i, (name, waagerecht, senkrecht, _, dicke) in enumerate(UNTERWINKEL):
+        x0, z0 = 30+495*(i%2), 300+275*(i//2)
+        s = 2
+        h = x0+HOLM*s
+        u = x0+(LINKS-GETRENNT_B/2)*s
+        oben = z0-HOEHE*s
+        kacheln.append(f'''<g>
+      <text x="{x0}" y="{z0-197}" class="kopftitel">{name}</text>
+      <rect class="holz" x="{x0}" y="{oben}" width="{HOLM*s}" height="{HOEHE*s}"/>
+      <rect class="holz" x="{h+dicke*s}" y="{oben}" width="{(184-HOLM-dicke)*s}" height="{HOEHE*s}"/>
+      <rect class="block" x="{u}" y="{z0}" width="{64*s}" height="40"/>
+      <path class="winkel" d="M{h},{z0+dicke*s}v-{(senkrecht+dicke)*s}h{dicke*s}v{senkrecht*s}h{(waagerecht-dicke)*s}v{dicke*s}Z"/>
+      <path class="auflage" d="M{x0},{oben}h368"/>
+      <text x="{x0+8}" y="{z0-16}">Holm</text><text x="{u+13}" y="{z0-16}">Riegel</text>
+      <text x="{u+12}" y="{z0+25}">Distanzholz</text>
+      <text x="{x0}" y="{z0+62}">Schenkel unten/stehend: {waagerecht:g}/{senkrecht:g} · Abstand zum Block: {unterwinkelwerte(stell_x, waagerecht, senkrecht, dicke)[3]:g}</text>
+    </g>''')
+    hoehe = 425+275*((len(UNTERWINKEL)+1)//2-1)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="{hoehe}" viewBox="0 0 1010 {hoehe}" role="img" aria-labelledby="t">
+  <title id="t">C3 · Unterwinkel am linken Querriegelstoß</title>
+  <style>
+    text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 25px system-ui,sans-serif}}
+    .kopftitel {{font:bold 17px system-ui,sans-serif}} .holz {{fill:#f8dfb6;stroke:#815728}}
+    .block {{fill:#edc796;stroke:#815728}} .winkel {{fill:#acd5e9;stroke:#176380}}
+    .auflage {{stroke:#a8343d;stroke-dasharray:5 4}}
+  </style>
+  <rect width="1010" height="{hoehe}" fill="white"/>
+  <text class="h" x="30" y="42">C3 · Kaufwinkel unter dem Querriegel</text>
+  <text x="30" y="72">Linker Stoß · Maße in mm · Blechhüllen ohne Schrauben oder Rippen · keine Montagezeichnung</text>
+  {''.join(kacheln)}
+  <text x="30" y="{hoehe-25}">Gestrichelt: Ablageauflage. Gezeichnet ist nur der Abstand durch das Blech, keine festgelegte Stoßfuge.</text>
 </svg>
 '''
 

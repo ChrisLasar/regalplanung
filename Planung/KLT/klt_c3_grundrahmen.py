@@ -16,7 +16,8 @@ from klt_c3_holzaufnahme import (
 )
 from klt_c3_kaufanschluesse import pruefen as kaufbericht, zeichnung as kaufzeichnung
 from klt_c3_zuschnitt import (befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
-                              stosszeichnung as zuschnittstosszeichnung, zeichnung as zuschnittzeichnung)
+                              stosszeichnung as zuschnittstosszeichnung, unterwinkelzeichnung,
+                              zeichnung as zuschnittzeichnung)
 from klt_uebersicht import REGALE, RUECKPFOSTEN_VERSATZ
 
 C3 = REGALE[0]
@@ -221,7 +222,8 @@ def main():
                       ('Zuschnitt-Prinzip', zuschnittzeichnung(STELL_X)),
                       ('Zuschnitt-Spur', spurzeichnung(STELL_X, STELL_Y)),
                       ('Zuschnitt-Rollenbefestigung', befestigerzeichnung()),
-                      ('Zuschnitt-Stoss', zuschnittstosszeichnung(STELL_X))):
+                      ('Zuschnitt-Stoss', zuschnittstosszeichnung(STELL_X)),
+                      ('Zuschnitt-Unterwinkel', unterwinkelzeichnung(STELL_X))):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

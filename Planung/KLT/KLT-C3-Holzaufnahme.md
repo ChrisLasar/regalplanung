@@ -1,6 +1,6 @@
 # C3: Grundrahmen aus Holz und fertigen Kaufteilen
 
-**Fertigungsvorgabe:** Nur Holz bearbeiten und fertige Kaufteile montieren. Keine Schweißarbeiten (auch nicht als Auftragsarbeit), keine individuell gefertigten Metallteile. Der [frühere Stahlentwurf](KLT-C3-Grundrahmen-Anschluesse.md) ist verworfen. Die [Zeichnung der Holzvariante](KLT-C3-Holzaufnahme-Prinzip.svg) zeigt die jetzt gerechnete Geometrie. Die Rollenaufnahme ist vorbemessen; Stöße, Pfostenfüße und Freigang am realen Aufbau sind noch nicht nachgewiesen. **Keine Zuschnitt-, Bohr-, Bestell- oder Baufreigabe.**
+**Nicht weiterverfolgter Vergleich:** Die integralen Rollenabsätze in der [Zeichnung](KLT-C3-Holzaufnahme-Prinzip.svg) erfordern mehr als den jetzt zugelassenen [geradlinigen Längen- und Breitenzuschnitt](KLT-C3-Kaufanschluesse.md). Die Vorbemessung bleibt dokumentiert; sie gibt weder die Rollenaufnahme noch die übrigen Stöße, Füße oder den Freigang frei. Auch der [frühere Stahlentwurf](KLT-C3-Grundrahmen-Anschluesse.md) bleibt verworfen. **Keine Zuschnitt-, Bohr-, Bestell- oder Baufreigabe.**
 
 ## Geometrie und Rollenaufnahme
 

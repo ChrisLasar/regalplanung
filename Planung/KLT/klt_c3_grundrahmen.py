@@ -164,7 +164,7 @@ def holz_zeichnung():
   </style>
   <rect width="990" height="895" fill="white"/>
   <text x="32" y="43" class="titel">C3 · Rollenaufnahme aus Holz und Kaufteilen</text>
-  <text x="32" y="70">Prüfgeometrie · mm · Stoß nicht nachgewiesen, Fußanschluss offen · nicht bauen</text>
+  <text x="32" y="70">Nicht weiterverfolgt · ausgearbeitete Holzabsätze widersprechen der Zuschnittvorgabe · Maße in mm</text>
   <text x="32" y="124" class="kopf">Draufsicht · Grundrahmen, Montageplatten und Stoßschrauben</text>
   <text x="75" y="182">Rechte Rahmenkante</text>
   <text x="439" y="182">Bedienfront</text>

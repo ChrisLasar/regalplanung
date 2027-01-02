@@ -1,6 +1,6 @@
 # C3: rollender Grundrahmen und Gitterquerung
 
-**Aktuell gilt: nur Holz bearbeiten und fertige Kaufteile montieren.** Die unten dokumentierten Maße und Zeichnungen der geschweißten Rollenaufnahme sind ein verworfener Vergleich. Weiterplanung: [Rollenaufnahme aus Holz](KLT-C3-Holzaufnahme.md) und [Vergleich der Querriegelstöße und Pfostenfüße](KLT-C3-Kaufanschluesse.md). Für #5 gilt das [vorläufige Auflagerbild der Holzvariante](KLT-C3-Holzaufnahme.md#auflagerbild-für-5).
+**Aktuell gilt: Holz nur auf Länge oder Breite sägen und fertige Kaufteile montieren.** Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Für die reine Zuschnittlösung ist noch kein Anschluss ausgelegt. Das [bisherige Auflagerbild](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) ist für #5 nur Vergleich; nach dem neuen Entwurf erneut abstimmen.
 
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 

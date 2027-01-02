@@ -1,6 +1,6 @@
 # C3: Querriegelstoß und Pfostenfuß mit Kaufteilen
 
-**Vergleichsstand, keine Montagefreigabe.** Für den [rollenden Grundrahmen](KLT-C3-Grundrahmen.md) gilt weiterhin: nur Holz bearbeiten und fertige Kaufteile montieren. Die [Prinzipzeichnung](KLT-C3-Kaufanschluesse-Prinzip.svg) und das [Rechenmodell](klt_c3_kaufanschluesse.py) zeigen die Einbauprüfung. Rollenlage, Auflagerbild und Zielhöhe 253 mm der [Holzaufnahme](KLT-C3-Holzaufnahme.md) bleiben nominal gleich. C4 übernimmt daraus weder Lasten noch Anschlussmaße.
+**Nicht weiterverfolgter Vergleich, keine Montagefreigabe.** Neue Fertigungsvorgabe für den [rollenden Grundrahmen](KLT-C3-Grundrahmen.md): Nur geradlinige Längs- und Breitenzuschnitte an Lagerquerschnitten; keine Überblattung, Holznase, Tasche, gefräste Rollenabsätze oder ausgearbeitete Aufkantung. Befestigung mit unveränderten Kaufteilen; ob einfache Befestigungsbohrungen zulässig sind, ist vor der neuen Detailplanung zu klären. Die [Prinzipzeichnung](KLT-C3-Kaufanschluesse-Prinzip.svg) und das [Rechenmodell](klt_c3_kaufanschluesse.py) dokumentieren warum die bisher geprüfte, aufwändigere Lösung nicht übernommen wird. Rollenlage, Auflagerbild und Zielhöhe 253 mm der [Holzaufnahme](KLT-C3-Holzaufnahme.md) sind Vergleichsmaße, keine Vorgaben für einen bereits gewählten neuen Aufbau. C4 übernimmt daraus weder Lasten noch Anschlussmaße.
 
 ## Querriegelstoß: Überblattung statt geschlossener Tasche
 

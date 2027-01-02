@@ -122,7 +122,7 @@ def zeichnung():
   </style>
   <rect width="1060" height="1450" fill="white"/>
   <text x="29" y="40" class="titel">C3 · Kaufteile am Querriegelstoß und Pfostenfuß</text>
-  <text x="29" y="67">Schnitt und Einbaubezüge in mm · Vergleichsgeometrie · keine Bohrschablone</text>
+  <text x="29" y="67">Nicht weiterverfolgt · erfordert mehr als geradlinigen Zuschnitt · Maße in mm</text>
   <text x="29" y="114" class="kopf">B · Querschnitt am rechten Holm, ab Außenkante nach innen</text>
   <path d="M70 175H210V235H70Z" class="holm"/>
   <path d="M70 235H210V175H375V295H{70+2*AUSLAUF}L210 355H70Z" class="quer"/>

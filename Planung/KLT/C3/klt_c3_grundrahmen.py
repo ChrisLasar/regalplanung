@@ -6,7 +6,9 @@ from math import hypot, sqrt
 from pathlib import Path
 
 from Planung.KLT.C3.klt_c3_fahrwerk import RAND_Y, STELLPLATZ_EINRUECKUNG
-from Planung.KLT.C3.klt_c3_zuschnitt import (befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
+from Planung.KLT.C3.klt_c3_quertraeger import (bericht as quertraegerbericht, hoehenzeichnung,
+                                              seitenholmezeichnung, zeichnung as quertraegerzeichnung)
+from Planung.KLT.C3.klt_c3_zuschnitt import (bandzeichnung, befestigerzeichnung, pruefen as zuschnittbericht, spurzeichnung,
                               stosszeichnung as zuschnittstosszeichnung, unterwinkelzeichnung,
                               zeichnung as zuschnittzeichnung)
 from Planung.KLT.klt_uebersicht import REGALE
@@ -46,11 +48,16 @@ def main():
         print('Absenkung am starren Vergleichsrad Ø 125 mm: ' + ' / '.join(
             f'{spaltabsenkung(s, 125):.2f}' for s in SPALTE) + ' mm.')
         zuschnittbericht(STELL_X, STELL_Y)
+        quertraegerbericht(STELL_X)
     for name, svg in (('Zuschnitt-Prinzip', zuschnittzeichnung(STELL_X)),
                       ('Zuschnitt-Spur', spurzeichnung(STELL_X, STELL_Y)),
                       ('Zuschnitt-Rollenbefestigung', befestigerzeichnung()),
                       ('Zuschnitt-Stoss', zuschnittstosszeichnung(STELL_X)),
-                      ('Zuschnitt-Unterwinkel', unterwinkelzeichnung(STELL_X))):
+                      ('Zuschnitt-Unterwinkel', unterwinkelzeichnung(STELL_X)),
+                      ('Zuschnitt-Seitenband', bandzeichnung()),
+                      ('Quertraeger-unter-Holmen', quertraegerzeichnung(STELL_X)),
+                      ('Quertraeger-Ablagehoehen', hoehenzeichnung()),
+                      ('Quertraeger-Seitenholme-unten', seitenholmezeichnung(STELL_X))):
         ziel = Path(__file__).with_name(f'KLT-C3-{name}.svg')
         if args.check:
             if not ziel.is_file() or ziel.read_text(encoding='utf-8') != svg:

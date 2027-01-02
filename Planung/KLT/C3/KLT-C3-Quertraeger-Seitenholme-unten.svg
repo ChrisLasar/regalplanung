@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="910" height="480" viewBox="0 0 910 480" role="img" aria-labelledby="title">
+ <title id="title">C3 · Querträger oben und Längsholme außen unten</title>
+ <style>text {font:16px system-ui,sans-serif;fill:#182630} .h {font:bold 25px system-ui,sans-serif}</style>
+ <rect width="910" height="480" fill="white"/>
+ <text class="h" x="30" y="39">C3 · Außen liegende Holme unter dem Querträger</text>
+ <text x="30" y="68">Blick vom Gang · Prüfkandidat Kappa, Räder symbolisch · Rohr und Kabelschacht projiziert</text>
+ <text x="30" y="108">Querträger stützt Pfostenfüße und Ablage. Tiefe Holme liegen seitlich neben dem Rohr.</text>
+ <text x="30" y="137">Keine Tragfähigkeits-, Freigang- oder Montagefreigabe.</text>
+ <rect x="776.2" y="278.2" width="37.8" height="32.4" fill="#d3a462" stroke="#475563"/><rect x="123.88" y="278.2" width="37.8" height="32.4" fill="#d3a462" stroke="#475563"/><rect x="123.88" y="245.8" width="690.12" height="32.4" fill="#efd6ab" stroke="#475563"/><rect x="140.08" y="236.08" width="657.72" height="9.72" fill="#cbe1c9" stroke="#475563"/><rect x="696.55" y="289" width="51.3" height="81" fill="#cf9989" stroke="#475563"/><rect x="515.65" y="348.4" width="45.9" height="21.6" fill="#c9c0cb" stroke="#475563"/><rect x="607.45" y="278.2" width="43.2" height="91.8" fill="#b6d2db" stroke="#475563"/><rect x="221.08" y="278.2" width="43.2" height="91.8" fill="#b6d2db" stroke="#475563"/>
+ <path d="M95,370h733" stroke="#51606a"/>
+ <text x="30" y="406">Kleinster Abstand im Nennquerschnitt: Rohr oben 20 mm zum Querträger.</text>
+ <text x="30" y="434">Tiefer rechter Holm: seitlich rund 53 mm zum Rohr. Gabel und Pedal separat prüfen.</text>
+ <text x="30" y="462">Ablage oben 248 mm bei 170 mm Rolle + 60 mm Querträger + 18 mm Platte.</text>
+</svg>

@@ -4,7 +4,7 @@
 
 ## Was du jetzt tun musst
 
-**Keine Rückmeldung nötig.** Dieses Blatt enthält derzeit keinen konkreten Mess- oder Entscheidungsauftrag. Die offenen technischen Prüfungen stehen unten. Wenn wir etwas von dir brauchen, steht hier, **wo** du schauen sollst, **was** du prüfen oder entscheiden sollst und **welche Rückmeldung** gebraucht wird. Dazu gibt es eine passende beschriftete Ansicht.
+**Keine Rückmeldung nötig.** Beim breiten Regal C3 wird ohne Herstelleranfragen umgeplant. Im [neuen Prüfentwurf](Planung/KLT/C3/KLT-C3-Quertraeger-Seitenholme-unten.svg) liegen die tieferen Längsholme seitlich neben dem Rohr. Rollenbefestigung und Parkauflage sind offen. Nichts bestellen, bohren oder erproben.
 
 ## So sind die Regale geplant
 
@@ -14,7 +14,7 @@ Beide Regale sollen auf Rollen stehen, gleich hoch abschließen und von vorne be
 
 | Regal | Was vor dem Bau noch geklärt werden muss |
 |---|---|
-| Breit und flach (C3) | Unterbau und Anschlüsse, sichere Abstützung beim Parken sowie Freigang an Rohr, Gitter und Rampe an der Waschküchentür. |
+| Breit und flach (C3) | [Unterbau und Anschlüsse](Planung/KLT/C3/KLT-C3-Grundrahmen.md), sichere Abstützung beim Parken sowie Freigang an Rohr, Gitter und Rampe an der Waschküchentür. |
 | Schmal und tief (C4) | Platz am Speicher, Zugänglichkeit für Wartung und zum Herausziehen der Kisten, Rollenlage und Fahrweg am eigenen Stellplatz. |
 | Beide | Kistenpassung und Griffraum, Tragfähigkeit, Kippsicherheit und Sicherung beim Verfahren. |
 

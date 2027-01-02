@@ -6,6 +6,7 @@ from math import hypot
 from Planung.KLT.C3.klt_c3_spur import H_ROHR, X_ROHR, X_SCHACHT, querreaktion
 from Planung.KLT.C3.klt_c3_fahrwerk import (C3, INTER_ROLLEN_KONTUREN, LAUF, RAND_Y,
                              Variante, inter_rollen_unterkanten, vergleich)
+from Planung.KLT.klt_uebersicht import ABLAGEN, KNOTEN_OBEN, RUECKPFOSTEN_VERSATZ
 
 HOLM, RIEGEL, HOEHE, FUGE = 70, 160, 60, 10  # sichtbarer K378 HT/NT, Nennmaß laut Montageblatt
 X_RECHTS = (X_ROHR[1]+X_SCHACHT[0])/2
@@ -34,7 +35,11 @@ DELTA = Aufbau('TENTE Delta direkt', 178, 117.5, 61, 52.5, 40, 137, 105)
 # Gedrehte Platte: Außenzentren der 12 × 9 mm Langlöcher laut Anbieter-STEP.
 BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 40, 85, 105)
 BLOCK_LANGLOCH_B, BLOCK_LANGLOCH_T = 9, 12
-BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # zylindrische CAD-Prüfhülle, kein ausgewählter Befestiger
+BLOCK_KOPF_D, BLOCK_KOPF_H = 18, 8  # früherer zylindrischer CAD-Prüfkörper
+PLATTE_DICKE = 4  # STEP 510.231
+ROLLENSCHRAUBE_D, ROLLENSCHRAUBE_L, ROLLENSCHRAUBE_LG = 6, 50, 45  # ASSY 4 WH 017730650, Prüfteil
+ROLLENSCHRAUBE_KOPF_D, ROLLENSCHRAUBE_KOPF_H = 14, 3
+OEM_KOPF_HUELLE_D, OEM_KOPF_HUELLE_H = 18.8, 7.7  # Ø16 mit bis 1,4 mm radialer Verschiebung, DIN-Prüfhülle
 GETRENNT_B = 200
 GETRENNT_X, GETRENNT_Y = 54, 36
 GETRENNT_Y_PROBE = 30  # engere Prüfoption, nicht als Änderungsmaß übernommen
@@ -88,6 +93,22 @@ def lastvergleich(aufbau, stell_x, f=2500, h=160, *, fuge=FUGE):
     return v, m, biegung, auf, ab
 
 
+def stoss_vertikal(f, stell_x):
+    """Nur Fz am Rad: größte Fugenquerkraft, größter Aufwärtszug an einer K378-Linie.
+
+    In diesem Einfeldmodell liegen Rollenkontakte beim jeweiligen Radius um die
+    Drehachse. Biege- und Torsionsanteil am Einzelverbinder folgen aus demselben
+    Kontaktversatz; das Maximum des linearen Anteils auf der Kreisscheibe ist
+    e mal Norm der beiden Koeffizienten (nicht die Summe beider Maxima).
+    """
+    ende = HOLM+FUGE
+    l = C3.breite-2*ende
+    nahe = min(einrueckung(stell_x))-ende
+    v = f*(1-(nahe-BLOCK.e)/l)
+    q = f*((1-nahe/l)/2+BLOCK.e*hypot(1/(2*l), 1/VERBINDER_ABSTAND))
+    return v, q
+
+
 def schraubengruppe(x, y, z, f=2500, h=160):
     """Symmetrische Vierergruppe: Momentenzug ohne Druckentlastung, Schub ohne Reibung."""
     m_bieg = f*BLOCK.e+h*z
@@ -95,12 +116,31 @@ def schraubengruppe(x, y, z, f=2500, h=160):
     return (m_bieg*hypot(1/(4*x), 1/(4*y)), h/4+m_torsion/(4*hypot(x, y)))
 
 
+def seitenbandvergleich():
+    """BAN-40-Lochpaar als Geometriereferenz, ohne Teile- oder Längenwahl."""
+    holmende = C3.tiefe-RUECKPFOSTEN_VERSATZ
+    y0, z0 = 95, -33  # Prüfknoten ab dem jeweiligen Holmende und der Holmoberseite
+    oberer_knoten = KNOTEN_OBEN-ABLAGEN[0]+18
+    dy, dz = holmende-22.5-y0, oberer_knoten-z0
+    laenge = hypot(dy, dz)
+    # Das Lochpaar steht quer zur Bandachse; vorn/hinten spiegelbildlich.
+    versatz_y, versatz_z = 10*dz/laenge, -10*dy/laenge
+    vorn = tuple((y0+s*versatz_y, z0+s*versatz_z) for s in (-1, 1))
+    hinten = tuple((holmende-y, z) for y, z in vorn)
+    stoss_y = [mitte+s*VERBINDER_ABSTAND/2+i*K378_RASTER/2
+               for mitte in (RAND_Y, C3.tiefe-RAND_Y) for s in (-1, 1) for i in (-1, 1)]
+    luecke_y = min(abs(y-sy) for y, _ in vorn+hinten for sy in stoss_y)-5  # nominelle Ø5-Hüllen
+    return vorn, hinten, stoss_y, laenge, 160*laenge/dy, 160*dz/dy, luecke_y
+
+
 def getrennt_freigang(stell_x, schritt=.25):
-    """Nur Quader von Distanzholz und den vier zusätzlichen Holzköpfen an D1."""
+    """Gerade D1-Längsfahrt; konservative Quader über beide Kopfpaare in x."""
     kopf_x = GETRENNT_X+GETRENNT_KOPF_D/2
+    oem_x = BLOCK.loch_x+OEM_KOPF_HUELLE_D/2
     return inter_rollen_unterkanten(LAUF, schritt, einrueckung=einrueckung(stell_x), konturen={
         'Block': (-GETRENNT_B/2, GETRENNT_B/2, ROLLE_Z),
         'Holzköpfe': (-kopf_x, kopf_x, ROLLE_Z-GETRENNT_KOPF_H),
+        'Plattenköpfe mit Scheiben': (-oem_x, oem_x, ROLLE_Z-OEM_KOPF_HUELLE_H),
     })
 
 
@@ -151,6 +191,12 @@ def pruefen(stell_x, stell_y):
     assert kopfradius > BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B/2  # bis zum inneren Langlochende
     print(f'Zuschnitt · CAD-Prüfhülle Kopf Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H} mm '
           f'auf Lochradius {hypot(BLOCK.loch_x, BLOCK.loch_y):g} mm.')
+    radialspiel = (BLOCK_LANGLOCH_B-ROLLENSCHRAUBE_D)/2
+    deckung = ROLLENSCHRAUBE_KOPF_D/2-BLOCK_LANGLOCH_B/2
+    holzweg = ROLLENSCHRAUBE_L-PLATTE_DICKE
+    print(f'Zuschnitt · Plattenschraube: Holzweg {holzweg} mm inkl. Spitze, '
+          f'Gewinde höchstens {min(holzweg, ROLLENSCHRAUBE_LG)} mm nominal; '
+          f'Querüberdeckung mittig / bei Spiel {deckung:g}/{deckung-radialspiel:g} mm (nur Kopfumriss).')
     (rechts, links), sto_y, sto_z = stossschrauben(stell_x)
     assert links < rechts and min(sto_z) == HOEHE-max(sto_z) == RIEGEL/2-max(sto_y)
     assert RIEGEL/2-(VERBINDER_ABSTAND+K378_B)/2 == (HOEHE-K378_B)/2 == 10
@@ -186,9 +232,16 @@ def pruefen(stell_x, stell_y):
     print(f'Zuschnitt · Unterwinkel: C3-Vergleich {v_unter:.0f} N Stoßquerkraft / '
           f'{auf_unter:.0f} N aufwärts je Linie bei 2,5-mm-Modellfuge; '
           f'GH 10522: {pfette_gh10522:.0f} N Holz-Vergleichswiderstand im ETA-Referenzaufbau (Paar).')
+    vorn, _, _, bandl, bandzug, band_vert, bandluecke = seitenbandvergleich()
+    print(f'Zuschnitt · Seitenband-Referenz: Knotenabstand {bandl:.0f} mm, '
+          f'Bandzug/vertikal {bandzug:.0f}/{band_vert:.0f} N; '
+          f'Achsabstand zum oberen/unteren Rand {min(-z for _, z in vorn):.1f}/'
+          f'{min(HOEHE+z for _, z in vorn):.1f} mm; y-Lücke K378 {bandluecke:.1f} mm.')
     getrennt = getrennt_freigang(stell_x)
     print(f'Zuschnitt · D1 getrennt: Holz {getrennt["Block"]:.1f} mm, '
-          f'zusätzliche Holzköpfe {getrennt["Holzköpfe"]:.1f} mm; kein Fahrnachweis.')
+          f'zusätzliche Holzköpfe {getrennt["Holzköpfe"]:.1f} mm, '
+          f'Plattenköpfe mit Scheiben {getrennt["Plattenköpfe mit Scheiben"]:.1f} mm; kein Fahrnachweis.')
+    # Nur historischer Katalogvergleich bei 2,50 kN; kein ETA-Nachweis für ein Paar.
     r2, r3 = (rk*.60/1.30 for rk in (4000, 5400))  # F3,k mit zwei Sperrbügeln
     assert lastvergleich(DELTA, stell_x)[3] > r3
     assert lastvergleich(BLOCK, stell_x)[3] < r3 and lastvergleich(BLOCK, stell_x)[4] < r2
@@ -356,22 +409,75 @@ def stosszeichnung(stell_x):
 '''
 
 
+def bandzeichnung():
+    vorn, hinten, stoss_y, _, _, _, _ = seitenbandvergleich()
+    holmende = C3.tiefe-RUECKPFOSTEN_VERSATZ
+    s, x0, z0 = 1.6, 72, 225
+    band = []
+    for loecher, richtung in ((vorn, 1), (hinten, -1)):
+        y, z = (sum(p[i] for p in loecher)/2 for i in (0, 1))
+        x, yy = x0+s*y, z0-s*z
+        band.append(f'<path class="band" d="M{x+richtung*4},{yy+18}L{x+richtung*36},{yy-125}"/>')
+        band += [f'<circle class="loch" cx="{x0+s*y}" cy="{z0-s*z}" r="4"/>' for y, z in loecher]
+    stoss = [f'<path class="stoss" d="M{x0+s*y},254v38"/>' for y in stoss_y]
+    pfosten = [f'<rect class="holz" x="{x0+s*y}" y="151" width="{45*s}" height="74"/>'
+               for y in (0, holmende-45)]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="850" height="436" viewBox="0 0 850 436" role="img" aria-labelledby="t">
+  <title id="t">C3 · Seitenband am geraden Längsholm – Lochbildvergleich</title>
+  <style>
+    text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 25px system-ui,sans-serif}}
+    .holz {{fill:#f5dfc1;stroke:#6c5142}} .band {{stroke:#aec4d8;stroke-width:63}}
+    .loch {{fill:#136b4d}} .stoss {{stroke:#555;stroke-width:4;stroke-dasharray:4 4}}
+  </style>
+  <rect width="850" height="436" fill="white"/>
+  <text class="h" x="30" y="42">C3 · Untere Seitenbandknoten am Längsholm</text>
+  <text x="30" y="72">Blick auf die linke Außenseite, Bedienfront links · Lochbildreferenz, kein Band ausgewählt</text>
+  <rect class="holz" x="{x0}" y="{z0}" width="{holmende*s:g}" height="{HOEHE*s:g}"/>
+  {''.join(pfosten)}
+  {''.join(stoss)}
+  {''.join(band)}
+  <text x="30" y="356">Grün: Lochpaare, Mitte 95 mm ab Holmende, 33 mm unter Holmoberseite.</text>
+  <text x="30" y="384">Grau gestrichelt: Lage der K378-Schrauben von der gegenüberliegenden Holmseite.</text>
+  <text x="30" y="412">Andere Bandenden und Pfostenfüße offen. Keine Bohr- oder Einbauvorgabe.</text>
+</svg>
+'''
+
+
 def befestigerzeichnung():
     """Maßskizze der getrennten Lösung; im Schnitt Schraubenreihen projiziert."""
     cx, cy, s = 214, 270, 1.5
     sx, sz = 633, 329                 # Blockunterseite im Schnitt
-    kreise, schnitt = [], []
-    for x, y, d, klasse in ((BLOCK.loch_x, BLOCK.loch_y, BLOCK_KOPF_D, 'rolle'),
+    kreise, schnitt, langloecher = [], [], []
+    for i in (-1, 1):
+        for j in (-1, 1):
+            xa = cx+i*BLOCK.loch_x*s
+            aussen = cy+j*BLOCK.loch_y*s
+            innen = aussen-j*(BLOCK_LANGLOCH_T-BLOCK_LANGLOCH_B)*s
+            langloecher.append(f'<path class="langloch" d="M{xa},{innen}V{aussen}"/>')
+    for x, y, d, klasse in ((BLOCK.loch_x, BLOCK.loch_y, ROLLENSCHRAUBE_KOPF_D, 'rolle'),
                              (GETRENNT_X, GETRENNT_Y, GETRENNT_KOPF_D, 'holzschr')):
         for i in (-1, 1):
             xx = cx+i*x*s
             for j in (-1, 1):
                 kreise.append(f'<circle class="{klasse}" cx="{xx}" cy="{cy+j*y*s}" r="{s*d/2}"/>')
             pos = sx+i*x*s
-            start, laenge, h = (sz+4*s, 60, BLOCK_KOPF_H) if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H)
+            start, laenge, h = ((sz+PLATTE_DICKE*s, ROLLENSCHRAUBE_L, ROLLENSCHRAUBE_KOPF_H)
+                                if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H))
             schnitt.append(f'<path class="{klasse}" d="M{pos},{start}v{-laenge*s}"/>'
                            f'<rect class="{klasse}" x="{pos-s*d/2}" y="{start}" width="{s*d}" height="{s*h}"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="512" viewBox="0 0 866 512" role="img" aria-labelledby="t">
+    # Draufsicht von unten: Richtung der Radmitte und gegenüberliegendes Werkzeugpaar.
+    werkzeug = []
+    for x, richtung, beschriftung in ((112, -1, 'A · Rad zum oberen Plattenende'),
+                                     (510, 1, 'B · Rad zum unteren Plattenende')):
+        y = 628
+        for i in (-1, 1):
+            werkzeug.append(f'<circle class="zugang" cx="{x+i*21}" cy="{y-richtung*28}" r="6"/>')
+        werkzeug.insert(0, f'<rect class="platte" x="{x-30}" y="{y-37}" width="60" height="74" rx="6"/>')
+        werkzeug.append(f'<path class="richtung" d="M{x},{y}v{richtung*33}'
+                        f'm-5,{-richtung*6}l5,{richtung*6}l5,{-richtung*6}"/>')
+        werkzeug.append(f'<text x="{x+45}" y="{y-5}">{beschriftung}</text>'
+                        f'<text x="{x+45}" y="{y+19}">Grün: Werkzeug am Lochpaar</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="720" viewBox="0 0 866 720" role="img" aria-labelledby="t">
   <title id="t">C3 · Getrennte Verschraubung der Rollenaufnahme</title>
   <style>
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 26px system-ui,sans-serif}}
@@ -379,26 +485,34 @@ def befestigerzeichnung():
     .platte {{fill:#acd5e9;stroke:#176380}} .rolle {{fill:#d9eef8;stroke:#176380;stroke-width:2}}
     .holzschr {{fill:#f2deeb;stroke:#8c3765;stroke-width:2}}
     .achse {{stroke:#576069;stroke-dasharray:5 5}}
+    .langloch {{stroke:white;stroke-width:{BLOCK_LANGLOCH_B*s:g};stroke-linecap:round}}
+    .richtung {{fill:none;stroke:#273643;stroke-width:2}} .zugang {{fill:#237c56}}
   </style>
-  <rect width="866" height="512" fill="white"/>
+  <rect width="866" height="720" fill="white"/>
   <text class="h" x="28" y="42">C3 · Getrennte Verschraubung der Rollenaufnahme</text>
   <text x="28" y="72">Geometrievergleich in mm · keine Bohr- oder Teilevorgabe</text>
   <text x="64" y="124">Ansicht auf Schraubenköpfe</text>
   <text x="470" y="97">Schnitt entlang Querriegel</text>
-  <text x="470" y="120">Schraubenreihen aus zwei Ebenen projiziert</text>
+  <text x="470" y="112">Schraubenreihen aus zwei Ebenen projiziert</text>
   <rect class="block" x="{cx-GETRENNT_B*s/2}" y="{cy-BLOCK_T*s/2}" width="{GETRENNT_B*s}" height="{BLOCK_T*s}"/>
   <rect class="platte" x="{cx-BLOCK.platte_x*s/2}" y="{cy-BLOCK.platte_y*s/2}" width="{BLOCK.platte_x*s}" height="{BLOCK.platte_y*s}" rx="13.5"/>
   <path class="achse" d="M{cx-30},{cy}h60m-30,-30v60"/>
+  {''.join(langloecher)}
   {''.join(kreise)}
   <rect class="riegel" x="462" y="{sz-(BLOCK_H+HOEHE)*s}" width="342" height="{HOEHE*s}"/>
   <rect class="block" x="{sx-GETRENNT_B*s/2}" y="{sz-BLOCK_H*s}" width="{GETRENNT_B*s}" height="{BLOCK_H*s}"/>
-  <rect class="platte" x="{sx-BLOCK.platte_x*s/2}" y="{sz}" width="{BLOCK.platte_x*s}" height="{4*s}"/>
+  <rect class="platte" x="{sx-BLOCK.platte_x*s/2}" y="{sz}" width="{BLOCK.platte_x*s}" height="{PLATTE_DICKE*s}"/>
   {''.join(schnitt)}
   <text x="472" y="154">Querriegel 60</text>
   <text x="493" y="237">Block 80</text>
   <text x="64" y="418">Distanzholz {GETRENNT_B} × {BLOCK_T} × {BLOCK_H}; Rollenplatte {BLOCK.platte_x} × {BLOCK.platte_y} × 4. Faserrichtung jeweils waagerecht.</text>
-  <text x="64" y="449">Blau: Platte an Block, ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}, Hülle Ø{BLOCK_KOPF_D} × {BLOCK_KOPF_H}, Länge 60 als Maßbeispiel.</text>
-  <text x="64" y="480">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
+  <text x="64" y="449">Blau: 6 × 50 als Prüfteil, Kopf Ø{ROLLENSCHRAUBE_KOPF_D} × {ROLLENSCHRAUBE_KOPF_H}, Achsen an den Langloch-Außenzentren ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}.</text>
+  <text x="64" y="476">Platte: Langlöcher {BLOCK_LANGLOCH_T} × {BLOCK_LANGLOCH_B}; Blockrand ab Achse 70 längs zur Faser / 40 quer.</text>
+  <text x="64" y="506">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
+  <text x="64" y="533">Engere Block-Prüfoption ±{GETRENNT_X}/±{GETRENNT_Y_PROBE} nicht eingezeichnet. Tragende Kopfauflage offen.</text>
+  <text x="64" y="570">Werkzeugtest im CAD · zwei Radstellungen für die schlanke Prüfhülle · siehe Fachblatt</text>
+  {''.join(werkzeug)}
+  <text x="64" y="696">Zubehörsatz Ø8: gleiche Achsen im Vergleich, Kopf und Scheibe nicht gezeichnet (siehe Fachblatt).</text>
 </svg>
 '''
 

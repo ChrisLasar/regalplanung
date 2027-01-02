@@ -2,6 +2,8 @@
 
 **Für die aktuelle [Zuschnittvariante](KLT-C3-Zuschnitt.md) wird die Inter-Rollen 510.231 mit einzelnem geradem Distanzholz weiter geprüft.** Die nachfolgenden Maße zur früheren abgesenkten Aufnahme sind Vergleichswerte; die Produktdaten bleiben relevant. Die Endauswahl braucht beide Pedalstellungen, den örtlichen Gitter- und Fahrwegabgleich sowie die bemessene Aufnahme. Die Radbremse sperrt den Lenkkranz nicht. Kauf, Bohrung, Parken und Fahrt sind nicht freigegeben.
 
+**Fortsetzung für #4 und #7:** Auf Nutzervorgabe ohne Herstelleranfragen umplanen. Inter-Rollen 510.231 ist nicht mehr die Anschlussgrundlage. Kappa und Delta werden mit [durchlaufenden Querträgern und tieferen Seitenholmen](KLT-C3-Quertraeger-unter-Holmen.md#neuer-bevorzugter-prüfentwurf-längsholme-außen-unten) neu verglichen. Die nachstehenden Abschnitte dokumentieren den früheren Vergleich und die Maßquellen, keine Teileauswahl.
+
 ## Vergleich der Kandidaten
 
 Die Tabelle verwendet Herstellerangaben je Rollenbock (Abruf 2026-12-31). Die Laufbelagbreite gehört jeweils zu **einem** Einzelrad. Die wirksame Breite der zusammenhängenden Auflage auf den Gitterstegen ist für keine Rolle belegt. Der Höhenvergleich setzt eine Montagefläche bündig zur Rahmenunterkante und einen ebenen, unverformten Boden an.

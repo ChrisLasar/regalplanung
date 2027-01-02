@@ -73,7 +73,7 @@
   <line x1="111.00" y1="164.10" x2="121.00" y2="164.10" class="masslinie"/>
   <line x1="111.00" y1="678.00" x2="121.00" y2="678.00" class="masslinie"/>
   <text x="108.00" y="425.05" class="mass" text-anchor="end">1713</text>
-  <text x="326.70" y="699.00" class="klein" text-anchor="middle">C3 · Grundrahmen im Detailblatt</text>
+  <text x="326.70" y="699.00" class="klein" text-anchor="middle">C3 · Unterbau separat in Prüfung</text>
   <rect x="135.00" y="780.10" width="9.00" height="13.50" class="holz"/>
   <rect x="135.00" y="896.50" width="9.00" height="13.50" class="holz"/>
   <rect x="509.40" y="780.10" width="9.00" height="13.50" class="holz"/>

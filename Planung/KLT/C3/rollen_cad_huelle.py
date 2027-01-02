@@ -2,7 +2,7 @@
 """Horizontale Hülle von Produkt-CAD messen (STEP in mm, z-Achse senkrecht)."""
 
 from argparse import ArgumentParser
-from math import hypot
+from math import cos, hypot, isfinite, radians, sin
 
 import gmsh
 
@@ -103,9 +103,65 @@ def anschlusskollision(datei, platte, z_unterseite, lochabstand, radius, hoehe):
             volumen = sum(occ.getMass(d, t) for d, t in schnitt if d == 3)
             if volumen > 1e-6:
                 treffer.append(tag)
-            if schnitt:
-                occ.remove(schnitt, recursive=True)
+            # OCC kann einen vollständig enthaltenen Eingabekörper als Schnitt zurückgeben.
+            neu = [k for k in schnitt if k not in koerper and k not in ring]
+            if neu:
+                occ.remove(neu, recursive=True)
         return treffer
+    finally:
+        gmsh.finalize()
+
+
+def werkzeugzugang(datei, platte, z_unterseite, dx, dy, freilaenge, schaft_d,
+                   futter_d, tiefe, winkel, winkelreserve):
+    """Senkrechter Einlauf: Schraubenraster relativ zur festen Platte in STEP-Achsen.
+
+    Positive Winkel drehen das Rad um +z. Für die Schnittprüfung drehen die
+    Werkzeugachsen stattdessen negativ im feststehenden STEP. Die aufgeweitete
+    Hülle ist konservativ für alle Winkel innerhalb der Prüfreserve.
+    """
+    gmsh.initialize()
+    try:
+        gmsh.option.setNumber('General.Terminal', 0)
+        gmsh.model.add('werkzeug')
+        occ = gmsh.model.occ
+        occ.importShapes(datei)
+        occ.synchronize()
+        koerper = {k: gmsh.model.getBoundingBox(*k) for k in gmsh.model.getEntities(3)}
+        fest = {(3, platte): koerper[3, platte]}
+        beweglich = {k: bb for k, bb in koerper.items() if k not in fest}
+        x0, y0, _ = occ.getCenterOfMass(3, platte)
+        aufweitung = 2*hypot(dx, dy)*sin(radians(winkelreserve)/2)
+        segmente = ((0, freilaenge, schaft_d/2), (freilaenge, tiefe, futter_d/2))
+        ergebnis = {}
+        for grad in winkel:
+            c, s = cos(radians(grad)), sin(radians(grad))
+            ergebnis[grad] = {}
+            for dxs, dys in ((dx, dy), (dx, -dy), (-dx, dy), (-dx, -dy)):
+                x, y = x0+c*dxs+s*dys, y0-s*dxs+c*dys
+                treffer = set()
+                # Die Platte selbst bleibt fest: keine Drehung relativ zum Werkzeugraster.
+                for xx, yy, plus, bauteile in ((x, y, aufweitung, beweglich),
+                                               (x0+dxs, y0+dys, 0, fest)):
+                    for start, ende, radius in segmente:
+                        r = radius+plus
+                        z0, z1 = z_unterseite-ende, z_unterseite-start
+                        h = (xx-r, yy-r, z0, xx+r, yy+r, z1)
+                        kandidaten = [k for k, bb in bauteile.items() if
+                                      all(h[i+3] >= bb[i] and bb[i+3] >= h[i] for i in range(3))]
+                        if not kandidaten:
+                            continue
+                        zylinder = (3, occ.addCylinder(xx, yy, z0, 0, 0, z1-z0, r))
+                        for k in kandidaten:
+                            schnitt, _ = occ.intersect([zylinder], [k], removeObject=False, removeTool=False)
+                            if sum(occ.getMass(d, t) for d, t in schnitt if d == 3) > 1e-6:
+                                treffer.add(k[1])
+                            neu = [teil for teil in schnitt if teil not in koerper and teil != zylinder]
+                            if neu:
+                                occ.remove(neu, recursive=True)
+                        occ.remove([zylinder], recursive=True)
+                ergebnis[grad][dxs, dys] = sorted(treffer)
+        return ergebnis
     finally:
         gmsh.finalize()
 
@@ -119,7 +175,21 @@ if __name__ == '__main__':
     parser.add_argument('--anschluss', type=float, nargs=4,
                         metavar=('Z_UNTERSEITE', 'LOCHABSTAND', 'RADIUS', 'HOEHE'),
                         help='Freiraumprüfung in mm: Abstand des Lochs zur Lenkachse und Maße der Schraubenhülle')
+    parser.add_argument('--werkzeug', type=float, nargs=7,
+                        metavar=('Z_UNTERSEITE', 'DX', 'DY', 'FREILÄNGE', 'SCHAFT_Ø', 'FUTTER_Ø', 'TIEFE'),
+                        help='Senkrechter Werkzeugeinlauf in mm; Tiefen ab Plattenunterseite')
+    parser.add_argument('--schwenkwinkel', type=float, nargs='+', default=(0, 90, 180, 270),
+                        help='Zu prüfende Drehstellungen des Rads in Grad um +z (STEP-Bezug)')
+    parser.add_argument('--winkelreserve', type=float, default=0,
+                        help='Symmetrischer Winkelbereich je Prüfstellung, konservativ radial aufgeweitet')
     args = parser.parse_args()
+    if args.werkzeug:
+        _, dx, dy, frei, schaft, futter, tiefe = args.werkzeug
+        if not (all(isfinite(w) for w in (*args.werkzeug, *args.schwenkwinkel)) and
+                dx > 0 and dy > 0 and 0 < frei < tiefe and 0 < schaft <= futter and
+                0 <= args.winkelreserve <= 180):
+            parser.error('Positive Lochachsenabstände und Werkzeugmaße nötig; '
+                         'Freilänge < Tiefe, Schaft-Ø ≤ Futter-Ø und Winkelreserve zwischen 0° und 180°.')
     if args.anschluss:
         _, lochabstand, radius, hoehe = args.anschluss
         if not (lochabstand > radius > 0 and hoehe > 0):
@@ -139,3 +209,9 @@ if __name__ == '__main__':
         treffer = anschlusskollision(args.step_datei, args.platte, *args.anschluss)
         print(f'Schnitt mit der 360°-Anschlusshülle: Körper {treffer}' if treffer else
               'Kein Volumenschnitt mit der 360°-Anschlusshülle im CAD.')
+    if args.werkzeug:
+        lagen = werkzeugzugang(args.step_datei, args.platte, *args.werkzeug,
+                               args.schwenkwinkel, args.winkelreserve)
+        for grad, loecher in lagen.items():
+            zeilen = ', '.join(f'({x:+g},{y:+g}): {treffer or "frei"}' for (x, y), treffer in loecher.items())
+            print(f'Werkzeug bei {grad:g}° ± {args.winkelreserve:g}°: {zeilen}')

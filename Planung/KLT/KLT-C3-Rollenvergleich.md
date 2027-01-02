@@ -1,6 +1,6 @@
 # C3: Rollenvergleich und Montagehülle
 
-**Die Inter-Rollen 510.231 mit lokal abgesenkter Aufnahme bleibt der bevorzugte Prüfkandidat für C3.** Die gerade Prüfspur hat in der verfügbaren CAD-Pedalstellung nominell Platz zwischen Rohr und Kabelschacht. Die Endauswahl bleibt offen: Es fehlen die vollständige Pedalhülle, der örtliche Gitter- und Fahrwegabgleich sowie die Kontur der bemessenen Aufnahme. Die Radbremse sperrt den Lenkkranz nicht. Kauf, Bohrung, Parken und Fahrt sind nicht freigegeben.
+**Für die aktuelle [Zuschnittvariante](KLT-C3-Zuschnitt.md) wird die Inter-Rollen 510.231 mit einzelnem geradem Distanzholz weiter geprüft.** Die nachfolgenden Maße zur früheren abgesenkten Aufnahme sind Vergleichswerte; die Produktdaten bleiben relevant. Die Endauswahl braucht beide Pedalstellungen, den örtlichen Gitter- und Fahrwegabgleich sowie die bemessene Aufnahme. Die Radbremse sperrt den Lenkkranz nicht. Kauf, Bohrung, Parken und Fahrt sind nicht freigegeben.
 
 ## Vergleich der Kandidaten
 

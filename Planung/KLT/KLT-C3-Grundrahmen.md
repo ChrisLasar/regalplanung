@@ -4,11 +4,13 @@
 
 Für C3 gilt die [projektweite Fertigungsvorgabe](../../README.md#fertigungsvorgabe): gerade Zuschnitte, einfache Befestigungsbohrungen im Holz und Verschraubungen mit unveränderten Kaufteilen.
 
-Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Für die Zuschnittlösung ist noch kein Anschluss ausgelegt. Das [bisherige Auflagerbild](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) ist für #5 nur Vergleich; nach dem neuen Entwurf erneut abstimmen.
+Weder die unten beschriebene geschweißte Rollenaufnahme noch der [Holzvergleich mit ausgearbeiteten Absätzen](KLT-C3-Holzaufnahme.md) und [Holznase](KLT-C3-Kaufanschluesse.md) werden weiterverfolgt. Die [aktuelle Zuschnittvariante](KLT-C3-Zuschnitt.md) prüft gerade Querträger, einzelne Distanzhölzer und sichtbare Kaufverbinder. Das dort dokumentierte [Auflagerbild](KLT-C3-Zuschnitt.md#vorläufiges-auflagerbild-und-nächste-prüfungen) ersetzt die frühere Prüfgeometrie für #5, ist aber nicht freigegeben.
 
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 
 ## Aufbau des Grundrahmens
+
+**Verworfener Stahlvergleich.** Die folgenden Maße sind nicht die Zuschnittvariante.
 
 Zwei seitliche Längsholme tragen die vier Pfosten direkt. Zwei Querriegel zwischen den Holmen liegen auf den vorderen und hinteren Rollenachsen. Sie tragen die Rollen und die unterste Sperrholzablage. Die Rollen sitzen **unter den Querriegeln**, nicht unter den vier Pfosten. Es braucht weder einen zusätzlichen Sockel noch einen zweiten Satz Riegel unter der Ablage. Die Ablage liegt auch auf den über die Pfostenflucht nach innen reichenden Holmen.
 

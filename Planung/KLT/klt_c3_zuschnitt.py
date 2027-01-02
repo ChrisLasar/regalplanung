@@ -1,0 +1,131 @@
+"""C3-Zuschnittvarianten: ebene Nennspur und Kräftevergleich, keine Freigabe."""
+
+from dataclasses import dataclass
+from math import hypot
+
+from klt_c3_anschluesse import H_ROHR, X_ROHR, X_SCHACHT, querreaktion
+from klt_c3_fahrwerk import (C3, LAUF, RAND_Y, Variante, vergleich,
+                             inter_rollen_unterkanten)
+
+HOLM, RIEGEL, HOEHE, FUGE = 70, 160, 60, 12  # offene Fuge angenommen; Produktmaß bestätigen
+X_RECHTS = (X_ROHR[1]+X_SCHACHT[0])/2
+LINKS = 220
+BLOCK_B, BLOCK_T, BLOCK_H = 130, 160, 80
+VERBINDER_ABSTAND = 100  # paarweise je Stoß; Prüfannahme, kein Herstellerlayout
+
+
+@dataclass(frozen=True)
+class Aufbau:
+    name: str
+    z: int                 # Unterkante Querriegel
+    radius: float          # tief liegende Nennhülle einschließlich Block, soweit bekannt
+    e: int                 # Modellhülle für Exzentrizität des Radkontakts
+    loch_x: float
+    loch_y: float
+    platte_x: int
+    platte_y: int
+
+
+DELTA = Aufbau('TENTE Delta direkt', 178, 117.5, 61, 52.5, 40, 137, 105)
+BLOCK = Aufbau('Inter-Rollen + Distanzholz', 105+BLOCK_H, 101, 31, 30, 38.5, 85, 105)
+
+
+def einrueckung(stell_x):
+    return X_RECHTS-stell_x, LINKS
+
+
+def spur(aufbau, stell_x):
+    links = stell_x+C3.breite-LINKS
+    return (X_RECHTS-aufbau.radius-X_ROHR[1], X_SCHACHT[0]-X_RECHTS-aufbau.radius,
+            aufbau.z-H_ROHR, links-X_RECHTS, links+aufbau.radius)
+
+
+def lastvergleich(aufbau, stell_x, f=2500, h=160):
+    a, b = einrueckung(stell_x)
+    ende = HOLM+FUGE
+    l = C3.breite-2*ende
+    # Das gleiche Randmoment wird getrennt um beide Achsen als Hülle angesetzt.
+    m = f*aufbau.e+h*aufbau.z
+    reaktionen = [querreaktion(f, s*m, p, l) for p in (a-ende, l-b+ende) for s in (-1, 1)]
+    v = max(abs(n) for r in reaktionen for n in r[:2])
+    biegung = max(r[2] for r in reaktionen)/(RIEGEL*HOEHE**2/6)
+    # Vorzeichen aus dem Radlastmodell: positives V hebt den Riegel relativ zum Holm.
+    auf = max(n for r in reaktionen for n in r[:2])/2+m/VERBINDER_ABSTAND
+    ab = -min(n for r in reaktionen for n in r[:2])/2+m/VERBINDER_ABSTAND
+    return v, m, biegung, auf, ab
+
+
+def pruefen(stell_x):
+    for aufbau in (DELTA, BLOCK):
+        rohr, schacht, oben, radstand, _ = spur(aufbau, stell_x)
+        v, m, sigma, auf, ab = lastvergleich(aufbau, stell_x)
+        print(f'Zuschnitt · {aufbau.name}: Rohr/Schacht seitlich {rohr:g}/{schacht:g} mm, '
+              f'Rohr vertikal {oben:g} mm, Radstand {radstand:g} mm. '
+              f'Stoß |V| {v:.0f} N, |T| {m/1000:.1f} Nm, Biegung brutto {sigma:.2f} N/mm², '
+              f'Anschlussreihe auf/ab {auf:.0f}/{ab:.0f} N.')
+        assert rohr == schacht > 0 and oben > 0
+        assert LINKS-HOLM-FUGE-aufbau.loch_x > 0
+    assert (BLOCK_B-BLOCK.platte_x)/2 > 0 and (BLOCK_T-BLOCK.platte_y)/2 > 0
+    assert max(abs(BLOCK_B/2), BLOCK.platte_x/2) < BLOCK.radius
+    hebel = hypot(1/(4*BLOCK.loch_x), 1/(4*BLOCK.loch_y))
+    print(f'Zuschnitt · Block-Befestigerzug unten/oben: {(2500*BLOCK.e+160*105)*hebel:.0f}/'
+          f'{(2500*BLOCK.e+160*BLOCK.z)*hebel:.0f} N je Schraube im Gruppenvergleich.')
+    r2, r3 = (rk*.60/1.30 for rk in (4000, 5400))  # F3,k mit zwei Sperrbügeln
+    assert lastvergleich(DELTA, stell_x)[3] > r3
+    assert lastvergleich(BLOCK, stell_x)[3] < r3 and lastvergleich(BLOCK, stell_x)[4] < r2
+    a, b = einrueckung(stell_x)
+    radstand, spurweite = C3.breite-a-b, C3.tiefe-2*RAND_Y
+    ausserhalb = (a-b)/2*spurweite/hypot(radstand, spurweite)
+    print(f'Zuschnitt · Fehlt die rechte Vorderauflage, liegt die mittige Last {ausserhalb:.1f} mm außerhalb der Diagonale.')
+    for lauf in (LAUF, 200):
+        frei, oben, *_ = vergleich(Variante(125, DELTA.z), lauf, .5, einrueckung(stell_x), 55)
+        print(f'Zuschnitt · D1 {lauf} mm Delta: Holz {frei:.1f} mm, Hülle oben {oben:.1f} mm; Gabel/Pedal offen.')
+    frei = inter_rollen_unterkanten(LAUF, konturen={'Block': (-BLOCK_B/2,BLOCK_B/2,105)},
+                                  einrueckung=einrueckung(stell_x))
+    print(f'Zuschnitt · D1 Inter-Rollen: Block {frei["Block"]:.1f} mm; Befestiger, Pedal und Einbau offen.')
+
+
+def zeichnung(stell_x):
+    # Draufsicht, x von rechter Rahmenkante nach links; y ab Bedienfront.
+    hx, hy, s = 40, 130, .63
+    rechte, linke = einrueckung(stell_x)
+    bereich = (RAND_Y, C3.tiefe-RAND_Y)
+    teile = []
+    def rect(x, y, b, t, klasse):
+        teile.append(f'<rect x="{hx+s*x:.2f}" y="{hy+s*y:.2f}" width="{s*b:.2f}" height="{s*t:.2f}" class="{klasse}"/>')
+    for x in (0, C3.breite-HOLM):
+        rect(x, 0, HOLM, C3.tiefe-7, 'holm')
+    for y in bereich:
+        rect(HOLM+FUGE, y-RIEGEL/2, C3.breite-2*(HOLM+FUGE), RIEGEL, 'holz')
+        for x in (rechte, C3.breite-linke):
+            for r, k in ((DELTA.radius, 'delta'), (BLOCK.radius, 'block')):
+                teile.append(f'<circle cx="{hx+s*x:.2f}" cy="{hy+s*y:.2f}" r="{s*r:.2f}" class="{k}"/>')
+            rect(x-DELTA.platte_x/2, y-DELTA.platte_y/2, DELTA.platte_x, DELTA.platte_y, 'platte')
+            rect(x-BLOCK_B/2, y-BLOCK_T/2, BLOCK_B, BLOCK_T, 'block')
+        for x in (HOLM, C3.breite-HOLM-FUGE):
+            for yy in (y-VERBINDER_ABSTAND/2, y+VERBINDER_ABSTAND/2):
+                rect(x, yy-20, FUGE, 40, 'abgelehnt')
+    for band in (X_ROHR, X_SCHACHT):
+        rect(band[0]-stell_x, 0, band[1]-band[0], C3.tiefe, 'band')
+    inhalt = '\n  '.join(teile)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="970" height="630" viewBox="0 0 970 630" role="img" aria-labelledby="t">
+  <title id="t">C3 · Grundrahmen aus geraden Zuschnitten</title>
+  <style>
+    text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 27px system-ui,sans-serif}}
+    .holm {{fill:#edc796;stroke:#815728}} .holz {{fill:#f8dfb6;stroke:#815728}}
+    .delta {{fill:none;stroke:#176380;stroke-width:2}} .block {{fill:none;stroke:#466d42;stroke-dasharray:6 4;stroke-width:2}}
+    .platte {{fill:#acd5e9;fill-opacity:.5;stroke:#176380}} .band {{fill:#a8343d;fill-opacity:.16;stroke:#a8343d}}
+    .abgelehnt {{fill:#fbddd1;stroke:#a8343d}}
+  </style>
+  <rect width="970" height="630" fill="white"/>
+  <text x="29" y="40" class="h">C3 · Grundrahmen aus geraden Zuschnitten</text>
+  <text x="29" y="70">Draufsicht, mm · Prüfvarianten überlagert · keine Bohr- oder Zuschnittzeichnung</text>
+  <text x="40" y="109">Bedienfront</text>
+  {inhalt}
+  <text x="40" y="438">Rot transparent: Rohr (links im Bild) und Kabelschacht. Radachsen x={rechte:g} / {LINKS} ab jeweiliger Außenkante.</text>
+  <text x="40" y="470">Blau: Delta direkt · Unterkante Holz z={DELTA.z}. Grün gestrichelt: Inter-Rollen mit {BLOCK_H}-mm-Distanzholz · z={BLOCK.z}.</text>
+  <text x="40" y="502">Holme {HOLM} × {HOEHE}, Querriegel {RIEGEL} × {HOEHE}. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
+  <text x="40" y="534">Stoßfuge {FUGE} als Annahme. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
+  <text x="40" y="576">Gerade Spur auf ebener Fläche. Schwenken, Parkauflage, Befestiger und Pfostenfuß offen.</text>
+</svg>
+'''

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="630" viewBox="0 0 970 630" role="img" aria-labelledby="t">
+  <title id="t">C3 · Grundrahmen aus geraden Zuschnitten</title>
+  <style>
+    text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 27px system-ui,sans-serif}
+    .holm {fill:#edc796;stroke:#815728} .holz {fill:#f8dfb6;stroke:#815728}
+    .delta {fill:none;stroke:#176380;stroke-width:2} .block {fill:none;stroke:#466d42;stroke-dasharray:6 4;stroke-width:2}
+    .platte {fill:#acd5e9;fill-opacity:.5;stroke:#176380} .band {fill:#a8343d;fill-opacity:.16;stroke:#a8343d}
+    .abgelehnt {fill:#fbddd1;stroke:#a8343d}
+  </style>
+  <rect width="970" height="630" fill="white"/>
+  <text x="29" y="40" class="h">C3 · Grundrahmen aus geraden Zuschnitten</text>
+  <text x="29" y="70">Draufsicht, mm · Prüfvarianten überlagert · keine Bohr- oder Zuschnittzeichnung</text>
+  <text x="40" y="109">Bedienfront</text>
+  <rect x="40.00" y="130.00" width="44.10" height="272.79" class="holm"/>
+  <rect x="801.04" y="130.00" width="44.10" height="272.79" class="holm"/>
+  <rect x="91.66" y="142.60" width="701.82" height="100.80" class="holz"/>
+  <circle cx="255.78" cy="193.00" r="74.03" class="delta"/>
+  <circle cx="255.78" cy="193.00" r="63.63" class="block"/>
+  <rect x="212.62" y="159.93" width="86.31" height="66.15" class="platte"/>
+  <rect x="214.82" y="142.60" width="81.90" height="100.80" class="block"/>
+  <circle cx="706.54" cy="193.00" r="74.03" class="delta"/>
+  <circle cx="706.54" cy="193.00" r="63.63" class="block"/>
+  <rect x="663.38" y="159.93" width="86.31" height="66.15" class="platte"/>
+  <rect x="665.59" y="142.60" width="81.90" height="100.80" class="block"/>
+  <rect x="84.10" y="148.90" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="84.10" y="211.90" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="793.48" y="148.90" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="793.48" y="211.90" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="91.66" y="293.80" width="701.82" height="100.80" class="holz"/>
+  <circle cx="255.78" cy="344.20" r="74.03" class="delta"/>
+  <circle cx="255.78" cy="344.20" r="63.63" class="block"/>
+  <rect x="212.62" y="311.12" width="86.31" height="66.15" class="platte"/>
+  <rect x="214.82" y="293.80" width="81.90" height="100.80" class="block"/>
+  <circle cx="706.54" cy="344.20" r="74.03" class="delta"/>
+  <circle cx="706.54" cy="344.20" r="63.63" class="block"/>
+  <rect x="663.38" y="311.12" width="86.31" height="66.15" class="platte"/>
+  <rect x="665.59" y="293.80" width="81.90" height="100.80" class="block"/>
+  <rect x="84.10" y="300.10" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="84.10" y="363.10" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="793.48" y="300.10" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="793.48" y="363.10" width="7.56" height="25.20" class="abgelehnt"/>
+  <rect x="117.17" y="130.00" width="59.85" height="277.20" class="band"/>
+  <rect x="334.52" y="130.00" width="53.55" height="277.20" class="band"/>
+  <text x="40" y="438">Rot transparent: Rohr (links im Bild) und Kabelschacht. Radachsen x=342.5 / 220 ab jeweiliger Außenkante.</text>
+  <text x="40" y="470">Blau: Delta direkt · Unterkante Holz z=178. Grün gestrichelt: Inter-Rollen mit 80-mm-Distanzholz · z=185.</text>
+  <text x="40" y="502">Holme 70 × 60, Querriegel 160 × 60. Unterste Ablage im Modell 18 dick, nicht eingezeichnet.</text>
+  <text x="40" y="534">Stoßfuge 12 als Annahme. RICON-Paare rot: bei Delta zu schwach, bei Distanzholz weiter zu prüfen.</text>
+  <text x="40" y="576">Gerade Spur auf ebener Fläche. Schwenken, Parkauflage, Befestiger und Pfostenfuß offen.</text>
+</svg>

@@ -1,6 +1,6 @@
 # C3: rollender Grundrahmen und Gitterquerung
 
-**Aktuell gilt: nur Holz bearbeiten und fertige Kaufteile montieren.** Die unten dokumentierten Maße und Zeichnungen der geschweißten Rollenaufnahme sind ein verworfener Vergleich. Weiterplanung: [Rollenaufnahme aus Holz](KLT-C3-Holzaufnahme.md). Das Auflagerbild muss mit dem neuen Holzstoß bestätigt werden.
+**Aktuell gilt: nur Holz bearbeiten und fertige Kaufteile montieren.** Die unten dokumentierten Maße und Zeichnungen der geschweißten Rollenaufnahme sind ein verworfener Vergleich. Weiterplanung: [Rollenaufnahme aus Holz](KLT-C3-Holzaufnahme.md). Für #5 gilt das [vorläufige Auflagerbild der Holzvariante](KLT-C3-Holzaufnahme.md#auflagerbild-für-5).
 
 Der [Grundrahmen](KLT-C3-Grundrahmen.svg) verbindet alle vier Pfosten mit den eingerückten Rollen. Die rechte Rollenspur liegt im [Stellplatzvergleich](KLT-C3-Fahrwerk.md#prüfposition-zwischen-p1-und-wand) zwischen Rohr und Kabelschacht und verfehlt die Gitteröffnungen P1 und P2. **Kritisch bleibt die tragfähige Auflage der rechten Vorderrolle beim Parken:** Fällt diese Auflage aus, liegt bereits eine mittige Last im Modell außerhalb des verbleibenden Aufstandsdreiecks. Eine Park- oder Fahrfreigabe folgt daraus nicht.
 
@@ -37,6 +37,6 @@ Fällt die vordere rechte Rolle auf dem Gitter als Auflager aus, liegt die mitti
 
 Die Gitterübergänge und die Parkzone mit dem bevorzugten Rollenkandidaten abgleichen. Die Parkzone ohne Annahme einer günstigen Lage zu einzelnen Stegen bewerten. Die tragende Gitterkante und den Parkauflagerbereich bestätigen und die abgesenkte Aufnahme am Muster prüfen. Dazu Montageplatte, Schwenkhülle und Laufbreite mit den tatsächlichen Verhältnissen abgleichen. Die [statischen Prüfwerte und Hebelarme aus den C3-Lastfällen](KLT-C3-Lastfaelle.md#statische-radreaktionen-und-vorläufige-übergabe) liegen der Vorbemessung zugrunde. Die maßgebenden Radlasten für Parken und Querung bleiben bis zum örtlichen Abgleich offen; dort sind auch die Befestigerdaten und die reale Einbauhülle zu bestätigen.
 
-Für die Ablageprüfung #5 gilt das [Auflagerbild der untersten Ablage](KLT-C3-Grundrahmen-Anschluesse.md#auflagerbild-für-die-unterste-ablage), nicht der stehende Sockelvergleich.
+Das frühere Auflagerbild der Stahlvariante und der stehende Sockelvergleich gelten nicht für #5.
 
 Beide Zeichnungen neu erzeugen: `python3 -B Planung/KLT/klt_c3_grundrahmen.py`; prüfen mit `--check`.

@@ -51,7 +51,7 @@ Die folgenden Abstände kombinieren das [Aufmaß zu Rohr und Kabelschacht](../..
 
 Der [Rampenvergleich](klt_c3_fahrwerk.py) prüft die Unterkanten umschließender Quader in beiden Längsausrichtungen der Rolle. Nachrechnen: `python3 Planung/KLT/klt_c3_fahrwerk.py --inter-rollen`. Ein kleinerer Rasterabstand von 0,125 statt 0,25 mm ändert die Quaderabstände um weniger als 0,01 mm.
 
-Für den [neuen Holzabsatz](KLT-C3-Holzaufnahme.md) sind die Nennreserven kleiner als für die Rolle allein: 12,5 mm zum Rohr und 17,5 mm zum Schacht. Die Tabellenwerte für D1 enthalten den Holzabsatz noch nicht.
+Für den [neuen Holzabsatz](KLT-C3-Holzaufnahme.md) sind die Nennreserven kleiner als für die Rolle allein: 12,5 mm zum Rohr und 17,5 mm zum Schacht. Die Tabellenwerte für D1 enthalten den Holzabsatz noch nicht; dessen separater [Rampen- und Freigangvergleich](KLT-C3-Holzaufnahme.md#rohrfreigang-und-d1) verwendet die neue linke Rollenlage.
 
 Für die Endauswahl in [#7](https://github.com/ChrisLasar/regalplanung/issues/7) die Abzüge je Prüfstelle getrennt erfassen: seitlich Spurabweichung und gemeinsamer Bauteilüberstand; vertikal Niveauversatz, Einbauabweichung und Verformung. Die genannten Nennabstände sind keine zulässigen Toleranzen. Ohne bestätigte Gitterauflage bleibt ein separates tragfähiges Parkauflager oder eine andere Parkposition als Alternative zu prüfen.
 

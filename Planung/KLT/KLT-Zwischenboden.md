@@ -18,7 +18,7 @@ Je Riegelende sind zwei verleimte Holzdübel Ø 8 × 40 mm vorgesehen. Sie sitze
 
 Das Modell lässt die Platte mit 15,5° Neigung passieren. In Einschubtiefe wird sie flacher gedreht, angehoben, mittig ausgerichtet und waagerecht auf beide Riegel abgesenkt. Die Stichprobe ergibt rund 2,9 mm Nennluft in der Frontöffnung und 4,0 mm zur seitlichen Rahmenebene. Flach eingelegt treffen die Auflageflügel nach nominal 4 mm Vorwärtsbewegung auf die Vorderpfosten. Zum Ausbau die leere Platte anheben, kippen und nach vorne herausnehmen. Beim Nachpassen nur die streifende Ausklinkung bearbeiten. Die tragenden 14 mm je Seite müssen erhalten bleiben. In Gebrauch muss die Platte auf beiden Riegeln aufliegen; alle KLT-Füße müssen vollständig aufstehen.
 
-Für den gemeinsamen Lastversuch am untersten Hauptfach das Auflagerbild der untersten festen Ablage mit dem [neuen Holzgrundrahmen](KLT-C3-Holzaufnahme.md) abgleichen. Weder der stehende Vergleich noch der verworfene Stahlentwurf legt dieses Auflagerbild fest.
+Für den gemeinsamen Lastversuch am untersten Hauptfach das Auflagerbild der untersten festen Ablage mit dem [vorläufigen Auflagerbild der Holzvariante](KLT-C3-Holzaufnahme.md#auflagerbild-für-5) abgleichen. Weder der stehende Vergleich noch der verworfene Stahlentwurf legt dieses Auflagerbild fest.
 
 ## C4: Winkelauflage
 

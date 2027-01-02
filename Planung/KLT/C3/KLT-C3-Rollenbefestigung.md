@@ -136,6 +136,19 @@ Die letzte Zeile ist kein neuer Regalentwurf. [#4](https://github.com/ChrisLasar
 
 **Nächster Schritt:** In #4 gemeinsam mit #21 entscheiden, ob eine andere öffentlich dokumentierte Rolle/Platte oder eine formschlüssige Lagefixierung mit unveränderten Kaufteilen die genannten Hüllen erfüllt, und den Ablageaufbau abstimmen. Bis dahin #22 offen halten. Fehlende Maße nicht durch Skalieren der PDF-Bilder ergänzen.
 
+## Weitere geprüfte Rollenkandidaten
+
+Die Suche wurde über Kappa und Delta hinaus geführt, ohne daraus eine aktive Teileauswahl abzuleiten:
+
+| Kandidat und öffentliche Quelle | Anschlussgeometrie | Grund der Nichtübernahme für den aktuellen C3-Prüfbezug |
+|---|---|---|
+| [Blickle LH-ALTH 127K FI](https://docs.rs-online.com/d786/A700000016162470.pdf): 170 mm hoch, Ausladung 58 mm, 750 kg, Platte 140 × 110 mm, Lochbild 105 × 75–80 mm, Öffnung 11 mm | Mit demselben M10-/30-mm-Ansatz und vollem Verstellweg ergeben sich rechnerisch `140/2 − (52,5 + 0,5 + 15) = +2 mm` in x, aber `110/2 − (40 + 0,5 + 15) = −0,5 mm` in y. | Die volle Scheibenauflage ist auch hier nicht über den ganzen Verstellweg gegeben. Dom, Pedal und Werkzeug wären erst nach einer geänderten Platten-/Befestigerlösung zu prüfen. |
+| [Blickle LHD-ALB 125K](https://asset.conrad.com/media10/add/160267/c1/-/de/003053333DS00/podatkovna-tablica-3053333-blickle-942198-lhd-alb-125k-dvostruki-okretni-kotac-od-celicnog-lima-promjer-kotaca-125-mm-nosivost-maks-900-kg-1-s.pdf): 170 mm hoch, Ausladung 50 mm, 900 kg, Doppelrad, Platte 140 × 110 mm, gleiches Lochbild | Gleiche kritische y-Reserve −0,5 mm wie beim LH-ALTH. | Gleicher geometrischer Ausschluss; die Doppelradausführung ändert die Plattenrandbedingung nicht. |
+| [France Roulettes XB859E](https://www.franceroulettes.com/article/xb859e) mit [technischer SVG](https://www.franceroulettes.com/storage/article/325/dessin_technique/1371/dessin-technique-xb859e.svg): 170 mm hoch, Ausladung 70 mm, 450 kg, Platte 140 × 115 mm, Lochabstand 105 × 80 mm, Schraubendurchmesser 10 mm, **R 134 mm** | Die größere Platte allein wäre kein Ausschlussgrund. Lochdurchmesser und -toleranzen sowie Plattendicke sind für einen Anschlussnachweis weiter offen. | **R 134 mm überschreitet den verfügbaren Korridor von rund 125 mm je Seite** zwischen Rohr und Kabelschacht bereits in der Draufsicht. Für die unveränderten C3-Achsen und den geraden hindernisübergreifenden Fahrweg daher nicht weiterverfolgt. |
+| [France Roulettes MB952](https://www.franceroulettes.com/article/mb952): 164 mm hoch, Ausladung 43 mm, 250 kg, Platte 140 × 115 mm, Lochabstand 105 × 80 mm, Schraubendurchmesser 10 mm, **R 127 mm** | Auch hier bleiben Loch- und Plattentoleranzen für den Anschlussnachweis offen. | R 127 mm liegt ebenfalls über dem rund 125-mm-Seitenkorridor; zusätzlich liegt die genannte Traglast von 250 kg unter dem statischen Vorwert 2,6 kN ≈ 265 kg. Keine stillschweigende statische Höherbewertung angesetzt. |
+
+Die Beispiele zeigen, dass eine größere Platte allein weder Scheibenauflage und Toleranzen noch Schwenkraum und Traglast ersetzt. Sie werden nicht als neue Vorentwürfe in die Übersicht oder das Fahrwerksmodell übernommen.
+
 ## Nicht weiterverfolgte Ansätze
 
 - **Nur Holzbauschrauben ohne Mutter:** Für Kappa widerspricht das der ausdrücklich mit Sicherungsmuttern beschriebenen Plattenmontage; für beide Kandidaten fehlt ein öffentlicher Nachweis für die hier erforderliche Wechsel-/Momentenübertragung.

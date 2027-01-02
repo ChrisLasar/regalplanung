@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="600" viewBox="0 0 1110 600" role="img" aria-labelledby="t">
+  <title id="t">C3 · Prüfspur zwischen Parkpunkt und Querschub</title>
+  <style>
+    text {font:16px system-ui,sans-serif;fill:#18242e} .h {font:bold 27px system-ui,sans-serif}
+    .park {fill:#6088a8;fill-opacity:.14;stroke:#255979;stroke-width:2}
+    .auszug {fill:none;stroke:#255979;stroke-width:2;stroke-dasharray:6 4}
+    .rolle {fill:none;stroke:#466d42;stroke-dasharray:5 4}
+    .hindernis {fill:#a8343d;fill-opacity:.25;stroke:#a8343d}
+    .grenze {fill:none;stroke:#777;stroke-dasharray:5 5}
+  </style>
+  <rect width="1110" height="600" fill="white"/>
+  <text x="32" y="41" class="h">C3 · Prüfspur zwischen Parkpunkt und Querschub</text>
+  <text x="32" y="73">Draufsicht · mm ab P0 · gestrichelt: rechnerische Grenzlage ohne Freigang</text>
+  <rect x="155.23" y="377.00" width="50.35" height="164.30" class="hindernis"/>
+  <rect x="338.07" y="377.00" width="45.05" height="164.30" class="hindernis"/>
+  <rect x="90.30" y="286.90" width="677.34" height="233.20" class="park"/>
+  <rect x="90.30" y="143.27" width="677.34" height="233.20" class="auszug"/>
+  <circle cx="271.83" cy="339.90" r="53.53" class="rolle"/>
+  <circle cx="271.83" cy="467.10" r="53.53" class="rolle"/>
+  <circle cx="651.04" cy="339.90" r="53.53" class="rolle"/>
+  <circle cx="651.04" cy="467.10" r="53.53" class="rolle"/>
+  <circle cx="271.83" cy="196.27" r="53.53" class="rolle"/>
+  <circle cx="271.83" cy="323.47" r="53.53" class="rolle"/>
+  <circle cx="651.04" cy="196.27" r="53.53" class="rolle"/>
+  <circle cx="651.04" cy="323.47" r="53.53" class="rolle"/>
+  <path d="M69.1 112.0V551.9000000000001 M789.9000000000001 112.0V551.9000000000001" class="grenze"/>
+  <text x="814.9000000000001" y="157">Zum Gang (kleineres y)</text>
+  <text x="814.9000000000001" y="190">Auszug bis Grenzlage: 271 mm</text>
+  <text x="814.9000000000001" y="220">Vorderkante y=479 mm</text>
+  <text x="814.9000000000001" y="250">Noch ohne Abstandszuschlag</text>
+  <text x="814.9000000000001" y="308">Park-Prüfposition y=750 mm</text>
+  <text x="814.9000000000001" y="338">Überdeckung in y: 270 mm</text>
+  <text x="814.9000000000001" y="393">Rot: Rohr und Kabelschacht</text>
+  <text x="814.9000000000001" y="423">Kreise: bekannte Inter-Rollen-Hülle</text>
+  <text x="814.9000000000001" y="453">Keine Drehung des Regals</text>
+  <text x="32" y="576">Die seitlichen Linien beziehen sich nur auf P1 und die Wand bei P4; kein bemaßter Korridorverlauf.</text>
+</svg>

@@ -392,7 +392,19 @@ def befestigerzeichnung():
                                 if klasse == 'rolle' else (sz, 120, GETRENNT_KOPF_H))
             schnitt.append(f'<path class="{klasse}" d="M{pos},{start}v{-laenge*s}"/>'
                            f'<rect class="{klasse}" x="{pos-s*d/2}" y="{start}" width="{s*d}" height="{s*h}"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="560" viewBox="0 0 866 560" role="img" aria-labelledby="t">
+    # Draufsicht von unten: Richtung der Radmitte und gegenüberliegendes Werkzeugpaar.
+    werkzeug = []
+    for x, richtung, beschriftung in ((112, -1, 'A · Rad zum oberen Plattenende'),
+                                     (510, 1, 'B · Rad zum unteren Plattenende')):
+        y = 628
+        for i in (-1, 1):
+            werkzeug.append(f'<circle class="zugang" cx="{x+i*21}" cy="{y-richtung*28}" r="6"/>')
+        werkzeug.insert(0, f'<rect class="platte" x="{x-30}" y="{y-37}" width="60" height="74" rx="6"/>')
+        werkzeug.append(f'<path class="richtung" d="M{x},{y}v{richtung*33}'
+                        f'm-5,{-richtung*6}l5,{richtung*6}l5,{-richtung*6}"/>')
+        werkzeug.append(f'<text x="{x+45}" y="{y-5}">{beschriftung}</text>'
+                        f'<text x="{x+45}" y="{y+19}">Grün: Werkzeug am Lochpaar</text>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="866" height="690" viewBox="0 0 866 690" role="img" aria-labelledby="t">
   <title id="t">C3 · Getrennte Verschraubung der Rollenaufnahme</title>
   <style>
     text {{font:16px system-ui,sans-serif;fill:#18242e}} .h {{font:bold 26px system-ui,sans-serif}}
@@ -401,8 +413,9 @@ def befestigerzeichnung():
     .holzschr {{fill:#f2deeb;stroke:#8c3765;stroke-width:2}}
     .achse {{stroke:#576069;stroke-dasharray:5 5}}
     .langloch {{stroke:white;stroke-width:{BLOCK_LANGLOCH_B*s:g};stroke-linecap:round}}
+    .richtung {{fill:none;stroke:#273643;stroke-width:2}} .zugang {{fill:#237c56}}
   </style>
-  <rect width="866" height="560" fill="white"/>
+  <rect width="866" height="690" fill="white"/>
   <text class="h" x="28" y="42">C3 · Getrennte Verschraubung der Rollenaufnahme</text>
   <text x="28" y="72">Geometrievergleich in mm · keine Bohr- oder Teilevorgabe</text>
   <text x="64" y="124">Ansicht auf Schraubenköpfe</text>
@@ -423,7 +436,9 @@ def befestigerzeichnung():
   <text x="64" y="449">Blau: 6 × 50 als Prüfteil, Kopf Ø{ROLLENSCHRAUBE_KOPF_D} × {ROLLENSCHRAUBE_KOPF_H}, Achsen an den Langloch-Außenzentren ±{BLOCK.loch_x:g}/±{BLOCK.loch_y:g}.</text>
   <text x="64" y="476">Platte: Langlöcher {BLOCK_LANGLOCH_T} × {BLOCK_LANGLOCH_B}; Blockrand ab Achse 70 längs zur Faser / 40 quer.</text>
   <text x="64" y="506">Violett: Block an Riegel, ±{GETRENNT_X}/±{GETRENNT_Y}, Kopf Ø{GETRENNT_KOPF_D} × {GETRENNT_KOPF_H}, Maßbeispiel 6 × 120.</text>
-  <text x="64" y="533">Engere Prüfoption ±{GETRENNT_X}/±{GETRENNT_Y_PROBE} nicht eingezeichnet; Kopfauflage und Werkzeugzugang offen.</text>
+  <text x="64" y="533">Engere Block-Prüfoption ±{GETRENNT_X}/±{GETRENNT_Y_PROBE} nicht eingezeichnet. Tragende Kopfauflage offen.</text>
+  <text x="64" y="570">Werkzeugtest im CAD · zwei Radstellungen für die schlanke Prüfhülle · siehe Fachblatt</text>
+  {''.join(werkzeug)}
 </svg>
 '''
 
